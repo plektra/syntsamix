@@ -45,6 +45,7 @@ PER_CHANNEL = ("channel-card", "input-module-6p3")
 THT_HINTS = ("Potentiometer", "Jack", "PinHeader", "IDC-Header", "Molex", "TO-220", "Relay",
              "SW_Latching", "CP_Radial", "Fuse_2920", "LED_D3.0mm", "heatsink", "KPJX")
 NO_FEE = ("basic", "preferred")  # JLCPCB library classes without the extended-part fee in Economic PCBA (decision 137)
+TWO_SIDED = ("channel-card",)  # SMD parts on both sides: always Standard PCBA, two-sided set-up and stencils (decisions 194, 202)
 JLC_SUPPLIED = ("basic", "preferred", "extended")  # classes JLCPCB buys for the assembly
 CATEGORIES = ("parts", "pcb", "assembly", "panels", "mechanical", "tools", "shipping", "tax", "other")
 LEDGER_FIELDS = ["date", "supplier", "ref", "category", "board", "description", "amount", "currency", "eur"]
@@ -262,7 +263,7 @@ def sets_compare(channels, set_counts, o, md):
     for r, n in zip(runs, set_counts):
         fee = next(k for k, _ in r[0] if k.startswith("JLCPCB fees"))
         if "Standard PCBA" in fee:
-            print(f"\n{n} sets: {fee.split('; ', 1)[1].rstrip(')')} (panelling of the 33 mm channel card not priced)")
+            print(f"\n{n} sets: {fee.split('; ', 1)[1][:-1]} (panelling of the 33 mm channel card not priced)")
 
 
 def estimate_lines(channels, o, per_design=False, sets=1):
@@ -281,7 +282,7 @@ def estimate_lines(channels, o, per_design=False, sets=1):
     designs = [b for b in BOARDS if b != "input-module-6p3"]
     # Economic PCBA takes at most this many boards of a design unpanelled (its 250 mm panel cannot hold the
     # 318 mm channel card); above it the design goes to Standard PCBA
-    standard = {b for b in designs if built[b] > o["jlc_economic_max_boards"]}
+    standard = {b for b in designs if built[b] > o["jlc_economic_max_boards"] or b in TWO_SIDED}
     fees = moq_extra = 0.0
     n_ext = 0
     for b, items in boms.items():
@@ -303,8 +304,9 @@ def estimate_lines(channels, o, per_design=False, sets=1):
         ext_types |= board_ext
         if b in standard:
             # Standard PCBA: set-up and stencil per design, feeder loading on every basic and extended type
-            fees += to_eur(o["jlc_std_setup_usd"] + o["jlc_std_stencil_usd"]
-                           + o["jlc_std_loading_usd"] * len(smd_types), "USD", o)
+            setup = (o["jlc_std2_setup_usd"] + o["jlc_std2_stencil_usd"] if b in TWO_SIDED
+                     else o["jlc_std_setup_usd"] + o["jlc_std_stencil_usd"])
+            fees += to_eur(setup + o["jlc_std_loading_usd"] * len(smd_types), "USD", o)
         else:
             n_ext += len(board_ext)
             fees += o["jlc_setup_eur_per_design"] + len(board_ext) * to_eur(o["jlc_extended_fee_usd"], "USD", o)
@@ -317,7 +319,8 @@ def estimate_lines(channels, o, per_design=False, sets=1):
     smd_parts = sum(i["qty"] * built[b] for b, items in boms.items() for i in items if not i["tht"])
     fees += smd_parts * to_eur(o["jlc_per_smd_part_usd"], "USD", o)
     billing = f"{n_ext} billed per design, {len(ext_types)} unique" if per_design else f"{len(ext_types)}"
-    note = f"; Standard PCBA for {', '.join(sorted(standard))}, above Economic's {o['jlc_economic_max_boards']:.0f} boards" if standard else ""
+    why = lambda b: "two-sided" if b in TWO_SIDED else f"above Economic's {o['jlc_economic_max_boards']:.0f} boards"
+    note = "; Standard PCBA for " + ", ".join(f"{b} ({why(b)})" for b in sorted(standard)) if standard else ""
     lines.append((f"JLCPCB fees ({billing} extended/consigned types, {len(designs)} designs, {smd_parts} SMD parts{note})", fees))
     total += fees
     if moq_extra:
