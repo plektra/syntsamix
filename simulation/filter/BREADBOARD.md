@@ -27,7 +27,7 @@ Reference: SSI2144 datasheet Rev 3.0 (January 2018), Figures 1 and 3. Where this
 | 1 | Solderless breadboard (840 holes) and jumper wire | Check that the rails run the full length. Electrokit 10160840 (840 holes), jumper kit 41002700. Since 2026-11-14 the circuit is soldered on an EKB14 (section 2); the breadboard stays for tests 9 and 10 |
 | 2 | 1N4001 | Reverse-polarity protection, on the board across the rails at column 4 (D1, D2; the leads fit the holes). Electrokit 40310001 |
 | 2 + 2 | Zener 0.5 W DO-35: BZX55C10V and BZX55C12V | Test 13 only, second order (Electrokit has no 11 V; 40310030 and 40310033); they bracket the card's BZT52C11 |
-| – | Flux, fine solder (0.5 mm), fine tip, magnifier | For the SSOP adapter |
+| – | Fine flux-cored solder (0.5 mm), fine tip, magnifier | For the SSOP adapter. The wire's own no-clean rosin core is enough (Chip Quik SMDSW.020 in hand); extra flux only as an electronics no-clean pen or gel. Not Stannol Kontakt solder paste (section 2, EKB14 bring-up) |
 
 Equipment:
 - Dual bench supply, ±15 V, current limit about 50 mA per rail
@@ -55,6 +55,24 @@ R6 for test 2 is the second order's 33 kΩ, measured 32.6 kΩ (up to about 460 �
 - The DSO1060's meter reads resistance about 2 % low and cannot resolve capacitors below about 1 nF (100 pF reads 0.0 nF). In meter mode it reads only from its own COM and V/Ω jacks, not the probes.
 - Trimmer pins and two-resistor pairs make poor breadboard contact: the gain wandered ±0.2 dB until R2 was fixed and RV3 replaced by a fixed 8.2 kΩ.
 - Cutoff from one reading: with resonance 0 the four poles give f_c = f / √(1/√r − 1), r = V out / V in at a test frequency f above the cutoff. Read V in at the same frequency with the same meter, so the meter's own frequency response cancels.
+
+### EKB14 bring-up (2026-11-26 to 12-01)
+Build faults found on the soldered board, in the order they showed, each with its symptom:
+- Ground lead from the supplies' junction to the GND strip open: the rails read about +27.6 / −2.1 V from the board's ground, output low and one-sided.
+- RV1 wired with its ends swapped (direction is judged from the shaft side: with the pins down, the right-hand pin is the clockwise end). Its clockwise end reaches only about +13.1 V of the +15 V rail (the pot's own end or its joint): harmless.
+- C6 was a 100 nF (`104`) in place of 100 pF (`101`): the output stuck near 0.5 V whatever RV3 did, falling only over RV3's last turns.
+- R2 sat at 5G-6G instead of 7G-6G, so the input shunt was R3 + R2 = 530 Ω: unity gain came at RV3 = 3 kΩ instead of about 8 kΩ and +4 dBu clipped. With R2 in place +4 dBu passes clean at unity (two chips).
+- First chip on this board: output offset far outside the datasheet's 55 µA limit and rising as the cutoff falls (U2 pin 1 at −0.66 V with the cutoff open, −3.18 V with RV1's wiper at 0 V, about 80 and 390 µA into about 8 kΩ). The passband clipped softly on one side at a 1 kHz cutoff and came out half-wave rectified lower down; about 100 µA of Q current hid it. Reflowing and cleaning did not help: set aside as faulty. Its test 2 readings do not count.
+- Second chip: offset normal (−0.14 V open, about −0.18 V at wiper 0 V), but the gain through the filter fell as the cutoff came down, as if a fixed resistance loaded a ladder node: 100 Hz at 0.5 V in gave 517 / 490 / 467 / 420 / 360 / 285 mV with RV1's wiper at +13.1 / +10 / +7.5 / +5 / +2.5 / 0 V (a load model 1/(1 + a/I) fits within about 15 mV; linear: 0.1 V in gave 59 mV). The resonance feedback fell with it (k ≈ 2.2 at 463 µA). The board's eight ladder strips read open with the adapter out. The adapters were soldered with Stannol Kontakt solder paste (activated rosin in mineral fat; its datasheet says the residue must be removed for electronics). After soaking the adapter in isopropyl alcohol the level at wiper 0 V rose as it dried (285, 320, 415, 450, 480 mV), still wandering, and the chip then oscillated (test 2). Leakage from the paste residue at the chip's leads is the likely cause; a chip soldered with rosin-core wire only has not been measured yet, so it is not proven.
+
+Bench notes from the bring-up:
+- Health check for a newly fitted chip, no input, RV2 at zero: U2 pin 1 stays within a few tenths of a volt of 0 V across RV1's travel.
+- Passband check before any resonance reading: 100 Hz at 0.5 V in must give about 0.5 V out with the cutoff turned down (RV1's wiper at 0 V), not only with it open. The loop-gain readings of test 2 are wrong if it does not.
+- Resistance readings on the ladder strips mean something only with the adapter out of its socket: through the chip, pins 4, 5, 10 and 11 read 1.3-1.5 MΩ to ground.
+- The ladder capacitors can be measured in place with the adapter out (C1 6.72 nF, C2 6.59 nF, C3 6.63 nF; C4 reads 0.38 nF, below the meter's range).
+- U1 pin 15 as built: −89.7 mV with RV1 fully clockwise, −14.1 mV at wiper 0 V, +73.4 mV fully counter-clockwise (5.8 mV per volt on the wiper).
+- The scope's trigger wanders on small or distorted signals, and the generator crackles at 100 Hz: neither is the filter.
+- Datasheet p5 (checked 2026-11-30): above about +175 mV at pin 15 the ladder current falls below the output amplifier's bias current and the filter stops passing signal; Figure 8 gives a diode network on pins 4 and 5 against it. Zero Q current is a normal condition.
 
 ### Circuit blocks
 
@@ -93,12 +111,14 @@ Chip 1 (2026-10-15 to 10-17), tracking against the CV input, RV1 at noon, RV5 se
 
 The pot path is right (R12 296 kΩ, R13 100.8 kΩ): the knob's span falls short because the chip's tracking sags above about 5 kHz. The sag follows the frequency (control current), not the pin voltage, and is the same at ±12 V. The datasheet (Rev 3.0) gives no maximum cutoff or tracking figure; it claims 1000:1 for ±90 mV at ±12 V. Chip 1 also resonates weakly (test 2), so a second chip should be measured before this is taken as the part's behaviour.
 
+Second EKB14 chip (2026-12-01), from the oscillation frequency: 1.08 kHz at RV1's wiper 0 V (pin 15 −14.1 mV), 10.8 kHz fully clockwise (−89.7 mV): 3.3 octaves where the pin voltage asks for about 4, the same sag as chip 1.
+
 ### Test 2: Resonance onset and limit
 With the 33 kΩ series resistor and cutoff at about 1 kHz, raise resonance slowly until the output sine-oscillates with no input. Record the wiper voltage and compute the current. Then change to 51 kΩ and confirm no oscillation at full resonance.
 
 | Measurement | Datasheet / plan | Measured |
 |---|---|---|
-| Q current at oscillation onset | 350 to 450 µA (typ 400, datasheet p2) | Chip 1: no oscillation anywhere on RV2 (R6 read 19.2 kΩ: up to about 790 µA). Chip 2: none either, at any cutoff, on ±15 V and ±12 V |
+| Q current at oscillation onset | 350 to 450 µA (typ 400, datasheet p2) | Chip 1: no oscillation anywhere on RV2 (R6 read 19.2 kΩ: up to about 790 µA). Chip 2: none either, at any cutoff, on ±15 V and ±12 V. Second EKB14 chip (2026-12-01): about 520-540 µA (provisional: gain still about 7 % low, paste residue) |
 | Max Q current with 51 kΩ | about 294 µA | |
 | Oscillates at max with 51 kΩ? | No | |
 
@@ -109,6 +129,19 @@ Chip 2 (2026-10-20), swapped into chip 1's place with the rest of the board unch
 Cause found (2026-10-20): back at ±15 V chip 1 wandered too, and tapping U1 sent the output from about 0.4 V to over 3 V. All 16 adapter pins read good to their strips and no bridges were found; wiggling the ladder film capacitors (C1-C3, placed diagonally for their 5 mm pitch) steadied the output at 0.44 V for 0.5 V in (cutoff open, about −1 dB). Poor breadboard contacts at the ladder capacitors are the likely cause of the drift and probably of the weak resonance on both chips (a series resistance at a ladder capacitor costs loop gain at the cutoff). Fix: solder C1-C4 and C9 directly across their adapter header pins (4-5, 6-7, 10-11, 12-13, 1-2), then repeat test 2 on chip 1 and chip 2's results after its joints are checked. Before soldering, after the wiggling: chip 1 still did not self-oscillate (input quiet, RV2 up to fully up, cutoff near 1 kHz). Step 3 on chip 1 (±15 V, 0.5 V in at 1 kHz, cutoff set for 0.125 V out at RV2 = 0): 0.154 / 0.175 / 0.193 / 0.204 / 0.189 V out at wiper 4 / 6 / 8 / 10 V / fully up (about 210 / 310 / 415 / 520 / 790 µA), k ≈ 0.75 / 1.1 / 1.4 / 1.55 / 1.35: a little stronger than before, still far from 4, and falling again at the top. Current measured directly with RV2 fully up: 14.9 V across R6, pin 14 at 10 mV, so about 776 µA flows into the chip. Chip 2 refitted on the steadier board: output 0 V or wandering with the cutoff fully open and RV2 at 0, where chip 1 gives a steady 0.44 V. Chip 2 is faulty or has a bad lead joint (it drew normal supply current at ±12 V); its test 2 results do not count. Reflow its leads with the capacitor soldering; the third chip is the spare. Chip 1 was then refitted one column to the right and powered: each pin sat in its neighbour's strip. Back in place, the + rail ran into the 50 mA limit; without a chip both rails read normal, so chip 1 is damaged (its results above, taken before, stand). Before powering a refitted adapter, check that pin 1 sits in its marked strip.
 
 Where test 2 stands (2026-10-20): on a steady board, chip 1 reached k ≈ 1.5 at about 520 µA and never self-oscillated with 776 µA measured into pin 14; the build matches the datasheet. Not settled: whether the ladder capacitors' breadboard contacts still cost loop gain. Next: build the soldered core on the EKB14 (section 2; chips from the second order), repeat test 2, then the 100 Hz bass-loss check (output at 100 Hz with RV2 at 0, 10 V and fully up; k from the drop 1/(1 + k)). If chip 3 also stays near k ≈ 1.5, write to Sound Semiconductor with these figures.
+
+EKB14, second chip (2026-12-01; section 2, EKB14 bring-up). With R6 = 32.6 kΩ (463 µA with RV2 fully up: 15.1 V at the wiper, pin 14 at 10.8 mV) it did not oscillate. Bass loss at 100 Hz, 0.5 V in, cutoff near 1.4 kHz: 295 / 152 / 118 / 93 mV at wiper 0 / 6 / 10 / 15.1 V, k ≈ 0.9 / 1.5 / 2.2 from the drop, with the passband gain down to about 0.57 of its open-cutoff level. After the adapter was soaked in isopropyl alcohol and dried, the same reading gave 480 mV at zero and 104 mV fully up: k ≈ 3.6 at 463 µA. R6 was then changed to 22 kΩ (measured 21.7 kΩ, up to about 696 µA):
+
+| Measurement | Value |
+|---|---|
+| Oscillation starts (RV2 rising) | wiper 11.25 V, about 518 µA |
+| Oscillation stops (RV2 falling) | wiper about 11.75 V, about 541 µA: no real hysteresis, the threshold wanders a few per cent |
+| Smallest stable level | about 100 mV; it grows from nothing (soft onset) |
+| Level against RV2 | rises steadily to 580 mV at wiper 15.0 V (about 690 µA) and stays there |
+| Frequency at RV1 wiper 0 V | 1.08 kHz |
+| Range with RV2 at about 13 V | 780 Hz (RV1 wiper −1.66 V) to 10.8 kHz (fully clockwise), no dropouts; below 780 Hz it stops (the gain loss at low cutoff) |
+
+The first SSI2144 here to self-oscillate, so the resonance circuit works; the earlier failures follow the gain loss. Corrected for the remaining gain shortfall (480 of 517 mV) the onset would be about 480 µA, at or just above the datasheet's 450 µA maximum. Not a design figure yet: repeat on a chip soldered with rosin-core wire only (one unsoldered chip and four adapters in hand, 2026-12-01), reading the gain at 100 Hz with the cutoff down, the onset current and the lowest oscillating frequency. The 51 kΩ rows above are still open, and R6 on the board is now the 22 kΩ.
 
 ### Test 3: Bass loss with resonance
 Frequency response at cutoff about 1 kHz, resonance at 0, 1/3, 2/3 and full (51 kΩ).
