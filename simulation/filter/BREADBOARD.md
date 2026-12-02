@@ -8,7 +8,7 @@ Reference: SSI2144 datasheet Rev 3.0 (January 2018), Figures 1 and 3. Where this
 
 ## 1. Shopping list
 
-**What runs on the first order alone** (`electrokit-order.csv`, delivered 2026-10-13, with the SparkFun SSOP adapter bought separately and an E24 1 % resistor kit): tests 1-7, which settle the values the channel card waits for (R111/R161 output scale in test 5, R120/R170 Q limit in test 2, the drive jumper in tests 4 and 7), test 10 in its reduced form (two spare TL072s, without the 0 % row), test 11 (the bipolar and two 10 µF 25 V electrolytics from the order) and test 12. Test 13 needs the second order's BZX55C10V and BZX55C12V pairs (Electrokit has no 11 V zener; the 51k and 1k for its CV OUT row come from the kit, the op amp is a spare TL072). Test 8 needs the second order's three 6.8 nF capacitors and second breadboard; test 9 needs its LM13700 and 1N4148s; test 13 needs its zeners. The full test 10 needs one OPA2171 on an SOIC-8 adapter, in neither order (Mouser or LCSC). 2026-10-20: the second order (placed that day) now also carries three ProtoPCB EKB14 boards for a soldered filter core, three SSI2144 and the E24 resistors the kit lacks (33k, 200 Ω, 510 Ω, 160k, 300k; SKUs confirmed by the user). The second order (`electrokit-order-2.csv`) also carries 3 GPBS850L buttons (cut from 10 on 2026-10-20: latch and pin check, cap fit; the LED brightness and bleed test moves to the first channel card PCB, since the 0805 LEDs come only with JLCPCB assembly; the build's set comes later at the 25+ price) for printing and testing the button caps and setting the button LED brightness (decisions 75, 117). Resistors come from the 1 % E24 kit; the plan, the drawing and `breadboard.html` use the kit values (the channel card's own where it has them).
+**What runs on the first order alone** (`electrokit-order.csv`, delivered 2026-10-13, with the SparkFun SSOP adapter bought separately and an E24 1 % resistor kit): tests 1-7, which settle the values the channel card waits for (R111/R161 output scale in test 5, R120/R170 Q limit in test 2, the drive jumper in tests 4 and 7), test 10 in its reduced form (two spare TL072s, without the 0 % row), test 11 (the bipolar and two 10 µF 25 V electrolytics from the order) and test 12. Test 13 needs the second order's BZX55C10V and BZX55C12V pairs (Electrokit has no 11 V zener; the 51k and 1k for its CV OUT row come from the kit, the op amp is a spare TL072). Test 8 needs the second order's three 6.8 nF capacitors and second breadboard; test 9 needs its LM13700 and 1N4148s; test 13 needs its zeners. The full test 10 needs one OPA2171 on an SOIC-8 adapter, in neither order (Mouser or LCSC). 2026-10-20: the second order (placed that day) now also carries three ProtoPCB EKB14 boards for a soldered filter core, three SSI2144 and the E24 resistors the kit lacks (33k, 200 Ω, 510 Ω, 160k, 300k; SKUs confirmed by the user). The second order (`electrokit-order-2.csv`) also carries 3 GPBS850L buttons (cut from 10 on 2026-10-20: latch and pin check, cap fit; the LED brightness and bleed test moves to the first channel card PCB, since the 0805 LEDs come only with JLCPCB assembly; the build's set comes later at the 25+ price) for printing and testing the button caps and setting the button LED brightness (decisions 75, 117). A third order is drafted (`electrokit-order-3.csv`, 2026-12-01, not placed): 3 SSI2144, 6 × 560 pF and 2 × 100 pF C0G, a TK83 no-clean flux pen (41023882), 2 pin strips 1×40 (41001167), 4 socket strips 1×8 (41002450) and a board cleaning brush (41012688); a flux remover has to come from elsewhere. Resistors come from the 1 % E24 kit; the plan, the drawing and `breadboard.html` use the kit values (the channel card's own where it has them).
 
 | Qty | Part | Notes |
 |---|---|---|
@@ -63,7 +63,8 @@ Build faults found on the soldered board, in the order they showed, each with it
 - C6 was a 100 nF (`104`) in place of 100 pF (`101`): the output stuck near 0.5 V whatever RV3 did, falling only over RV3's last turns.
 - R2 sat at 5G-6G instead of 7G-6G, so the input shunt was R3 + R2 = 530 Ω: unity gain came at RV3 = 3 kΩ instead of about 8 kΩ and +4 dBu clipped. With R2 in place +4 dBu passes clean at unity (two chips).
 - First chip on this board: output offset far outside the datasheet's 55 µA limit and rising as the cutoff falls (U2 pin 1 at −0.66 V with the cutoff open, −3.18 V with RV1's wiper at 0 V, about 80 and 390 µA into about 8 kΩ). The passband clipped softly on one side at a 1 kHz cutoff and came out half-wave rectified lower down; about 100 µA of Q current hid it. Reflowing and cleaning did not help: set aside as faulty. Its test 2 readings do not count.
-- Second chip: offset normal (−0.14 V open, about −0.18 V at wiper 0 V), but the gain through the filter fell as the cutoff came down, as if a fixed resistance loaded a ladder node: 100 Hz at 0.5 V in gave 517 / 490 / 467 / 420 / 360 / 285 mV with RV1's wiper at +13.1 / +10 / +7.5 / +5 / +2.5 / 0 V (a load model 1/(1 + a/I) fits within about 15 mV; linear: 0.1 V in gave 59 mV). The resonance feedback fell with it (k ≈ 2.2 at 463 µA). The board's eight ladder strips read open with the adapter out. The adapters were soldered with Stannol Kontakt solder paste (activated rosin in mineral fat; its datasheet says the residue must be removed for electronics). After soaking the adapter in isopropyl alcohol the level at wiper 0 V rose as it dried (285, 320, 415, 450, 480 mV), still wandering, and the chip then oscillated (test 2). Leakage from the paste residue at the chip's leads is the likely cause; a chip soldered with rosin-core wire only has not been measured yet, so it is not proven.
+- Second chip: offset normal (−0.14 V open, about −0.18 V at wiper 0 V), but the gain through the filter fell as the cutoff came down, as if a fixed resistance loaded a ladder node: 100 Hz at 0.5 V in gave 517 / 490 / 467 / 420 / 360 / 285 mV with RV1's wiper at +13.1 / +10 / +7.5 / +5 / +2.5 / 0 V (a load model 1/(1 + a/I) fits within about 15 mV; linear: 0.1 V in gave 59 mV). The resonance feedback fell with it (k ≈ 2.2 at 463 µA). The board's eight ladder strips read open with the adapter out. The adapters were soldered with Stannol Kontakt solder paste (activated rosin in mineral fat; its datasheet says the residue must be removed for electronics). After soaking the adapter in isopropyl alcohol the level at wiper 0 V rose as it dried (285, 320, 415, 450, 480 mV), still wandering, and the chip then oscillated (test 2). Leakage from the paste residue at the chip's leads was the cause: the third chip, soldered with rosin-core wire only (2026-12-02), holds unity gain at 100 Hz with the cutoff down, steady, and oscillates down to 45 Hz.
+- Third chip (2026-12-02, from the first order, Chip Quik SMDSW.020 Sn63/Pb37 wire at about 310 °C, no paste): offset −39.5 mV at U2 pin 1 with the cutoff open and −62 mV at wiper 0 V (about 5 and 8 µA). Soldering the 0.635 mm leads without extra flux was barely possible, and desoldering braid does not draw without flux: use a no-clean flux pen (third order).
 
 Bench notes from the bring-up:
 - Health check for a newly fitted chip, no input, RV2 at zero: U2 pin 1 stays within a few tenths of a volt of 0 V across RV1's travel.
@@ -111,14 +112,14 @@ Chip 1 (2026-10-15 to 10-17), tracking against the CV input, RV1 at noon, RV5 se
 
 The pot path is right (R12 296 kΩ, R13 100.8 kΩ): the knob's span falls short because the chip's tracking sags above about 5 kHz. The sag follows the frequency (control current), not the pin voltage, and is the same at ±12 V. The datasheet (Rev 3.0) gives no maximum cutoff or tracking figure; it claims 1000:1 for ±90 mV at ±12 V. Chip 1 also resonates weakly (test 2), so a second chip should be measured before this is taken as the part's behaviour.
 
-Second EKB14 chip (2026-12-01), from the oscillation frequency: 1.08 kHz at RV1's wiper 0 V (pin 15 −14.1 mV), 10.8 kHz fully clockwise (−89.7 mV): 3.3 octaves where the pin voltage asks for about 4, the same sag as chip 1.
+Third EKB14 chip (2026-12-02), from the oscillation frequency: 45 to 48 Hz with RV1 fully counter-clockwise (pin 15 about +73 mV), 1.05 kHz at wiper 0 V, 5.5 kHz at wiper +8.7 V, 12 kHz fully clockwise. Second EKB14 chip (2026-12-01), from the oscillation frequency: 1.08 kHz at RV1's wiper 0 V (pin 15 −14.1 mV), 10.8 kHz fully clockwise (−89.7 mV): 3.3 octaves where the pin voltage asks for about 4, the same sag as chip 1.
 
 ### Test 2: Resonance onset and limit
 With the 33 kΩ series resistor and cutoff at about 1 kHz, raise resonance slowly until the output sine-oscillates with no input. Record the wiper voltage and compute the current. Then change to 51 kΩ and confirm no oscillation at full resonance.
 
 | Measurement | Datasheet / plan | Measured |
 |---|---|---|
-| Q current at oscillation onset | 350 to 450 µA (typ 400, datasheet p2) | Chip 1: no oscillation anywhere on RV2 (R6 read 19.2 kΩ: up to about 790 µA). Chip 2: none either, at any cutoff, on ±15 V and ±12 V. Second EKB14 chip (2026-12-01): about 520-540 µA (provisional: gain still about 7 % low, paste residue) |
+| Q current at oscillation onset | 350 to 450 µA (typ 400, datasheet p2) | Chip 1: no oscillation anywhere on RV2 (R6 read 19.2 kΩ: up to about 790 µA). Chip 2: none either, at any cutoff, on ±15 V and ±12 V. Second EKB14 chip (2026-12-01): about 520-540 µA (gain about 7 % low, paste residue: does not count). **Third EKB14 chip (2026-12-02, soldered without paste): about 424 µA** |
 | Max Q current with 51 kΩ | about 294 µA | |
 | Oscillates at max with 51 kΩ? | No | |
 
@@ -141,7 +142,20 @@ EKB14, second chip (2026-12-01; section 2, EKB14 bring-up). With R6 = 32.6 kΩ (
 | Frequency at RV1 wiper 0 V | 1.08 kHz |
 | Range with RV2 at about 13 V | 780 Hz (RV1 wiper −1.66 V) to 10.8 kHz (fully clockwise), no dropouts; below 780 Hz it stops (the gain loss at low cutoff) |
 
-The first SSI2144 here to self-oscillate, so the resonance circuit works; the earlier failures follow the gain loss. Corrected for the remaining gain shortfall (480 of 517 mV) the onset would be about 480 µA, at or just above the datasheet's 450 µA maximum. Not a design figure yet: repeat on a chip soldered with rosin-core wire only (one unsoldered chip and four adapters in hand, 2026-12-01), reading the gain at 100 Hz with the cutoff down, the onset current and the lowest oscillating frequency. The 51 kΩ rows above are still open, and R6 on the board is now the 22 kΩ.
+The first SSI2144 here to self-oscillate, so the resonance circuit works; the earlier failures follow the gain loss. Corrected for the remaining gain shortfall (480 of 517 mV) the onset would be about 480 µA, at or just above the datasheet's 450 µA maximum. Not a design figure yet: repeat on a chip soldered with rosin-core wire only (superseded by the third chip below), reading the gain at 100 Hz with the cutoff down, the onset current and the lowest oscillating frequency. The 51 kΩ rows above are still open, and R6 on the board is now the 22 kΩ.
+
+EKB14, third chip (2026-12-02), soldered with rosin-core wire only, R6 = 21.7 kΩ. The reference result:
+
+| Measurement | Value |
+|---|---|
+| 100 Hz at 0.5 V in, cutoff down (RV1 wiper 0 V), RV2 at zero | unity, steady (the paste-soldered chip: 285 mV, wandering) |
+| Oscillation starts (RV2 rising) | wiper 9.2 V, about 424 µA (datasheet 350 to 450, typ 400) |
+| Level at onset | 152 mV at 1.05 kHz |
+| Level with RV2 fully up (about 696 µA) | 866 mV at 1.05 kHz, a clean sine; 914 mV at 45.3 Hz; 867 mV at 12 kHz; no dip |
+| Range | 45 Hz (RV1 fully counter-clockwise) to 12 kHz (fully clockwise), no dropouts |
+| Near onset (RV2 wiper about 10 V) | the level dips to 375 mV at 5.5 kHz (RV1 wiper +8.7 V) and keeps oscillating: the threshold is a little higher where the tracking sags |
+
+So the onset is inside the datasheet range and below decision 200's 480 µA gate, and the oscillation stays about 3 dB under +4 dBu at any setting. Still open: where it stops with RV2 falling, and the 51 kΩ rows (R6 = 47 kΩ + 3.9 kΩ from the kit, about 297 µA, 70 % of this chip's onset: RV2 fully up, sweep RV1, no oscillation anywhere; then the peak at 1 kHz with 0.5 V in).
 
 ### Test 3: Bass loss with resonance
 Frequency response at cutoff about 1 kHz, resonance at 0, 1/3, 2/3 and full (51 kΩ).
@@ -177,6 +191,7 @@ With the cutoff fully open and resonance 0, set RV3 so +4 dBu in gives +4 dBu ou
 |---|---|
 | RV3 resistance for unity gain (hot drive) | Chip 1: 8.0 kΩ on the meter (about 8.2 kΩ); a fixed 8.2 kΩ in RV3's place gives +0.07 dB (1.24 V out for 1.23 V in) |
 | Same with medium drive jumper | Chip 1: 12.3 kΩ on the meter (about 12.55 kΩ), R3 measured 324.5 Ω |
+| Third EKB14 chip (2026-12-02), hot drive | 8.09 kΩ on the meter (about 8.25 kΩ), +4 dBu in and out, clean: within about 1 % of chip 1 |
 
 Attenuator as built: R1 17.62 kΩ, R2 196.9 Ω (meter values; the ratio matches 18k / 200 Ω). The jumper changed the level by 0.65 (−3.7 dB) against 0.625 (−4.1 dB) from the resistors.
 
