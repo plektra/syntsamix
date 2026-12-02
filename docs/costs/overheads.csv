@@ -14,7 +14,7 @@ jlc_std_loading_usd,1.53,"JLCPCB Standard PCBA feeder loading per basic or exten
 jlc_per_smd_part_usd,0.005,"JLCPCB placement per SMD part (about 3 joints at 0.0016 USD per joint, JLCPCB help 2026-10-10); the price page also lists pre-reflow soldering at 0.016 USD per joint, not modelled: check on the first quote"
 jlc_min_assembled,2,JLCPCB assembles at least this many boards of a design (to check when ordering)
 pcb_min_eur_per_design,15,Smallest PCB order per design (5 pieces; estimate)
-pcb_channel_eur,3.5,Channel card PCB 33 x 318 mm 2-layer lead-free per board (estimate)
+pcb_channel_eur,7,"Channel card PCB 33 x 318 mm 4-layer 1 oz outer, 0.5 oz inner, lead-free HASL per board (decision 204; estimate, no live JLCPCB quote yet)"
 pcb_input_eur,0.8,Input module PCB per board (estimate)
 pcb_master_eur,15,Master PCB per board (estimate; size set at layout)
 pcb_power_eur,4,Power PCB per board (estimate)
