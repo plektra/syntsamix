@@ -1,6 +1,6 @@
 # Mechanical interface
 
-Status: **[confirmed]** where a decision is named; sections marked *open* are still to settle in a `/system mechanical` session. Decisions behind this file: `decisions/mechanical.md` items 55, 59, 75, 86, 106 to 109, 119 to 121, 160, 162, 176, 188, 201 and 203; `decisions/power.md` items 168 (power LED), 182 (brick jack), 185 and 186 (power board size and form); `decisions/system.md` item 175 (multi-drop chain cables); `decisions/channel-card.md` item 197 (panel option C); `decisions/system-rules.md` item 118 (jack sizes).
+Status: **[confirmed]** where a decision is named; sections marked *open* are still to settle in a `/system mechanical` session. Decisions behind this file: `decisions/mechanical.md` items 55, 59, 75, 86, 106 to 109, 119 to 121, 160, 162, 176, 188, 201, 203 and 205; `decisions/power.md` items 168 (power LED), 182 (brick jack), 185 and 186 (power board size and form); `decisions/system.md` item 175 (multi-drop chain cables); `decisions/channel-card.md` item 197 (panel option C); `decisions/system-rules.md` item 118 (jack sizes).
 
 The mechanical contract between the boards, the panels and the frame: what every board layout must fit. Changed only by a confirmed decision (invariant 5 in `ARCHITECTURE.md`).
 
@@ -22,9 +22,9 @@ Desktop unit. One PCB per channel strip under its own top panel strip; channel i
 
 Sixteen strips are 560 mm wide before the master section. Unit width: 35 mm × (channels + 5) plus the cheeks (master 4 strips, power bay 1; decision 162): about 315 mm for the prototype, 735 mm for 16 channels.
 
-## Channel strip panel layout (decisions 55, 106, 195, 197)
+## Channel strip panel layout (decisions 55, 106, 195, 197, 205)
 
-Rows from top (rear) to bottom (front), following the signal flow; within a row, left to right. Distances and knob sizes are **[proposed]** until the channel card layout (decisions 195, 197):
+Rows from top (rear) to bottom (front), following the signal flow; within a row, left to right. Positions confirmed by decision 205; knob sizes, legend wording and pot scales **[proposed]**:
 
 1. TRIM (small knob, about 12 mm) | [LOW CUT] (decision 197)
 2. Cutoff CV IN | CV OUT jacks (3.5 mm Thonkiconn, vertical, on the channel card; decisions 118, 165), IN left and OUT right, 16 mm between centres, centred on the strip (decision 166)
@@ -35,6 +35,26 @@ Rows from top (rear) to bottom (front), following the signal flow; within a row,
 7. [SC SEND] [DUCK] [COMP BUS] in one row (caps at most about 10 mm on an 11 mm pitch; 8 mm caps, decision 195)
 8. [PFL] | [MUTE] (decision 195)
 9. 8-LED meter beside the 60 mm fader, at the front edge: printed bezel flush in one panel slot, 6.0 mm pitch, CLIP level with the fader's top travel end (decision 119)
+
+Positions (decision 205): d = distance from the card's front edge, u = from its left edge seen from above; the card's front edge is 1 mm behind the front rail's inner face and 21 mm behind the panel's front end. Source of truth: `ROW` in `hardware/channel-card/scripts/floorplan.py` and `panel_render.py`.
+
+| Item | d (mm) | u (mm) |
+|---|---|---|
+| Fader (travel centre; body d 19 to 95) | 57 | 25.5 (9 mm right of the centreline) |
+| Tape strip | 25 mm of blank panel in front of the fader | |
+| Meter column (CLIP / −30) | 87 / 45 | 4.0 |
+| PFL, MUTE | 108 | 9.5, 23.5 |
+| SC SEND, DUCK, COMP BUS | 127 | 5.0, 16.5, 28.0 |
+| AUX 2 | 151 | 23.0 |
+| AUX 1 | 173 | 10.0 |
+| RESONANCE, BYPASS | 211 | 8.5, 24.5 |
+| CUTOFF | 236 | 16.5 |
+| CV AMT, +KNOB | 261 | 8.5, 24.5 |
+| CV IN, CV OUT | 281 | 8.5, 24.5 |
+| TRIM, LOW CUT | 303 | 8.5, 24.5 |
+| Section lines | 115.6, 134.3, 188.6, 288.0 | full width |
+
+Button LEDs sit 5.9 mm behind each plunger. Knob sizes as drawn **[proposed]**: CUTOFF 18 mm, TRIM and RESONANCE 12 mm, CV AMT 11 mm, AUX 16 mm. Legends below each control and pot scales as drawn by `panel_render.py` **[proposed]** (the user may adjust them).
 
 ## Panel stack (decision 107)
 
@@ -62,7 +82,7 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 
 - Left to right: the channel strips, the master section (4 strips), the power bay (1 strip) (decision 162).
 - Every channel card: one audio header (2×17) and one power header (2×4) on the underside, long axis front to back, **pin 1 toward the front**, key on the same side on every card (decision 175). Every card is the same, so the sockets sit at the 35 mm strip pitch.
-- Header positions (decision 203): behind the fader zone, each header along one card edge where no control pins stand above its body, placed the same on every card; the audio and power headers need not share a line or a depth. The power header stays in front of the master's heatsink zone (less than about 185 mm behind the front rail's inner face, decision 188). Values (u from the card's left edge, d from its front edge): *from the channel card layout, after the panel arrangement is final*; trial 2026-11-25 **[proposed]**: power at the left edge (u 5.0, d 140.6), audio at the right edge (u 28.0, d 180).
+- Header positions (decision 203): behind the fader zone, each header along one card edge where no control pins stand above its body, placed the same on every card; the audio and power headers need not share a line or a depth. The power header stays in front of the master's heatsink zone (less than about 185 mm behind the front rail's inner face, decision 188). Values (decision 205; u from the card's left edge, d from its front edge): power header J503 at the left edge, u 5.0, centre d 140.6 (body d 131.1 to 150.1, pin 1 at d 136.8); audio header J501 at the right edge, u 28.0, centre d 180 (body d 154.0 to 206.0, pin 1 at d 159.7); header band d 116 to 221.
 - Master audio header (decision 203): at the same u (from the master card's left edge) and d as the channel card's audio header, same orientation, so it falls one strip pitch right of the last channel's header and its socket sits at the standard 37 mm spacing; on the first section it takes the place of the right end socket, crimped like a card socket.
 - Audio cable: multi-drop sections of 34-way flat cable. A standard section has 8 card sockets about 37 mm apart on the cable (35 mm pitch plus about 2 mm so it bows instead of pulling; marked on a crimping guide) and an end socket at each end. The first section's right end plugs into the master; a second section (cards 9-16) joins the first's left end through the coupler board; a free end socket stays unplugged. End-segment lengths: *set at the channel and master layouts*.
 - Coupler board (only for more than 8 cards): a small passive PCB with two shrouded 2×17 headers as on the cards, same orientation, pin n to pin n; held in the cable run under the strips by a cable tie or a printed clip, never on the bottom cover.
@@ -79,7 +99,7 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 | Input module (6.3 mm) | PCB on edge in the front-to-back vertical plane, below the rear rail, centred on its strip; NYS216 jacks stacked, L/MONO above R, about 19 mm between centres; module about 40 mm tall; fixed only by the jack nuts on the rear strip; 2x6 box header facing forward (decision 181) |
 | Why stacked | NYS216 is 17.7 mm wide across its pin rows (footprint from Rean's drawing): two side by side need 35.4 mm, more than the 35.0 mm pitch |
 | Rear inside height | about 60 mm: 20 mm rail plus about 40 mm of jack zone; *from the module layout* |
-| Input cable (decisions 99, 180, 181) | self-made 12-way IDC flat cable, 150 mm, between the 2x6 box headers; the channel card layout places its header near the rear edge, within reach, not under the TRIM / LOW CUT row (decision 197), and reports its position here |
+| Input cable (decisions 99, 180, 181) | self-made 12-way IDC flat cable, 150 mm, between the 2x6 box headers; channel card header J1 underneath, long axis along the card between the CV jacks, centre d 282, u 17.6 (body d 270 to 294, pin 1 at d 275.7; decision 205); reach about 40-60 mm to the module's forward-facing header with a quarter twist **[estimate until the input module layout places J3]** |
 
 ## Frame shape (decision 160)
 
@@ -118,7 +138,7 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 |---|---|
 | Underside parts | the chain headers (decision 175); hand-set parts (trimmers, jumper headers; decision 112), at most 10.5 mm below the PCB's bottom face; on a board whose assembly tier places both sides (today the channel card, decision 194) machine-placed SMD parts up to 5.5 mm tall anywhere, under the fader too, clear of through-hole pins (decision 201) |
 | Gap to the cover | every underside part leaves at least 3 mm to the bottom cover at its distance d (decision 201); the gap below a card's bottom face is about 8.4 mm + 0.11 × d (d from the card's front edge: about 15 mm at d 70, 24 mm at d 140, 39 mm at d 282) **[estimate until the frame drawing]** |
-| Channel card items (decision 201) | input header J1 underneath near the rear (position from the layout, see Rear panel and input module); regulators U501/U502 underneath under the fader, d about 62 to 79, facing the cover **[proposed until the layout rechecks copper and heat, decision 110]** |
+| Channel card items (decision 201) | input header J1 underneath, u 17.6 / d 282 (decision 205, see Rear panel and input module); regulators U501/U502 underneath under the fader, d about 62 to 79, facing the cover **[proposed until the layout rechecks copper and heat, decisions 110, 204]** |
 | Header band | across the whole card width over each header's length plus 15 mm front and back (decision 175): only the headers and SMD parts up to 5.5 mm, at least 2 mm from each header's shroud; no hand-set parts (decision 201); the cable runs below at the sockets' depth |
 | Bottom cover | perforated as the air intake (decision 167); detachable, a few captive or quarter-turn screws: at the rear into the bottom angle (decision 160), at the front into the front rail's bottom slot (decision 162); off without touching side cheeks, cards or feet |
 | Feet | on the side cheeks or the rails, not on the cover |
@@ -145,5 +165,5 @@ Jack sleeves go to their own card's AGND; FR4 panels do not conduct (`CHAIN.md`,
 
 Settled in this order, each by a decision:
 
-1. *Underside:* the header and J1 values (principle settled by decision 203, underside rule by 201), the left end segment, and the inside-height check (keep-out settled by decision 175) and the input cable length, all at the channel card layout; the chain 1 feed reaches the power header position after crossing under the master section in front of its heatsink zone (less than about 185 mm behind the front rail, decision 188), and the master layout checks the floor height where both power ribbons cross (rear, frame shape, master section and power bay settled by decisions 160 and 162; underside rules and cover by decision 121)
+1. *Underside:* the left end segment and the inside-height check at the headers (values settled by decision 205, keep-out by 175), at the channel card layout; the input cable's reach at the input module layout; the chain 1 feed reaches the power header position after crossing under the master section in front of its heatsink zone (less than about 185 mm behind the front rail, decision 188), and the master layout checks the floor height where both power ribbons cross (rear, frame shape, master section and power bay settled by decisions 160 and 162; underside rules and cover by decision 121)
 2. *Heat (full size):* the cooling for 16 cards after the prototype measurement (decision 167): a quiet fan in the power bay (expected) or less dissipation

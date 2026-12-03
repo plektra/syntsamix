@@ -20,7 +20,7 @@ Read for layout, assembly, cost and value work; the session state is in `STATUS.
 - **SSI2144 footprint (U101/U102):** `Package_SO:QSOP-16_3.9x4.9mm_P0.635mm` matches Sound Semiconductor's drawing PODPSSL16 (16-lead SSOP, JEDEC MO-137-AB, 0.635 mm pitch) and a measured chip (2026-10-14); pin 1 top-left at the notch, as the footprint. No further check before ordering.
 - **Pot footprints:** the stock KiCad RD901F/RD902F footprints (slots 9.6 mm centre to centre, 7.5 mm from the pins) match Alpha's drawing SLH-211-414 (its 11.4 mm spans the slot ends).
 
-## Panel and underside positions (decisions 194, 195; distances proposed)
+## Panel and underside positions (decisions 194, 195, 205: positions confirmed; legends, scales and knob sizes proposed)
 
 d = distance from the card's front edge, u = from its left edge seen from above; the card's front edge is 1 mm behind the front rail's inner face and 21 mm behind the panel's front end. Source of truth: `ROW` and `FIX` in `scripts/floorplan.py` and `ROW` in `scripts/panel_render.py` (change them together).
 
