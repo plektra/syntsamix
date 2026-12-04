@@ -171,7 +171,7 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 
 ## Panel hardware and ground (note)
 
-Jack sleeves go to their own card's AGND; FR4 panels do not conduct (`CHAIN.md`, Grounding). Keep pot bushings and fader frames off AGND anyway, so metal panels (a product-version option, decision 59) need no ground rework. A jack's metal bushing is usually its sleeve, so on metal panels jacks would need insulated bushings or insulating washers.
+Jack sleeves go to their own card's AGND, the sleeve pin straight into the AGND plane; FR4 panels do not conduct (`CHAIN.md`, Grounding). Pot frame legs and fader frames bond to the card's AGND plane through a 2-pad solder jumper, closed for the FR4 panels so a discharge into a pot nut, shaft or fader screw has a defined path, and opened for metal panels (a product-version option, decision 59), so those need no ground rework (decision 210; replaces the earlier rule to keep them off AGND). No exposed copper (soldermask only) under panel openings: the fader slot, button and LED holes. Touch points for the ESD test (decision 210): the rails and panel screws (frame), pot nuts and shafts, fader screws and levers, jack nuts, the NYS230 headphone jack's open frame (AGND); *check with a meter whether the PJ398SM's brass bushing is its sleeve*. A jack's metal bushing is usually its sleeve, so on metal panels jacks would need insulated bushings or insulating washers.
 
 ## Open
 

@@ -50,14 +50,15 @@ Signal definitions:
 
 ## Grounding
 
-- AGND (audio ribbon) and PGND (power ribbon) are separate all along the chain and join at **one point only: the master card** (net tie NT901). Power enters at the power board (decisions 80 and 81), which feeds the master card and each chain through separate power ribbons; PGND from every ribbon returns to the power board and reaches AGND only through the master card's star point.
+- AGND (audio ribbon) and PGND (power ribbon) are separate all along the chain and join at **one point only: the master card** (net tie NT901), at DC and in the audio band; the per-card 1 nF ESD capacitors of decision 210 (below) aside. Power enters at the power board (decisions 80 and 81), which feeds the master card and each chain through separate power ribbons; PGND from every ribbon returns to the power board and reaches AGND only through the master card's star point.
 - The supply feeding the power ribbons must have a DC output that floats from mains earth (a Class II brick on the prototype; decision 101). PGND is earthed nowhere except through the master card's star point and the ground-lift switch. The mixer then floats from mains earth and takes its reference from connected gear, normally through the balanced outputs.
 - On a channel card, the regulator input capacitors return to PGND; the regulators' reference and all audio circuits use AGND.
 - Keep ground current on channel cards small: LEDs and logic return to PGND, not AGND (this includes the PFL_ACT drivers and the button pull-downs, decision 98); op amps run rail to rail, so their supply current does not flow in ground.
 - Jack sleeves connect to their own card's AGND. FR4 panels do not conduct, so jacks never touch the frame.
 - A patch cable between two channel cards' cutoff CV jacks (CV OUT into another card's CV IN, decision 165) joins their AGNDs in parallel with the audio ribbon's grounds. This is allowed: AGND to AGND inside the unit, a DC control signal (decision 166).
 - The master's rear jacks sit on two passive row boards; their sleeves reach the master card's AGND through the ground conductors of ribbons J603 and J903 (decision 163).
-- The metal frame (rails, metal side cheeks) is bonded to the system star point at the master card only, through a ground-lift switch (lifted position: frame connected through a small resistor and capacitor).
+- The metal frame (rails, metal side cheeks) is bonded to the system star point at the master card only, through a ground-lift switch (lifted position: frame connected through a small resistor and capacitor). That bond also carries a discharge into the frame (a hand on a rail or panel screw): J903 pins 25/26 keep only ground pins beside them, and the lift capacitor stays large against the frame's own capacitance (decision 210).
+- ESD (decision 210): every card has two 1 nF C0G capacitors between its AGND and PGND planes (one near the panel controls, one near the chain headers), so both grounds rise together during a discharge. They pass no meaningful audio-band current (about 8 kΩ at 20 kHz); the DC and audio-band join stays at the star point.
 
 ## Placement
 

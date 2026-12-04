@@ -66,7 +66,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 39 | Maximum 16 channel cards | confirmed | [system](system.md) |
 | 40 | Chain power: unregulated ±20 V, local ±15 V | confirmed | [system](system.md) |
 | 41 | Separate 34-pin audio and 8-pin power ribbons | confirmed | [system](system.md) |
-| 42 | Chain pinouts and grounding (CHAIN.md) | confirmed | [system](system.md) |
+| 42 | Chain pinouts and grounding (CHAIN.md) | confirmed, refined (210: HF capacitors) | [system](system.md) |
 | 43 | 8-segment channel meter (meter form: 119) | confirmed, refined | [channel-card](channel-card.md) |
 | 44 | Compressor performance controls | confirmed | [master-card](master-card.md) |
 | 45 | Sidechain source selection INT/BUS/EXT | confirmed | [master-card](master-card.md) |
@@ -83,9 +83,9 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 56 | Headphone output design | confirmed, refined | [master-card](master-card.md) |
 | 57 | Compressor detector: feed-forward log peak | confirmed | [master-card](master-card.md) |
 | 58 | Output protection relays | confirmed | [master-card](master-card.md) |
-| 59 | Mechanical format: desktop, rail frame (sloped, rear strips: 160) | confirmed, refined | [mechanical](mechanical.md) |
+| 59 | Mechanical format: desktop, rail frame (sloped, rear strips: 160) | confirmed, refined (210: pot and fader frames to AGND by jumper, open for metal panels) | [mechanical](mechanical.md) |
 | 60 | Prototype power: DC brick, DC-DC, local regulation | confirmed | [power](power.md) |
-| 61 | Grounding and chassis | confirmed | [system](system.md) |
+| 61 | Grounding and chassis | confirmed, refined (210: HF caps, frame bond) | [system](system.md) |
 | 62 | Separate passive input module (position: 160) | confirmed, refined | [input-module](input-module.md) |
 | 63 | Part numbering SX-<category>-<nnn> | confirmed | [process](process.md) |
 | 64 | Soft clipping on channels and master | confirmed | [system](system.md) |
@@ -111,7 +111,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 84 | Headphone driver: TPA6120A2 | confirmed | [master-card](master-card.md) |
 | 85 | Relays: Omron G6K-2F-Y | confirmed | [master-card](master-card.md) |
 | 86 | No ready-made bar graphs; meters were 3 mm round LEDs (now 0805 under printed bezels: channel 119, master 162) | confirmed, refined | [mechanical](mechanical.md) |
-| 87 | Master card power sheet | confirmed | [master-card-sheets](master-card-sheets.md) |
+| 87 | Master card power sheet | confirmed, refined (210: HF capacitors) | [master-card-sheets](master-card-sheets.md) |
 | 88 | AUX return implementation | confirmed | [master-card-sheets](master-card-sheets.md) |
 | 89 | Compressor implementation | confirmed | [master-card-sheets](master-card-sheets.md) |
 | 90 | Sidechain and ducking sheet | confirmed | [master-card-sheets](master-card-sheets.md) |
@@ -234,6 +234,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 207 | Panel art B2 (white stage bars with knocked-out names and flow arrows, ladder and knee glyphs, scale arcs, RESONANCE 0/5/10, condensed legends; legend print only) and the SYNTSAMIX logo with speed trails (smallest 70 mm; footprints 120 and 70 mm); logo on the power bay's top strip proposed | confirmed (the user 2026-12-04); logo placement [proposed] | [mechanical](mechanical.md) |
 | 208 | Knobs: Thonk T18 Davies 1900h clone on every pot, Mini MXR on CUTOFF, colour by section (cutoff dark red, sends dark blue, compressor mustard, sidechain forest, rest black); fader caps Sifam Sleek grey/white proposed | confirmed (the user 2026-12-04); fader caps [proposed] | [mechanical](mechanical.md) |
 | 209 | Name and logo are trademarks outside the licenses; contributions only under the Contributor Agreement in `CONTRIBUTING.md`; business material kept out of the public repo (CLAUDE.md rule 10); refines 70 | wording [proposed] until an IP lawyer's review | [process](process.md) |
+| 210 | ESD protection: IEC 61000-4-2 (±4 kV contact, ±8 kV air, criterion B); clamps at the entry of the board holding the active part (one ≥ 22 V TVS type on inputs, rail diodes on outputs); pot and fader frames to AGND by solder jumper; two 1 nF AGND-PGND per card; CMOS series resistors; footprints and an ESD-simulator test at bring-up; invariant 10 | confirmed (the user 2026-12-04) | [system](system.md) |
 
 ## Proposed but not confirmed
 
