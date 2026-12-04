@@ -14,6 +14,7 @@ Read for layout, assembly, cost and value work; the session state is in `STATUS.
 - **Breadboard:** the ducking through the channel's 10 ms smoothing (decision 97); the bottom of the master level pot (about −102 dB, decision 103); the compressor makeup at +22 dB (decision 89); the back-to-back 10 µF pairs (decision 172) ride on the channel's breadboard test 11 (pair against a bipolar at low frequency).
 - **RoHS strict (decision 116):** every part needs a `RoHS: <source>` in `docs/parts.csv` before ordering (this session's parts all have one); lead-free finish and assembly.
 - **Jack sizes (decision 118), panel fixing (decision 120), underside (decision 121):** as the master section decides.
+- **Panel marking (decision 206):** MASTER TOP and MASTER REAR panels: underside legend only, in the 20 mm under the rear rail, clear of the screws and locating keys: revision block `MASTER TOP` / `r1 2026-12` (rear piece `MASTER REAR`) and `JLCJLCJLCJLC` for JLCPCB's order number; text at least 1.0 mm, 0.15 mm stroke; same revision in the panel board's title block.
 - **Order codes:** RV501 Thonk dual code by analogy (confirm with the order); Tayda A-5370 (RV402) by hand.
 
 ## Cost-cut levers still open [proposed]

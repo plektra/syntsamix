@@ -26,23 +26,23 @@ FADER_D = 57.0                # travel centre; travel 60 mm
 FADER_U = 25.5                # 9 mm right of the card's centreline (the user, 2026-11-24)
 METER_U = 4.0
 TAPE = (14.0, 39.0)           # tape strip, from the panel's front end: behind the screw head, in front of the fader
-LABEL_DY = {"RESONANCE": 12.0, "BYPASS": 12.0, "CV AMT": 10.8, "+KNOB": 10.8, "TRIM": 11.0, "LOW CUT": 11.0,
-            "CUTOFF": 14.2}
+LABEL_DY = {"RESONANCE": 11.0, "BYPASS": 11.0, "CV AMT": 11.0, "+KNOB": 11.0, "TRIM": 11.0, "LOW CUT": 11.0,
+            "CUTOFF": 14.7}
 # scale marks (fraction of the rotation, text): TRIM decision 26; CUTOFF decision 52, one octave per tick on a linear
-# pot; AUX sends decision 74 (audio taper, so only the ends carry a value); RESONANCE has no unit
+# pot; AUX sends decision 74 (audio taper, so only the ends carry a value); RESONANCE has no unit: 0, 5 and 10 (no room for 1-3 left of the knob)
 SCALES = {"TRIM": [(0.0, "\u221214"), (1.0, "+28")],
           "CUTOFF": [(0.0, "20"), (0.2, "80"), (0.4, "320"), (0.6, "1.2k"), (0.8, "5k"), (1.0, "20k")],
-          "RESONANCE": [(0.0, "0"), (1.0, "10")], "CV AMT": [(0.0, "0"), (1.0, "1")],
+          "RESONANCE": [(0.0, "0"), (0.5, "5"), (1.0, "10")], "CV AMT": [(0.0, "0"), (1.0, "1")],
           "AUX 1": [(0.0, "\u2212\u221e"), (1.0, "0")], "AUX 2": [(0.0, "\u2212\u221e"), (1.0, "0")]}   # one baseline for the two legends of a shared row
 LED = {"red": "#e0483f", "yellow": "#e6bd3a", "green": "#46b46a", "white": "#ecebe6"}
 # (name on the panel, row, u, kind, knob diameter or LED colour)
 CONTROLS = [
     ("TRIM", "TRIM", CEN - 8, "pot", 12), ("LOW CUT", "LOWCUT", CEN + 8, "button", "white"),
     ("CV IN", "JACKS", CEN - 8, "jack", None), ("CV OUT", "JACKS", CEN + 8, "jack", None),
-    ("CV AMT", "CVAMT", CEN - 8, "pot", 11), ("+KNOB", "CVAMT", CEN + 8, "button", "white"),
-    ("CUTOFF", "CUTOFF", CEN, "pot", 18), ("RESONANCE", "RES", CEN - 8, "pot", 12),
+    ("CV AMT", "CVAMT", CEN - 8, "pot", 12), ("+KNOB", "CVAMT", CEN + 8, "button", "white"),
+    ("CUTOFF", "CUTOFF", CEN, "pot", 19), ("RESONANCE", "RES", CEN - 8, "pot", 12),
     ("BYPASS", "BYPASS", CEN + 8, "button", "white"),
-    ("AUX 1", "AUX1", CEN - 6.5, "pot", 16), ("AUX 2", "AUX2", CEN + 6.5, "pot", 16),   # staggered, 6.5 mm each side: room for the scale
+    ("AUX 1", "AUX1", CEN - 6.5, "pot", 12), ("AUX 2", "AUX2", CEN + 6.5, "pot", 12),   # staggered, 6.5 mm each side: room for the scale
     ("SC", "ROW3", 5.0, "button", "green"), ("DUCK", "ROW3", 16.5, "button", "green"),
     ("COMP", "ROW3", 28.0, "button", "green"),   # 11.5 mm apart, the widest the card allows
     ("PFL", "PFL", CEN - 7, "button", "yellow"), ("MUTE", "MUTE", CEN + 7, "button", "red"),
@@ -114,9 +114,24 @@ def power_strip(x0, title="power"):
         o.append(f'<circle cx="{cx}" cy="{y}" r="2.6" class="screw"/><path d="M{cx - 1.4} {y}h2.8M{cx} {y - 1.4}v2.8" class="slot"/>')
     y = Y(289)                           # power LED: 3 mm LED in a clip, ring 6.1 mm (decision 168)
     o.append(f'<circle cx="{cx}" cy="{y}" r="3.05" class="nut"/><circle cx="{cx}" cy="{y}" r="1.5" fill="{LED["green"]}"/>')
-    o.append(f'<text x="{cx}" y="{y + 7.2}" class="leg" text-anchor="middle">POWER</text>')
+    o.append(f'<text x="{cx}" y="{y + 7.2}" class="lega" text-anchor="middle">POWER</text>')
+    o.append(logo(cx, Y(30 - OFF_D)))
     o.append("</g>")
     return "\n".join(o)
+
+
+def logo(cx, y_front):
+    """The SYNTSAMIX logo with trails (the user, 2026-12-04) reading from the front, its start y_front in the drawing,
+    centred on cx: the outline logo_a.py writes to build/logo-a-trails.svg (mm). Nothing if that file is missing."""
+    import re
+    f = os.path.join(HERE, "build", "logo-a-trails.svg")
+    if not os.path.exists(f):
+        return ""
+    s = open(f).read()
+    w, h = (float(v) for v in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', s).groups())
+    d = re.search(r' d="([^"]+)"', s).group(1)
+    return (f'<path transform="translate({cx - h / 2:.3f} {y_front:.3f}) rotate(-90)" d="{d}" fill="#f4f4f4" '
+            f'fill-rule="evenodd"/>')
 
 
 # ---- underside view: what hangs below the cards, seen from above through the panels (same left and right) ----------
@@ -159,7 +174,7 @@ def underside():
         for name, row, u, kind, arg in CONTROLS:
             o.append(f'<circle cx="{x0 + OFF_U + u}" cy="{Y(ROW[row])}" r="1.6" class="ghost"/>')
         box(x0, (FADER_D - 38, FADER_D + 38, FADER_U - 5, FADER_U + 5), "ghostbox")
-    for name, cx, d, kind, arg in master.controls(LINES[2] - 11.6, LINES[1] + 16.2):
+    for name, cx, d, kind, arg in master.controls(LINES[2] - master.AUX_HI_DY, LINES[1] + master.AUX_LO_DY):
         o.append(f'<circle cx="{xm + cx}" cy="{Y(d)}" r="1.6" class="ghost"/>')
     o.append(f'<rect x="{xm + master.FADER_X - 5}" y="{Y(master.FADER_D + 38)}" width="10" height="76" class="ghostbox"/>')
     # cables first, the headers on top of them
@@ -218,10 +233,10 @@ def dims(x):
 def table():
     rows = [("TRIM / LOW CUT", "TRIM", "pot with a 12 mm knob; button, white", "8 mm left; 8 mm right"),
             ("CV IN / CV OUT", "JACKS", "3.5 mm jacks", "8 mm left and right"),
-            ("CV AMT / +KNOB", "CVAMT", "pot with an 11 mm knob; button, white", "8 mm left; 8 mm right"),
-            ("CUTOFF", "CUTOFF", "pot, 18 mm knob", "centreline"),
+            ("CV AMT / +KNOB", "CVAMT", "pot with a 12 mm knob; button, white", "8 mm left; 8 mm right"),
+            ("CUTOFF", "CUTOFF", "pot, 19 mm knob", "centreline"),
             ("RESONANCE / BYPASS", "RES", "pot with a 12 mm knob; button, white", "8 mm left; 8 mm right"),
-            ("AUX 1", "AUX1", "pot, 16 mm knob", "6.5 mm left"), ("AUX 2", "AUX2", "pot, 16 mm knob", "6.5 mm right"),
+            ("AUX 1", "AUX1", "pot, 12 mm knob", "6.5 mm left"), ("AUX 2", "AUX2", "pot, 12 mm knob", "6.5 mm right"),
             ("SC / DUCK / COMP", "ROW3", "three buttons, green", "11.5 mm apart"),
             ("PFL / MUTE", "MUTE", "two buttons, yellow and red", "7 mm left and right")]
     out = []
@@ -235,11 +250,12 @@ def table():
 
 PAGE = """<title>Mixer Top Panels</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
 /* layout: one column; the drawing first at full height, the numbers behind it in a table */
 :root { --bg: #f3f4f2; --surface: #ffffff; --fg: #1b1f1d; --muted: #5d6662; --line: #d5dad6; --accent: #1f7a5a;
-  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; --body: Inter, "Helvetica Neue", Arial, sans-serif; }
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; --body: Inter, "Helvetica Neue", Arial, sans-serif;
+  --tech: "Barlow Semi Condensed", "Arial Narrow", sans-serif; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #141716; --surface: #1c201e; --fg: #e9ece9; --muted: #9aa5a0; --line: #303733; --accent: #58c79b; color-scheme: dark } }
 :root[data-theme="dark"] { --bg: #141716; --surface: #1c201e; --fg: #e9ece9; --muted: #9aa5a0; --line: #303733; --accent: #58c79b; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55;
@@ -286,6 +302,13 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 .leg { fill: #f4f4f4; font: 600 2.5px var(--body); letter-spacing: 0.12px; }
 .sm { fill: #f4f4f4; font: 500 2.1px var(--body); }
 .cap { fill: var(--muted); font: 500 3.2px var(--body); }
+/* panel art B2 (the user, 2026-12-04): stage bars, scale arcs, condensed legends; drawn by panel_art.py */
+.artline { stroke: #f4f4f4; stroke-width: 0.3; fill: none; }
+.arc { stroke: #f4f4f4; stroke-width: 0.25; fill: none; }
+.tag { fill: #f4f4f4; font: 700 1.75px var(--tech); letter-spacing: 0.28px; }
+.tag.ko { fill: #131313; }
+.lega { fill: #f4f4f4; font: 600 2.6px var(--tech); letter-spacing: 0.18px; }
+.sca { fill: #f4f4f4; font: 500 2.0px var(--tech); }
 .dim { stroke: var(--muted); stroke-width: 0.25; fill: none; } .dimt { fill: var(--muted); font: 400 3px var(--body); }
 </style>
 <main>
@@ -298,7 +321,14 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 __SVG__
 </svg>
 </div>
-<p class="note">Left ruler: distance from the panel's front end in mm. Lighter bands at both ends rest on the frame rails. The dashed field is where tape goes; it is not printed. White lines separate the sections. Button colours are the LED colours already chosen.</p>
+<p class="note">Left ruler: distance from the panel's front end in mm. Lighter bands at both ends rest on the frame rails. The dashed field is where tape goes; it is not printed. White bars head the sections (panel art B2: stage names in signal order, arrows toward the operator; SIDECHAIN points to the compressor behind it). Button colours are the LED colours already chosen.</p>
+<section>
+<h2>Knobs and fader caps from above</h2>
+<p class="note">Thonk Davies 1900h clone (12 mm at the base) on every pot, the Mini MXR (19 mm wide) on CUTOFF, drawn enlarged in the colours proposed per section. Each has a skirt at the base, a gripped body, a flat top and a white line from the centre over the skirt. Fader caps: Thonk's Sifam Sleek slider cap (7.9 mm across, 10.1 mm along the travel, 12.15 mm tall), grey on the channels and white on the master; the only cap Thonk sells for a 4 mm metal arm (it names a 4 &times; 1.2 mm arm; the Bourns PTA DP lever is 4.0 &times; 0.9 mm, so the fit needs a sample). Thonk gives no colour codes or skirt size: shades and proportions are approximate, to be checked on samples.</p>
+<div class="fig"><svg viewBox="0 0 172 34" role="img" aria-label="Enlarged top views of the proposed knobs and fader caps in their colours" style="min-width:0">
+__KNOBS__
+</svg></div>
+</section>
 <section>
 <h2>Underneath</h2>
 <p>The same six strips seen from above through the panels, so left and right match the drawing above. Rings mark where the controls sit on top.</p>
@@ -354,7 +384,7 @@ __MTABLE__
 <li><strong>Tape strip.</strong> 25 mm of blank panel between the front screw and the fader; the fader cap at its lowest point stops 1.5 mm short of it.</li>
 <li><strong>Sections,</strong> front to rear: fader with PFL and MUTE; SC, DUCK and COMP; the two AUX sends; the filter with its CV controls; the input, where TRIM and LOW CUT now share one row (decision 197).</li>
 <li><strong>CV controls.</strong> CV AMT sets how much of the CV IN signal reaches the cutoff; +KNOB (lit) adds the CUTOFF knob as an offset, dark lets a plugged CV replace it.</li>
-<li><strong>Knob sizes.</strong> CUTOFF 18 mm, TRIM and RESONANCE 12 mm, CV AMT 11 mm, the AUX sends 16 mm. No knob is chosen yet; the supplier's list for these shafts stops at about 19 mm, and the small ones still need finding.</li>
+<li><strong>Knobs (proposed, for review).</strong> Two sizes, both black, both from Thonk for the 6 mm T18 shaft (push-on), one family: the Davies 1900h clone (12 mm at the base, 16 mm tall) on every pot except CUTOFF, which takes the Mini MXR (19 mm wide, 15.5 mm tall, ribbed) so the filter knob stands out by size and shape. Colour by section (Thonk colour names): CUTOFF Dark Red, the sends and the master AUX knobs Dark Blue, the compressor Mustard, the sidechain Forest, everything else Black; the shades on screen are approximate. 32 Davies (13 Black, 12 Dark Blue, 3 Mustard, 4 Forest) and 4 Dark Red Mini MXR for the prototype. Thonk gives no skirt diameter for the Davies; the full-size MXR (25 mm skirt) is too wide for the strip with its scale.</li>
 <li><strong>AUX sends.</strong> 22 mm apart front to back and 13 mm across (6.5 mm each side, so the printed scales stay on the panel); the knob centres are 26 mm apart. AUX 2 cannot move further back: the audio header underneath needs the run between it and BYPASS.</li>
 <li><strong>Scales.</strong> Eleven ticks around each pot. CUTOFF is marked in octaves from 20 Hz to 20 kHz, TRIM with its ends in dB, the sends from off to 0 dB. Where only the end values are known, only the ends carry a number; the marks in between depend on the pot's taper and would need measuring.</li>
 <li><strong>Legends below the controls,</strong> on the operator's side, so a knob or cap does not hide its own name. MUTE's legend stays 4.7 mm clear of the fader cap at the top of its travel.</li>
@@ -366,9 +396,10 @@ __MTABLE__
 """
 
 if __name__ == "__main__":
-    svg = dims(22) + "".join(strip(22 + 35 * k, f"channel {k + 1}") for k in range(4))
-    svg += master.svg(22 + 140, (LINES[2], LINES[1]), "master section") + power_strip(22 + 140 + master.PW + 0.2)
+    import panel_art as art      # panel art B2 (the user, 2026-12-04); strip() and master.svg() keep the plain drawing
+    svg = dims(22) + "".join(art.strip(22 + 35 * k, "B2", f"channel {k + 1}") for k in range(4))
+    svg += art.master_strip(22 + 140, "B2", "master section") + power_strip(22 + 140 + master.PW + 0.2)
     os.makedirs(os.path.join(HERE, "build"), exist_ok=True)
     out = os.path.join(HERE, "build", "panel.html")
-    open(out, "w").write(PAGE.replace("__SVG__", svg).replace("__TABLE__", table()).replace("__MTABLE__", master.table()).replace("__UNDER__", underside()))
+    open(out, "w").write(PAGE.replace("__SVG__", svg).replace("__TABLE__", table()).replace("__MTABLE__", master.table()).replace("__UNDER__", underside()).replace("__KNOBS__", art.knob_sheet()))
     print(out)

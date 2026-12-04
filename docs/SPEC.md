@@ -141,7 +141,7 @@ Notes on mono/stereo (L/MONO convention everywhere):
 - Channel input jacks are on the passive input module behind a small FR4 rear panel strip, cabled to the channel card (decisions 62, 99; on edge with the jacks stacked, decision 160); the headphone jack is on the master section's top panel (decision 162)
 - Frame: front and back aluminium rails (2020 extrusion, cut to length) that the strips screw onto (one centred M3 button-head screw per panel end into a T-nut, plus a printed locating key; decisions 108, 120), with wedge side cheeks (sloped, decisions 160, 162); longer rails for more strips
 - One multi-drop chain cable per 8-card section runs under the strips (decision 175)
-- Knobs and fader caps chosen with the panel design
+- Knobs: Thonk Davies 1900h clone on every pot, Mini MXR on CUTOFF, coloured by section (decision 208); fader caps Sifam Sleek **[proposed]** (208)
 
 ## 5. Performance targets (confirmed; refine after simulation and measurement)
 

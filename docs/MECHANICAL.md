@@ -1,6 +1,6 @@
 # Mechanical interface
 
-Status: **[confirmed]** where a decision is named; sections marked *open* are still to settle in a `/system mechanical` session. Decisions behind this file: `decisions/mechanical.md` items 55, 59, 75, 86, 106 to 109, 119 to 121, 160, 162, 176, 188, 201, 203 and 205; `decisions/power.md` items 168 (power LED), 182 (brick jack), 185 and 186 (power board size and form); `decisions/system.md` item 175 (multi-drop chain cables); `decisions/channel-card.md` item 197 (panel option C); `decisions/system-rules.md` item 118 (jack sizes).
+Status: **[confirmed]** where a decision is named; sections marked *open* are still to settle in a `/system mechanical` session. Decisions behind this file: `decisions/mechanical.md` items 55, 59, 75, 86, 106 to 109, 119 to 121, 160, 162, 176, 188, 201, 203 and 205 to 208; `decisions/power.md` items 168 (power LED), 182 (brick jack), 185 and 186 (power board size and form); `decisions/system.md` item 175 (multi-drop chain cables); `decisions/channel-card.md` item 197 (panel option C); `decisions/system-rules.md` item 118 (jack sizes).
 
 The mechanical contract between the boards, the panels and the frame: what every board layout must fit. Changed only by a confirmed decision (invariant 5 in `ARCHITECTURE.md`).
 
@@ -24,13 +24,13 @@ Sixteen strips are 560 mm wide before the master section. Unit width: 35 mm × (
 
 ## Channel strip panel layout (decisions 55, 106, 195, 197, 205)
 
-Rows from top (rear) to bottom (front), following the signal flow; within a row, left to right. Positions confirmed by decision 205; knob sizes, legend wording and pot scales **[proposed]**:
+Rows from top (rear) to bottom (front), following the signal flow; within a row, left to right. Positions confirmed by decision 205; knobs by decision 208, panel art by decision 207; legend wording **[proposed]**:
 
-1. TRIM (small knob, about 12 mm) | [LOW CUT] (decision 197)
+1. TRIM (12 mm knob) | [LOW CUT] (decision 197)
 2. Cutoff CV IN | CV OUT jacks (3.5 mm Thonkiconn, vertical, on the channel card; decisions 118, 165), IN left and OUT right, 16 mm between centres, centred on the strip (decision 166)
-3. CV AMT (cutoff CV attenuator, small knob, about 11 mm) | [+KNOB] (CV ONLY / CV + POT; decisions 197, 198)
-4. CUTOFF (largest knob, about 18 mm)
-5. RESONANCE (small knob, about 12 mm) | [FILTER BYPASS]
+3. CV AMT (cutoff CV attenuator, 12 mm knob) | [+KNOB] (CV ONLY / CV + POT; decisions 197, 198)
+4. CUTOFF (19 mm knob, dark red)
+5. RESONANCE (12 mm knob) | [FILTER BYPASS]
 6. AUX 1 and AUX 2, staggered left and right (decision 195)
 7. [SC SEND] [DUCK] [COMP BUS] in one row (caps at most about 10 mm on an 11 mm pitch; 8 mm caps, decision 195)
 8. [PFL] | [MUTE] (decision 195)
@@ -54,7 +54,7 @@ Positions (decision 205): d = distance from the card's front edge, u = from its 
 | TRIM, LOW CUT | 303 | 8.5, 24.5 |
 | Section lines | 115.6, 134.3, 188.6, 288.0 | full width |
 
-Button LEDs sit 5.9 mm behind each plunger. Knob sizes as drawn **[proposed]**: CUTOFF 18 mm, TRIM and RESONANCE 12 mm, CV AMT 11 mm, AUX 16 mm. Legends below each control and pot scales as drawn by `panel_render.py` **[proposed]** (the user may adjust them).
+Button LEDs sit 5.9 mm behind each plunger. Knobs (decision 208): Thonk T18 push-on, Davies 1900h clone (12 mm at the base, 16 mm tall) on every pot, Mini MXR (19 mm wide, 15.5 mm tall) on CUTOFF; colour by section: CUTOFF dark red, AUX dark blue, the rest black (master: compressor mustard, sidechain forest, AUX sends and returns dark blue). Fader cap **[proposed]**: Sifam Sleek (Thonk), grey on the channels, white on the master. Panel art (decision 207): white stage bars with knocked-out names and flow arrows on the section lines, a scale arc at every pot (RESONANCE 0, 5, 10), condensed legends, all in the legend print. Legend wording as drawn by `panel_render.py` **[proposed]** (the user may adjust it).
 
 ## Panel stack (decision 107)
 
@@ -62,7 +62,7 @@ Button LEDs sit 5.9 mm behind each plunger. Knob sizes as drawn **[proposed]**: 
 |---|---|
 | PCB top to panel underside | 10.0 mm, set by the Alpha 9 mm pots (10 mm body) |
 | Panel | 1.6 mm FR4; top surface 11.6 mm above the PCB |
-| Pots (RD901F-40, RD902F-40) | hold the panel: M7×0.75 bushing 5 mm, washer 0.4 mm and nut 2 mm (4.0 mm of thread used); shaft 6 mm T18 knurled, L = 15 mm from the body face, about 13.4 mm above the panel, push-on knobs (decision 114); bushing thread from Alpha's RD902F drawing, confirmed by Thonk support for the Thonk T18 pots (2026-10-09); check the nut fit on the first delivery |
+| Pots (RD901F-40, RD902F-40) | hold the panel: M7×0.75 bushing 5 mm, washer 0.4 mm and nut 2 mm (4.0 mm of thread used); shaft 6 mm T18 knurled, L = 15 mm from the body face, about 13.4 mm above the panel, push-on knobs (decision 114; parts by decision 208); bushing thread from Alpha's RD902F drawing, confirmed by Thonk support for the Thonk T18 pots (2026-10-09); check the nut fit on the first delivery |
 | Fader (PTA6043, DP lever 15 mm) | frame top 6.5 mm above the PCB; screwed to the panel with two M2 screws (holes 71 mm apart) through 3.5 mm spacers; lever about 10 mm above the panel; slot about 4.5 × 65 mm |
 | Top-side height limit | at most 9.0 mm under the panel (1 mm clearance), except parts that pass through it |
 | Buttons (GPBS850L) | printed caps take up the height (measure a sample) |
@@ -124,12 +124,13 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 
 | Item | Value |
 |---|---|
-| Width | 1 strip (35 mm) at the right end, with a plain top strip (34.8 mm) |
+| Width | 1 strip (35 mm) at the right end, with its own top strip (34.8 mm: power LED, logo, no controls) |
 | Power LED | on the bay's top strip: 3 mm LED in a Bivar CR-104 clip, Ø4.47 mm (+0.10 / −0.05) hole in the 1.6 mm FR4 (flange 5.3 mm, ring 6.1 mm behind the panel), wired to J103 (decision 168); hole on the strip's centreline about 290 mm behind the front rail's inner face, clear of the rear bracket (decision 188) |
 | Power board | small module (decision 185): on edge in the front-to-back plane, 177 × 35 mm, about 138 to 315 mm behind the front rail's inner face, top edge about 5 mm under the panel, bottom edge 3 mm above the cover, rising over the front 47 mm (decision 186); parts side toward the master, parts up to about 17 mm; ribbon headers along the bottom edge, pin 1 toward the front |
 | Position across the bay | back face (bracket side) 6 mm from the bay's right edge at the cheek, so the parts end about 10 mm from the master section's edge; back-face copper at least 5 mm from the cheek; nothing touches the cheek (decision 188) |
 | Fixing | hangs from the bay's top strip on two brackets only, no fixing to the rear strip (decision 186); panels only, nothing on the cheeks; insulating hardware keeps PGND off the frame (invariant 8). Brackets printed PETG or ASA, inverted L: vertical leg on the back face with a vertical slot, M3 from the parts side through H1/H2 into a heat-set insert; horizontal leg about 4 mm thick in the 5 mm gap above the board; one M3 button-head screw (ISO 7380) per bracket through the top strip on its centreline, about 309 mm (H1) and 144 mm (H2) behind the front rail's inner face, plus a printed anti-twist peg (decision 188); bracket drawing and the strip's holes *with the panel drawing* |
 | Rear strip | brick jack Kycon KPJX-PM-4S (flange 25.2 × 14.2 mm, two M2.5 self-tapping screws 19.0 mm apart, about Ø13 hole, body 9.9 mm; decision 182) and power rocker (decision 157, cutout 19.2 × 12.9 mm for a 0.8-1.2 mm panel, 19.4 mm for 1.3-2.0 mm), upright side by side; exhaust slots where they leave room (decision 167); the board's rear edge ends about 25 mm in front of the strip: *check the rocker tabs with their receptacles on the frame* |
+| Logo | SYNTSAMIX wordmark with speed trails (decision 207) on the bay's top strip, legend print, reading from the front, 120 mm long (letters 13 mm), from about 30 mm behind the strip's front end, clear of the rail screws, the power LED, the bracket screws and the anti-twist peg of decision 188 (its position to be fixed with the strip drawing) **[proposed]** (placement); smallest size 70 mm (footprints from `hardware/channel-card/scripts/logo_a.py`) |
 | Module sizes | the prototype's small module for up to 8 channel cards (master and chain 1, decision 185); a full-size module with chain 2 after the prototype measurement; same bay and ribbons |
 
 ## Underside and bottom cover (decisions 121, 201)
@@ -156,6 +157,17 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 | Estimate | rise about 20 K (prototype), 22 K (8 cards), 24 K (16 cards) **[estimate]**, `tools/heat_budget.py` |
 | Measurement | prototype: probe at the master heatsinks and over the middle channel card, one hour with every LED lit; full-size cooling decided after it |
 | Check | the rear bottom angle (decision 160) must not cover the lower slots or the lower jack's body: under the jack zone or a shorter leg (input module layout) |
+
+## Panel marking (decision 206)
+
+| Item | Value |
+|---|---|
+| Panels | every panel design: channel top strip and rear strip, master top panel and rear piece, power bay top strip and rear strip |
+| Layer | underside legend (bottom silkscreen) only; nothing printed on the top faces |
+| Place | the 20 mm covered by the rear rail (top panels: the underside on the rail's top face; rear strips: the inside face against its back face), at least 5 mm either side of the centreline (screw, T-nut, locating key, decision 120) |
+| Revision block | one side of the centreline, two lines: `<PANEL>` / `r<n> <YYYY-MM>`; names CH TOP, CH REAR, MASTER TOP, MASTER REAR, POWER TOP, POWER REAR; r1 for the first order, rising whenever the panel design changes; the KiCad title block carries the same revision |
+| Order number | the other side: `JLCJLCJLCJLC`, where JLCPCB prints its order number (order option "specify a location") |
+| Text | at least 1.0 mm tall, 0.15 mm stroke (about the maker's legend minimum: *check its capabilities page before ordering*) |
 
 ## Panel hardware and ground (note)
 
