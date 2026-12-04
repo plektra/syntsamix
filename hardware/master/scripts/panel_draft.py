@@ -61,23 +61,25 @@ def knob(x, y, dia, name, marks, dy=None):
 def controls(aux_hi, aux_lo):
     return [
         # compressor
-        ("COMP ON", 14, 280, "button", "green"), ("AMOUNT", 36, 280, "pot", 16), ("RELEASE", 58, 280, "pot", 16),
-        ("MIX", 80, 280, "pot", 16),
+        ("COMP ON", 14, 280, "button", "green"), ("AMOUNT", 36, 280, "pot", 12), ("RELEASE", 58, 280, "pot", 12),
+        ("MIX", 80, 280, "pot", 12),
         # sidechain: source and filter, then the envelope
         ("SC BUS", 16, 238, "button", "green"), ("LISTEN", 30, 238, "button", "yellow"),
-        ("SC LPF", 56, 238, "pot", 14), ("LPF", 72, 238, "button", "white"),
-        ("THRESHOLD", 20, 210, "pot", 16), ("DECAY", 52, 210, "pot", 16), ("DEPTH", 80, 210, "pot", 16), ("DUCKING", 97, 210, "led", "green"),
+        ("SC LPF", 56, 238, "pot", 12), ("LPF", 72, 238, "button", "white"),
+        ("THRESHOLD", 20, 210, "pot", 12), ("DECAY", 52, 210, "pot", 12), ("DEPTH", 80, 210, "pot", 12), ("DUCKING", 97, 210, "led", "green"),
         # AUX 1 and AUX 2, one row each, in the channel strips' AUX band
-        ("SEND 1", 16, aux_hi, "pot", 16), ("RETURN 1", 42, aux_hi, "pot", 16),
+        ("SEND 1", 16, aux_hi, "pot", 12), ("RETURN 1", 42, aux_hi, "pot", 12),
         ("MUTE", 66, aux_hi, "button", "red"), ("DUCK", 77, aux_hi, "button", "green"), ("COMP", 88, aux_hi, "button", "green"),
-        ("SEND 2", 16, aux_lo, "pot", 16), ("RETURN 2", 42, aux_lo, "pot", 16),
+        ("SEND 2", 16, aux_lo, "pot", 12), ("RETURN 2", 42, aux_lo, "pot", 12),
         ("MUTE", 66, aux_lo, "button", "red"), ("DUCK", 77, aux_lo, "button", "green"), ("COMP", 88, aux_lo, "button", "green"),
         # master
-        ("PFL", 76, 120, "led", "yellow"), ("PHONES LEVEL", 90, 118, "pot", 16), ("PHONES", 90, JACK_D, "jack63", None),
+        ("PFL", 76, 120, "led", "yellow"), ("PHONES LEVEL", 90, 118, "pot", 12), ("PHONES", 90, JACK_D, "jack63", None),
     ]
 
 
-LABEL_DY = {"SC LPF": 13.2, "LPF": 13.2}
+LABEL_DY = {"SC LPF": 11.0, "LPF": 11.0}
+# AUX rows from the channels' AUX lines: room for a printed stage header on each line (panel art, 2026-12-04)
+AUX_HI_DY, AUX_LO_DY = 12.0, 16.6
 TOP_TITLE = "COMPRESSOR"
 SC_LINE = 254.0
 GR = ["1", "3", "6", "10", "15"]     # gain-reduction LEDs top to bottom, yellow (decision 170)
@@ -95,7 +97,7 @@ def svg(x0, aux_band, title="master section, third draft"):
     """The master panel as SVG, its left edge at x0; aux_band = (rear line, front line) of the channels' AUX section."""
     Y = lambda d: PL - (d + OFF_D) + 8
     hi_line, lo_line = aux_band
-    aux_lo = lo_line + 16.2; aux_hi = hi_line - 11.6        # legend above the front line, scale below the rear line
+    aux_lo = lo_line + AUX_LO_DY; aux_hi = hi_line - AUX_HI_DY   # legend above the front line, scale below the rear line
     lines = [(SC_LINE, "SIDECHAIN"), (hi_line, "AUX"), (lo_line, "MASTER")]
     o = [f'<g><text x="{x0 + PW / 2}" y="4.5" class="cap" text-anchor="middle">{title}</text>',
          f'<rect x="{x0}" y="8" width="{PW}" height="{PL}" class="panel"/>']

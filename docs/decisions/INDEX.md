@@ -94,7 +94,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 67 | Cutoff CV jack on the channel card | confirmed | [input-module](input-module.md) |
 | 68 | Input header (10-pin KK; 2x6 box header since 181) | confirmed, refined | [input-module](input-module.md) |
 | 69 | Stereo buttons switch through DG413 (DC control voltages by the button itself: 152; CD4052B at virtual-earth bus ends: 183) | confirmed, refined | [system](system.md) |
-| 70 | Licensing: non-commercial source-available | confirmed | [process](process.md) |
+| 70 | Licensing: non-commercial source-available | confirmed, refined (209) | [process](process.md) |
 | 71 | Resonance compensation via LM13700 Q VCA | confirmed | [channel-card](channel-card.md) |
 | 72 | Level sheet: SSI2162 implementation | confirmed | [channel-card](channel-card.md) |
 | 73 | Low-cut at 100 Hz | confirmed | [channel-card](channel-card.md) |
@@ -230,6 +230,10 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 203 | Chain header positions by principle: behind the fader zone along one card edge clear of control pins, same on every card; master audio header at the channel card's audio header position (socket at the standard 37 mm spacing); values after the panel arrangement is final; refines 109, 162, 175 | confirmed (the user 2026-11-30), values by 205 | [mechanical](mechanical.md) |
 | 204 | Channel card PCB stackup: 4 layers, 1 oz outer / 0.5 oz inner, lead-free HASL; L2 AGND plane, L3 power pours and PGND; regulator tabs stitched to L3, worst case about 102 / 95 °C at 57 °C air [estimate]; PCB about €7 per board [estimate]; refines 110, 194 | confirmed (the user 2026-12-02); heat and price **[estimate]** | [channel-card](channel-card.md) |
 | 205 | Channel strip values: panel positions, section lines, chain headers J503 u 5.0 / d 140.6 and J501 u 28.0 / d 180, header band d 116-221, J1 u 17.6 / d 282 along the card; input cable reach [estimate]; refines 195, 197, 201, 203 | confirmed (the user 2026-12-02); legends, pot scales, knob sizes and regulator position **[proposed]** | [mechanical](mechanical.md) |
+| 206 | Panel marking, underside only: every panel design carries a revision block `<PANEL> r<n> <YYYY-MM>` and JLCPCB's `JLCJLCJLCJLC` order-number marker on its underside legend, in the 20 mm under the rear rail, clear of the centreline screw and key; nothing on the top faces | confirmed (the user 2026-12-04) | [mechanical](mechanical.md) |
+| 207 | Panel art B2 (white stage bars with knocked-out names and flow arrows, ladder and knee glyphs, scale arcs, RESONANCE 0/5/10, condensed legends; legend print only) and the SYNTSAMIX logo with speed trails (smallest 70 mm; footprints 120 and 70 mm); logo on the power bay's top strip proposed | confirmed (the user 2026-12-04); logo placement [proposed] | [mechanical](mechanical.md) |
+| 208 | Knobs: Thonk T18 Davies 1900h clone on every pot, Mini MXR on CUTOFF, colour by section (cutoff dark red, sends dark blue, compressor mustard, sidechain forest, rest black); fader caps Sifam Sleek grey/white proposed | confirmed (the user 2026-12-04); fader caps [proposed] | [mechanical](mechanical.md) |
+| 209 | Name and logo are trademarks outside the licenses; contributions only under the Contributor Agreement in `CONTRIBUTING.md`; business material kept out of the public repo (CLAUDE.md rule 10); refines 70 | wording [proposed] until an IP lawyer's review | [process](process.md) |
 
 ## Proposed but not confirmed
 
