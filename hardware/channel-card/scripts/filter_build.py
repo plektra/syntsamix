@@ -81,7 +81,7 @@ def side(P,o,dy,ssi,ota_unit,ota_ref,ota_pins,pre,iv,post,dgA,dgB):
         S("Connector","TestPoint",f"TP{k+o}",f"{P}_{net}",400,y(100),"TestPoint:TestPoint_Pad_D1.5mm","none (PCB test pad)"); N(f"{P}_{net}",f"TP{k+o}.1")
     for (u,unit,pin_in,pin_d,pin_s,src) in (dgA,dgB):
         S("Analog_Switch","DG413xY",u,"DG413DY",370,y(60 if src=='FAC' else 100),"Package_SO:SOIC-16_3.9x9.9mm_P1.27mm","SX-IC-005",unit,{"Manufacturer":"Vishay"})
-        N("BYP",f"{u}.{pin_in}"); N(f"{P}_POSTFILT",f"{u}.{pin_d}"); N(f"{P}_{src}",f"{u}.{pin_s}")
+        N("BYP_A",f"{u}.{pin_in}"); N(f"{P}_POSTFILT",f"{u}.{pin_d}"); N(f"{P}_{src}",f"{u}.{pin_s}")
 # L: OTA A = unit 3 (+3,-4,out5,IABC1); R: OTA B = unit 1 (+14,-13,out12,IABC16)
 side("L",0,0,"U101",3,"U103",(3,4,5,1),("U104",(2,3,1)),("U105",(2,3,1)),("U106",(3,2,1)),
      ("U108",1,1,2,3,"FAC"),("U91084",4,16,15,14,"FILT"))
@@ -92,7 +92,7 @@ ne("U105",1,255,75); ne("U105",2,255,240,"U91052")
 ne("U106",1,320,75); ne("U106",2,320,240,"U91062")
 # ---------------- shared: cutoff summer (CV chaining, clamp and CV OUT: decision 165)
 Y=355
-S("Device","R_Potentiometer","RV181","50k lin (CUTOFF)",40,Y+15,"Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical","SX-POT-003",props={"Manufacturer":"Alpha","MPN":"RD901F-40-15K-B50K","Supplier":"Tayda","SupplierPN":"A-4730","Note":"Panel; clockwise end (pin 3) raises the cutoff"})
+S("Device","R_Potentiometer_MountingPin","RV181","50k lin (CUTOFF)",40,Y+15,"syntsamix:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_MP","SX-POT-003",props={"Manufacturer":"Alpha","MPN":"RD901F-40-15K-B50K","Supplier":"Tayda","SupplierPN":"A-4730","Note":"Panel; clockwise end (pin 3) raises the cutoff"})
 N("-15V","RV181.1"); N("CUTW","RV181.2"); N("+15V","RV181.3")
 R("R181","100k","SX-R-007","CUTW","CUT_P",62,Y+15)
 # +KNOB button (decisions 197, 198): released 2-1 = CV ONLY, pressed 2-3 = CV + POT, LED lit when pressed
@@ -102,7 +102,7 @@ S("Device","LED","D186","+KNOB LED",75,Y+30,"LED_SMD:LED_0805_2012Metric","SX-D-
 R("R193","12k","SX-R-008","+15V","KNOB_LED",60,Y+30)
 R("R188","200k","SX-R-116","CUT_Q","FSUM",88,Y+15)
 # CV AMT attenuator (decision 197): clockwise end on the CV IN tip, wiper into the summer leg
-S("Device","R_Potentiometer","RV184","100k lin (CV AMT)",50,Y+40,"Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical","SX-POT-016")
+S("Device","R_Potentiometer_MountingPin","RV184","100k lin (CV AMT)",50,Y+40,"syntsamix:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_MP","SX-POT-016")
 N("AGND","RV184.1"); N("CVAW","RV184.2"); N("CVIN","RV184.3")
 S("Connector_Audio","AudioJack2_SwitchT","J181","CUTOFF CV IN (1 V/oct)",40,Y+45,"Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles","SX-CONN-014")
 N("CVIN","J181.T"); N("CV_NORM","J181.TN"); N("AGND","J181.S")
@@ -126,7 +126,7 @@ S("Connector_Audio","AudioJack2_SwitchT","J182","CV OUT (1 V/oct)",165,Y+40,"Con
 N("CVOUT","J182.T"); N("AGND","J182.S")
 # resonance
 R("R184","12k","SX-R-008","+15V","QTOP",160,Y+10,props={"Note":"R184 12k keeps RV183 within Alpha's 0.02 W non-B rating (17 mW, was 21 mW at 10k); provisional with R120/R170: set from the SSI2144 breadboard (simulation/filter/BREADBOARD.md)"})
-S("Device","R_Potentiometer","RV183","10k rev. audio (RESONANCE)",180,Y+25,"Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical","SX-POT-012",props={"Manufacturer":"Alpha","MPN":"RD901F-40-15K-C10K","Supplier":"Tayda","SupplierPN":"A-5369","Note":"Reverse-audio (C) taper per SSI2144 datasheet Figure 3"})
+S("Device","R_Potentiometer_MountingPin","RV183","10k rev. audio (RESONANCE)",180,Y+25,"syntsamix:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_MP","SX-POT-012",props={"Manufacturer":"Alpha","MPN":"RD901F-40-15K-C10K","Supplier":"Tayda","SupplierPN":"A-5369","Note":"Reverse-audio (C) taper per SSI2144 datasheet Figure 3"})
 N("QBOT","RV183.1"); N("QW","RV183.2"); N("QTOP","RV183.3")
 S("Device","D","D181","1N4148W",200,Y+25,"Diode_SMD:D_SOD-123","SX-D-003"); N("QMID","D181.1"); N("QBOT","D181.2")
 S("Device","D","D182","1N4148W",228,Y+25,"Diode_SMD:D_SOD-123","SX-D-003"); N("-15V","D182.1"); N("QMID","D182.2")
@@ -140,6 +140,16 @@ N("BYP","SW181.3"); N("+5V","SW181.2"); N("BYP_LEDK","SW181.6"); N("PGND","SW181
 S("Device","LED","D183","BYPASS LED",290,Y+25,"LED_SMD:LED_0805_2012Metric","SX-D-017"); N("BYP_LEDK","D183.1"); N("BYP_LED","D183.2")
 R("R185","12k","SX-R-008","+15V","BYP_LED",305,Y+25)
 R("R186","100k","SX-R-007","PGND","BYP",245,Y+40)
+# ESD (decision 210): series resistor into the DG413 logic inputs, TVS on the CV IN tip,
+# rail diodes on the jack side of R192 (CV OUT), pot frames to AGND through bridged solder jumpers
+R("R195","10k","SX-R-002","BYP","BYP_A",245,Y+50)
+TVS={"Manufacturer":"hongjiacheng","MPN":"H24VND3BA","Supplier":"LCSC","SupplierPN":"C20615815"}
+S("Device","D_TVS","D187","H24VND3BA",30,Y+45,"Diode_SMD:D_SOD-323","SX-D-019",props=TVS); N("CVIN","D187.1"); N("AGND","D187.2")
+S("Device","D","D188","1N4148W",160,Y+30,"Diode_SMD:D_SOD-123","SX-D-003"); N("+15V","D188.1"); N("CVOUT","D188.2")
+S("Device","D","D189","1N4148W",160,Y+50,"Diode_SMD:D_SOD-123","SX-D-003"); N("CVOUT","D189.1"); N("-15V","D189.2")
+for rv,jp in (("RV181","JP183"),("RV183","JP184"),("RV184","JP185")):
+    S("Jumper","SolderJumper_2_Bridged",jp,"FRAME",270,Y+int(jp[-1])*8,"Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm","none (PCB solder jumper)")
+    N(f"{rv}_FRAME",f"{rv}.MP",f"{jp}.1"); N("AGND",f"{jp}.2")
 for k,net in ((181,"FCV"),(182,"QW"),(183,"AGND")):
     S("Connector","TestPoint",f"TP{k}",net,500,Y+k-180,"TestPoint:TestPoint_Pad_D1.5mm","none (PCB test pad)"); N(net,f"TP{k}.1")
 # power units and unused LM13700 parts

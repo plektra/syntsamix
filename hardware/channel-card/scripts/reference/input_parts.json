@@ -549,9 +549,9 @@
   ]
  },
  "RV1": {
-  "lib": "Device:R_Potentiometer_Dual",
+  "lib": "Device:R_Potentiometer_Dual_MountingPin",
   "value": "TRIM 100k A",
-  "footprint": "Potentiometer_THT:Potentiometer_Alpha_RD902F-40-00D_Dual_Vertical",
+  "footprint": "syntsamix:Potentiometer_Alpha_RD902F-40-00D_Dual_Vertical_MP",
   "props": {
    "ProjectPN": "SX-POT-011",
    "Manufacturer": "Alpha",
@@ -824,6 +824,72 @@
    "MPN": "RVT1V100M0505",
    "Supplier": "LCSC",
    "SupplierPN": "C72486"
+  },
+  "units": [
+   1
+  ]
+ },
+ "D6": {
+  "lib": "Device:D_TVS",
+  "value": "H24VND3BA",
+  "footprint": "Diode_SMD:D_SOD-323",
+  "props": {
+   "ProjectPN": "SX-D-019"
+  },
+  "units": [
+   1
+  ]
+ },
+ "D7": {
+  "lib": "Device:D_TVS",
+  "value": "H24VND3BA",
+  "footprint": "Diode_SMD:D_SOD-323",
+  "props": {
+   "ProjectPN": "SX-D-019"
+  },
+  "units": [
+   1
+  ]
+ },
+ "D8": {
+  "lib": "Device:D_TVS",
+  "value": "H24VND3BA",
+  "footprint": "Diode_SMD:D_SOD-323",
+  "props": {
+   "ProjectPN": "SX-D-019"
+  },
+  "units": [
+   1
+  ]
+ },
+ "D9": {
+  "lib": "Device:D_TVS",
+  "value": "H24VND3BA",
+  "footprint": "Diode_SMD:D_SOD-323",
+  "props": {
+   "ProjectPN": "SX-D-019"
+  },
+  "units": [
+   1
+  ]
+ },
+ "R27": {
+  "lib": "Device:R",
+  "value": "10k",
+  "footprint": "Resistor_SMD:R_0805_2012Metric",
+  "props": {
+   "ProjectPN": "SX-R-002"
+  },
+  "units": [
+   1
+  ]
+ },
+ "JP1": {
+  "lib": "Jumper:SolderJumper_2_Bridged",
+  "value": "FRAME",
+  "footprint": "Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",
+  "props": {
+   "ProjectPN": "none (PCB solder jumper)"
   },
   "units": [
    1

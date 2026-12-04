@@ -45,8 +45,11 @@ N("+15V","U201.10"); N("-15V","U201.6"); N("AGND","U201.5")
 R("R206","14k3","SX-R-030","+15V","MODE",120,125,props={"Note":"DNP = Class AB (default); fit for Class A, mode current about 1 mA (datasheet Rev 1.2)"})
 # ---- fader law (shared)
 Y=250
-S("Device","R_Potentiometer","RV201","10k lin FADER",40,Y,"Potentiometer_THT:Potentiometer_Bourns_PTA6043_Single_Slide","SX-POT-001",props={"Manufacturer":"Bourns","MPN":"PTA6043-2015DPB103","Note":"Pin 1 = bottom of travel (datasheet: output rises from terminal 1)"})
+S("Device","R_Potentiometer_MountingPin","RV201","10k lin FADER",40,Y,"Potentiometer_THT:Potentiometer_Bourns_PTA6043_Single_Slide","SX-POT-001",props={"Manufacturer":"Bourns","MPN":"PTA6043-2015DPB103","Note":"Pin 1 = bottom of travel (datasheet: output rises from terminal 1)"})
 N("-15V","RV201.1"); N("FADW","RV201.2"); N("AGND","RV201.3")
+# fader frame (MP tabs) to AGND through bridged solder jumper JP201 (decision 210)
+S("Jumper","SolderJumper_2_Bridged","JP201","FRAME",30,Y+15,"Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm","none (PCB solder jumper)")
+N("RV201_FRAME","RV201.MP","JP201.1"); N("AGND","JP201.2")
 # U204 = OPA2171: input range includes V- (the wiper reaches -15 V), no phase reversal (TI SBOS516H).
 # Its inputs have back-to-back diodes, so the superdiodes (open loop when off) stay on the TL072 (U205)
 OA("OPA2171","U204",1,70,Y,(("FADW",3),("VB",2),("VB",1)),"SX-IC-021")

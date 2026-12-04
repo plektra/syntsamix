@@ -95,10 +95,14 @@ audio("L",0,v(2)[1],v(2),v(4),("U202",1,(2,3,1)),("U203",1,(2,3,1)),True)
 audio("R",50,147.32,v(9),v(7),("U92022",2,(6,5,7)),("U92032",2,(6,5,7)),False)
 
 # ------------------------------------------------------------- fader law
-fv=s.place("Device","R_Potentiometer","RV201","10k lin FADER",45.72,210.82,0,fp="Potentiometer_THT:Potentiometer_Bourns_PTA6043_Single_Slide",
+fv=s.place("Device","R_Potentiometer_MountingPin","RV201","10k lin FADER",45.72,210.82,0,fp="Potentiometer_THT:Potentiometer_Bourns_PTA6043_Single_Slide",
            props=P("SX-POT-001",Manufacturer="Bourns",MPN="PTA6043-2015DPB103",Note="Pin 1 = bottom of travel (datasheet: output rises from terminal 1)"))
 s.wire(fv(1),up(fv(1),5.08)); s.power("-15V",up(fv(1),5.08),180)
 s.wire(fv(3),dn(fv(3),5.08)); gnd(dn(fv(3),5.08))
+# fader frame tabs (MP) to AGND through bridged solder jumper JP201, cut for a metal panel (decision 210)
+yf=fv("MP")[1]+20.32; s.wire(fv("MP"),lt(fv("MP"),2.54),(fv("MP")[0]-2.54,yf))
+jf=s.place("Jumper","SolderJumper_2_Bridged","JP201","FRAME",fv("MP")[0]+2.54,yf,0,fp="Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",props=P("none (PCB solder jumper)",Note="Fader frame to AGND (decision 210)"))
+s.wire((fv("MP")[0]-2.54,yf),jf(1)); s.wire(jf(2),rt(jf(2),2.54),dn(rt(jf(2),2.54),2.54)); gnd(dn(rt(jf(2),2.54),2.54))
 bu=OA("OPA2171","U204",1,68.58,213.36,"SX-IC-021")
 s.wire(fv(2),bu(3))
 VBX=96.52; bo=(78.74,213.36)

@@ -40,25 +40,29 @@ NOCONNECT+=[j("1"),j("12")]
 # ------------------------------------------------------------- receiver: TL072 difference amplifier, G = 1/2 (decision 143)
 # R1-R4 (10k 0.1 %, with the 220p RFI caps) are the first half of each 20k input leg. IN+ drives the inverting leg and
 # IN- the non-inverting one, as the AD8273 was wired (-INA, +INA): the receiver inverts and the trim stage inverts back.
-def receiver(Pn,ych,legs,unit,ref,pins):
+def tvs(ref,y):
+    """ESD clamp at the header side of the input leg (decision 210): bidirectional TVS to AGND, pin 1 on the signal."""
+    d=place(ref,XT,y+3.81,270); gnd(d("2")); return d("1")
+XT=52.07
+def receiver(Pn,ych,legs,unit,ref,pins,tv):
     (rp_,cp_,lp,ri,rf),(rn_,cn_,ln,rni,rg)=legs
     a=place("U1",109.22,ych,0,unit,ref)
     pp,pm,po=pins
     A,B,F=ych-12.7,ych+10.16,ych+20.32
     # non-inverting leg on row A (RFI cap up), R to ground above the + node column
-    s.label(ln,(48.26,A),180); r=place(rn_,60.96,A,90); s.wire((48.26,A),r(1)); n=(71.12,A); s.wire(r(2),n)
+    s.label(ln,(48.26,A),180); r=place(rn_,60.96,A,90); t=tvs(tv[1],A); s.wire((48.26,A),t); s.wire(t,r(1)); n=(71.12,A); s.wire(r(2),n)
     c=place(cn_,n[0],A+3.81,0); s.wire(n,c(1)); gnd(c(2))
     r2=place(rni,83.82,A,90); s.wire(n,r2(1)); s.wire(r2(2),(93.98,A),(93.98,a(pp)[1]),a(pp))
     g=place(rg,93.98,A-3.81,0); s.wire((93.98,A),g(2)); t=up(g(1),2.54); s.wire(g(1),t,rt(t,5.08)); gnd(rt(t,5.08))   # ground beside the resistor
     # inverting leg on row B (RFI cap down), feedback on row F
-    s.label(lp,(48.26,B),180); r=place(rp_,60.96,B,90); s.wire((48.26,B),r(1)); n=(71.12,B); s.wire(r(2),n)
+    s.label(lp,(48.26,B),180); r=place(rp_,60.96,B,90); t=tvs(tv[0],B); s.wire((48.26,B),t); s.wire(t,r(1)); n=(71.12,B); s.wire(r(2),n)
     c=place(cp_,n[0],B+3.81,0); s.wire(n,c(1)); gnd(c(2))
     r2=place(ri,83.82,B,90); s.wire(n,r2(1)); s.wire(r2(2),(91.44,B))
     s.wire((91.44,B),(91.44,a(pm)[1]),a(pm)); s.wire((91.44,B),(91.44,F))
     f=place(rf,104.14,F,90); s.wire((91.44,F),f(1)); s.wire(f(2),(a(po)[0],F),a(po))
     return a(po)
-outL=receiver("L",119.38,(("R1","C1","IN_L+","R19","R20"),("R2","C2","IN_L-","R21","R22")),1,"U1",("3","2","1"))
-outR=receiver("R",195.58,(("R3","C3","IN_R+","R23","R24"),("R4","C4","IN_R-","R25","R26")),2,"U90012",("5","6","7"))
+outL=receiver("L",119.38,(("R1","C1","IN_L+","R19","R20"),("R2","C2","IN_L-","R21","R22")),1,"U1",("3","2","1"),("D6","D7"))
+outR=receiver("R",195.58,(("R3","C3","IN_R+","R23","R24"),("R4","C4","IN_R-","R25","R26")),2,"U90012",("5","6","7"),("D8","D9"))
 
 # ------------------------------------------------------------- trim stage, low-cut, low-cut select (one per side)
 def channel(Pn,dy,rx,cpl,rin,trim_unit,c_fb,r_fb,r_z,dz1,dz2,c_a,c_b,r_a,r_b,hp_unit,dg_hp,dg_trim,r_pd):
@@ -130,6 +134,9 @@ s.wire(rv("3"),dn(rv("3"),5.08)); s.label("L_TRIM",dn(rv("3"),5.08),270)
 s.wire(rv("4"),dn(rv("4"),5.08)); s.label("R_RV",dn(rv("4"),5.08),270)
 s.wire(rv("5"),up(rv("5"),5.08)); s.label("R_TRIM",up(rv("5"),5.08),90)
 s.wire(rv("6"),rt(rv("6"),5.08)); s.label("R_TRIM",rt(rv("6"),5.08),0)
+# pot frame to AGND through solder jumper JP1, bridged for FR4 panels, cut for a metal panel (decision 210)
+fy=rv("MP")[1]+12.7; s.wire(rv("MP"),(rv("MP")[0],fy),(rv("MP")[0]+10.16,fy))
+jp=place("JP1",rv("MP")[0]+15.24,fy,0); s.wire(jp("2"),dn(jp("2"),2.54)); gnd(dn(jp("2"),2.54))
 
 # ------------------------------------------------------------- low-cut button
 b=place("SW1",127.0,254.0)
@@ -137,7 +144,8 @@ s.wire(b("2"),lt(b("2"),5.08)); s.power("+5V",lt(b("2"),5.08))
 s.wire(b("5"),lt(b("5"),5.08)); s.power("GNDPWR",lt(b("5"),5.08))
 nd=rt(b("3"),5.08); s.wire(b("3"),nd)
 rpd=place("R17",nd[0]+7.62,nd[1],90); s.wire(nd,rpd(1)); s.wire(rpd(2),rt(rpd(2),2.54)); s.power("GNDPWR",rt(rpd(2),2.54))   # PGND (decision 98)
-s.wire(nd,up(nd,5.08)); s.label("LC_CTRL",up(nd,5.08),90)
+# series resistor R27 into the DG413 logic inputs (decision 210); on the board it sits at U4
+r27=place("R27",nd[0],nd[1]-6.35,0); s.wire(nd,r27("2")); s.wire(r27("1"),up(r27("1"),7.62)); s.label("LC_CTRL",up(r27("1"),7.62),90)
 ld=place("D5",b("6")[0]+22.86,b("6")[1],0); s.wire(b("6"),ld("1"))
 rl=place("R18",ld("2")[0]+8.89,b("6")[1],270); s.wire(ld("2"),rl("2")); s.wire(rl("1"),rt(rl("1"),3.81)); s.power("+15V",rt(rl("1"),3.81),270)
 NOCONNECT+=[b("1"),b("4")]

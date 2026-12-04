@@ -13,7 +13,7 @@ Project-level handoff, updated 2026-12-04 (/system esd: ESD protection, decision
 | Chain coupler | not needed for the prototype: two shrouded 2x17 headers joining the 8-card audio cable sections, drawn before the first build of more than 8 cards (decision 175) | not started | (none yet; `docs/MECHANICAL.md`, Chain headers) |
 | Rear row boards (master; output and input) | not started: new KiCad projects, jacks + 26-pin header (+ SW901 on the input board), pinouts decision 163; measure an NYS216 sample first | not started | `hardware/master/STATUS.md` |
 
-Decisions 1-210; last pushed commit: see `git log -1`.
+Decisions 1-211; last pushed commit: see `git log -1`.
 
 ## Order of work
 
@@ -31,7 +31,7 @@ Decisions 1-210; last pushed commit: see `git log -1`.
 
 Cross-board budgets, chain lines and invariants: `docs/ARCHITECTURE.md` (budgets rerun after decision 123 on 2026-10-09). Mechanical contract `docs/MECHANICAL.md`: strip envelope, panel stack, card fixing and chain headers settled (decisions 106-109), jack sizes, channel meter bezel, single panel screw, underside and bottom cover (decisions 118-121); rear strips, input module on edge with stacked jacks, sloped frame (decision 160); master section (4 strips, rear jacks on two row boards, headphones on the top panel), power bay with two planned module sizes, single front rail, chain 1 next to the master (decision 162); invariant 9 RoHS (decision 122); CV IN and OUT side by side (decision 166); passive ventilation, design point 22 K above room (decision 167, `tools/heat_budget.py`); multi-drop chain cables with a header-band keep-out (decision 175); power bay layout and master heatsink keep-out (decision 188); still open: the header positions (channel layout) and the full-size cooling after the prototype measurement. Flags from board sessions sit under "For /system" in each `STATUS.md`. Validator reports: `docs/reviews/`.
 
-ESD protection settled by decision 210 (2026-12-04, invariant 10): each board applies it at its layout (channel card first: `hardware/channel-card/STATUS.md`, For /system); the prototype gets an ESD-simulator test at bring-up.
+ESD protection settled by decision 210 (2026-12-04, invariant 10): each board applies it at its layout (channel card first: `hardware/channel-card/STATUS.md`, For /system; its schematic parts are drawn since 2026-12-04, decision 211: the system TVS type SX-D-019 H24VND3BA, which the master uses too, and 2.2 nF C0G AGND-PGND capacitors instead of 1 nF, which `CHAIN.md`, invariant 2 and decisions 42/61/87/210 still need a /system session to follow); the prototype gets an ESD-simulator test at bring-up.
 
 ## Waiting for the user's confirmation
 

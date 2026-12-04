@@ -43,11 +43,11 @@ A top panel draft, drawn only: `scripts/panel_draft.py`, shown beside two channe
 ## For /system
 
 - **Settled by /system 2026-12-04 (decision 210, ESD; invariant 10) — apply in the decision 162 rework and at the layout:**
-  - J903 inputs (AUX returns 1/2 L±, R±, SC EXT tip): the system's one bidirectional TVS type (standoff at least 22 V, the channel session chooses it) to AGND at the header, ahead of the 10 kΩ receiver legs and the 100 kΩ SC EXT buffer; the same part on both legs of a pair.
+  - J903 inputs (AUX returns 1/2 L±, R±, SC EXT tip): the system's one bidirectional TVS type (standoff at least 22 V; chosen by the channel session 2026-12-04, decision 211: SX-D-019, hongjiacheng H24VND3BA, SOD-323, LCSC C20615815, JLCPCB preferred) to AGND at the header, ahead of the 10 kΩ receiver legs and the 100 kΩ SC EXT buffer; the same part on both legs of a pair.
   - J603 outputs (main hot/cold, AUX sends tip/ring) and J751 (headphones): two diodes to ±15 V on the jack side of each series resistor (the DRV135's 1N4007 already do this for the mains; add them for the AUX sends' 100 Ω and the TPA6120's 39.2 Ω outputs), or the TVS.
   - J751's sleeve pin straight into the AGND plane: the NYS230's open metal frame on the top panel is a contact-discharge point.
   - Pot frame legs and the RV701 fader frame to AGND through solder jumpers, closed by default; soldermask only under panel openings.
-  - Two 1 nF C0G between the AGND and PGND planes (in addition to the star join NT901), one near the panel controls, one near J101/the power header.
+  - Two 1 nF C0G between the AGND and PGND planes (in addition to the star join NT901), one near the panel controls, one near J101/the power header. The channel card uses 2.2 nF C0G 50 V instead (SX-C-009, JLCPCB basic; decision 211, contract texts pending /system): fit the same here **[proposed]** until /system confirms it for the master.
   - Frame bond: J903 pins 25/26 keep ground pins beside them (17-24 are ground today); the lift network's capacitor large against the frame's own capacitance (about 100-200 pF [estimate]); check its value in the input row board session.
   - Logic and chain inputs into the DG413s, CD4052B (if any) and LM339s: series resistors at the input pin under the latch-up rating (PFL_ACT readers and button lines included; the wired-OR line's levels and pull-up stay as `CHAIN.md`).
   - The row boards stay passive (through-hole only); no clamps on them.

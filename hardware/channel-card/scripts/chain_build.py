@@ -33,6 +33,9 @@ N("+15V","R506.1"); N("U503_MID","R506.2","R507.1"); N("U503_IN","R507.2","U503.
 # VEE for the routing CD4052Bs (decision 183): about -6.2 V from -15 V through R505 and the zener D507
 # (cathode pin 1 on AGND); the switches draw only leakage, so VDD - VEE stays near 11 V, under the 20 V limit
 N("-15V","R505.1"); N("VEE","R505.2","D507.2","TP507.1"); N("AGND","D507.1")
+# AGND-PGND stitching for ESD (decision 210): two 2.2 nF C0G 50 V (SX-C-009; decision 210 erratum); layout: one near the panel controls, one near J501/J503
+for c in ("C513","C514"):
+    N("AGND",f"{c}.1"); N("PGND",f"{c}.2")
 # test pads
 for tp,net in (("TP501","+20V_RAW"),("TP502","-20V_RAW"),("TP503","+15V"),("TP504","-15V"),("TP505","+5V"),("TP506","PGND")): N(net,f"{tp}.1")
 T=os.path.join(os.path.dirname(os.path.abspath(__file__)),'build')+'/'; os.makedirs(T,exist_ok=True)

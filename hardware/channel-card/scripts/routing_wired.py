@@ -41,12 +41,13 @@ for Pn,ref,unit,pins,y in (("L","U301",1,(3,2,1),50.8),("R","U93012",2,(5,6,7),7
 # Every throw is a master virtual earth or AGND, so the switch only sees millivolts.
 # A = control; B and INH low: channels 0 and 1 only, X2/X3/Y2/Y3 open (U302: to FLT1/FLT2, decision 192).
 # Drawn with the HEF4052BT symbol (same 4052 pinout, switch pins passive) as the CD4052B.
-def mux(ref,yc,ctrl_net,nc,bjumper=False):
+def mux(ref,yc,ctrl_net,nc,bjumper=False,rs=None):
     d=s.place("Analog_Switch","HEF4052BT",ref,"CD4052B",137.16,yc,0,None,SO16,P("SX-IC-026",**TI,MPN="CD4052BM96",Supplier="LCSC",SupplierPN="C6521"))
-    s.wire(d(10),lt(d(10),10.16)); lab(lt(d(10),10.16),ctrl_net,180)
+    # A behind a 10k series resistor at the pin (decision 210, ESD; latch-up current from the button line)
+    r=R(rs,"10k","SX-R-002",d(10)[0]-20.32,d(10)[1]); s.wire(r(2),d(10)); s.wire(r(1),lt(r(1),7.62)); lab(lt(r(1),7.62),ctrl_net,180)
     b,i=lt(d(9),5.08),lt(d(6),5.08); s.wire(d(6),i); gnd(i)
     if bjumper:   # B on a solder jumper, default AGND (decision 192)
-        jp=s.place("Jumper","SolderJumper_3_Bridged12","JP301","1-2 BUS, 2-3 FLT",99.06,yc+10.16,90,fp="Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm",props=P("none (PCB solder jumper)"))
+        jp=s.place("Jumper","SolderJumper_3_Bridged12","JP301","1-2 BUS, 2-3 FLT",99.06,yc+15.24,90,fp="Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm",props=P("none (PCB solder jumper)"))
         s.wire(d(9),(119.38,d(9)[1]),(119.38,jp(2)[1]),jp(2))
         s.wire(jp(3),up(jp(3),2.54)); s.power("+5V",up(jp(3),2.54)); s.wire(jp(1),dn(jp(1),2.54)); gnd(dn(jp(1),2.54))
     else: s.wire(d(9),b); s.wire(b,i)
@@ -59,7 +60,7 @@ def off(p): e=(167.64,p[1]); s.wire(p,e); gnd(e,90)   # released throw: resistor
 def out(p,bus): s.wire(p,(154.94,p[1])); hier((154.94,p[1]),bus,0,"output")
 def to_x(e,d): s.wire(e,(124.46,e[1]),(124.46,d(13)[1]),d(13))   # resistor 5.08 above the X common
 # bus assign: pressed = compressor bus
-d=mux("U302",73.66,"COMP_CTRL",(),bjumper=True)
+d=mux("U302",73.66,"COMP_CTRL",(),bjumper=True,rs="R318")
 for Pn,rref,y,p0,p1,p2,p3 in (("L","R301",d(13)[1]-5.08,12,14,15,11),("R","R302",d(3)[1],1,5,2,4)):
     hier((101.6,y),f"{Pn}_POSTFADE",180,"input")
     r=R(rref,BUS,"SX-R-047",114.3,y); s.wire((101.6,y),r(1))
@@ -69,10 +70,10 @@ for Pn,rref,y,p0,p1,p2,p3 in (("L","R301",d(13)[1]-5.08,12,14,15,11),("R","R302"
 # ------------------------------------------------------------- PFL to the cue bus, SC send (on while SW302 pin 1 is open)
 def tap(name,ref,val,pn,y):
     lab((101.6,y),name,180); r=R(ref,val,pn,114.3,y); s.wire((101.6,y),r(1)); return r(2)
-d=mux("U303",134.62,"PFL_CTRL",(15,11,2,4))
+d=mux("U303",134.62,"PFL_CTRL",(15,11,2,4),rs="R319")
 to_x(tap("L_PRE","R303",BUS,"SX-R-047",d(13)[1]-5.08),d); off(d(12)); out(d(14),"CUE_L")
 s.wire(tap("R_PRE","R304",BUS,"SX-R-047",d(3)[1]),d(3)); off(d(1)); out(d(5),"CUE_R")
-d=mux("U304",190.5,"SC_OFF",(3,1,5,2,4,15,11))
+d=mux("U304",190.5,"SC_OFF",(3,1,5,2,4,15,11),rs="R320")
 e1=tap("L_PRE","R305","47k","SX-R-032",d(13)[1]-12.7); e2=tap("R_PRE","R306","47k","SX-R-032",d(13)[1]-5.08)
 s.wire(e1,(124.46,e1[1]),(124.46,e2[1])); to_x(e2,d)
 out(d(12),"SC"); off(d(14))
@@ -92,12 +93,16 @@ for n,j,rv,rl,rr,YA in ((1,"J301","RV301","R307","R308",50.8),(2,"J302","RV302",
     for pin,net in (("2","R_PRE"),("4",f"R_AUX{n}_SRC"),("6","R_POSTFADE")):
         s.wire(h(pin),rt(h(pin),7.62)); lab(rt(h(pin),7.62),net,0)
     XP,YP=XA+60.96,YA+7.62
-    p=s.place("Device","R_Potentiometer_Dual",rv,f"AUX{n} 10k A dual",XP,YP,0,fp="Potentiometer_THT:Potentiometer_Alpha_RD902F-40-00D_Dual_Vertical",
+    p=s.place("Device","R_Potentiometer_Dual_MountingPin",rv,f"AUX{n} 10k A dual",XP,YP,0,fp="syntsamix:Potentiometer_Alpha_RD902F-40-00D_Dual_Vertical_MP",
               props=P("SX-POT-013",Manufacturer="Alpha",MPN="RD902F-40-15K-A10K-0057",Supplier="Thonk",Note="Panel AUX level; pin 3/6 = clockwise end"))
     s.wire(p(1),lt(p(1),2.54),dn(lt(p(1),2.54),2.54)); gnd(dn(lt(p(1),2.54),2.54))
     s.wire(p(4),dn(p(4),5.08)); gnd(dn(p(4),5.08))
     s.wire(p(3),dn(p(3),5.08)); lab(dn(p(3),5.08),f"L_AUX{n}_SRC",270)
     s.wire(p(6),rt(p(6),5.08)); lab(rt(p(6),5.08),f"R_AUX{n}_SRC",0)
+    # pot frame (MP) to AGND through bridged solder jumper, cut for a metal panel (decision 210)
+    yf=p("MP")[1]+12.7; s.wire(p("MP"),(p("MP")[0],yf),(p("MP")[0]+10.16,yf))
+    jf=s.place("Jumper","SolderJumper_2_Bridged",f"JP{301+n}","FRAME",p("MP")[0]+15.24,yf,0,fp="Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",props=P("none (PCB solder jumper)",Note=f"{rv} frame to AGND (decision 210)"))
+    s.wire(jf(2),dn(jf(2),2.54)); gnd(dn(jf(2),2.54))
     for wpin,ref,bus in ((2,rl,f"AUX{n}_L"),(5,rr,f"AUX{n}_R")):
         w=p(wpin); r=R(ref,BUS,"SX-R-047",w[0],w[1]-10.16,0); s.wire(w,r(2))
         s.wire(r(1),up(r(1),2.54)); hier(up(r(1),2.54),bus,90,"output")

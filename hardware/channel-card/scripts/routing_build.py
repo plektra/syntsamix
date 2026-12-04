@@ -21,6 +21,7 @@ N("R_POSTFILT","U93012.5"); N("R_PRE","U93012.6","U93012.7")
 for n,j,rv,rl,rr in ((1,"J301","RV301","R307","R308"),(2,"J302","RV302","R309","R310")):
     N("L_PRE",f"{j}.1"); N(f"L_AUX{n}_SRC",f"{j}.3"); N("L_POSTFADE",f"{j}.5")
     N("R_PRE",f"{j}.2"); N(f"R_AUX{n}_SRC",f"{j}.4"); N("R_POSTFADE",f"{j}.6")
+    N(f"{rv}_FRAME",f"{rv}.MP",f"JP{301+n}.1"); N("AGND",f"JP{301+n}.2")   # pot frame to AGND by bridged solder jumper (decision 210)
     N("AGND",f"{rv}.1",f"{rv}.4"); N(f"L_AUX{n}_SRC",f"{rv}.3"); N(f"R_AUX{n}_SRC",f"{rv}.6")
     N(f"L_AUX{n}_W",f"{rv}.2",f"{rl}.2"); N(f"AUX{n}_L",f"{rl}.1")
     N(f"R_AUX{n}_W",f"{rv}.5",f"{rr}.2"); N(f"AUX{n}_R",f"{rr}.1")
@@ -29,8 +30,9 @@ for n,j,rv,rl,rr in ((1,"J301","RV301","R307","R308"),(2,"J302","RV302","R309","
 # sees millivolts. A = control, B and INH low: channels 0 and 1 only (X2/X3/Y2/Y3 open,
 # except on U302, decision 192).
 # Pins: X 13, X0 12, X1 14, Y 3, Y0 1, Y1 5, A 10, B 9, INH 6, VEE 7, VSS 8, VDD 16.
-for u,ctrl in (("U302","COMP_CTRL"),("U303","PFL_CTRL"),("U304","SC_OFF")):
-    N(ctrl,f"{u}.10"); N("AGND",*([] if u=="U302" else [f"{u}.9"]),f"{u}.6",f"{u}.8"); N("+5V",f"{u}.16"); N("VEE",f"{u}.7")
+# A pins behind a 10k series resistor at the pin (decision 210, ESD): the button line stays on its own net
+for u,ctrl,a,rs in (("U302","COMP_CTRL","COMP_A","R318"),("U303","PFL_CTRL","PFL_A","R319"),("U304","SC_OFF","SC_A","R320")):
+    N(ctrl,f"{rs}.1"); N(a,f"{rs}.2",f"{u}.10"); N("AGND",*([] if u=="U302" else [f"{u}.9"]),f"{u}.6",f"{u}.8"); N("+5V",f"{u}.16"); N("VEE",f"{u}.7")
 # bus assign: U302, A = COMP_CTRL, pressed = compressor bus
 N("L_POSTFADE","R301.1"); N("L_BUS","R301.2","U302.13"); N("MAIN_L","U302.12"); N("COMP_L","U302.14")
 N("R_POSTFADE","R302.1"); N("R_BUS","R302.2","U302.3"); N("MAIN_R","U302.1"); N("COMP_R","U302.5")

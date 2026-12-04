@@ -133,6 +133,13 @@ e=(XV-12.7,Y3); s.wire(v,(XV-5.08,Y3),e); s.tp("TP507","VEE",(XV-5.08,Y3),"down"
 s.power("PWR_FLAG",up(e,5.08)); s.wire(up(e,5.08),e)
 s.power("PWR_FLAG",(210.82,Y3+2.54)); s.wire((210.82,Y3+2.54),(210.82,Y3+7.62)); gnd((210.82,Y3+7.62))
 
+# ------------------------------------------------------------- AGND-PGND stitching for ESD (decision 210)
+# Two 2.2 nF C0G 50 V (SX-C-009, basic; decision 210 erratum): layout puts one near the panel controls and one near J501/J503
+for c,xx in (("C513",233.68),("C514",254.0)):
+    k=s.place("Device","C",c,"2n2 C0G",xx,Y3+15.24,90,fp=C0805,props=P("SX-C-009",Note="AGND-PGND ESD stitching (decision 210)"))
+    s.wire(k(1),lt(k(1),2.54),dn(lt(k(1),2.54),2.54)); gnd(dn(lt(k(1),2.54),2.54))
+    s.wire(k(2),rt(k(2),2.54),dn(rt(k(2),2.54),2.54)); pgnd(dn(rt(k(2),2.54),2.54))
+
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)
 json.dump([["kicad_set_project",{"project_dir":CARD.rstrip('/'),"sch_file":CARD+'chain.kicad_sch'}],["sch_build_circuit",s.build_args()]],open(T+'calls_chain_wired.json','w'))

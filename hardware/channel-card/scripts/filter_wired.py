@@ -149,7 +149,7 @@ def side(Pn,o,y0,ssi,ota,pre,iv,post,dg_dry,dg_filt):
         else: s.wire(d(pin_s),lt(d(pin_s),7.62)); s.label(src,lt(d(pin_s),7.62),180)
         s.wire(d(pin_d),(pnode[0],ys))
         e=up(d(pin_in),2.54) if rot==180 else dn(d(pin_in),2.54)
-        s.wire(d(pin_in),e); s.label("BYP",e,90 if rot==180 else 270)
+        s.wire(d(pin_in),e); s.label("BYP_A",e,90 if rot==180 else 270)
     s.wire((pnode[0],fo[1]-15.24),pnode)
     rpd=R(rr(121),"100k","SX-R-007",pnode[0],pnode[1]+6.35,0); s.wire(pnode,rpd(1)); gnd(rpd(2))
     s.wire(pnode,(350.52,pnode[1])); s.label(f"{Pn}_POSTFILT",(350.52,pnode[1]),0,"hierarchical","output")
@@ -173,13 +173,20 @@ Y=300.0; DX=10.16   # summer moved right by DX for the jumper column
 jk=s.place("Connector_Audio","AudioJack2_SwitchT","J181","CUTOFF CV IN 1 V/oct",35.56,Y,0,fp="Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles",props=P("SX-CONN-014",Manufacturer="Qingpu",MPN="PJ398SM",Supplier="Thonk",Note="3.5 mm Thonkiconn on the top panel with a 1 mm M6 washer (SX-MECH-004); 3 mm PCB hole under the barrel; normal contact TN to SW182 (decisions 165, 197)"))
 FS=(71.12+DX,jk("T")[1])
 r182=R("R182","100k","SX-R-007",66.04,FS[1]); s.wire(r182(2),FS)
-ca=s.place("Device","R_Potentiometer","RV184","100k lin CV AMT",50.8,FS[1]-3.81,0,fp="Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical",
+POTMP="syntsamix:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_MP"   # frame legs numbered MP (decision 210)
+ca=s.place("Device","R_Potentiometer_MountingPin","RV184","100k lin CV AMT",53.34,FS[1]-3.81,0,fp=POTMP,
            props=P("SX-POT-016",Manufacturer="Alpha",MPN="RD901F-40-15K-B100K",Note="Panel CV AMT (decision 197); clockwise end (pin 3) on the CV IN tip = 1 V/oct; order code to verify"))
-s.wire(jk("T"),ca(3)); s.wire(ca(2),(58.42,ca(2)[1]),(58.42,r182(1)[1]),r182(1))
-gt=ca(1)[1]-2.54; s.wire(ca(1),(ca(1)[0],gt),(45.72,gt)); s.wire((45.72,gt),(45.72,jk("S")[1]),jk("S")); gnd((45.72,gt),180)
+# CV IN tip clamp D187 (decision 210): the system TVS to AGND, ahead of the attenuator and R182
+tv=s.place("Device","D_TVS","D187","H24VND3BA",50.8,FS[1]+3.81,270,fp="Diode_SMD:D_SOD-323",props=P("SX-D-019",Manufacturer="hongjiacheng",MPN="H24VND3BA",Supplier="LCSC",SupplierPN="C20615815"))
+s.wire(jk("T"),tv(1)); s.wire(tv(1),ca(3)); gnd(tv(2))
+s.wire(ca(2),(58.42,ca(2)[1]),(58.42,r182(1)[1]),r182(1))
+gt=ca(1)[1]-2.54; s.wire(ca(1),(ca(1)[0],gt),(60.96,gt)); gnd((60.96,gt))
+s.wire((43.18,gt),(43.18,jk("S")[1]),jk("S")); gnd((43.18,gt),180)   # sleeve straight to AGND
+s.wire(ca("MP"),(ca("MP")[0],gt-2.54)); s.label("RV184_FRAME",(ca("MP")[0],gt-2.54),90)
 YJ=FS[1]+25.4
-cp=s.place("Device","R_Potentiometer","RV181","50k lin CUTOFF",40.64,YJ,0,fp="Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical",
+cp=s.place("Device","R_Potentiometer_MountingPin","RV181","50k lin CUTOFF",40.64,YJ,0,fp=POTMP,
            props=P("SX-POT-003",Manufacturer="Alpha",MPN="RD901F-40-15K-B50K",Supplier="Tayda",SupplierPN="A-4730",Note="Panel; clockwise end (pin 3) raises the cutoff"))
+s.wire(cp("MP"),lt(cp("MP"),10.16)); s.label("RV181_FRAME",lt(cp("MP"),10.16),180)
 s.wire(cp(1),up(cp(1),5.08)); s.power("-15V",up(cp(1),5.08),180)
 s.wire(cp(3),dn(cp(3),5.08)); s.power("+15V",dn(cp(3),5.08),180)
 r181=R("R181","100k","SX-R-007",49.53,YJ,Note="With R188 200k the pot leg is 300k in CV + POT; in CV ONLY with CV AMT at full the pot acts as through 300k (decision 197)"); s.wire(cp(2),r181(1))
@@ -223,14 +230,25 @@ r190=R("R190","51k","SX-R-093",nn[0]+6.35,YF); r191=R("R191","1k","SX-R-035",nn[
 s.wire(nn,(nn[0],YF),r190(1)); s.wire(r190(2),r191(1))
 no=(sp(7)[0]+5.08,sp(7)[1]); s.wire(sp(7),no); s.wire(r191(2),(no[0],YF),no)
 r192=R("R192","1k","SX-R-035",no[0]+7.62,no[1],Note="CV OUT series resistor: short-proof, isolates cable capacitance (decision 165)"); s.wire(no,r192(1))
-jo=s.place("Connector_Audio","AudioJack2_SwitchT","J182","CV OUT 1 V/oct",r192(2)[0]+10.16,no[1],180,fp="Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles",props=P("SX-CONN-014",Manufacturer="Qingpu",MPN="PJ398SM",Supplier="Thonk",Note="3.5 mm Thonkiconn on the top panel beside CV IN (decision 165; panel row: /system); 1 mm M6 washer (SX-MECH-004)"))
-s.wire(r192(2),(jo("T")[0],r192(2)[1]))
+# CV OUT clamps (decision 210): 1N4148W to +-15 V on the jack side of R192
+xc=r192(2)[0]+5.08; yo=no[1]
+# drawn horizontally on stubs so their text stays readable (diodes at 90/270 stack their fields)
+dp=s.place("Device","D","D188","1N4148W",xc-3.81,yo-7.62,0,fp="Diode_SMD:D_SOD-123",props=P("SX-D-003"))   # anode (2) on the stub
+xm=xc+10.16
+dm=s.place("Device","D","D189","1N4148W",xm+3.81,yo+7.62,0,fp="Diode_SMD:D_SOD-123",props=P("SX-D-003"))   # cathode (1) on the stub
+s.wire((xc,yo),dp(2)); s.wire(dp(1),lt(dp(1),2.54),up(lt(dp(1),2.54),2.54)); s.power("+15V",up(lt(dp(1),2.54),2.54))
+s.wire((xm,yo),dm(1)); s.wire(dm(2),rt(dm(2),2.54),dn(rt(dm(2),2.54),2.54)); s.power("-15V",dn(rt(dm(2),2.54),2.54),180)
+s.wire(r192(2),(xc,yo)); s.wire((xc,yo),(xm,yo))
+xc=xm
+jo=s.place("Connector_Audio","AudioJack2_SwitchT","J182","CV OUT 1 V/oct",r192(2)[0]+40.64,no[1],180,fp="Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles",props=P("SX-CONN-014",Manufacturer="Qingpu",MPN="PJ398SM",Supplier="Thonk",Note="3.5 mm Thonkiconn on the top panel beside CV IN (decision 165; panel row: /system); 1 mm M6 washer (SX-MECH-004)"))
+s.wire((xc,yo),(jo("T")[0],yo))
 s.wire(jo("S"),lt(jo("S"),5.08),dn(lt(jo("S"),5.08),2.54)); gnd(dn(lt(jo("S"),5.08),2.54))
 NOCONNECT.append(jo("TN"))
 # resonance pot with series resistor and bias diodes
 r184=R("R184","12k","SX-R-008",134.62,Y-12.7,0,Note="R184 12k keeps RV183 within Alpha's 0.02 W non-B rating (17 mW, was 21 mW at 10k); provisional with R120/R170: set from the SSI2144 breadboard (simulation/filter/BREADBOARD.md)"); s.wire(r184(1),up(r184(1),2.54)); s.power("+15V",up(r184(1),2.54))
-rp=s.place("Device","R_Potentiometer","RV183","10k rev. audio RESONANCE",134.62,Y,180,fp="Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical",
+rp=s.place("Device","R_Potentiometer_MountingPin","RV183","10k rev. audio RESONANCE",134.62,Y,180,fp=POTMP,
            props=P("SX-POT-012",Manufacturer="Alpha",MPN="RD901F-40-15K-C10K",Supplier="Tayda",SupplierPN="A-5369",Note="Reverse-audio (C) taper per SSI2144 datasheet Figure 3"))
+s.wire(rp("MP"),rt(rp("MP"),10.16)); s.label("RV183_FRAME",rt(rp("MP"),10.16),0)
 s.wire(r184(2),rp(3))
 s.wire(rp(2),lt(rp(2),5.08)); s.label("QW",lt(rp(2),5.08),180)
 s.tp("TP182","QW",lt(rp(2),2.54),"up")
@@ -250,7 +268,13 @@ s.wire(r94(1),lt(r94(1),5.08)); s.label("L_QSUM",lt(r94(1),5.08),180); s.wire(r9
 b=s.place("Switch","SW_Push_DPDT","SW181","FILTER BYPASS (latching)",185.42,Y,0,fp="syntsamix:SW_Latching_8.5x8.5mm_CW_GPBS850L",props=P("SX-SW-001",Manufacturer="CW Industries",MPN="GPBS850L",Supplier="Electrokit",SupplierPN="41012905"))
 s.wire(b(2),lt(b(2),5.08)); s.power("+5V",lt(b(2),5.08))
 s.wire(b(5),lt(b(5),5.08)); pgnd(lt(b(5),5.08))
-nd=(b(3)[0]+10.16,b(3)[1]); s.wire(b(3),nd,rt(nd,10.16)); s.label("BYP",rt(nd,10.16),0)
+nd=(b(3)[0]+10.16,b(3)[1]); s.wire(b(3),nd)
+# series resistor R195 into the DG413 logic inputs (decision 210); on the board it sits at U108
+r195=R("R195","10k","SX-R-002",nd[0]+10.16,nd[1]); s.wire(nd,r195(1)); s.wire(r195(2),rt(r195(2),3.81)); s.label("BYP_A",rt(r195(2),3.81),0)
+# pot frame jumpers (decision 210): bridged for FR4 panels, cut for a metal panel
+for i,(rv,jp) in enumerate((("RV181","JP183"),("RV183","JP184"),("RV184","JP185"))):
+    jy=Y-20.32+i*10.16; j_=s.place("Jumper","SolderJumper_2_Bridged",jp,"FRAME",256.54,jy,0,fp="Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",props=P("none (PCB solder jumper)",Note=f"{rv} frame legs to AGND (decision 210)"))
+    s.wire(j_(1),lt(j_(1),12.7)); s.label(f"{rv}_FRAME",lt(j_(1),12.7),180); s.wire(j_(2),rt(j_(2),2.54),dn(rt(j_(2),2.54),2.54)); gnd(dn(rt(j_(2),2.54),2.54))
 r186=R("R186","100k","SX-R-007",nd[0],nd[1]-7.62,0); s.wire(nd,r186(2))
 g=lt(up(r186(1),2.54),5.08); s.wire(r186(1),up(r186(1),2.54),g); pgnd(g)   # PGND (decision 98); symbol points down beside the resistor
 ld=s.place("Device","LED","D183","BYPASS LED",b(6)[0]+22.86,b(6)[1],0,fp="LED_SMD:LED_0805_2012Metric",props=P("SX-D-017",Manufacturer="Hubei KENTO",MPN="KT-0805W",Supplier="LCSC",SupplierPN="C34499"))

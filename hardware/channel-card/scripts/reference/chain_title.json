@@ -1,5 +1,7 @@
 {"title":"Channel card: chain and power","date":"2026-11-23","rev":"0.1","dnp":[],
+ "field_at":{"C513":{"Reference":[0,-5.08],"Value":[0,5.08]},"C514":{"Reference":[0,-5.08],"Value":[0,5.08]}},
  "comments":["Audio 34-pin and power 8-pin headers on the multi-drop chain cables (docs/CHAIN.md)",
  "LM317/LM337 to +/-15.1 V (200R/2k2, 10uF ADJ), 78L05 +5 V for logic and LEDs, fed through R506 + R507",
  "Input caps to PGND; dividers, output caps and SS14 rail clamps to AGND",
- "Load and dissipation: scripts/power_budget.py; D2PAK regulators on copper (decision 110)"]}
+ "Load and dissipation: scripts/power_budget.py; D2PAK regulators on copper (decision 110)",
+ "ESD (decision 210): C513/C514 2.2 nF C0G stitch AGND to PGND, one near the panel controls, one near J501/J503"]}
