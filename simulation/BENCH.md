@@ -23,7 +23,7 @@ Not bought, on purpose:
 - Balanced test cable, BNC/TRS adapter box, BNC tee, BNC-banana and BNC-RCA adapters: the input module is passive, so the two hook leads drive its jack lugs directly, and the probes read the outputs.
 - Hirschmann KLEPS 3 ST / MICRO-KLEPS grippers and BNC-AL 0.64 leads: dupont-type contacts, not wanted. KLEPS 30 (41017411) is too coarse.
 - SMD grabbers (Pomona 72906, about 20 USD each at Mouser): KLEPS 2 is not small enough for SOIC/SSOP pins; buy these if the SMD boards need hands-free readings.
-- Flux: the TK83 no-clean pen is on the same order. Electrokit's flux gel (41017828) is ROM0 (moderate activity): not for the high-impedance nodes. SMD291 (REL0) from Mouser or RS if the pen is not enough.
+- Flux: Kester 951 no-clean flux pen, 10 ml, ordered 2026-12-04 from NileTech (niletech.fi, IS18-185, 6.90 €; the user identified it as Kester 951, the shop page names no maker and says "rosin flux"). Kester 951 is low-solids, halide-free, no-clean, J-STD-004 ORL0, for leaded and lead-free solder. Still clean it off the filter and other high-impedance nodes with isopropyl alcohol, and run the EKB14 health checks (`filter/BREADBOARD.md`, section 2) after soldering a chip. Why local: Electrokit does not ship its TK83 pen, its isopropyl alcohol or the spray nozzle to Finland (2026-12-04), and Partco listed no flux (2026-12-04). Electrokit's flux gel (41017828) is ROM0 (moderate activity): not for the high-impedance nodes. SMD291 (REL0) from Mouser or RS if the pen is not enough.
 - Flux remover: optional, no-clean residue comes off with isopropyl alcohol. If wanted, from an EU shop (aerosols often cannot ship from Mouser), e.g. Chemtronics Flux-Off No Clean Plus, MG Chemicals 4140A, Electrolube FLU.
 
 ## Drive and measurement
@@ -43,9 +43,9 @@ Not bought, on purpose:
 
 ## Soldering and cleaning
 
-- Solder: Chip Quik SMDSW.020 Sn63/Pb37 rosin-core wire (in hand) for test boards only. The mixer's own boards are hand-soldered lead-free (RoHS): Sn99 Ag0.3 Cu0.7 0.56 mm no-clean wire (Electrokit 41022841, third order), iron about 350 °C, with the TK83 pen; keep the two wires apart. Extra flux: the TK83 no-clean pen (third Electrokit order) or SMD291. Never the Stannol Kontakt solder paste (residue leakage on the SSI2144 adapters: `filter/BREADBOARD.md`, section 2).
+- Solder: Chip Quik SMDSW.020 Sn63/Pb37 rosin-core wire (in hand) for test boards only. The mixer's own boards are hand-soldered lead-free (RoHS): Sn99 Ag0.3 Cu0.7 0.56 mm no-clean wire (Electrokit 41022841, third order), iron about 350 °C, with the flux pen; keep the two wires apart. Extra flux: the locally bought no-clean pen or SMD291. Never the Stannol Kontakt solder paste (residue leakage on the SSI2144 adapters: `filter/BREADBOARD.md`, section 2).
 - Clean "no-clean" flux anyway on high-impedance and low-noise analog nodes (input stages, filter): residue can cause leakage and noise.
-- Desoldering braid: Chemtronics desoldering wick 1.9 mm × 1.5 m (Electrokit 41000513, third order). The page does not state its flux type: wet it with the TK83 pen before use (the braid in hand did not draw without flux).
-- Isopropyl alcohol: 99.5 % in a 0.5 l bottle (Electrokit 41021026, third order), not a spray can, with a pump spray nozzle (41021022; cut its tube to fit the 0.5 l bottle). For flux residue, pour a little into a small glass and dip the brush, so it goes only where it is wanted.
+- Desoldering braid: Chemtronics desoldering wick 1.9 mm × 1.5 m (Electrokit 41000513, third order). The page does not state its flux type: wet it with the flux pen before use (the braid in hand did not draw without flux).
+- Isopropyl alcohol: bottled, not a spray can, bought locally (for example Motonet IPA Isopropanoli 1 l, 99.94 %, product 60-01015); an empty pump-spray bottle if spraying is wanted. For flux residue, pour a little into a small glass and dip the brush, so it goes only where it is wanted.
 - Procedure: remover and a stiff ESD-safe brush, wick away the residue, rinse with isopropyl alcohol, let it dry fully before power-up.
 - Keep remover away from pots, faders and relays: it washes out their lubricant.
