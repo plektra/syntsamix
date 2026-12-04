@@ -16,7 +16,7 @@ Test equipment, cables and soldering supplies for testing the breadboard and the
 | 2 + 2 | 41023091, 41023090 | Hirschmann KLEPS 2 hook clip, red and black, solder connection, hook up to 2 mm | Multimeter: hands-free on component legs, header pins and test points |
 | 1 + 1 | 41012828, 41012831 | 4 mm stackable banana plug, red and black, screw terminal | Meter end of the KLEPS 2 leads (short wire: banana plug to the hook's solder cup) |
 
-From elsewhere: an SSOP-10 (1.00 mm pitch) to DIP adapter for the SSI2162 makeup check (master, decision 89): Kubis Electronics on Tindie, SOP10/SSOP10 1.00 mm, 3 per pack (https://www.tindie.com/products/qbiselectronics/sop10-soic10-100mm004-to-dip-04-3-pcs/). The SSI2162 and TL072 for it are on the third Electrokit order.
+Ordered 2026-12-04 from elsewhere: an SSOP-10 (1.00 mm pitch) to DIP adapter for the SSI2162 makeup check (master, decision 89): Kubis Electronics on Tindie, SOP10/SSOP10 1.00 mm, 3 per pack (https://www.tindie.com/products/qbiselectronics/sop10-soic10-100mm004-to-dip-04-3-pcs/). The SSI2162 and TL072 for it are on the third Electrokit order.
 
 Not bought, on purpose:
 - Scope probes: the DSO1060's two probes are in hand.
