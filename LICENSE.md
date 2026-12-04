@@ -21,8 +21,12 @@ Each file carries its license as an SPDX identifier, either in a header or in `R
 
 Commits before this license change were published under GPL-3.0. Those versions remain under GPL-3.0; this license applies from the change on.
 
+## Name and logo
+
+"Syntsamix" and the Syntsamix logo are trademarks of the author. The licenses above cover the design, documentation and code, not the name or the logo. You may say truthfully that something is built from or based on the Syntsamix design, but you may not use the name or the logo as the name or branding of your own build, product, kit, service or modification, or in a way that suggests the author made, endorses or supports it, without written permission. Remove the logo from panel artwork before sharing a modified design.
+
 ## Contributions
 
-By submitting a contribution you agree that the author may license it under these terms and under commercial terms.
+Contributions are accepted only under the contributor agreement in [CONTRIBUTING.md](CONTRIBUTING.md), which lets the author keep licensing the project under these terms and under commercial terms.
 
 This project follows the [REUSE](https://reuse.software) specification; `reuse lint` checks it.

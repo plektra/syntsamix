@@ -94,7 +94,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 67 | Cutoff CV jack on the channel card | confirmed | [input-module](input-module.md) |
 | 68 | Input header (10-pin KK; 2x6 box header since 181) | confirmed, refined | [input-module](input-module.md) |
 | 69 | Stereo buttons switch through DG413 (DC control voltages by the button itself: 152; CD4052B at virtual-earth bus ends: 183) | confirmed, refined | [system](system.md) |
-| 70 | Licensing: non-commercial source-available | confirmed | [process](process.md) |
+| 70 | Licensing: non-commercial source-available | confirmed, refined (209) | [process](process.md) |
 | 71 | Resonance compensation via LM13700 Q VCA | confirmed | [channel-card](channel-card.md) |
 | 72 | Level sheet: SSI2162 implementation | confirmed | [channel-card](channel-card.md) |
 | 73 | Low-cut at 100 Hz | confirmed | [channel-card](channel-card.md) |
@@ -233,6 +233,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 206 | Panel marking, underside only: every panel design carries a revision block `<PANEL> r<n> <YYYY-MM>` and JLCPCB's `JLCJLCJLCJLC` order-number marker on its underside legend, in the 20 mm under the rear rail, clear of the centreline screw and key; nothing on the top faces | confirmed (the user 2026-12-04) | [mechanical](mechanical.md) |
 | 207 | Panel art B2 (white stage bars with knocked-out names and flow arrows, ladder and knee glyphs, scale arcs, RESONANCE 0/5/10, condensed legends; legend print only) and the SYNTSAMIX logo with speed trails (smallest 70 mm; footprints 120 and 70 mm); logo on the power bay's top strip proposed | confirmed (the user 2026-12-04); logo placement [proposed] | [mechanical](mechanical.md) |
 | 208 | Knobs: Thonk T18 Davies 1900h clone on every pot, Mini MXR on CUTOFF, colour by section (cutoff dark red, sends dark blue, compressor mustard, sidechain forest, rest black); fader caps Sifam Sleek grey/white proposed | confirmed (the user 2026-12-04); fader caps [proposed] | [mechanical](mechanical.md) |
+| 209 | Name and logo are trademarks outside the licenses; contributions only under the Contributor Agreement in `CONTRIBUTING.md`; business material kept out of the public repo (CLAUDE.md rule 10); refines 70 | wording [proposed] until an IP lawyer's review | [process](process.md) |
 
 ## Proposed but not confirmed
 
