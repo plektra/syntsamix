@@ -155,7 +155,15 @@ EKB14, third chip (2026-12-02), soldered with rosin-core wire only, R6 = 21.7 k�
 | Range | 45 Hz (RV1 fully counter-clockwise) to 12 kHz (fully clockwise), no dropouts |
 | Near onset (RV2 wiper about 10 V) | the level dips to 375 mV at 5.5 kHz (RV1 wiper +8.7 V) and keeps oscillating: the threshold is a little higher where the tracking sags |
 
-So the onset is inside the datasheet range and below decision 200's 480 µA gate, and the oscillation stays about 3 dB under +4 dBu at any setting. Still open: where it stops with RV2 falling, and the 51 kΩ rows (R6 = 47 kΩ + 3.9 kΩ from the kit, about 297 µA, 70 % of this chip's onset: RV2 fully up, sweep RV1, no oscillation anywhere; then the peak at 1 kHz with 0.5 V in).
+So the onset is inside the datasheet range and below decision 200's 480 µA gate, and the oscillation stays about 3 dB under +4 dBu at any setting. Still open: where it stops with RV2 falling, and the 51 kΩ rows.
+
+**Limit check, next session (2026-12-05, the user).** The margin that counts is against the datasheet's lowest onset, 350 µA, not this chip's 424 µA: the open-jumper limit must hold on any chip. The check runs at about 297 µA (85 % of 350 µA); the card's 36k (about 281 µA, 80 %) is then shown safe and stays, since 39k (about 300 µA) would gain only about 6 %. A stronger limit near k = 3 (47 kΩ alone, about 321 µA, 92 % of 350 µA) is rejected as too thin a margin for one passing chip. Steps:
+
+1. Stop point, with R6 = 21.7 kΩ still fitted: RV1 wiper at 0 V (about 1.05 kHz), raise RV2 past the onset, then lower it slowly and record the wiper voltage where the oscillation dies (current = wiper / 21.7 kΩ). Repeat at RV1 fully clockwise and fully counter-clockwise.
+2. Fit R6 = 47 kΩ + 3.9 kΩ in series (kit E12; measure both first, the sum should read about 50.9 kΩ). Health check: 100 Hz at 0.5 V in passes at about 0.5 V with RV1's wiper at 0 V.
+3. No input, RV2 fully up: record the wiper voltage and the current (wiper / R6). Sweep RV1 slowly over its whole travel, watching the output on the scope: no oscillation anywhere. Note any setting where a decaying ring appears on a tap of the input lead.
+4. Peak: 1 kHz at 0.5 V in, RV2 fully up, tune RV1 for the largest output; record the output and the cutoff (RV1 wiper). k from out/in = 1/(4 − k) at the cutoff (the plan expects k about 3 at 297 µA on a 400 µA chip; a 424 µA chip gives a little less).
+5. Fill in the two 51 kΩ rows above. If it oscillates anywhere, stop: the card's 36k needs a /board decision before layout (R120/R170, decision 200).
 
 ### Test 3: Bass loss with resonance
 Frequency response at cutoff about 1 kHz, resonance at 0, 1/3, 2/3 and full (51 kΩ).
