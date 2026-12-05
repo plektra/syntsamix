@@ -22,7 +22,8 @@ Usage (KiCad's Python, it needs pcbnew):
     --twosided  chip resistors and capacitors on the underside (breaks decision 121 and Economic PCBA)
 Writes build/floorplan<flags>.json (positions) and -top.svg / -under.svg (drawings).
 
-Result 2026-11-23 (STATUS.md): with every SMD part on the top side 33 to 38 parts find no place within 90 mm of
+Result 2026-12-05: --twosided places all 423 parts (top 61 % covered), 12 cans underneath; placement.py takes it
+from there. Result 2026-11-23 (STATUS.md): with every SMD part on the top side 33 to 38 parts find no place within 90 mm of
 their circuit, in 0805 and in 0603, with small cans and less regulator copper; with the chips underneath
 everything is placed (top 67 % covered, 4 mm cans).
 Two-board stack (--stack [--gap=mm]): the controls on an upper board, everything else on the bottom face of a
@@ -77,20 +78,61 @@ FIX = {
     # cables must not share a depth: power at the left edge between the SC SEND button and the AUX 1 pot, audio at
     # the right edge between the AUX 2 pot and the BYPASS button; input header along the card
     # between the two CV jacks (across, between the jack and TRIM rows, sits on their pins)
-    "J503": (140.6, 5.0, 270, "B", "mid"), "J501": (180.0, 28.0, 270, "B", "mid"), "J1": (282.0, 17.6, 270, "B", "mid"),
+    "J503": (140.6, 5.0, 270, "B", "mid"), "J501": (180.0, 28.0, 270, "B", "mid"),
+    # J1 (decision 214): pin field (4.24 mm) centred between the two jack courtyards (u 13.54 to 19.45), and 3 mm
+    # forward of decision 205's d 282 so the body ends in front of the TRIM pot's pin at d 293.0 / u 11.0
+    "J1": (279.0, 16.5, 270, "B", "mid"),
+    # regulators underneath under the fader's middle, each in the middle of its copper (REG_COPPER), long axis
+    # along the card ([proposed] until the heat recheck, decisions 110, 201, 204)
+    "U501": (70.0, 24.6, 0, "B", "mid"), "U502": (70.0, 8.4, 0, "B", "mid"),
 }
 BUTTON_LED = {"SW1": "D5", "SW181": "D183", "SW182": "D186", "SW201": "D203", "SW202": "D204", "SW301": "D301", "SW302": "D302",
               "SW303": "D303"}
 METER_LEDS = ["D418", "D417", "D416", "D415", "D414", "D413", "D412", "D411"]   # CLIP first (rear), -30 last
 # areas kept clear: (d0, d1, u0, u1)
 BEZEL = (FADER_D + 30 - 42 - 3.5, FADER_D + 30 + 3.5, METER_U - 2.5, METER_U + 2.5)     # printed meter bezel on the top side
-REG_COPPER = []   # the regulators sit on the underside under the fader now (TRIM took the rear): copper at layout
+# about 20 x 20 mm of underside copper per D2PAK tab (decision 110), the two kept apart (+15V and -20V_RAW)
+REG_COPPER = [(60.0, 80.0, 0.5, 16.3), (60.0, 80.0, 16.7, 32.5)]
+# non-plated holes: name -> (d, u, diameter). The 3 mm hole under each Thonkiconn barrel (Thonk note; the footprint
+# has none) and the two 1.5 mm holes for the meter bezel's pegs ([proposed]: between the end LED pairs)
+HOLES = {"H181": (ROW["JACKS"], CEN - 8, 3.0), "H182": (ROW["JACKS"], CEN + 8, 3.0),
+         "H401": (FADER_D + 30 - 3.0, METER_U, 1.5), "H402": (FADER_D + 30 - 39.0, METER_U, 1.5)}
+SHROUD_GAP = 2.0               # underside SMD parts to the chain header shrouds (decision 201)
+CAN_FRONT = 41.0               # no 5.4 mm can underneath in front of this: the gap to the cover is only 3 mm there
+CAN_FAR = 20.0                 # a can pushed further than this on top goes underneath instead
+# layout rules as placements (CHECKLISTS.md, "Check before layout"; decisions 210, 211): each part goes to the free
+# spot nearest a pad of its anchor part (or a point), in this order, before the connectivity placer runs.
+# ref: (anchor ref, pad) or (d, u); the report lists how far each one ended up
+NEAR = collections.OrderedDict([
+    # ESD: TVS at the input header's signal pins and the CV IN tip, CV OUT rail diodes at the jack
+    ("D6", ("J1", "3")), ("D7", ("J1", "4")), ("D8", ("J1", "9")), ("D9", ("J1", "10")),
+    ("D187", ("J181", "T")), ("D188", ("J182", "T")), ("D189", ("J182", "T")), ("R192", ("D188", "2")),
+    # receiver: series resistors behind the TVS, RFI capacitors at them, the 0.1 % set at the op amp
+    ("R1", ("D6", "1")), ("R2", ("D7", "1")), ("R3", ("D8", "1")), ("R4", ("D9", "1")),
+    ("C1", ("R1", "2")), ("C2", ("R2", "2")), ("C3", ("R3", "2")), ("C4", ("R4", "2")),
+    ("R19", ("U1", "2")), ("R20", ("U1", "2")), ("R21", ("U1", "3")), ("R22", ("U1", "3")),
+    ("R23", ("U1", "6")), ("R24", ("U1", "6")), ("R25", ("U1", "5")), ("R26", ("U1", "5")),
+    # series resistors at the button-fed CMOS inputs
+    ("R27", ("U4", "1")), ("R195", ("U108", "1")), ("R318", ("U302", "10")), ("R319", ("U303", "10")),
+    ("R320", ("U304", "10")),
+    # FREQ leg and offset trim resistor at each SSI2144
+    ("R108", ("U101", "15")), ("R122", ("R108", "2")), ("R109", ("U101", "15")),
+    ("R158", ("U102", "15")), ("R172", ("R158", "2")), ("R159", ("U102", "15")),
+    # frame jumpers at their pot or the fader
+    ("JP1", ("RV1", "MP")), ("JP183", ("RV181", "MP")), ("JP184", ("RV183", "MP")), ("JP185", ("RV184", "MP")),
+    ("JP201", ("RV201", "MP")), ("JP302", ("RV301", "MP")), ("JP303", ("RV302", "MP")),
+    # regulators: input and output capacitors at their pins (LM317 input, LM337 input, then the outputs)
+    ("C501", ("U501", "3")), ("C506", ("U502", "2")), ("C504", ("U501", "2")), ("C509", ("U502", "3")),
+    # AGND-PGND capacitors: one among the rear panel controls, one at the chain headers
+    ("C513", (248.0, 16.5)), ("C514", ("J503", "4")),
+])
+NEAR_MAX = 8.0                 # report a constrained part further than this from its anchor
 UNDER_FRONT = 41.0             # no underside parts in front of this (decision 162: 40 mm behind the front rail)
 BAND_MARGIN = 15.0             # underside keep-out before and after the chain headers (decision 175)
 # anchors: ICs and hand-set underside parts (d, u, side); the placer takes the nearest free spot
 IC = {
     # chain and power: regulators underneath, under the fader's middle (no pins there), 5 V regulator by the header
-    "U501": (70, 24.4, "B"), "U502": (70, 8.6, "B"), "U503": (114, 16, "F"),
+    "U503": (114, 16, "F"),
     # input: receiver, trim stage, low-cut buffer, low-cut switch
     "U1": (292, 28, "F"), "U2": (292, 6, "F"), "U3": (272, 6, "F"), "U4": (272, 27, "F"),
     # filter: driver, cores (L left, R right), Q VCA, I-V, post gain, CV summer, bypass switch
@@ -245,7 +287,7 @@ def anchor_point(fpid, rot, side, what):
     if what == "origin":
         return 0.0, 0.0
     if what == "shaft":      # Alpha RD901F/RD902F: between the two bracket slots
-        a, b = pads[""][0], pads[""][1]; return (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        a, b = pads["MP"][0], pads["MP"][1]; return (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
     if what == "barrel":     # PJ398SM: 6.48 mm from the sleeve pad toward the tip pad (Thonk drawing)
         s, t = pads["S"][0], pads["T"][0]; k = 6.48 / math.hypot(t[0] - s[0], t[1] - s[1])
         return s[0] + (t[0] - s[0]) * k, s[1] + (t[1] - s[1]) * k
@@ -288,6 +330,7 @@ PL = {}          # ref -> (d, u of the footprint origin, rotation, side)
 PAD = {}         # ref -> {pin: (d, u)}
 BOX = {}         # ref -> courtyard box
 MOVED = {}       # ref -> distance from its target to where it went
+NEAR_DIST = {}   # ref -> distance from a NEAR part's pad to its anchor pad
 R_MAX = 90.0
 OFFS = sorted(((i * G, j * G) for i in range(-int(R_MAX / G), int(R_MAX / G) + 1) for j in range(-NU, NU + 1)
                if math.hypot(i * G, j * G) <= R_MAX), key=lambda o: o[0] ** 2 + o[1] ** 2)
@@ -298,8 +341,13 @@ def put(ref, d, u, rot, side, check=True):
     box = (d + cy[0], d + cy[1], u + cy[2], u + cy[3])
     if check and not GRID[side].free(box):
         return False
-    GRID[side].mark(box)
     other = GRID["B" if side == "F" else "F"]
+    if check and not STACK:     # a through-hole joint must not land in a part already on the other side
+        for plist in pads.values():
+            for (x, y, pb, tht) in plist:
+                if tht and not other.free((d + pb[0] - 0.4, d + pb[1] + 0.4, u + pb[2] - 0.4, u + pb[3] + 0.4)):
+                    return False
+    GRID[side].mark(box)
     for plist in pads.values():
         for (x, y, pb, tht) in plist:
             if tht and not STACK:   # the joint and the lead end on the other side
@@ -309,21 +357,25 @@ def put(ref, d, u, rot, side, check=True):
     return True
 
 
-def spot(ref, target, side, rot):
+def spot(ref, target, side, rot, dmin=0.0):
     """Origin of the free spot nearest the target for the courtyard centre, or None."""
     cy, _ = geom(FPID[ref], rot, side)
     cx, cyy = (cy[0] + cy[1]) / 2, (cy[2] + cy[3]) / 2
     hd, hu = (cy[1] - cy[0]) / 2, (cy[3] - cy[2]) / 2
     td, tu = round(target[0] / G) * G, round(target[1] / G) * G
-    g = GRID[side]
+    g = GRID[side]; other = GRID["B" if side == "F" else "F"]
+    tht = [pb for pl in geom(FPID[ref], rot, side)[1].values() for (x, y, pb, t) in pl if t]
     for od, ou in OFFS:
         d, u = td + od, tu + ou
-        if u - hu < EDGE or u + hu > W - EDGE or d - hd < EDGE or d + hd > L - EDGE:
+        if u - hu < EDGE or u + hu > W - EDGE or d - hd < max(EDGE, dmin) or d + hd > L - EDGE:
             continue
         i, j = int(d / G), int(u / G)
         if g.r[min(i, ND - 1)][min(j, NU - 1)]:
             continue
         if g.free((d - hd, d + hd, u - hu, u + hu)):
+            if tht and not STACK and not all(other.free((d - cx + b[0] - 0.4, d - cx + b[1] + 0.4, u - cyy + b[2] - 0.4,
+                                                         u - cyy + b[3] + 0.4)) for b in tht):
+                continue        # a joint would land in a part on the other side
             return d - cx, u - cyy, math.hypot(od, ou)
     return None
 
@@ -340,11 +392,18 @@ def pin_targets(ref):
     return out
 
 
-def place(ref, target, side="F", rots=(0, 90, 180, 270)):
-    """Nearest free spot; among the rotations the one with the shortest connections."""
+def is_can(ref):
+    return "CP_Elec" in FPID[ref]
+
+
+def place(ref, target, side="F", rots=(0, 90, 180, 270), dmin=0.0, far=None):
+    """Nearest free spot; among the rotations the one with the shortest connections. With far: only a spot
+    nearer than that counts."""
     tg = pin_targets(ref); best = None
     for rot in rots:
-        s = spot(ref, target, side, rot)
+        s = spot(ref, target, side, rot, dmin)
+        if s is not None and far is not None and s[2] > far:
+            s = None
         if s is None:
             continue
         _, pads = geom(FPID[ref], rot, side)
@@ -384,7 +443,10 @@ def run():
         ax, ay = anchor_point(FPID[led], 90, "F", "mid"); put(led, FADER_D + 30 - 6.0 * i - ax, METER_U - ay, 90, "F", check=False)
     GRID["F"].mark(BEZEL)
     for b in REG_COPPER:
-        GRID["B" if STACK else "F"].mark(b)
+        GRID["B"].mark(b)
+    for d, u, dia in HOLES.values():
+        for g in GRID.values():
+            g.mark((d - dia / 2 - 0.5, d + dia / 2 + 0.5, u - dia / 2 - 0.5, u + dia / 2 + 0.5))
     if STACK:
         GRID["B"].mark((0, MAIN_START, 0, W))
         for b in PIN_ROWS:
@@ -409,7 +471,8 @@ def run():
     if TWOSIDED:   # chip parts may sit in the header band and at the front: they are lower than the socket
         for ref, (d, u, rot, side) in PL.items():
             if side == "B":
-                keep.mark(BOX[ref])
+                b = BOX[ref]; g = SHROUD_GAP if ref in ("J501", "J503") else 0.0
+                keep.mark((b[0] - g, b[1] + g, b[2] - g, b[3] + g))
         for ref, (d, u, rot, side) in PL.items():
             if side == "F":
                 for pl in geom(FPID[ref], rot, side)[1].values():
@@ -417,6 +480,22 @@ def run():
                         if t:
                             keep.mark((d + pb[0] - 0.4, d + pb[1] + 0.4, u + pb[2] - 0.4, u + pb[3] + 0.4))
         GRID["B"] = keep
+    # 2b. the layout rules (NEAR): on the side with the nearer free spot, the top first when equal
+    for ref, a in NEAR.items():
+        t = a if isinstance(a[0], float) else PAD[a[0]][a[1]]
+        sides = ("F", "B") if TWOSIDED else ("F",)   # all of them are SMD parts of at most 5.4 mm
+        cand = []
+        for sd in sides:
+            for rot in (0, 90, 180, 270):
+                s = spot(ref, t, sd, rot, CAN_FRONT if sd == "B" and is_can(ref) else 0.0)
+                if s is not None:
+                    cand.append((round(s[2], 2), sd != "F", rot, s, sd))
+        if not cand:
+            failed.append(ref); continue
+        _, _, rot, s, sd = min(cand)
+        put(ref, s[0], s[1], rot, sd); MOVED[ref] = s[2]
+        pad = next(p for p, n in PIN_NET[ref].items() if isinstance(a[0], float) or n == PIN_NET[a[0]].get(a[1]))
+        NEAR_DIST[ref] = math.hypot(PAD[ref][pad][0] - t[0], PAD[ref][pad][1] - t[1])
     # 3. decoupling capacitors: each to a supply pin of an IC on its own sheet
     count = collections.Counter()
     todo = [r for r in FPID if r not in PL]
@@ -461,7 +540,12 @@ def run():
             pts = [PAD[r][p] for r, p in NET_PINS[net] if r in PAD and SHEET[r] == SHEET[ref] and p in PAD[r]]
             if pts:
                 t = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
-        if not place(ref, t, side, rots=(0,) if ref.startswith("TP") else (0, 90, 180, 270)):
+        rots = (0,) if ref.startswith("TP") else (0, 90, 180, 270)
+        if TWOSIDED and is_can(ref):   # a can with no room near its circuit on top goes underneath (decision 201)
+            ok = place(ref, t, "F", rots, far=CAN_FAR) or place(ref, t, "B", rots, dmin=CAN_FRONT) or place(ref, t, "F", rots)
+        else:
+            ok = place(ref, t, side, rots)
+        if not ok:
             failed.append(ref)
         todo.remove(ref)
     return failed, band
@@ -497,7 +581,7 @@ def svg(band):
             out.append(f'<rect x="{X(0)}" y="{Y(0)}" width="{L * S}" height="{W * S}" fill="#f4f4f0" stroke="black"/>')
             out.append(f'<text x="{X(d0)}" y="{oy - 3}" font-size="11">{("control board" if STACK else "top") if side == "F" else ("lower board, seen through it" if STACK else "underside, seen through the board")}'
                        f', d {d0:.0f} to {d0 + SEG:.0f} mm from the front; {"0603" if SMALL else "0805"} passives</text>')
-            zones = [BEZEL] + REG_COPPER if side == "F" else [band, (0, UNDER_FRONT, 0, W)]
+            zones = [BEZEL] if side == "F" else [band, (0, UNDER_FRONT, 0, W)] + REG_COPPER
             if STACK:
                 zones = [BEZEL] + PIN_ROWS if side == "F" else [band, (0, UNDER_FRONT, 0, W), (0, MAIN_START, 0, W)] + REG_COPPER + PIN_ROWS
             for b in zones:
@@ -517,6 +601,8 @@ def svg(band):
                         for (x, y, pb, tht) in pl:
                             if tht:
                                 out.append(f'<circle cx="{X(d + x):.1f}" cy="{Y(u + y):.1f}" r="{0.8 * S}" fill="#888"/>')
+            for d, u, dia in HOLES.values():
+                out.append(f'<circle cx="{X(d):.1f}" cy="{Y(u):.1f}" r="{dia / 2 * S:.1f}" fill="white" stroke="black"/>')
             for dd in range(int(d0), int(min(L, d0 + SEG)) + 1, 10):
                 out.append(f'<text x="{X(dd)}" y="{Y(W) + 11}" text-anchor="middle">{dd}</text>')
             out.append("</g></svg>")
@@ -528,7 +614,7 @@ def svg(band):
 if __name__ == "__main__":
     failed, band = run()
     os.makedirs(BUILD, exist_ok=True)
-    json.dump({"placed": PL, "small": SMALL}, open(os.path.join(BUILD, f"floorplan{TAG}.json"), "w"), indent=0)
+    json.dump({"placed": PL, "small": SMALL, "holes": HOLES}, open(os.path.join(BUILD, f"floorplan{TAG}.json"), "w"), indent=0)
     svg(band)
     tot, worst = hpwl()
     top = GRID["F"].used()
@@ -542,6 +628,10 @@ if __name__ == "__main__":
     print("headers: " + "; ".join(f"{r} pin 1 at d {PAD[r]['1'][0]:.2f} u {PAD[r]['1'][1]:.2f}, pin 2 at d {PAD[r]['2'][0]:.2f} u {PAD[r]['2'][1]:.2f}, "
                                   f"body d {BOX[r][0]:.1f}..{BOX[r][1]:.1f}" for r in ("J503", "J501", "J1")))
     print(f"underside keep-out band d {band[0]:.1f}..{band[1]:.1f}")
+    print("cans underneath:", sorted(r for r, v in PL.items() if v[3] == "B" and is_can(r)) or "none")
+    off = sorted(((v, r) for r, v in NEAR_DIST.items() if v > NEAR_MAX), reverse=True)
+    print(f"layout rules: {len(NEAR_DIST)} of {len(NEAR)} parts placed by rule, pad to anchor at most "
+          f"{max(NEAR_DIST.values()):.1f} mm; over {NEAR_MAX:.0f} mm: " + (", ".join(f"{r} {v:.1f}" for v, r in off) or "none"))
     if STACK:
         cross = [n for n, pins in NET_PINS.items() if not n.startswith("unconnected-")
                  and any(r in CONTROL for r, _ in pins) and any(r not in CONTROL for r, _ in pins)]

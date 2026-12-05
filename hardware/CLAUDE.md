@@ -73,6 +73,8 @@ Applies to every board under `hardware/`. Each board folder has its own `CLAUDE.
 - Try the placement before promising a board fits (`hardware/channel-card/scripts/floorplan.py`): a greedy courtyard placer stops near 80 % coverage, and the channel card left 38 of 395 parts there (decision 194). Count the header bodies, trimmers, test pads and the pin fields of the other side's through-hole parts, not only the SMD courtyards; a part's 0603 twin saves little when electrolytic cans are what is left over.
 - A header under the board needs a run with no control pins above its body: move a pot or button off the centreline and the run is gone. Check it in the placement script, not by eye.
 - `floorplan.py` prints a `conflict:` line when an underside header sits on a top part's pins: run it before recording a candidate position (decision 197's J1 candidate, read off the drawing, failed it).
+- A placer must test a through-hole part's joints against the parts already on the other side, not only mark them for later parts: the channel card's trimmers landed under their SSI2144s until `placement.py`'s independent check caught it. Keep the check separate from the placer.
+- pcbnew (KiCad 10): the stackup descriptor and the page settings come back as untyped SWIG objects, so the physical stackup is set in KiCad's board setup and the paper size by a text replace after `SaveBoard`. `kicad-cli pcb drc` also reports `lib_footprint_mismatch` (a changed drill counts).
 - pcbnew: `Footprint.Flip` crashes on a footprint that is on no board; add it to `pcbnew.CreateEmptyBoard()` first.
 - `qlmanage -t` gives a square thumbnail: to look at a long board or page, write crops of the SVG by `viewBox` and render each.
 

@@ -137,7 +137,7 @@ def logo(cx, y_front):
 # ---- underside view: what hangs below the cards, seen from above through the panels (same left and right) ----------
 PWR_HDR = (131.1, 150.1, 0.0, 10.0)      # channel power header body (d0, d1, u0, u1), from floorplan.py
 AUD_HDR = (154.0, 206.0, 23.0, 33.0)     # channel audio header body
-IN_HDR = (287.1, 295.9, 5.0, 28.0)       # input header J1: one candidate, across the card (decision 197: set at layout)
+IN_HDR = (267.0, 291.0, 11.5, 21.5)      # input header J1, along the card between the CV jacks (decision 214)
 BAND = (116.1, 221.0)                    # no hand-set parts: the cables run here (decision 175)
 REGS = [(62.0, 79.0, 3.0, 14.4), (62.0, 79.0, 18.6, 30.0)]    # regulators underneath, proposed
 M_AUD = (154.0, 206.0, 0.0, 10.0)        # master audio header at its left edge, on the channels' audio row
@@ -196,7 +196,7 @@ def underside():
     text(x1 + 11, 128, "power"); text(x1 + 11, 124.8, "header")
     text(x1 + 22, 210, "audio", "end"); text(x1 + 22, 206.8, "header", "end")
     text(x1 + 16.5, 255, "trimmers and", "middle"); text(x1 + 16.5, 251.8, "jumpers here", "middle")
-    text(x1 + 16.5, 284.2, "input header (candidate)", "middle")
+    text(x1 + 16.5, 293.2, "input header", "middle")
     # master card
     box(xm, M_HS_ZONE, "zone")
     for b in M_HS:

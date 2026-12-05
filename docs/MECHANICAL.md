@@ -99,7 +99,7 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 | Input module (6.3 mm) | PCB on edge in the front-to-back vertical plane, below the rear rail, centred on its strip; NYS216 jacks stacked, L/MONO above R, about 19 mm between centres; module about 40 mm tall; fixed only by the jack nuts on the rear strip; 2x6 box header facing forward (decision 181) |
 | Why stacked | NYS216 is 17.7 mm wide across its pin rows (footprint from Rean's drawing): two side by side need 35.4 mm, more than the 35.0 mm pitch |
 | Rear inside height | about 60 mm: 20 mm rail plus about 40 mm of jack zone; *from the module layout* |
-| Input cable (decisions 99, 180, 181) | self-made 12-way IDC flat cable, 150 mm, between the 2x6 box headers; channel card header J1 underneath, long axis along the card between the CV jacks, centre d 282, u 17.6 (body d 270 to 294, pin 1 at d 275.7; decision 205); reach about 40-60 mm to the module's forward-facing header with a quarter twist **[estimate until the input module layout places J3]** |
+| Input cable (decisions 99, 180, 181) | self-made 12-way IDC flat cable, 150 mm, between the 2x6 box headers; channel card header J1 underneath, long axis along the card between the CV jacks, centre d 279.0, u 16.5 (drawn body d 267 to 291, pin 1 at d 272.7; decision 214, refining 205: pin field centred between the jack courtyards, body in front of the TRIM pot's pin); reach about 40-60 mm to the module's forward-facing header with a quarter twist **[estimate until the input module layout places J3]** |
 
 ## Frame shape (decision 160)
 
@@ -138,8 +138,8 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 | Item | Value |
 |---|---|
 | Underside parts | the chain headers (decision 175); hand-set parts (trimmers, jumper headers; decision 112), at most 10.5 mm below the PCB's bottom face; on a board whose assembly tier places both sides (today the channel card, decision 194) machine-placed SMD parts up to 5.5 mm tall anywhere, under the fader too, clear of through-hole pins (decision 201) |
-| Gap to the cover | every underside part leaves at least 3 mm to the bottom cover at its distance d (decision 201); the gap below a card's bottom face is about 8.4 mm + 0.11 × d (d from the card's front edge: about 15 mm at d 70, 24 mm at d 140, 39 mm at d 282) **[estimate until the frame drawing]** |
-| Channel card items (decision 201) | input header J1 underneath, u 17.6 / d 282 (decision 205, see Rear panel and input module); regulators U501/U502 underneath under the fader, d about 62 to 79, facing the cover **[proposed until the layout rechecks copper and heat, decisions 110, 204]** |
+| Gap to the cover | every underside part leaves at least 3 mm to the bottom cover at its distance d (decision 201); the gap below a card's bottom face is about 8.4 mm + 0.11 × d (d from the card's front edge: about 15 mm at d 70, 24 mm at d 140, 39 mm at d 279) **[estimate until the frame drawing]** |
+| Channel card items (decision 201) | input header J1 underneath, u 16.5 / d 279.0 (decision 214, see Rear panel and input module); regulators U501/U502 underneath under the fader, d about 62 to 79, facing the cover **[proposed until the layout rechecks copper and heat, decisions 110, 204]** |
 | Header band | across the whole card width over each header's length plus 15 mm front and back (decision 175): only the headers and SMD parts up to 5.5 mm, at least 2 mm from each header's shroud; no hand-set parts (decision 201); the cable runs below at the sockets' depth |
 | Bottom cover | perforated as the air intake (decision 167); detachable, a few captive or quarter-turn screws: at the rear into the bottom angle (decision 160), at the front into the front rail's bottom slot (decision 162); off without touching side cheeks, cards or feet |
 | Feet | on the side cheeks or the rails, not on the cover |
