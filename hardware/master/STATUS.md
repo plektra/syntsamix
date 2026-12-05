@@ -39,6 +39,7 @@ A top panel draft, drawn only: `scripts/panel_draft.py`, shown beside two channe
 2. **Heatsinks: settled by decision 174** (Wakefield 637-10ABPE, 25.4 mm, 12.67 °C/W; junction limit 125 °C). Zone (decision 176): U901/U902 with HS901/HS902 at least about 190 mm behind the front rail's inner face, where the sloped floor clears 25.4 mm plus 3 mm; footprint for the two 25.4 mm-pitch pins from the Wakefield drawing at layout; L7805 U903 without a heatsink (about 104 °C free-air worst case at 57 °C). Earlier candidates that failed: Aavid 577202B00000G (24.4 °C/W), Aavid 7021B-MTG (about 37 mm), Same Sky HSE-BX-02 (14.3 °C/W at 25.4 mm). Leave room on the rear piece for exhaust slots (about 3 cm², `docs/MECHANICAL.md`, Ventilation).
 3. At layout: card at most 138 × 318 mm; heatsinks at least 10 mm inside the right edge and the power ribbon in front of the heatsink zone (decision 188); the NYS230 cutout at least about 90 mm behind the front edge (chain header and regulator checks in `CHECKLISTS.md`).
 4. PCB layout, after the SSI2144 breadboard and the channel card layout (`docs/CONTINUE-FROM-HERE.md`); the AS3046D declaration before ordering.
+- REACH (decision 213, invariant 11): when this board's BOM is fixed, every part gets `REACH: <source, Candidate List date, SVHC none | substance>` in `docs/parts.csv` next to `RoHS:`. An SVHC does not block a part; it is recorded. First maker survey: `docs/reviews/2026-12-05-reach-audit.md`.
 
 ## For /system
 

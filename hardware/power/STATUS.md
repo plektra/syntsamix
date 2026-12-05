@@ -26,6 +26,7 @@ Reference lists: `CHECKLISTS.md` (checks before layout, before ordering and on d
 ## RoHS
 
 - Strict (decision 116, invariant 9): every part needs a `RoHS: <source>` in `docs/parts.csv` before ordering; lead-free finish and assembly; standard passives get their source when the BOM is fixed; the audit of this board's parts runs before the first PCB order.
+- REACH (decision 213, invariant 11): when this board's BOM is fixed, every part gets `REACH: <source, Candidate List date, SVHC none | substance>` in `docs/parts.csv` next to `RoHS:`. An SVHC does not block a part; it is recorded. First maker survey: `docs/reviews/2026-12-05-reach-audit.md`.
 
 ## For /system
 

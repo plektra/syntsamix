@@ -5,7 +5,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | File | Area |
 |---|---|
 | [system.md](system.md) | System scope, signal levels, buses, cross-board functions, chain and grounding |
-| [system-rules.md](system-rules.md) | Project-wide rules: jack sizes (118), RoHS (122), shared jack part (132), cost principle (135) |
+| [system-rules.md](system-rules.md) | Project-wide rules: jack sizes (118), RoHS (122), shared jack part (132), cost principle (135), REACH (213) |
 | [channel-card.md](channel-card.md) | Channel card |
 | [channel-card-parts.md](channel-card-parts.md) | Channel card: part and mechanical choices (110-115, 117) |
 | [input-module.md](input-module.md) | Input module |
@@ -237,6 +237,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 210 | ESD protection: IEC 61000-4-2 (±4 kV contact, ±8 kV air, criterion B); clamps at the entry of the board holding the active part (one ≥ 22 V TVS type on inputs, rail diodes on outputs); pot and fader frames to AGND by solder jumper; two 1 nF AGND-PGND per card (2.2 nF by 212); CMOS series resistors (logic inputs only, 212); footprints and an ESD-simulator test at bring-up; invariant 10 | confirmed (the user 2026-12-04), refined (211: channel parts; 212: 2.2 nF stitching) | [system](system.md) |
 | 211 | Channel card ESD parts: TVS H24VND3BA (SX-D-019) on J1 and CV IN, the system type; CV OUT rail diodes; AGND-PGND 2.2 nF C0G (SX-C-009) instead of 1 nF; 10k at button-fed CMOS inputs, none on the bus switch terminals; frame jumpers; applies and refines 210 | confirmed (the user 2026-12-04); 2.2 nF made system-wide by 212 | [channel-card](channel-card.md) |
 | 212 | AGND-PGND stitching: two 2.2 nF C0G ≥ 50 V (SX-C-009, basic) per card, channel and master, instead of 1 nF; about 1.8 kΩ per card at 20 kHz, star point unchanged; series-resistor rule limited to CMOS logic inputs, chain audio-bus switch terminals exempt; refines 210 | confirmed (the user 2026-12-04) | [system](system.md) |
+| 213 | REACH (EC 1907/2006): record and declare, not a veto; `REACH: <source, Candidate List date, SVHC none or substance>` in `parts.csv` for every part and other article, by maker statement (as 124) or lab screening (as 164); an SVHC above 0.1 % of a component is recorded and feeds the Article 33 information and the SCIP notification; collected at BOM freeze, audited with the RoHS audit, refreshed before each production batch; filings in the private repository; invariant 11 | confirmed (the user 2026-12-05) | [system-rules](system-rules.md) |
 
 ## Proposed but not confirmed
 
