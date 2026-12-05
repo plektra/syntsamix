@@ -11,6 +11,7 @@ Updated 2026-12-05 (/system: channel J1 moved 3 mm forward, decision 214). 2026-
 ## Next
 
 1. PCB after the channel card PCB (`docs/CONTINUE-FROM-HERE.md`); J3 placed facing forward (`CHECKLISTS.md`).
+- REACH (decision 213, invariant 11): when this board's BOM is fixed, every part gets `REACH: <source, Candidate List date, SVHC none | substance>` in `docs/parts.csv` next to `RoHS:`. An SVHC does not block a part; it is recorded. First maker survey: `docs/reviews/2026-12-05-reach-audit.md`.
 
 ## For /system
 
