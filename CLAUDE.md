@@ -61,6 +61,7 @@ hardware/        CLAUDE.md: shared schematic workflow; each board has CLAUDE.md 
   input-module-6p3/  KiCad project (6.3 mm input module)
   libs/          shared symbols (syntsamix.kicad_sym) and footprints
   master/        KiCad project (compressor, master, outputs)
+  mechanical/    printed parts as FreeCAD scripts with their outputs (button cap example)
   power/         KiCad project (24 V brick input, non-isolated converters to ±20 V; decisions 81, 100)
 simulation/      ngspice model, filter results, breadboard plan, BOM and order files
 ```

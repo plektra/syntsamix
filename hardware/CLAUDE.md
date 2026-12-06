@@ -78,6 +78,12 @@ Applies to every board under `hardware/`. Each board folder has its own `CLAUDE.
 - pcbnew: `Footprint.Flip` crashes on a footprint that is on no board; add it to `pcbnew.CreateEmptyBoard()` first.
 - `qlmanage -t` gives a square thumbnail: to look at a long board or page, write crops of the SVG by `viewBox` and render each.
 
+## Printed parts (learned on the button cap example, 2026-12-06)
+
+- Printed parts are FreeCAD scripts under `hardware/mechanical/<part>/`, run with `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd <script>.py`; the outputs (FCStd, STEP, STL, section drawing) are committed beside the script. `freecadcmd` swallows `print()`: write check results to a file. A document saved without the GUI has no view settings: in FreeCAD select all and press Space if nothing shows.
+- Bambu Studio has a command line (`/Applications/BambuStudio.app/Contents/MacOS/BambuStudio --load-settings ... --load-filaments ... --arrange 1 --export-3mf out.3mf *.stl`, and `--slice 0` to check a project). It does not follow a profile's `inherits` chain: flatten the machine, process and filament profiles first (`hardware/mechanical/button-cap/make_3mf.py`), or the project comes out as a generic 200 mm printer. It writes `result.json` into the current folder. Opening three STEP files at once crashed the GUI (2026-12-06); one STL or the `.3mf` did not.
+- Before modelling a cap, skirt or shroud, check the stack heights against the travel: a part fixed to a plunger must clear the switch body at full press, not only when released.
+
 ## Interfaces between boards
 
 `docs/CHAIN.md` (audio and power ribbons) and `docs/INPUT-MODULE.md` (input header) and `docs/MECHANICAL.md` (strip envelope, panels, frame) are contracts; `docs/ARCHITECTURE.md` holds the cross-board budgets and invariants. A board session reads them but does not change them: anything that would is noted under "For /system" in the board's `STATUS.md` and settled in a `/system` session.
