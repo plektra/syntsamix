@@ -91,8 +91,11 @@ BUTTON_LED = {"SW1": "D5", "SW181": "D183", "SW182": "D186", "SW201": "D203", "S
 METER_LEDS = ["D418", "D417", "D416", "D415", "D414", "D413", "D412", "D411"]   # CLIP first (rear), -30 last
 # areas kept clear: (d0, d1, u0, u1)
 BEZEL = (FADER_D + 30 - 42 - 3.5, FADER_D + 30 + 3.5, METER_U - 2.5, METER_U + 2.5)     # printed meter bezel on the top side
-# about 20 x 20 mm of underside copper per D2PAK tab (decision 110), the two kept apart (+15V and -20V_RAW)
-REG_COPPER = [(60.0, 80.0, 0.5, 16.3), (60.0, 80.0, 16.7, 32.5)]
+# about 20 x 20 mm of underside copper per D2PAK tab (decision 110), the two kept apart (+15V and -20V_RAW). It
+# starts at the regulator's courtyard on the pin side (the pin pads are other nets, no tab copper fits in front of
+# them) and runs about 3 mm past the tab, so the capacitors at the pins sit right against the part
+# (the +15V area ends 1 mm earlier: its output capacitor must fit in front of the fader's joints at d 87)
+REG_COPPER = [(61.5, 81.5, 0.5, 16.3), (61.5, 80.5, 16.7, 32.5)]
 # non-plated holes: name -> (d, u, diameter). The 3 mm hole under each Thonkiconn barrel (Thonk note; the footprint
 # has none) and the two 1.5 mm holes for the meter bezel's pegs ([proposed]: between the end LED pairs)
 HOLES = {"H181": (ROW["JACKS"], CEN - 8, 3.0), "H182": (ROW["JACKS"], CEN + 8, 3.0),
@@ -102,7 +105,8 @@ CAN_FRONT = 41.0               # no 5.4 mm can underneath in front of this: the 
 CAN_FAR = 20.0                 # a can pushed further than this on top goes underneath instead
 # layout rules as placements (CHECKLISTS.md, "Check before layout"; decisions 210, 211): each part goes to the free
 # spot nearest a pad of its anchor part (or a point), in this order, before the connectivity placer runs.
-# ref: (anchor ref, pad) or (d, u); the report lists how far each one ended up
+# ref: (anchor ref, pad) or (d, u). The part is turned and placed so that its pad on the anchor's net comes as
+# near the anchor pad as the free room allows; the report lists the gap from that pad's centre to the anchor pad
 NEAR = collections.OrderedDict([
     # ESD: TVS at the input header's signal pins and the CV IN tip, CV OUT rail diodes at the jack
     ("D6", ("J1", "3")), ("D7", ("J1", "4")), ("D8", ("J1", "9")), ("D9", ("J1", "10")),
@@ -121,12 +125,13 @@ NEAR = collections.OrderedDict([
     # frame jumpers at their pot or the fader
     ("JP1", ("RV1", "MP")), ("JP183", ("RV181", "MP")), ("JP184", ("RV183", "MP")), ("JP185", ("RV184", "MP")),
     ("JP201", ("RV201", "MP")), ("JP302", ("RV301", "MP")), ("JP303", ("RV302", "MP")),
-    # regulators: input and output capacitors at their pins (LM317 input, LM337 input, then the outputs)
-    ("C501", ("U501", "3")), ("C506", ("U502", "2")), ("C504", ("U501", "2")), ("C509", ("U502", "3")),
+    # regulators: the capacitors at the pins first (LM317 input, LM337 output), then the two on the tab nets
+    # (LM317 output, LM337 input), which sit at the edge of the tab's copper area
+    ("C501", ("U501", "3")), ("C509", ("U502", "3")), ("C504", ("U501", "2")), ("C506", ("U502", "2")),
     # AGND-PGND capacitors: one among the rear panel controls, one at the chain headers
     ("C513", (248.0, 16.5)), ("C514", ("J503", "4")),
 ])
-NEAR_MAX = 8.0                 # report a constrained part further than this from its anchor
+NEAR_MAX = 6.0                 # report a constrained part's pad further than this from its anchor pad
 UNDER_FRONT = 41.0             # no underside parts in front of this (decision 162: 40 mm behind the front rail)
 BAND_MARGIN = 15.0             # underside keep-out before and after the chain headers (decision 175)
 # anchors: ICs and hand-set underside parts (d, u, side); the placer takes the nearest free spot
@@ -480,22 +485,32 @@ def run():
                         if t:
                             keep.mark((d + pb[0] - 0.4, d + pb[1] + 0.4, u + pb[2] - 0.4, u + pb[3] + 0.4))
         GRID["B"] = keep
-    # 2b. the layout rules (NEAR): on the side with the nearer free spot, the top first when equal
+    # 2b. the layout rules (NEAR): the side and rotation that bring the part's pad nearest the anchor pad, the top
+    # first when equal
     for ref, a in NEAR.items():
-        t = a if isinstance(a[0], float) else PAD[a[0]][a[1]]
+        point = isinstance(a[0], float)
+        t = a if point else PAD[a[0]][a[1]]
+        if point:
+            ab = (t[0], t[0], t[1], t[1])
+        else:   # the anchor pad's box on the board
+            ad, au, arot, aside = PL[a[0]]; pb = geom(FPID[a[0]], arot, aside)[1][a[1]][0][2]
+            ab = (ad + pb[0], ad + pb[1], au + pb[2], au + pb[3])
+        pad = next(p for p, n in PIN_NET[ref].items() if point or n == PIN_NET[a[0]].get(a[1]))
         sides = ("F", "B") if TWOSIDED else ("F",)   # all of them are SMD parts of at most 5.4 mm
         cand = []
         for sd in sides:
             for rot in (0, 90, 180, 270):
-                s = spot(ref, t, sd, rot, CAN_FRONT if sd == "B" and is_can(ref) else 0.0)
+                cy, pads = geom(FPID[ref], rot, sd)
+                ox, oy = pads[pad][0][0] - (cy[0] + cy[1]) / 2, pads[pad][0][1] - (cy[2] + cy[3]) / 2
+                s = spot(ref, (t[0] - ox, t[1] - oy), sd, rot, CAN_FRONT if sd == "B" and is_can(ref) else 0.0)
                 if s is not None:
-                    cand.append((round(s[2], 2), sd != "F", rot, s, sd))
+                    px, py = s[0] + pads[pad][0][0], s[1] + pads[pad][0][1]
+                    gap = math.hypot(max(ab[0] - px, 0, px - ab[1]), max(ab[2] - py, 0, py - ab[3]))
+                    cand.append((round(gap, 1), sd != "F", rot, s, sd, gap))
         if not cand:
             failed.append(ref); continue
-        _, _, rot, s, sd = min(cand)
-        put(ref, s[0], s[1], rot, sd); MOVED[ref] = s[2]
-        pad = next(p for p, n in PIN_NET[ref].items() if isinstance(a[0], float) or n == PIN_NET[a[0]].get(a[1]))
-        NEAR_DIST[ref] = math.hypot(PAD[ref][pad][0] - t[0], PAD[ref][pad][1] - t[1])
+        _, _, rot, s, sd, gap = min(cand)
+        put(ref, s[0], s[1], rot, sd); MOVED[ref] = s[2]; NEAR_DIST[ref] = gap
     # 3. decoupling capacitors: each to a supply pin of an IC on its own sheet
     count = collections.Counter()
     todo = [r for r in FPID if r not in PL]
@@ -630,6 +645,7 @@ if __name__ == "__main__":
     print(f"underside keep-out band d {band[0]:.1f}..{band[1]:.1f}")
     print("cans underneath:", sorted(r for r, v in PL.items() if v[3] == "B" and is_can(r)) or "none")
     off = sorted(((v, r) for r, v in NEAR_DIST.items() if v > NEAR_MAX), reverse=True)
+    print("layout rules, pad to anchor pad in mm: " + ", ".join(f"{r} {v:.1f}" for r, v in NEAR_DIST.items()))
     print(f"layout rules: {len(NEAR_DIST)} of {len(NEAR)} parts placed by rule, pad to anchor at most "
           f"{max(NEAR_DIST.values()):.1f} mm; over {NEAR_MAX:.0f} mm: " + (", ".join(f"{r} {v:.1f}" for v, r in off) or "none"))
     if STACK:

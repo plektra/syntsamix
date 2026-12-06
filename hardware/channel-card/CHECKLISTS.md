@@ -48,7 +48,7 @@ With this arrangement the two-sided placement places 401 of 402 parts (C271, a 5
 
 Why the headers sit there: each header needs a run along one edge with no control pins above its body, 3.5 mm or more behind the front controls for the inside height (about 34 mm under the panel at the power header, so about 19 mm for header, socket and cable after the PCB and 3 mm to the cover **[estimate: check the Würth drawings]**), and the power header stays in front of the master's heatsink zone (decision 188).
 
-Still to check at layout: the header, socket and cable depth on the Würth drawings; the printed button cap (no skirt is possible under the panel: `hardware/mechanical/button-cap/`, 2026-12-06) and, if the light shroud stays, its keep-out around each switch and LED (other parts stand inside it at SW1, SW181, SW182, SW201, SW202 and SW301 in the placement of 2026-12-05, mostly by under 1 mm; SW302 and SW303 are clear); the 11, 12 and 18 mm knobs on the T18 shaft; the scale marks between the ends of the audio-taper pots (measure); the regulator copper underneath against decision 110's figures.
+Still to check at layout: the header, socket and cable depth on the Würth drawings; the printed button cap (no skirt is possible under the panel: `hardware/mechanical/button-cap/`, 2026-12-06) and, if the light shroud stays, its keep-out around each switch and LED (other parts stand inside it at SW1, SW181, SW182, SW201, SW202 and SW301 in the placement of 2026-12-06, mostly by under 1 mm; SW302 and SW303 are clear); the 11, 12 and 18 mm knobs on the T18 shaft; the scale marks between the ends of the audio-taper pots (measure); the regulator copper underneath against decision 110's figures.
 
 ## Check on first delivery or assembly
 
