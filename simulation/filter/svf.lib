@@ -1,0 +1,48 @@
+* SPDX-FileCopyrightText: 2026 Lari Mahlio
+* SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+*
+* Behavioural 12 dB/oct state-variable high-pass for the channel HPF study
+* ([proposed], not a confirmed design; see README.md, "High-pass study").
+*
+* The integrators are exponential VCA cells (SSI2162 class: current in at a
+* virtual earth, current out, gain in dB proportional to the control voltage)
+* followed by op-amp integrators. This is NOT a vendor model: the cell is an
+* ideal current-controlled source with the datasheet control law and no
+* distortion, noise or bandwidth of its own. The op amp is the TL072-like
+* model of simulation/cutoff/run.py (3 MHz, swings to about +-13.5 V), which
+* gives the Q rise near the top of the cutoff range and the clip points.
+*
+* The filter itself is written out by hpf.py (one netlist for the response,
+* noise and offset runs).
+*
+* vcacell: in  = signal input (virtual earth; drive it through a resistor)
+*          out = current output (to an op-amp summing node)
+*          vc  = control voltage, gain = 10^(-V(vc) / (20 * mvdb))
+*          pol = +1: the output current continues in the direction of the
+*                input current (the cell acts like a variable resistor, so
+*                cell + inverting op amp inverts: SSI2162 datasheet Rev 1.2,
+*                p4); -1: mirrored.
+*          ios = output offset current (A), for the DC offset study
+
+.subckt opamp inp inn out params: vos=0
+Vos inp ip {vos}
+B1 0 n1 I = max(min(1e-3*(V(ip)-V(inn)), 0.69e-3), -0.69e-3)
+R1 n1 0 2e8
+C1 n1 0 53p
+D1 n1 hi DCL
+D2 lo n1 DCL
+Vhi hi 0 13
+Vlo lo 0 -13
+E1 n2 0 n1 0 1
+R2 n2 n3 1k
+C2 n3 0 15p
+E2 o 0 n3 0 1
+Ro o out 50
+.model DCL D(IS=1e-12 RS=1)
+.ends opamp
+
+.subckt vcacell in out vc params: pol=1 mvdb=33m ios=0
+Rin in n0 1
+Vs n0 0 0
+B1 0 out I = pol*i(Vs)*exp(-v(vc)*2.302585/(20*mvdb)) + ios
+.ends vcacell
