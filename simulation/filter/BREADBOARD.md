@@ -120,8 +120,8 @@ With the 33 kΩ series resistor and cutoff at about 1 kHz, raise resonance slowl
 | Measurement | Datasheet / plan | Measured |
 |---|---|---|
 | Q current at oscillation onset | 350 to 450 µA (typ 400, datasheet p2) | Chip 1: no oscillation anywhere on RV2 (R6 read 19.2 kΩ: up to about 790 µA). Chip 2: none either, at any cutoff, on ±15 V and ±12 V. Second EKB14 chip (2026-12-01): about 520-540 µA (gain about 7 % low, paste residue: does not count). **Third EKB14 chip (2026-12-02, soldered without paste): about 424 µA** |
-| Max Q current with 51 kΩ | about 294 µA | |
-| Oscillates at max with 51 kΩ? | No | |
+| Max Q current with 51 kΩ | about 294 µA | Third EKB14 chip (2026-12-08): 298 µA (RV2 wiper 15.0 V, R6 = 50.3 kΩ measured) |
+| Oscillates at max with 51 kΩ? | No | Third EKB14 chip (2026-12-08): no, anywhere on RV1's travel |
 
 Chip 1 (2026-10-17): with a small signal (0.12 V at the 1 kHz cutoff) the level at the cutoff peaks at a third of the input (k ≈ 1) at a wiper of 7.9 V (about 410 µA) and falls again over the last quarter turn; at 1.23 V in the peak is 0.396 V. Checked and cleared: pin 14 at 0.7 mV (the current flows into the chip), the R7/C8 junction at the same voltage (no DC through R7), C4 marked 561 at pins 4-5, C9 fitted, every capacitor-pin joint continuous from chip pin to adapter pin. Next: fit chip 2 on a fresh adapter and repeat this test first.
 
@@ -170,10 +170,21 @@ No real hysteresis at 1 kHz and 12 kHz (about 1 %). The 0.4 V gap at 45 Hz (abou
 **Limit check, next session (2026-12-05, the user).** The margin that counts is against the datasheet's lowest onset, 350 µA, not this chip's 424 µA: the open-jumper limit must hold on any chip. The check runs at about 297 µA (85 % of 350 µA); the card's 36k (about 281 µA, 80 %) is then shown safe and stays, since 39k (about 300 µA) would gain only about 6 %. A stronger limit near k = 3 (47 kΩ alone, about 321 µA, 92 % of 350 µA) is rejected as too thin a margin for one passing chip. Steps:
 
 1. Done 2026-12-06 (table above). Stop point, with R6 = 21.7 kΩ still fitted: RV1 wiper at 0 V (about 1.05 kHz), raise RV2 past the onset, then lower it slowly and record the wiper voltage where the oscillation dies (current = wiper / 21.7 kΩ). Repeat at RV1 fully clockwise and fully counter-clockwise.
-2. Fit R6 = 47 kΩ + 3.9 kΩ in series (kit E12; measure both first, the sum should read about 50.9 kΩ). Health check: 100 Hz at 0.5 V in passes at about 0.5 V with RV1's wiper at 0 V.
+2. Done 2026-12-08 (steps 2-4, result below). Fit R6 = 47 kΩ + 3.9 kΩ in series (kit E12; measure both first, the sum should read about 50.9 kΩ). Health check: 100 Hz at 0.5 V in passes at about 0.5 V with RV1's wiper at 0 V.
 3. No input, RV2 fully up: record the wiper voltage and the current (wiper / R6). Sweep RV1 slowly over its whole travel, watching the output on the scope: no oscillation anywhere. Note any setting where a decaying ring appears on a tap of the input lead.
 4. Peak: 1 kHz at 0.5 V in, RV2 fully up, tune RV1 for the largest output; record the output and the cutoff (RV1 wiper). k from out/in = 1/(4 − k) at the cutoff (the plan expects k about 3 at 297 µA on a 400 µA chip; a 424 µA chip gives a little less).
 5. Fill in the two 51 kΩ rows above. If it oscillates anywhere, stop: the card's 36k needs a /board decision before layout (R120/R170, decision 200).
+
+**Limit check result (2026-12-08, third chip): passed.** R6 = 50.3 kΩ (kit pair, measured in series).
+
+| Measurement | Value |
+|---|---|
+| Health check: 100 Hz at 0.5 V in, RV1 wiper 0 V, RV2 at zero | 484 mV, steady (−0.3 dB); U2 pin 1 at −60 mV (−62 mV on 2026-12-02) |
+| RV2 fully up, no input | wiper 15.0 V, 298 µA: 85 % of the datasheet's lowest onset (350 µA), about 73 % of this chip's lowest stop point (406 µA) |
+| Oscillation over RV1's whole travel | none |
+| Peak: 1 kHz at 0.5 V in, RV2 fully up, RV1 tuned for the largest output | 525 mV at RV1 wiper about +0.45 V: out/in 1.05, k about 3.05 from 1/(4 − k) |
+
+So the open-jumper limit gives k about 3 on this chip and does not oscillate at 85 % of the lowest datasheet onset. The card's 36k (about 281 µA, 80 %) sits below the tested current and, by the plan above, stays. k comes out a little above the 2.8 that a straight-line scaling from the 424 µA onset predicts; tuning for the largest output reads slightly high, since the maximum lies a little off the cutoff. The tap-for-ringing look of step 3 was skipped: the peak reading covers it. One chip only: repeat the no-oscillation sweep on the new SSI2144s of the third order when they are fitted.
 
 ### Test 3: Bass loss with resonance
 Frequency response at cutoff about 1 kHz, resonance at 0, 1/3, 2/3 and full (51 kΩ).
