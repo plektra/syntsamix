@@ -35,3 +35,72 @@ k = 0: THD 1.344 %
 k = 1: THD 0.232 %
 k = 2: THD 0.069 %
 k = 3: THD 0.029 %
+
+== HPF study [proposed]: 12 dB/oct state-variable high-pass, shared cutoff and resonance ==
+Values: integrators 10k and 15n (unity cell gain at 1061 Hz), damping 7.5k,
+cutoff control FCV x 0.1032 (3k6, 620R and four 5k control pins): 198.2 mV per octave at the pins
+(the cell needs 198.7); resonance control 60.9 mV per volt of the pot's wiper.
+
+== HPF response against the RESONANCE pot (cutoff control 0 V, JP182 fitted) ==
+LPF columns: the ladder at the same pot position (k = LM13700 bias / 100 uA, half compensation).
+Pot taper taken as Alpha C: 85 % of the track at half travel [assumption].
+ pot %  bias uA  LPF k  LPF peak dB  HPF Q  HPF peak dB  peak Hz  -3 dB Hz  f0/10 dB  20 kHz dB
+     0        0   0.00            -   0.75            -        -      1013     -40.0       0.03
+    25      313   3.13         10.8   2.23          7.2     1123       709     -39.9       0.03
+    50      417   4.17         osc.   3.19         10.2     1085       701     -39.9       0.03
+    75      462   4.62         osc.   3.73         11.6     1085       693     -39.9       0.03
+   100      482   4.82         osc.   4.00         12.2     1073       693     -39.9       0.03
+JP182 open (resonance limit): bias at the pot's end 280 uA (k = 2.80); the wiper then rises to 10.1 V and the HPF Q to 6.4 unless its tap is buffered.
+
+== Shared cutoff: both filters against the total cutoff control (1 V/oct) ==
+Ladder: 1050 Hz x 2^CV (measured on the breadboard: 45 Hz to 12 kHz at the pot's ends).
+HPF f0 simulated (Q at minimum); worst case = V/oct trim at 182k or 202k and control pins at 5.5k or 4.5k.
+  CV V  ladder Hz  HPF f0 Hz  cell dB  error oct  worst oct
+ -5.03         32         33    -30.2      0.027       0.44
+ -4.00         66         67    -24.0      0.024       0.35
+ -2.00        262        266    -12.0      0.020       0.18
+  0.00       1050       1061      0.0      0.015       0.02
+  2.00       4200       4234     12.0      0.012       0.17
+  4.00      16800      16939     24.0      0.012       0.33
+  5.03      34385      34815     30.2      0.018       0.41
+
+== Top of the range: Q rise and stability (TL072-like op amp, ideal cells) ==
+CV 5.03 V is the pot's end; about 6 V is the FCV clamp (decision 165). ring = late / early step ringing.
+  CV V    f0 Hz  cell dB  peak dB, Q min  peak dB, Q max  ring, Q max
+  3.50    11936     21.0             0.3            12.9        0.000
+  4.20    19369     25.2             0.5            13.4        0.000
+  5.03    34464     30.2             0.9            14.5        0.000
+  5.50    47591     33.0             1.2            15.6        0.000
+  6.00    67249     36.0             1.8            17.6        0.000
+
+== Headroom: input level at which the first op amp reaches +-13 V (sine at the worst frequency) ==
+Clip at the op amp outputs: 21.5 dBu. Nominal level +4 dBu, soft-clip onset about +14 dBu.
+ pot %  HPF Q  max node gain dB  node  clean up to dBu
+     0   0.75               2.3    lp             19.2
+    50   3.19              10.6    lp             10.9
+    75   3.73              11.9    lp              9.6
+   100   4.00              12.4    lp              9.1
+
+== Output noise of the HPF, 20 Hz to 20 kHz (datasheet typical figures; cell noise against gain assumed) ==
+  f0 Hz  pot %     dBu   dBu A  SNR at +4 dBu, A
+     45      0   -95.1   -99.1             103.1
+     45    100   -90.1   -99.1             103.1
+   1050      0   -97.4   -99.3             103.3
+   1050    100   -95.5   -96.5             100.5
+  12000      0   -98.6  -101.4             105.4
+  12000    100   -90.4   -94.3              98.3
+
+== DC at the HPF output before its coupling capacitor ==
+Every cell 150 nA output offset (typical) and every op amp 3 mV, all one sign.
+  f0 Hz  cell dB    DC mV
+     35    -29.5     38.6
+     45    -27.3     28.7
+    100    -20.4      9.7
+    300    -10.9     -0.8
+   1000     -0.4     -4.4
+  12000     21.1     -5.9
+
+== The two buttons: passband gain and polarity of each path ==
+BYPASS pressed, HPF either: 0.00 dB, non-inverting (the dry signal)
+BYPASS released, HPF released (LPF): unity below the cutoff by R111/R161 (breadboard test 5: +0.07 dB)
+BYPASS released, HPF pressed: +0.00 dB at 1 kHz with the cutoff at the pot's low end, phase +2.4 deg (non-inverting)

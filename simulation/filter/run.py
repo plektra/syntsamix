@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Lari Mahlio
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-"""Filter gain-structure simulations for the SSI2144 channel filter.
+"""Filter gain-structure simulations for the SSI2144 channel filter, and the high-pass study (hpf.py).
 
 Generates ngspice netlists from the behavioural ladder model in ladder.lib,
 runs them in batch mode and prints the result tables used in README.md.
@@ -16,6 +16,8 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
+
+import hpf
 
 HERE = Path(__file__).resolve().parent
 LIB = HERE / "ladder.lib"
@@ -129,6 +131,9 @@ def main():
     print("== THD at +4 dBu with resonance (fc = 1 kHz, 100 Hz tone, hot drive) ==")
     for k in [0, 1, 2, 3]:
         print(f"k = {k}: THD {thd(4, 'hot', 1000, k):.3f} %")
+
+    print()
+    hpf.main(ladder_ac=ac_response)
 
 
 if __name__ == "__main__":
