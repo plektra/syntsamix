@@ -1,0 +1,134 @@
+# SPDX-FileCopyrightText: 2026 Lari Mahlio
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+"""Channel card routing: the rules and the fixed copper, as data (no pcbnew here).
+
+The routing is a build, as on the ESP32-PDM pdm-4ch board: the board's copper is the output of these scripts
+(pf_export.py -> pf_route.py + pf_core.c -> pcbroute_build.py), never drawn on the board alone.
+
+Coordinates everywhere: the design coordinates of floorplan.py, d = mm from the card's front edge, u = mm from its
+left edge seen from above; on the KiCad sheet x = X0 + d, y = Y0 + u.
+
+Everything marked [proposed] waits for the user's confirmation.
+"""
+import json
+import os
+
+X0, Y0 = 50.0, 100.0            # as floorplan.py
+L, W = 318.0, 33.0              # board, mm
+
+TRACK, CLEARANCE = 0.2, 0.2     # board rules (project file): track and clearance
+VIA, VIA_DRILL = 0.6, 0.3
+EDGE = 0.5                      # copper to the board edge
+
+# Plane nets: every pad gets a short stub and a via into its plane (a "tie"); through-hole pads inside their plane
+# connect in the plane itself. AGND is the solid L2 (In1) plane; +15V and -15V are the L3 (In2) comb below.
+AGND = "AGND"
+RAILS = ("+15V", "-15V")
+TIE_WIDTH = 0.3
+
+# Track widths of the nets routed on the outer layers, by net name [proposed]; every other net is TRACK wide.
+# PGND, +5V and VEE are routed as tracks for now (decision 204 puts PGND, +5V and VEE on L3 as pours: open point,
+# see STATUS.md).
+WIDTH = {
+    "PGND": 0.4,
+    "+5V": 0.3,
+    "VEE": 0.3,
+    "/Chain and power/+20V_RAW": 0.5,
+    "/Chain and power/-20V_RAW": 0.5,
+}
+
+# Regulator tab copper on the underside (floorplan.py REG_COPPER; decision 110): (net, d0, d1, u0, u1)
+REG_COPPER = [
+    ("/Chain and power/-20V_RAW", 61.5, 81.5, 0.5, 16.3),   # U502 (LM337) tab
+    ("+15V", 61.5, 80.5, 16.7, 32.5),                        # U501 (LM317) tab
+]
+
+THERMAL_GAP, THERMAL_SPOKE = 0.25, 0.4   # thermal relief of through-hole pads in the planes and pours
+STITCH, STITCH_INSET = 2.5, 1.0   # stitching via grid over each tab area and its distance from the area's edge
+STITCH_TOP_KEEP = 1.5             # a stitching via stays this far from the pads of the top side (and of pins)
+
+# L3 (In2) [proposed]: a comb. The -15V spine runs along the left edge (u 0.5-2.5) with fingers toward the right,
+# the +15V spine along the right edge (u 30.5-32.5) with fingers toward the left; fingers alternate along the card,
+# so every pad has its rail's finger within about 4.5 mm. Under the regulators the fingers give way to a -20V_RAW
+# island (U502's tab, heat) and a +15V block (U501's tab, which is the +15V rail).
+SPINE = 2.0
+FINGER, GAP = 4.2, 0.3          # finger width and the gap between fingers of the two rails
+RAW_ISLAND = ("/Chain and power/-20V_RAW", 61.5, 81.5, SPINE + EDGE + GAP + 0.2, 16.3)
+P15_BLOCK = (61.5, 81.5, 16.7)  # d0, d1, and the u it reaches up to from the +15V spine
+
+
+def comb():
+    """-> {net: outline [(d, u), ...]} of the two L3 rail areas."""
+    lo, hi = EDGE, L - EDGE
+    u_m, u_p = EDGE, W - EDGE                         # outer edges of the -15V and +15V spines
+    tip_m, tip_p = u_p - SPINE - GAP, u_m + SPINE + GAP   # where the fingers of each rail end
+    skip0, skip1 = P15_BLOCK[0] - GAP, P15_BLOCK[1] + GAP
+    fm, fp = [], []
+    d = lo
+    while d < hi - 1.0:
+        for lst in (fp, fm):
+            a, e = d, min(d + FINGER, hi)
+            if e - a >= 1.5 and not (a < skip1 and e > skip0):
+                lst.append((a, e))
+            d += FINGER + GAP
+    # -15V: spine at the left edge (small u), fingers toward larger u
+    m = [(lo, u_m), (hi, u_m), (hi, u_m + SPINE)]
+    for a, e in reversed(fm):
+        m += [(e, u_m + SPINE), (e, tip_m), (a, tip_m), (a, u_m + SPINE)]
+    m.append((lo, u_m + SPINE))
+    # +15V: spine at the right edge (large u), fingers toward smaller u, and the block under U501
+    fpb = sorted(fp + [(P15_BLOCK[0], P15_BLOCK[1])])
+    p = [(lo, u_p), (hi, u_p), (hi, u_p - SPINE)]
+    for a, e in reversed(fpb):
+        tip = P15_BLOCK[2] if (a, e) == (P15_BLOCK[0], P15_BLOCK[1]) else tip_p
+        p += [(e, u_p - SPINE), (e, tip), (a, tip), (a, u_p - SPINE)]
+    p.append((lo, u_p - SPINE))
+
+    def clean(pts):
+        out = []
+        for q in pts:
+            if not out or abs(out[-1][0] - q[0]) > 1e-6 or abs(out[-1][1] - q[1]) > 1e-6:
+                out.append((round(q[0], 4), round(q[1], 4)))
+        return out
+    return {"-15V": clean(m), "+15V": clean(p)}
+
+
+def guards():
+    """-> [(net, d0, d1, u0, u1)]: L3 copper only its own net may put a via into. The two spines: each is its rail's
+    only link along the card, and the clearance hole of one foreign via beside a pin cut the 2 mm +15V spine in two."""
+    return [("-15V", EDGE, L - EDGE, EDGE, EDGE + SPINE), ("+15V", EDGE, L - EDGE, W - EDGE - SPINE, W - EDGE)]
+
+
+def width(net):
+    return WIDTH.get(net, TRACK)
+
+
+def tie_kind(net):
+    """0 routed pad to pad, 1 tied to its L3 rail area, 2 tied to the AGND plane."""
+    return 2 if net == AGND else 1 if net in RAILS else 0
+
+
+# The critical nets (the user, 2026-12-06: fix them first, route the rest around them). They are routed before
+# everything else, alone on the empty board, so each takes its most direct path with the fewest vias
+# (pf_export.py --nofixed, pf_route.py --critical), and the result is kept as pcbroute_fixed.json: locked copper
+# that every later run routes around. A path changed by hand is changed in that file.
+#   receiver (decision 143): J1's four legs past their TVS to R1-R4, on to the TL072's summing nodes
+#   ESD (decisions 210, 211): the CV jack tips at their clamps
+#   FREQ legs (decisions 130, 141): the SSI2144 control nodes
+#   buses: the virtual-earth lines between the bus switches and the chain header J501
+CRITICAL = (
+    ['/Input/IN_L+', '/Input/IN_L-', '/Input/IN_R+', '/Input/IN_R-']
+    + ['Net-(C%d-Pad1)' % i for i in (1, 2, 3, 4)]
+    + ['Net-(U1A--)', 'Net-(U1A-+)', 'Net-(U1B--)', 'Net-(U1B-+)']
+    + ['Net-(D187-A1)', 'Net-(D188-A)']
+    + ['Net-(U101-FREQ_CTRL)', 'Net-(U102-FREQ_CTRL)', 'Net-(R108-Pad2)', 'Net-(R158-Pad2)']
+    + ['/%s_%s' % (b, c) for b in ('MAIN', 'COMP', 'AUX1', 'AUX2', 'CUE', 'FLT1', 'FLT2') for c in 'LR'] + ['/SC'])
+
+# Fixed copper: tracks {net, layer, width, pts} and vias {net, at}, added locked before the router runs.
+TRACKS = []
+VIAS = []
+_fixed = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pcbroute_fixed.json')
+if os.path.exists(_fixed):
+    _f = json.load(open(_fixed))
+    TRACKS = [t for t in _f['tracks'] if t['net'] in CRITICAL]
+    VIAS = [v for v in _f['vias'] if v['net'] in CRITICAL]
