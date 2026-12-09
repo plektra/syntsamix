@@ -103,6 +103,7 @@ HOLES = {"H181": (ROW["JACKS"], CEN - 8, 3.0), "H182": (ROW["JACKS"], CEN + 8, 3
 SHROUD_GAP = 2.0               # underside SMD parts to the chain header shrouds (decision 201)
 CAN_FRONT = 41.0               # no 5.4 mm can underneath in front of this: the gap to the cover is only 3 mm there
 CAN_FAR = 20.0                 # a can pushed further than this on top goes underneath instead
+CHIP_FAR = 25.0                # a chip part pushed further than this underneath goes on top if a nearer spot is free
 # layout rules as placements (CHECKLISTS.md, "Check before layout"; decisions 210, 211): each part goes to the free
 # spot nearest a pad of its anchor part (or a point), in this order, before the connectivity placer runs.
 # ref: (anchor ref, pad) or (d, u). The part is turned and placed so that its pad on the anchor's net comes as
@@ -155,6 +156,9 @@ IC = {
     "U401": (52, 13, "F"), "U402": (44, 13, "F"), "U403": (36, 13, "F"), "U404": (28, 13, "F"),
     "U405": (12, 10, "F"), "U406": (12, 24, "F"),
 }
+# SMD ICs placed after the underside opens to SMD parts (--twosided): they may sit in the header band, 2 mm from the
+# shrouds (decision 201). Empty on the card as drawn; hpf_trial.py fills it
+IC_LATE = {}
 # parts with no signal connection of their own: a target by hand
 MANUAL = {"C501": (118, 12), "C506": (118, 22), "C504": (58, 13), "C509": (80, 13), "C512": (112, 26),
           "D501": (116, 6), "D503": (116, 28), "D505": (56, 16), "D506": (82, 16), "D507": (150, 12),
@@ -485,6 +489,9 @@ def run():
                         if t:
                             keep.mark((d + pb[0] - 0.4, d + pb[1] + 0.4, u + pb[2] - 0.4, u + pb[3] + 0.4))
         GRID["B"] = keep
+        for ref, (d, u, side) in IC_LATE.items():
+            if not place(ref, (d, u), side):
+                failed.append(ref)
     # 2b. the layout rules (NEAR): the side and rotation that bring the part's pad nearest the anchor pad, the top
     # first when equal
     for ref, a in NEAR.items():
@@ -558,6 +565,8 @@ def run():
         rots = (0,) if ref.startswith("TP") else (0, 90, 180, 270)
         if TWOSIDED and is_can(ref):   # a can with no room near its circuit on top goes underneath (decision 201)
             ok = place(ref, t, "F", rots, far=CAN_FAR) or place(ref, t, "B", rots, dmin=CAN_FRONT) or place(ref, t, "F", rots)
+        elif TWOSIDED and side == "B" and chip(ref):   # a chip part with no room underneath near its circuit: the top
+            ok = place(ref, t, "B", rots, far=CHIP_FAR) or place(ref, t, "F", rots, far=CHIP_FAR) or place(ref, t, "B", rots)
         else:
             ok = place(ref, t, side, rots)
         if not ok:
