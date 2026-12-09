@@ -54,3 +54,17 @@ Use `filter` with power-reference prefix `1`, `input` with `0`, `routing` with `
 - Test pads: `Sheet.tp()` puts a bare pad on a short stub from a wire point; give it the net name as value and add it to the reference netlist. `post_wired.py` keeps `TP` references out of the BOM.
 - Reference blocks per sheet: Input 1-99, Filter 101-199 (decoupling C191-C206), Level 201-299 (capacitors from C221), Routing 301-399, Meter 401-499, Chain and power 501-599. Power flags live only on the Chain and power sheet.
 - KiCad files allow no comments; generated root items are marked by the uuid prefix `c0ffee00` instead.
+
+## PCB routing (a build, not hand edits)
+
+The copper is the output of scripts, as on the ESP32-PDM pdm-4ch board the method comes from. Do not confuse these with `routing_build.py` / `routing_wired.py`, which draw the schematic's Routing sheet.
+
+- **`pcbroute_rules.py`:** the rules as data: track, clearance and via sizes, track widths by net, the plane nets, the L3 comb, the regulator tab copper and its stitching grid, and the fixed (hand) tracks and vias. Change the routing here, never on the board alone.
+- **`pf_export.py`** (KiCad's Python, KiCad closed): `pf_export.py <board> <work>` strips the copper from a copy of the board, adds the zones, stitching vias and fixed copper, and writes `<work>/base.kicad_pcb` and `<work>/geo.json` (pads, holes, zones and the planes as they really fill).
+- **`pf_route.py`** with **`pf_core.c`** (a Python 3 with numpy and pillow, and a C compiler; KiCad's Python has neither): `pf_route.py <work> --iters 300 --seed 1 [--png]` routes every net together on a 0.05 mm grid (all nets negotiate, then rip-up) and writes `<work>/routes.json`. A plane net (AGND, +15V, -15V) gets a stub and a via per pad into its plane. A run takes 5 to 10 minutes; try a few seeds.
+- **`pcbroute_build.py`** (KiCad's Python): `pcbroute_build.py <work> [--land]` puts the routes on the base board, fills the zones and runs KiCad's DRC with schematic parity (`<work>/drc.json`). `--land` copies the board over `../channel-card.kicad_pcb` only when the build is clean: no DRC error outside its `ACCEPTED` list, parity 0, nothing unconnected; it also keeps the routes as `pcbroute_routes.json`. A work folder without a `routes.json` is built from that file, so `pf_export.py` then `pcbroute_build.py` reproduce the board without a new router run.
+- **`pcbroute_fixed.json`:** the critical nets (`CRITICAL` in `pcbroute_rules.py`: receiver legs, CV jack clamps, FREQ legs, audio buses to J501), routed first and alone on the empty board (`pf_export.py <board> <work> --nofixed`, `pf_route.py <work> --critical`, then copy `<work>/routes.json` here). Every later export adds them as locked copper and the other nets route around them. Change a critical path in this file, or rerun the first pass after a placement change.
+- **`pcbroute_routes.json`:** the router's result that is on the board (2026-12-06: critical nets fixed, then `--iters 300 --walk 120 --seed 3`). Written by `--land`, not by hand.
+- Repair pass, when a build shows a plane tie left on an island: `pf_export.py <work>/proj/channel-card.kicad_pcb <work2> --keep` keeps all copper and `pf_route.py <work2>` ties only the pads that the filled plane does not reach. It cannot move the locked copper, so it mends single pads, not a finger cut off with several pads on it: try another seed for that.
+
+Use a work folder outside the repository (the job's temporary folder). After a part move (`placement.py --apply`) run all three steps again.
