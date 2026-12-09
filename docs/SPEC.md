@@ -127,6 +127,7 @@ Notes on mono/stereo (L/MONO convention everywhere):
   - Main/compressor bus switch, so for example a reverb return can pump with the kick
 - Headphone output: master bus normally, cue bus automatically while any PFL is active **[confirmed]**
 - PFL-active LED **[confirmed]**
+- Beat LED (tuning aid, decision 216): with PFL on a reference channel and on the channel being tuned, an LED blinks at the beat rate of the cue sum (about 0.25 Hz per cent at A440; steady at unison); relative tuning only; lit only while PFL is active **[confirmed]**; LED position and legend **[proposed]**
 - Stereo LED level meter on the master bus after the master level control (no cue switching): 12 segments per side, -30, -20, -15, -10, -6, -3, 0, +3, +6, +9, +12, clip; 0 = +4 dBu; clip about +17 dBu internal (+23 dBu at the balanced outputs); peak-reading with a 1 to 2 s fall **[confirmed]**
 - Balanced stereo outputs on 6.3 mm TRS **[confirmed]**
 - No solo-in-place **[confirmed]**

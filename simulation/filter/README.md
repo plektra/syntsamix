@@ -69,3 +69,39 @@ Untrimmed frequency-control offset up to ±10 mV at -19 mV/octave is up to ±0.5
 2. **The trade is about 8 dB of SNR for about 6x less distortion.** Hot: about 93 dB SNR, about 1.3% THD at nominal with the cutoff low. Clean: about 85 dB, about 0.2%.
 3. **Use half resonance compensation**, scaled with the Q control: passband loss at maximum Q drops from -12 dB to -6 dB and the resonant peak stays within the stage's headroom.
 4. **Bench verification is required** for the real chip's distortion, noise and output scale before the channel card layout. Test plan and result tables: `BREADBOARD.md`.
+
+## High-pass study **[proposed]**
+
+The user asked (2026-12-08) for the channel HPF after all: 12 dB/oct, sharing the cutoff, resonance and CV in/out with the ladder, picked by two latching buttons like the others: BYPASS as now, and a new HPF button (lit = high-pass; the user, 2026-12-08, after toggles were tried in the simulator artifact). Nothing here is a decision: decision 8 (HPF dropped) stands until a `/system` session changes it. `hpf.py` (run by `run.py`) and `svf.lib` model the candidate circuit; the fit trial is `hardware/channel-card/scripts/hpf_trial.py`.
+
+### Circuit
+
+The SSI2144 is a low-pass ladder only, so the HPF is a second filter per side: a state-variable filter whose integrators are SSI2162 cells (the VCA already on the card) with TL072 halves. The SSI2162 passes current like a resistor (datasheet Rev 1.2, p4), so cell plus op amp inverts and a voltage-controlled damping cell needs an inverted copy of the output; that inverter also gives the output the input's polarity. Per side: summer, integrator 1, integrator 2, inverter (four op-amp halves) and three cells (two integrators, one damping cell from the output into integrator 2, its control following the cutoff). Per card: three SSI2162, four TL072, one more DG413 (LPF / HPF select ahead of the bypass switch, both buttons carrying logic only, decision 152), four 15 nF C0G, 10 kΩ integrator resistors (the datasheet's recommended value), an output coupling pair per side.
+
+- **Cutoff:** FCV through 3k6 into the four integrator control pins (5 kΩ each) with 620 Ω to AGND gives 198 mV per octave, the cell's law; 15 nF puts unity cell gain at 1.06 kHz, the ladder's mid position, so no offset is needed. CV IN and CV OUT work unchanged in both modes.
+- **Resonance:** the RESONANCE pot's wiper, scaled to 61 mV per volt, sets the damping in dB: Q 0.75 at the left end, 4 at the right end. The HPF never self-oscillates.
+
+### Results (`results.txt`)
+
+| Question | Result |
+|---|---|
+| Response | 12 dB/oct (−40 dB a decade below f0), passband 0.0 dB, non-inverting; peak +7 / +10 / +12 dB at a quarter, half and full RESONANCE |
+| Shared cutoff | HPF f0 within 0.03 octave of the ladder's nominal line across the pot (33 Hz to 35 kHz); up to 0.44 octave at the ends with the V/oct trim and the control pin tolerance at their limits (the trim is set for the ladder, the HPF has none) |
+| Stability | stable up to the FCV clamp; the op amps raise the peak by 2 dB at the pot's top end and 5 dB at the clamp |
+| Headroom | clean up to +19 dBu at minimum Q, +9 dBu at maximum Q for a sine at the resonant frequency (hard clipping there, not the ladder's soft saturation) |
+| Noise | −94 to −101 dBu A-weighted: SNR 98 to 105 dB at +4 dBu, quieter than the ladder (about 93 dB) |
+| DC at the output | about ±5 mV above 300 Hz, rising to about 30 to 40 mV at the bottom of the range (typical offsets): the output needs its own coupling capacitors, or switching the mode clicks |
+
+### Limits and open points
+
+- The cell is ideal: no distortion (datasheet: 0.05 % typical at unity gain in class AB, 0.2 % at +20 dB) and an assumed noise change with gain. The resonance pot's taper is assumed.
+- Above about 10.6 kHz the integrator cells run past +20 dB, the end of the SSI2162's specified gain range (+30 dB at the pot's top end). Either the HPF's control is clamped there (a high-pass above 10 kHz passes almost nothing anyway) or the capacitors get smaller, which raises the DC at the low end.
+- With JP182 open (resonance limit) the wiper rises higher and the HPF's maximum Q becomes 6.4 unless its tap is buffered.
+- One knob, two senses: fully clockwise the LPF is open and the HPF is closed. Pressing HPF with the knob at an end goes from full signal to almost none.
+
+### Fit, current and cost
+
+- **Board:** `hpf_trial.py` adds the 73 parts to the placer. All 496 parts are placed (top 63 % covered, was 61 %), but not near the filter: one SSI2162 lands 60 mm away, the select switch 47 mm, the coupling cans 80 mm, and the total net length grows by 32 %. With the new chips underneath three parts find no place. So the area exists but the rear half of the card needs a new floorplan before this can be called a fit.
+- **Panel:** the HPF button is one more GPBS850L with its LED. RESONANCE, HPF and BYPASS do not fit side by side in the 33 mm row (the button row uses an 11.5 mm pitch), so the trial puts HPF in front of BYPASS at the right of RESONANCE, clear of the audio header underneath; the rear one comes within a few millimetres of the CUTOFF knob. The row positions are a panel decision (205) for `/system`.
+- **Current [estimate]:** three SSI2162 (6 mA typical, 8 maximum each) and four TL072: about +29 mA typical and +44 mA worst case per rail per card (now 111 / 94 typical). Eight cards on one power ribbon section would then draw about 1.1 A per conductor at worst case, above the 1 A socket rating (now 0.92 A): a `/system` budget question.
+- **Cost [estimate, public prices]:** about €18 to €19 per card (three SSI2162 are about €12 of it), about €75 on the 4-channel prototype; three more hand-soldered SSOP-10 per card.
