@@ -32,7 +32,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 5 | Compressor with routable sidechain | confirmed | [master-card](master-card.md) |
 | 6 | Sidechain filter is an LPF | confirmed | [master-card](master-card.md) |
 | 7 | 24 dB/oct ladder LPF with resonance | confirmed | [channel-card](channel-card.md) |
-| 8 | Channel HPF dropped from the prototype | confirmed | [channel-card](channel-card.md) |
+| 8 | Channel HPF dropped from the prototype | replaced by 217 (2026-12-09) | [channel-card](channel-card.md) |
 | 9 | Filter part SSI2144, AS3320 fallback | confirmed | [channel-card](channel-card.md) |
 | 10 | KiCad with its MCP server | confirmed | [process](process.md) |
 | 11 | Specification before implementation | confirmed | [process](process.md) |
@@ -241,6 +241,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 214 | Channel card input header J1 at u 16.5 / d 279.0 (was u 17.6 / d 282): pin field centred between the CV jack courtyards, body in front of the TRIM pot's pin; refines 205 | confirmed (the user 2026-12-05); cable reach **[estimate]** | [mechanical](mechanical.md) |
 | 215 | Channel card inner layer 2: ±15 V comb (spines on the long edges, 4.2 mm fingers alternating every 4.5 mm), −20 V raw island and +15 V block under the regulators; PGND, +5V and VEE as tracks on the outer layers; refines 204 | confirmed (the user 2026-12-06); dimensions as built by `pcbroute_rules.py` | [channel-card](channel-card.md) |
 | 216 | Beat LED on the cue bus: tuning aid in the prototype scope, on the master card (rectified cue sum, 0.2-10 Hz band-pass, comparator, one 0805 LED to PGND, enabled by PFL_ACT); no oscillator, jack or chain change; about €1-2 and 5 mA per rail [estimate] | confirmed (the user 2026-12-09); LED position and legend **[proposed]**; bench check at the master breadboard | [system](system.md) |
+| 217 | Channel HPF in the prototype scope: 12 dB/oct high-pass beside the ladder, sharing CUTOFF, RESONANCE and CV, with a lit HPF button beside BYPASS; the low-cut stays; replaces 8 | confirmed (the user 2026-12-09); circuit, self-oscillation, panel row, budgets and cost **[proposed]** / [estimate] | [system](system.md) |
 | 218 | Resonance limit with JP182 open: R120/R170 = 36k final (about 281 µA, k about 2.8 on the reference chip, no oscillation on any chip); R123/R173 30k stay provisional; refines 200 | confirmed (the user 2026-12-09) | [channel-card](channel-card.md) |
 | 219 | Filter output scale: R111/R161 = 8k2 (SX-R-105, basic) for the hot drive default; revisited only if tests 4 and 7 move the default to medium drive; refines 140 | confirmed (the user 2026-12-09); to draw | [channel-card](channel-card.md) |
 
@@ -262,4 +263,4 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 
 ## Backlog
 
-The backlog is kept in `docs/ROADMAP.md`. Items moved there by decision: channel HPF; mains supply, an external linear box or an internal supply (decision 101). (Cue/PFL was in the backlog but is now in the prototype.)
+The backlog is kept in `docs/ROADMAP.md`. Items moved there by decision: mains supply, an external linear box or an internal supply (decision 101). (Cue/PFL and the channel HPF, decision 217, were in the backlog and are now in the prototype.)

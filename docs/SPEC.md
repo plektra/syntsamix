@@ -65,7 +65,7 @@ Signal flow per channel: input receiver and trim (with soft clip) → low-cut (s
 | AUX pre/post | Post-fader by default; a PCB jumper per send selects pre-fader | confirmed |
 | Cutoff CV input | Per-channel 3.5 mm jack (Thonkiconn, decision 118) into the filter control summer, driving L and R together; about 1 V/octave (Eurorack convention) at full turn of the CV AMT attenuator (passive B100K, decision 197; replaces decision 53's no amount knob); DC-coupled, about 50 kΩ input impedance at full turn, survives ±12 V; the +KNOB button selects CV ONLY or CV + POT (the knob as an offset, default; decisions 165, 197); CV OUT carries the total cutoff control including the attenuated CV; knob plus CV is limited to the chip's safe control range by a zener clamp on the summer (frequency pin within about ±128 mV, decision 165) | confirmed |
 | Cutoff CV chaining | Per-channel 3.5 mm CV OUT jack beside the CV input: the channel's total cutoff control at 1 V/oct, so one knob or CV can drive several channels by patching CV OUT into the next CV IN. The +KNOB panel button selects CV ONLY (a plugged CV replaces the knob) or CV + POT (the knob adds an offset, default; decisions 197, 198). Beside CV IN, IN left and OUT right (decisions 165, 166) | confirmed |
-| HPF | Sweepable resonant HPF dropped from the prototype; reserve space for later. A fixed switchable 100 Hz low-cut is included instead | confirmed |
+| HPF | 12 dB/oct high-pass beside the ladder, sharing CUTOFF, RESONANCE, CV IN and CV OUT, chosen by a lit latching HPF button beside BYPASS (decision 217, replacing 8). The fixed switchable 100 Hz low-cut stays | confirmed; circuit, self-oscillation and panel position **[proposed]** |
 
 Panel layout, top to bottom, following the signal flow (post-fader AUX knobs sit above the fader, as on any console) **[confirmed]**:
 TRIM beside [LOW-CUT], CV IN + CV OUT jacks, CV AMT beside [+KNOB], CUTOFF, RESONANCE beside [FILTER BYPASS], AUX 1 and AUX 2 (staggered), [SC SEND] [DUCK] [COMP BUS], [PFL] beside [MUTE], then the 8-LED meter beside the 60 mm fader at the bottom edge (decisions 195, 197; rows and distances in `MECHANICAL.md`).
@@ -79,7 +79,7 @@ Notes on the filter (SSI2144 datasheet Rev 3.0, January 2018, verified):
 - Q current at oscillation 350 to 450 µA; more Q lowers the passband and bass gain.
 - Current output, ±300 µA minimum; can drive an SSI2164 VCA input directly.
 - SSOP-16 only. The chip is a reissue of the SSM2044 (Rossum improved ladder).
-- Resonance is on the LPF only (HPF is dropped). Two filter cores per channel card (8 in the 4-channel prototype).
+- Resonance is on the LPF only as drawn; the HPF of decision 217 is to share it (circuit **[proposed]**). Two filter cores per channel card (8 in the 4-channel prototype).
 
 Notes on input levels:
 - Eurorack audio is typically 10 Vpp (±5 V), about +13 dBu for a sine (Doepfer A-100 technical details). Many modules swing further toward the ±12 V rails; ±10 V outputs are common. Eurorack is unbalanced, on 3.5 mm TS.
