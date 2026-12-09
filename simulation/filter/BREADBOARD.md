@@ -224,6 +224,8 @@ With the cutoff fully open and resonance 0, set RV3 so +4 dBu in gives +4 dBu ou
 | Same with medium drive jumper | Chip 1: 12.3 kΩ on the meter (about 12.55 kΩ), R3 measured 324.5 Ω |
 | Third EKB14 chip (2026-12-02), hot drive | 8.09 kΩ on the meter (about 8.25 kΩ), +4 dBu in and out, clean: within about 1 % of chip 1 |
 
+Settled 2026-12-09 (decision 219): R111/R161 = 8k2 for the hot drive default; revisited only if tests 4 and 7 move the default to medium drive.
+
 Attenuator as built: R1 17.62 kΩ, R2 196.9 Ω (meter values; the ratio matches 18k / 200 Ω). The jumper changed the level by 0.65 (−3.7 dB) against 0.625 (−4.1 dB) from the resistors.
 
 ### Test 6: Noise
@@ -327,6 +329,24 @@ First without the zeners: feed the CV input from a lab supply (or a ±12 V divid
 | CV OUT against the total control at −5, 0, +5 V (V) | — | | |
 
 Decide: take C11's figures as midway between the C10 and C12 columns. Keep C11 if its pin voltage stays below the measured recovery level with margin and its pot ends are within about 20 cents; otherwise move one zener step (C10 if the dropout comes earlier than the datasheet says, C12 if the knee bends the ends), using that pair's measured column directly.
+
+### Test 14: Smaller ladder capacitors (cutoff range; the user, 2026-12-09)
+Every chip tops out at 10 to 12 kHz with the datasheet's 3 × 6.8 nF + 560 pF: the tracking sags above about 5 kHz and follows the control current (test 1). Halved capacitors give twice the frequency for the same current, so the top should land near 20 to 24 kHz. The datasheet (Rev 3.0) neither recommends nor rules this out, so it is tried on a new chip from the third order (not the reference chip): 3.3 nF at pins 6-7, 10-11 and 12-13 and 270 pF at pins 4-5, soldered across the adapter pins as before. Needed: three 3.3 nF (R82 film, Electrokit 41015667; check how many are in hand) and one 270 pF C0G (not on any order yet).
+
+First the health check and the reference readings with the datasheet's capacitors on the same chip (so chip spread is not mistaken for the capacitors), then the swap.
+
+| Measurement | Datasheet capacitors | 3 × 3.3 nF + 270 pF |
+|---|---|---|
+| 100 Hz at 0.5 V in, cutoff down, RV2 at zero (unity?) | | |
+| Oscillation range, RV1 end to end (Hz) | | |
+| Oscillation onset and stop (µA), RV1 wiper 0 V | | |
+| Oscillation level with RV2 fully up, bottom / middle / top (mV) | | |
+| Response with RV1 fully open, RV2 at zero: output at 1 / 5 / 10 / 20 kHz for 0.5 V in (mV) | | |
+| Bass drop at RV2 fully up (k from 1/(1 + k)) | | |
+| Output scale for unity (RV3, kΩ on the meter) | | |
+| Noise with the input terminated (test 6, when REW is set up) | | |
+
+Decide: take the smaller capacitors if the open response is clearly better at 10 kHz, the bottom of the range still reaches about 40 Hz or can be brought there with the control offset (RV4), the oscillation starts as cleanly and inside the datasheet's current range, and the noise is not audibly worse. Otherwise keep the datasheet's and rely on BYPASS for the full bandwidth. An in-between value (4.7 nF) is the fallback if the halved set misbehaves. The output scale (decision 219) and the open-jumper limit (decision 218) should not depend on the capacitors: the table shows it.
 
 ## 4. After the tests
 

@@ -85,7 +85,7 @@ This board owns its value selection (rule in `CLAUDE.md`). Since decision 140 (2
 |---|---|---|---|
 | (none) | | | |
 
-E24 pairs (one extra placement each, no fee): R183 + R187 (162k, V/oct feedback), R207 + R223 (113k), R208 + R224 (450k), R213 + R225 (124k) (fader law). R111/R161 and R120/R170 stay provisional until the breadboard. The master still uses the old fader-law set for its AUX returns and master out (its own session; noted in `hardware/master/STATUS.md`).
+E24 pairs (one extra placement each, no fee): R183 + R187 (162k, V/oct feedback), R207 + R223 (113k), R208 + R224 (450k), R213 + R225 (124k) (fader law). R120/R170 36k is final (decision 218); R111/R161 become 8k2 (decision 219, to draw); R123/R173 30k and the ladder capacitors stay provisional (breadboard, `STATUS.md`). The master still uses the old fader-law set for its AUX returns and master out (its own session; noted in `hardware/master/STATUS.md`).
 
 ### Fee-free swaps (decision 137, LCSC search 2026-10-10; four made 2026-10-10, see Where it stands)
 
