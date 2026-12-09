@@ -43,7 +43,15 @@ for _n in REAL.values():
     assert _n in fp.NET_PINS, f"net {_n} is not in the netlist any more"
 # default plan: underneath, in the order of the signal from the front to the filter end: summer and inverter op
 # amps, the cells, the integrator op amps, the select switch under U108; (d, u, side) as floorplan.py's IC
-PLAN_BAND = {"C159": (206, 16, "B"), "C158": (212, 17, "B"), "C157": (219, 17, "B"),   # the ladder's cans the block and BYPASS displace
+# The ladder's coupling cans are back-to-back pairs (decision 161) and want the room the block and the two buttons
+# take: the input pairs (C101 + C108, C151 + C158) go together to the low-cut switch U4's end of the long L_FAC /
+# R_FAC run, the output pairs (C107 + C109, C157 + C159) between the I-V amplifier U105 and the post gain U106
+LADDER_CANS = {"C151": (248, 4, "B"), "C158": (256, 18, "B"), "C101": (248, 4, "F"), "C108": (258, 8, "B"),
+               "C157": (219, 10, "B"), "C159": (206, 16, "B"), "C107": (216, 16, "B"), "C109": (198, 5, "F")}
+# the right channel's post-filter coupling pair lost C285's place under the header band to the block: both on the
+# free top area over the power header, toward the pre-fader buffer U301 they feed
+POST_CANS = {"C271": (152, 5, "F"), "C285": (152, 11, "F")}
+PLAN_BAND = {**LADDER_CANS, **POST_CANS,
              "U620": (200, 6, "B"), "C611": (199, 16, "B"), "C612": (192, 16, "B"), "C631": (191, 6, "B"), "C632": (185, 6, "B"),
              "U601": (183, 16, "B"), "U603": (177, 7, "B"), "U613": (174, 16, "B"), "U611": (168, 7, "B"),
              "U612": (165, 16, "B"), "U602": (158, 15, "B"), "U604": (158, 8, "B")}
