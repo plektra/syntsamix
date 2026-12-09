@@ -103,7 +103,7 @@ HOLES = {"H181": (ROW["JACKS"], CEN - 8, 3.0), "H182": (ROW["JACKS"], CEN + 8, 3
 SHROUD_GAP = 2.0               # underside SMD parts to the chain header shrouds (decision 201)
 CAN_FRONT = 41.0               # no 5.4 mm can underneath in front of this: the gap to the cover is only 3 mm there
 CAN_FAR = 20.0                 # a can pushed further than this on top goes underneath instead
-CHIP_FAR = 25.0                # a chip part pushed further than this underneath goes on top if a nearer spot is free
+CHIP_FAR = 25.0                # a chip part or test pad pushed further than this underneath goes on top if a nearer spot is free
 # layout rules as placements (CHECKLISTS.md, "Check before layout"; decisions 210, 211): each part goes to the free
 # spot nearest a pad of its anchor part (or a point), in this order, before the connectivity placer runs.
 # ref: (anchor ref, pad) or (d, u). The part is turned and placed so that its pad on the anchor's net comes as
@@ -565,7 +565,8 @@ def run():
         rots = (0,) if ref.startswith("TP") else (0, 90, 180, 270)
         if TWOSIDED and is_can(ref):   # a can with no room near its circuit on top goes underneath (decision 201)
             ok = place(ref, t, "F", rots, far=CAN_FAR) or place(ref, t, "B", rots, dmin=CAN_FRONT) or place(ref, t, "F", rots)
-        elif TWOSIDED and side == "B" and chip(ref):   # a chip part with no room underneath near its circuit: the top
+        elif TWOSIDED and side == "B" and (chip(ref) or ref.startswith("TP")):
+            # a chip part or a test pad with no room underneath near its circuit: the top
             ok = place(ref, t, "B", rots, far=CHIP_FAR) or place(ref, t, "F", rots, far=CHIP_FAR) or place(ref, t, "B", rots)
         else:
             ok = place(ref, t, side, rots)

@@ -125,6 +125,11 @@ def hpf():
     # HPF and BYPASS buttons one behind the other at the right of RESONANCE, clear of the audio header underneath (ends at d 205.4)
     fp.FIX["SW601"] = (HPF_D, fp.CEN + 8, 0, "F", "origin")
     fp.FIX["SW181"] = (BYPASS_D, fp.CEN + 8, 0, "F", "origin")
+    # the control dividers at the cells' control pins, so the long FCV and QW runs carry the undivided voltage
+    for r in ("R661", "R662"):
+        fp.NEAR[r] = ("U611", "3")
+    for r in ("R663", "R664", "R665", "R666"):
+        fp.NEAR[r] = ("U613", "3")
     if FAR or UNDER:
         side = "B" if UNDER else "F"
         fp.IC.update({"U601": (214, 6, side), "U602": (214, 16, side), "U603": (204, 6, side), "U604": (204, 16, side),
