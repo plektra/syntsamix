@@ -8,7 +8,7 @@ Current rulings (decision 154): each entry says what holds now, with later refin
 
 4. Per channel: level fader, mute, ladder filter, two AUX sends, balanced inputs
 7. Filters are 24 dB/oct (4-pole) ladder lowpass with resonance ("Moog-style" dropped as a requirement)
-8. No channel HPF on the prototype (build simplification); resonance is LPF-only
+8. Replaced by 217 (2026-12-09, `system.md`): the channel HPF is in the prototype scope. Until 217's circuit is settled, resonance is drawn on the LPF only
 9. Filter part: SSI2144, AS3320 fallback
 12. Filter gain structure: hot drive by default (+4 dBu at about ±19 mV at the SSI2144 input, 140) with a per-channel filter bypass; a jumper offers a medium drive (50)
 16. L/R filter tracking: shared control path plus a per-chip cutoff offset trim (RV101/RV151). No temperature-compensating resistor on the prototype (141)
@@ -30,7 +30,7 @@ Current rulings (decision 154): each entry says what holds now, with later refin
 52. Cutoff range 20 Hz to 20 kHz on a linear pot (even octave spread)
 53. Cutoff CV input (refined by 197): about 1 V/oct at full turn of the CV AMT attenuator (197; was: no amount knob); DC-coupled, about 50 kΩ at full turn, protected to ±12 V, summed with the cutoff knob (or replacing it, +KNOB, 197) and limited by the zener clamp of 165
 54. Channel buttons are latching push switches with two contact sets (function plus LED); momentary buttons with logic are backlog
-65. Switchable fixed low-cut per channel after the trim stage, before the filter, with a lit latching button: 100 Hz, 12 dB/oct (73). Sweepable resonant HPF stays in the backlog
+65. Switchable fixed low-cut per channel after the trim stage, before the filter, with a lit latching button: 100 Hz, 12 dB/oct (73). The sweepable HPF is a separate function, in the prototype by 217
 71. Resonance compensation by the SSI2144 datasheet's external Q VCA (Rev 3.0 Figure 9): half an LM13700 per filter (one chip per card), one single-gang reverse-audio RESONANCE pot; the chip's Q pin gets 13 kΩ to ground. A per-side jumper selects none, half (default) or full compensation
 72. Level sheet: SSI2162 per datasheet Figure 1, Class AB (DNP resistor for trying Class A); the VCA inverts and a unity inverter restores polarity, so pre- and post-fader taps share one polarity. Fader law: 3-segment piecewise curve from a buffered fader and two superdiode breakpoints: +10 dB at the top, 0 dB at 75 %, −10 at 53 %, −20 at 42 %, −40 at 19 %, −60 at 14 %, about −102 dB at the bottom (102). A 10 ms smoothing in the control summer makes mute click-free and filters fader noise. Mute adds +4.5 V to the control voltage; DUCK adds SC_ENV at 10 dB per −1 V (97, 153). Switching: 142
 73. The low-cut is a unity-gain Sallen-Key at 101 Hz, Q 0.71 (24 kΩ, 47 kΩ, 47 nF C0G per 113)

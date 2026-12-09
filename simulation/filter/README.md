@@ -72,7 +72,7 @@ Untrimmed frequency-control offset up to ±10 mV at -19 mV/octave is up to ±0.5
 
 ## High-pass study **[proposed]**
 
-The user asked (2026-12-08) for the channel HPF after all: 12 dB/oct, sharing the cutoff, resonance and CV in/out with the ladder, picked by two latching buttons like the others: BYPASS as now, and a new HPF button (lit = high-pass; the user, 2026-12-08, after toggles were tried in the simulator artifact). Nothing here is a decision: decision 8 (HPF dropped) stands until a `/system` session changes it. `hpf.py` (run by `run.py`) and `svf.lib` model the candidate circuit; the fit trial is `hardware/channel-card/scripts/hpf_trial.py`.
+The user asked (2026-12-08) for the channel HPF after all: 12 dB/oct, sharing the cutoff, resonance and CV in/out with the ladder, picked by two latching buttons like the others: BYPASS as now, and a new HPF button (lit = high-pass; the user, 2026-12-08, after toggles were tried in the simulator artifact). The HPF is in the prototype scope since decision 217 (2026-12-09, replacing 8); the circuit below is still only the candidate, not a decision. `hpf.py` (run by `run.py`) and `svf.lib` model the candidate circuit; the fit trial is `hardware/channel-card/scripts/hpf_trial.py`.
 
 ### Circuit
 

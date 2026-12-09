@@ -13,7 +13,7 @@ For the user: `docs/WORKING-WITH-CLAUDE.md` describes the roles and the session 
 
 ## Project
 
-A modular, analog pro audio mixer for connecting synthesizers and instruments in electronic music live performances. Designed in KiCad. The specification is complete (v0.7); all schematics are drawn; PCB layout is next.
+A modular, analog pro audio mixer for connecting synthesizers and instruments in electronic music live performances. Designed in KiCad. The specification is complete (v0.7); all schematics are drawn except the channel HPF added by decision 217; PCB layout is next.
 
 ## Prototype scope (confirmed by the user)
 
@@ -26,7 +26,7 @@ A modular, analog pro audio mixer for connecting synthesizers and instruments in
 - Master: headphone output, stereo LED meter on the master bus, beat LED on the cue bus as a tuning aid (decision 216)
 - Modular by design: channel strips can be added one at a time; no channel card depends on another
 - Inputs accept hot Eurorack levels (up to ±12 V peak) as well as line levels
-- Channel HPF is dropped from the prototype to simplify the build (keep room to add it later); a fixed switchable 100 Hz low-cut is included instead
+- Channel HPF (decision 217, replacing 8): a 12 dB/oct high-pass beside the ladder, sharing cutoff, resonance and CV, with an HPF button beside BYPASS; its circuit, panel row and budgets are still **[proposed]** and it is not drawn yet. The fixed switchable 100 Hz low-cut stays
 - Input jacks sit on a separate passive input module (12-pin IDC header, `docs/INPUT-MODULE.md`); the cutoff CV IN and CV OUT jacks are on the channel card's top panel (CV OUT chains the cutoff to other channels; a CV AMT attenuator sets the depth and a +KNOB button selects CV only or CV + pot, decisions 165 and 197)
 - Stereo button functions switch through DG413 analog switches (CD4052B at virtual-earth bus ends: bus assign, PFL, SC send, decision 183); audio never runs through a button: buttons carry logic, LED and DC control currents (MUTE and DUCK switch the VCA control voltage directly, +KNOB changes the cutoff knob's path over; decisions 142, 152 and 198)
 
@@ -68,4 +68,4 @@ simulation/      ngspice model, filter results, breadboard plan, BOM and order f
 
 ## Current status
 
-Spec v0.7 complete (decisions 1-216; RoHS is invariant 9, REACH invariant 11). Schematics done for the input module, channel card, master card and power board (ERC 0/0); the power board PCB is done (2026-10-20, built by scripts, decision 186); the channel card PCB is placed (2026-12-05, by scripts, waiting for review; routing next) as one board with SMD parts on both sides (decision 194; contract texts decisions 201-203; panel and header values decision 205, J1 decision 214); the other PCBs follow. Per-board detail is in each `STATUS.md`; the order of work is in `docs/CONTINUE-FROM-HERE.md`.
+Spec v0.7 complete (decisions 1-217; RoHS is invariant 9, REACH invariant 11). Schematics done for the input module, channel card, master card and power board (ERC 0/0); the power board PCB is done (2026-10-20, built by scripts, decision 186); the channel card PCB is placed (2026-12-05, by scripts, waiting for review; routing next) as one board with SMD parts on both sides (decision 194; contract texts decisions 201-203; panel and header values decision 205, J1 decision 214); the other PCBs follow. Per-board detail is in each `STATUS.md`; the order of work is in `docs/CONTINUE-FROM-HERE.md`.
