@@ -182,19 +182,21 @@ No real hysteresis at 1 kHz and 12 kHz (about 1 %). The 0.4 V gap at 45 Hz (abou
 | Health check: 100 Hz at 0.5 V in, RV1 wiper 0 V, RV2 at zero | 484 mV, steady (−0.3 dB); U2 pin 1 at −60 mV (−62 mV on 2026-12-02) |
 | RV2 fully up, no input | wiper 15.0 V, 298 µA: 85 % of the datasheet's lowest onset (350 µA), about 73 % of this chip's lowest stop point (406 µA) |
 | Oscillation over RV1's whole travel | none |
-| Peak: 1 kHz at 0.5 V in, RV2 fully up, RV1 tuned for the largest output | 525 mV at RV1 wiper about +0.45 V: out/in 1.05, k about 3.05 from 1/(4 − k) |
+| Peak: 1 kHz at 0.5 V in, RV2 fully up, RV1 tuned for the largest output | 525 mV at RV1 wiper about +0.45 V: out/in 1.05 (+0.4 dB) |
 
-So the open-jumper limit gives k about 3 on this chip and does not oscillate at 85 % of the lowest datasheet onset. The card's 36k (about 281 µA, 80 %) sits below the tested current and, by the plan above, stays. k comes out a little above the 2.8 that a straight-line scaling from the 424 µA onset predicts; tuning for the largest output reads slightly high, since the maximum lies a little off the cutoff. The tap-for-ringing look of step 3 was skipped: the peak reading covers it. One chip only: repeat the no-oscillation sweep on the new SSI2144s of the third order when they are fitted.
+So the open-jumper limit gives k about 2.9 on this chip (test 3's bass drop, 2026-12-09: 2.94 at 298 µA) and does not oscillate at 85 % of the lowest datasheet onset. The card's 36k (about 281 µA, 80 %) sits below the tested current and, by the plan above, stays. The peak height is no measure of k: 1/(4 − k) holds only exactly at the cutoff, and at 0.5 V in the peak is compressed (test 3). The tap-for-ringing look of step 3 was skipped: the peak reading covers it. One chip only: repeat the no-oscillation sweep on the new SSI2144s of the third order when they are fitted.
 
 ### Test 3: Bass loss with resonance
 Frequency response at cutoff about 1 kHz, resonance at 0, 1/3, 2/3 and full (51 kΩ).
 
 | Q current | Simulated 20 Hz gain | Measured | Simulated peak | Measured |
 |---|---|---|---|---|
-| 0 | 0 dB | | – | |
-| about 100 µA (k = 1) | -6.0 dB | | -3.7 dB | |
-| about 200 µA (k = 2) | -9.5 dB | | -1.8 dB | |
-| about 300 µA (k = 3) | -12.0 dB | | +3.5 dB | |
+| 0 | 0 dB | 500 mV (0 dB, the reference; strongest at the lowest frequency) | – | – |
+| about 100 µA (k = 1) | -6.0 dB | 250 mV, -6.0 dB (wiper 5 V, 99 µA) | -3.7 dB | 320 mV at 660 Hz, -3.9 dB |
+| about 200 µA (k = 2) | -9.5 dB | 163 mV, -9.7 dB (wiper 10.1 V, 201 µA; a first reading of 133 mV did not fit, an off-board pot's Dupont connector may have been loose) | -1.8 dB | 383 mV at 920 Hz, -2.3 dB (first reading 386 mV at 900 Hz) |
+| about 300 µA (k = 3) | -12.0 dB | 127 mV, -11.9 dB (wiper 15.0 V, 298 µA) | +3.5 dB | 530 mV at 990 Hz, +0.5 dB at 0.5 V in; 134 mV at 1.03 kHz, +2.5 dB at 0.1 V in |
+
+Third EKB14 chip (2026-12-09), R6 = 50.3 kΩ, RV1 as left by test 2's peak (wiper about +0.4 V; cutoff about 1.07 kHz from the peak frequencies), 0.5 V in from the generator, scope AC RMS; the peak found by tuning the generator. From the bass drop 1/(1 + k): k = 1.00 / 2.07 / 2.94 at 99 / 201 / 298 µA, about 0.010 per µA, so k = 4 near 400 µA, in line with the measured stop point (406 to 415 µA). Bass loss and the two lower peaks are within 0.5 dB of the simulation. The 298 µA peak depends on the level: +0.5 dB at 0.5 V in, +2.5 dB at 0.1 V in (simulated +3.5 dB for k = 3, small signal), and the peak moves from 990 Hz to 1.03 kHz. The hot-driven ladder compresses its own resonance peak; the bass drop does not move with it, so k is read from the drop, not from the peak height. Not measured: the peak at +4 dBu in, and the lower peaks at 0.1 V.
 
 ### Test 4: Distortion against level (hot drive)
 100 Hz sine, resonance 0. THD+N from REW.
