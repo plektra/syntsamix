@@ -341,7 +341,7 @@ First without the zeners: feed the CV input from a lab supply (or a ±12 V divid
 Decide: take C11's figures as midway between the C10 and C12 columns. Keep C11 if its pin voltage stays below the measured recovery level with margin and its pot ends are within about 20 cents; otherwise move one zener step (C10 if the dropout comes earlier than the datasheet says, C12 if the knee bends the ends), using that pair's measured column directly.
 
 ### Test 14: Smaller ladder capacitors (cutoff range; the user, 2026-12-09)
-Every chip tops out at 10 to 12 kHz with the datasheet's 3 × 6.8 nF + 560 pF: the tracking sags above about 5 kHz and follows the control current (test 1). Halved capacitors give twice the frequency for the same current, so the top should land near 20 to 24 kHz. The datasheet (Rev 3.0) neither recommends nor rules this out, so it is tried on a new chip from the third order (not the reference chip): 3.3 nF at pins 6-7, 10-11 and 12-13 and 270 pF at pins 4-5, soldered across the adapter pins as before. Needed: three 3.3 nF (R82 film, Electrokit 41015667; check how many are in hand) and one 270 pF C0G (not on any order yet).
+Every chip tops out at 10 to 12 kHz with the datasheet's 3 × 6.8 nF + 560 pF: the tracking sags above about 5 kHz and follows the control current (test 1). Halved capacitors give twice the frequency for the same current, so the top should land near 20 to 24 kHz. The datasheet (Rev 3.0) neither recommends nor rules this out, so it is tried on a new chip from the third order (not the reference chip): 3.3 nF at pins 6-7, 10-11 and 12-13 and 270 pF at pins 4-5, soldered across the adapter pins as before. Needed: three 3.3 nF and one 270 pF C0G: on the fourth order (`electrokit-order-4.csv`, drafted 2026-12-10: polystyrene 3300 pF 41015974 and NP0 270 pF 41011986).
 
 First the health check and the reference readings with the datasheet's capacitors on the same chip (so chip spread is not mistaken for the capacitors), then the swap.
 
@@ -357,6 +357,52 @@ First the health check and the reference readings with the datasheet's capacitor
 | Noise with the input terminated (test 6, when REW is set up) | | |
 
 Decide: take the smaller capacitors if the open response is clearly better at 10 kHz, the bottom of the range still reaches about 40 Hz or can be brought there with the control offset (RV4), the oscillation starts as cleanly and inside the datasheet's current range, and the noise is not audibly worse. Otherwise keep the datasheet's and rely on BYPASS for the full bandwidth. An in-between value (4.7 nF) is the fallback if the halved set misbehaves. The output scale (decision 219) and the open-jumper limit (decision 218) should not depend on the capacitors: the table shows it.
+
+### Test 15: Channel HPF, one side with resonance (decisions 217 and 220; the user, 2026-12-10) **[proposed plan]**
+The HPF exists only as a simulation (`hpf.py`, README "High-pass study"). This test builds one side of the candidate circuit on its own board and checks what the model assumes: the cell's real control law and matching, where self-oscillation starts, the limiter, the DC at the outputs, and the cell above +20 dB, where the datasheet says nothing (README, "SSI2162 facts"). Scope confirmed by the user: one side, complete with regeneration, limiter and damping control; the two integrator capacitors in sockets, tested as 15 nF and as 3.3 nF. A third value, 1 nF **[proposed]**, was added after the maker's filter note was read (2026-12-10): AN701 sizes its filters so the cells only attenuate, and 1 nF does that over the ladder's real range (unity cell gain at 15.9 kHz).
+
+**Circuit (one side, values of `hpf.py`).** Class AB (MODE pin open), ±15 V, 100 nF at every chip.
+
+| Block | Parts |
+|---|---|
+| Summer and inverter (TL072 A) | 10 kΩ from the input, 10 kΩ from the low-pass output and 10 kΩ feedback give the inverted high-pass; 10 kΩ / 10 kΩ inverter gives the output |
+| Integrator 1 (SSI2162 A cell 1, TL072 B half 1) | 10 kΩ from the inverted high-pass into the cell, 110 Ω + 2.2 nF from the cell input to ground, socketed capacitor around the op amp: band-pass output |
+| Integrator 2 and damping (SSI2162 B, both cells, TL072 B half 2) | 10 kΩ from the band-pass and 33 kΩ (regeneration) from the inverted high-pass into cell 1; 6k2 from the output into cell 2 (damping); each cell input with 110 Ω + 2.2 nF; both cell outputs into one op amp with the second socketed capacitor: low-pass output |
+| Limiter | 10 kΩ from the band-pass to a tap, 5k6 from the tap to ground, a 1N4148 pair (antiparallel) from the tap into integrator 1's cell input |
+| Cutoff control | A DC source (generator CH2 or a 10 kΩ pot across the rails) through 3k6 to the two integrator control pins, 620 Ω from the pins to ground, and 2k4 to ground standing in for the other side's two pins (5 kΩ each) |
+| Damping control (TL072 C half 1) | The pins' voltage plus a trim voltage VQ of 0 to about 1 V (1 kΩ trimmer below 13 kΩ from +15 V), added by one op-amp half (two 10 kΩ to the + input, 10 kΩ / 10 kΩ for a gain of 2), into the damping cell's control pin. VQ stands in for the card's mix of the wiper and the net behind JP182 (76 mV per wiper volt, not built here): the onset is read as VQ in millivolts |
+
+The kit is E12: 6k2 as 5k6 + 560 Ω, 3k6 as 3k3 + 330 Ω, 620 Ω as 560 + 56 Ω, 2k4 as 2k2 + 220 Ω, 110 Ω as 100 Ω (the network is tolerant), 13 kΩ as 12 kΩ; measure each before fitting. The unused cell of SSI2162 A: input and output to ground, control pin open or to ground (datasheet p4, "Unused Channels").
+
+**Parts.** Two SSI2162 on SSOP-10 adapters and three TL072 in DIP-8 sockets; two 1N4148 (second order); socket strips for the capacitors (third order); a 10 kΩ pot (spare in hand) or the generator's CH2; a solderless breadboard or a free EKB14. TL072: seven bought on three orders, one used (the user, 2026-12-10). Fourth Electrokit order (`electrokit-order-4.csv`, drafted 2026-12-10, not placed; article numbers and stock read from the product pages that day):
+
+| Qty | Electrokit | Part | Use |
+|---|---|---|---|
+| 2 | 41019302 | SSI2162 SSOP-10 | The HPF's two chips, so the third order's two stay with the master's makeup check (one is then a spare). The Tindie pack has three SSOP-10 adapters: two here, one for the makeup check |
+| 4 | 41015668 | R82 film 15 nF 100 V 10 %, 5 mm | Integrator capacitors, two and two spares (Electrokit has no leaded C0G above 820 pF; measure and pair them) |
+| 6 | 41015974 | Polystyrene 3300 pF 160 V 2.5 %, axial | Integrator capacitors' second value (two); test 14's three ladder capacitors; one spare |
+| 4 | 41015663 | R82 film 2.2 nF 100 V 10 %, 5 mm | Cell input networks (three) and a spare |
+| 4 | 40512210 | FKP2 polypropylene 1000 pF 100 V 2.5 %, 5 mm | Integrator capacitors' third value **[proposed]** (two) and two spares |
+| 2 | 41011986 | Ceramic 270 pF 50 V NP0, 2.54 mm | Test 14's fourth ladder capacitor and a spare |
+| 2 | 40900263 | Trimmer 3296W 1 kΩ, 25 turns | Damping control VQ, and a spare |
+
+**Readings**, each first with 15 nF, then with 3.3 nF (unity cell gain at 1.06 kHz and 4.8 kHz); with 1 nF (15.9 kHz) at least readings 2, 3, 5, 6 and 10. For 1 nF the pins must reach about +1.8 V for 33 Hz: fit 1k5 in place of the 3k6 so the source's ±10 V covers it, and take the cutoff from the pins' voltage as before. Levels in Vrms at the input; the pins' voltage and VQ on the meter.
+
+| # | Measurement | Expected (model, 15 nF) | 15 nF | 3.3 nF |
+|---|---|---|---|---|
+| 1 | Bring-up, no input, VQ at zero: DC at the high-pass, band-pass and low-pass outputs, pins at 0 V; no oscillation | a few mV | | |
+| 2 | Response, pins at 0 V, 0.5 V in: passband level, −3 dB point, level one and two octaves below | 0 dB, f0 1.06 kHz, 12 dB/oct | | |
+| 3 | Cutoff law: f0 at pin voltages from +0.99 V to −0.66 V (−5 to +3.3 octaves) | 198 mV per octave warm (180 cold, AN701) | | |
+| 4 | Above +20 dB (pins below −0.66 V, f0 above 10.6 kHz with 15 nF): response, waveform at 0.5 V and 1.228 V in, supply current, chip warm to the touch? | not specified by the datasheet | | |
+| 5 | Onset: start with VQ high (well damped), lower it until it oscillates, then raise it to the stop point; at f0 about 45 Hz, 1 kHz and 12 kHz | about 480 mV of VQ at zero net damping; the same at every cutoff, 4 % earlier on the pot at 12 kHz | | |
+| 6 | Oscillation level and waveform at the high-pass output, VQ at zero | 0.77 to 0.97 Vrms, THD 0.4 to 1.9 %, frequency within 1 % of f0 | | |
+| 7 | Peak just below the onset at 77 mV and 1.228 V in (−20 and +4 dBu) | +18 dB and +6 dB at a quarter of the pot: the limiter compresses it | | |
+| 8 | Limit: VQ at the JP182-open end value (from `hpf.py`), peak height, no oscillation | +10.3 dB | | |
+| 9 | Headroom: a sine at f0 raised to 3.88 V (+14 dBu) with resonance, 7.75 V (+20 dBu) without | off the rails | | |
+| 10 | DC at the three outputs with f0 at about 33 Hz, 300 Hz, 1 kHz and the top | ±5 mV above 300 Hz, 30 to 40 mV at 33 Hz; several times more with 3.3 nF | | |
+| 11 | Onset with the chips warmed for a minute | later on the pot (40 % at 25 °C to 54 % at 57 °C) | | |
+
+Noise (REW) follows with test 6. Decide: the capacitor value (15 nF if the cell behaves above +20 dB and stays cool; otherwise a smaller value with its DC at the low end, where AN701 offers a high-value resistor across each capacitor or a limit on the control range; or a clamp on the HPF's control at the top), and whether the onset and level are close enough to the ladder's for decision 220's values to be drawn.
 
 ## 4. After the tests
 
