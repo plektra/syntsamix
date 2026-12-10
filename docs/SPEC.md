@@ -79,7 +79,7 @@ Notes on the filter (SSI2144 datasheet Rev 3.0, January 2018, verified):
 - Q current at oscillation 350 to 450 µA; more Q lowers the passband and bass gain.
 - Current output, ±300 µA minimum; can drive an SSI2164 VCA input directly.
 - SSOP-16 only. The chip is a reissue of the SSM2044 (Rossum improved ladder).
-- Resonance is on the LPF only as drawn; the HPF of decision 217 is to share it (circuit **[proposed]**). Two filter cores per channel card (8 in the 4-channel prototype).
+- Resonance is on the LPF only as drawn; the HPF of decision 217 is to share it, self-oscillation and the JP182 limit included (decision 220; circuit **[proposed]**). Two filter cores per channel card (8 in the 4-channel prototype).
 
 Notes on input levels:
 - Eurorack audio is typically 10 Vpp (±5 V), about +13 dBu for a sine (Doepfer A-100 technical details). Many modules swing further toward the ±12 V rails; ±10 V outputs are common. Eurorack is unbalanced, on 3.5 mm TS.
