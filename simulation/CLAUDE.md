@@ -5,6 +5,7 @@ ngspice models and results. Each folder has a `run.py` (or netlists), a `results
 - `filter/`: SSI2144 behavioural model and gain structure (decisions 12, 50); also the breadboard plan (`BREADBOARD.md`), its schematic, layout and order files; `hpf.py` and `svf.lib`: the 12 dB/oct high-pass study (**[proposed]**, README section "High-pass study").
 - `compressor/`: detector and gain computer (decision 89).
 - `sidechain/`: sidechain LPF and ducker (decision 90).
+- `beat/`: beat LED on the cue bus, a tuning aid (decisions 216, 221).
 - `level/`: channel fader law and ducking in the control summer (decisions 72, 97, 102).
 - `cutoff/`: channel cutoff summer with the zener clamp (decision 165).
 - `BENCH.md`: test equipment, leads and clips, how to drive and measure, the bench test plan, soldering and cleaning.
