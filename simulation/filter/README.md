@@ -79,28 +79,43 @@ The user asked (2026-12-08) for the channel HPF after all: 12 dB/oct, sharing th
 The SSI2144 is a low-pass ladder only, so the HPF is a second filter per side: a state-variable filter whose integrators are SSI2162 cells (the VCA already on the card) with TL072 halves. The SSI2162 passes current like a resistor (datasheet Rev 1.2, p4), so cell plus op amp inverts and a voltage-controlled damping cell needs an inverted copy of the output; that inverter also gives the output the input's polarity. Per side: summer, integrator 1, integrator 2, inverter (four op-amp halves) and three cells (two integrators, one damping cell from the output into integrator 2, its control following the cutoff). Per card: three SSI2162, four TL072, one more DG413 (LPF / HPF select ahead of the bypass switch, both buttons carrying logic only, decision 152), four 15 nF C0G, 10 kΩ integrator resistors (the datasheet's recommended value), an output coupling pair per side.
 
 - **Cutoff:** FCV through 3k6 into the four integrator control pins (5 kΩ each) with 620 Ω to AGND gives 198 mV per octave, the cell's law; 15 nF puts unity cell gain at 1.06 kHz, the ladder's mid position, so no offset is needed. CV IN and CV OUT work unchanged in both modes.
-- **Resonance:** the RESONANCE pot's wiper, scaled to 61 mV per volt, sets the damping in dB: Q 0.75 at the left end, 4 at the right end. The HPF never self-oscillates.
+- **Resonance, like the ladder's (target A, the user 2026-12-10; values [proposed]):** the HPF starts to self-oscillate at about the pot position where the ladder does, settles at about the ladder's level, and with JP182 open (resonance limit) it never oscillates. Three additions per side and one control stage per card:
+  - **Regeneration:** 33 kΩ from the inverted output into integrator 2's cell. It takes a fixed 0.30 off the damping (1/Q) at every cutoff; the damping cell (now 6k2) supplies 1.61 at the pot's low end (Q 0.76) and less as the pot turns, so the net damping crosses zero at a set wiper voltage.
+  - **Limiter:** 10 kΩ / 5k6 divider from the band-pass output, and a 1N4148W pair (SX-D-003, already on the card) from its tap into integrator 1's cell. Above about 0.9 V peak it adds damping, which sets the oscillation level and holds a hot signal at the resonance off the rails. Driven from the band-pass output it leaves the passband alone: a tone well above the cutoff never reaches it.
+  - **Damping control:** a mix of the wiper QW and the node QLIM behind JP182 (the jumper sits between the wiper and R123/R173, so QLIM equals QW when fitted and falls to the pot's low end when open): 76 mV per wiper volt with the jumper fitted, 27 mV with it open. One jumper then limits both filters. The mix needs high-value resistors, an offset from +15 V and one op-amp half as a buffer (the wiper cannot drive the control pins: `hpf.py` models the mix as ideal).
 
 ### Results (`results.txt`)
 
 | Question | Result |
 |---|---|
-| Response | 12 dB/oct (−40 dB a decade below f0), passband 0.0 dB, non-inverting; peak +7 / +10 / +12 dB at a quarter, half and full RESONANCE |
+| Response | 12 dB/oct (−40 dB a decade below f0), passband 0.0 dB, non-inverting |
+| Resonance, JP182 fitted | small-signal peak +8 dB at 10 % of the pot, +19 dB at 25 % (ladder +2 and +11 dB there), self-oscillation from about 40 % (385 µA of ladder bias; the reference ladder chip starts at 406 to 424 µA, pot 46 to 53 %) |
+| Resonance, JP182 open | no oscillation; peak +10.3 dB at the pot's end (ladder +7.8 dB at its 280 µA) |
+| Onset spread | pot 33 to 54 % for one error at a time (1 dB of gain in the damping path, 5 to 57 °C, rails 2 % apart), 26 to 87 % with all three together: it always oscillates before the pot's end. The op amps bring it 4 % earlier at 12 kHz |
+| Oscillation | 0.77 V rms at 50 % of the pot to 0.97 V at the end (ladder on the bench: up to about 0.9 V), the same at 45 Hz and within +0.5 dB at 12 kHz; THD 0.4 to 1.9 %; frequency within 1 % of f0 |
+| Level at the resonance | the peak is compressed as the level rises, like the ladder's (test 3): at 25 % of the pot +18 dB at −20 dBu, +6 dB at +4 dBu |
+| Limiter's distortion, RESONANCE at 0, +4 dBu | 0.5 % at the cutoff, 0.09 % an octave above, 0.016 % a decade above (the hot-driven ladder: 1.3 % with the cutoff a decade above the tone) |
 | Shared cutoff | HPF f0 within 0.03 octave of the ladder's nominal line across the pot (33 Hz to 35 kHz); up to 0.44 octave at the ends with the V/oct trim and the control pin tolerance at their limits (the trim is set for the ladder, the HPF has none) |
-| Stability | stable up to the FCV clamp; the op amps raise the peak by 2 dB at the pot's top end and 5 dB at the clamp |
-| Headroom | clean up to +19 dBu at minimum Q, +9 dBu at maximum Q for a sine at the resonant frequency (hard clipping there, not the ladder's soft saturation) |
-| Noise | −94 to −101 dBu A-weighted: SNR 98 to 105 dB at +4 dBu, quieter than the ladder (about 93 dB) |
+| Top of the range | the op amps raise the peak by 1 dB at the pot's top end and 2 dB at the FCV clamp; the oscillation stays limited there (1.3 V rms at the clamp) |
+| Headroom | a sine at the resonant frequency stays off the rails up to +14 dBu at any RESONANCE setting (was +9 dBu at Q 4), up to +20 dBu with RESONANCE at 0; at +20 dBu with resonance the op amps reach their 13 V |
+| Noise | −95 to −101 dBu A-weighted: SNR 99 to 105 dB at +4 dBu, quieter than the ladder (about 93 dB); close to oscillation the noise at f0 rises with the Q, as in any resonant filter |
 | DC at the output | about ±5 mV above 300 Hz, rising to about 30 to 40 mV at the bottom of the range (typical offsets): the output needs its own coupling capacitors, or switching the mode clicks |
 
 ### Limits and open points
 
 - The cell is ideal: no distortion (datasheet: 0.05 % typical at unity gain in class AB, 0.2 % at +20 dB) and an assumed noise change with gain. The resonance pot's taper is assumed.
 - Above about 10.6 kHz the integrator cells run past +20 dB, the end of the SSI2162's specified gain range (+30 dB at the pot's top end). Either the HPF's control is clamped there (a high-pass above 10 kHz passes almost nothing anyway) or the capacitors get smaller, which raises the DC at the low end.
-- With JP182 open (resonance limit) the wiper rises higher and the HPF's maximum Q becomes 6.4 unless its tap is buffered.
+- **To look up before the schematic (not checked here, `part-facts`):** the SSI2162's gain matching between cells and between chips, how its control law changes with temperature (taken as +0.33 % per K, which moves the onset from 40 % of the pot at 25 °C to 54 % at the 57 °C design air), what its input needs when three sources meet there (the input RC of SX-C-009), and its behaviour past +20 dB.
+- **Onset against the ladder's:** both spread (the ladder 350 to 450 µA by the datasheet), so on a given card the two modes can start to oscillate up to about a quarter of the pot's travel apart. The damping cell and integrator 2's cell of a side should share one SSI2162 (matched cells); a trimmer on the control mix would line the two up exactly, at a trimmer's cost per card: not proposed.
+- **The HPF's resonance comes on faster than the ladder's** below the onset (+19 against +11 dB at a quarter of the pot, small signal): a two-pole filter with one fixed regeneration resistor cannot follow the ladder's curve and also cross zero at the same place. A larger regeneration resistor ratio flattens it but doubles the onset spread.
+- The control mix is ideal in the model. On the card the resistor from QLIM feeds a few microamps into R123/R173 when JP182 is open (at 1.5 MΩ about 4.5 µA per side, k about 0.05 with RESONANCE at 0): choose it as large as the op amp allows. The mix's node must sit inside the TL072's input range (the wiper itself goes down to −13.8 V).
+- The limiter diodes are modelled as a 1N4148 at 25 °C; their drop falls about 2 mV per K, so the oscillation level falls about 10 % at 57 °C.
+- Both filters keep oscillating when the other is selected or BYPASS is pressed; the select switch's off isolation decides what leaks through (layout and bench).
 - One knob, two senses: fully clockwise the LPF is open and the HPF is closed. Pressing HPF with the knob at an end goes from full signal to almost none.
 
 ### Fit, current and cost
 
+- **Resonance additions (2026-12-10, not in the trial or the figures below) [estimate]:** per side three resistors and two 1N4148W, per card one op-amp half with about five resistors for the control mix: about 16 small parts and, unless the card has a spare half, a fifth TL072 (about +3 mA per rail); well under €1 per card at public prices.
 - **Board:** `hpf_trial.py` adds the 73 parts to the placer. All 496 parts are placed (top 63 % covered, was 61 %), but not near the filter: one SSI2162 lands 60 mm away, the select switch 47 mm, the coupling cans 80 mm, and the total net length grows by 32 %. With the new chips underneath three parts find no place. So the area exists but the rear half of the card needs a new floorplan before this can be called a fit.
 - **Panel:** the HPF button is one more GPBS850L with its LED. RESONANCE, HPF and BYPASS do not fit side by side in the 33 mm row (the button row uses an 11.5 mm pitch), so the trial puts HPF in front of BYPASS at the right of RESONANCE, clear of the audio header underneath; the rear one comes within a few millimetres of the CUTOFF knob. The row positions are a panel decision (205) for `/system`.
 - **Current [estimate]:** three SSI2162 (6 mA typical, 8 maximum each) and four TL072: about +29 mA typical and +44 mA worst case per rail per card (now 111 / 94 typical). Eight cards on one power ribbon section would then draw about 1.1 A per conductor at worst case, above the 1 A socket rating (now 0.92 A): a `/system` budget question.
