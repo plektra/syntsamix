@@ -1,0 +1,39 @@
+Beat LED on the cue bus (decision 216): one TL072, half-wave rectifier-summer, three poles near 3.3 Hz, 0.16 Hz high-pass,
+comparator hysteresis +-29 mV; levels are per tone on each cue side (mono source on both sides unless noted)
+
+Mid range, 0 dBu = 0.775 Vrms
+  440 + 441 Hz at +4 dBu: 6 flashes in 6 s (beat rate gives 6), shortest interval 458 ms, envelope swing +-1259 mV, LED 2.11 mA: ok
+  440 + 441 Hz, sawtooth, +4 dBu: 6 flashes in 6 s (beat rate gives 6), shortest interval 450 ms, envelope swing +-840 mV, LED 2.11 mA: ok
+  440 + 445 Hz at -10 dBu (fast beat, low level): 20 flashes in 4 s (beat rate gives 20), shortest interval 94 ms, envelope swing +-48 mV, LED 2.11 mA: ok
+  440 + 448 Hz at +4 dBu (fast beat): 24 flashes in 3 s (beat rate gives 24), shortest interval 55 ms, envelope swing +-93 mV, LED 2.11 mA: ok
+  440 + 440.2 Hz at +4 dBu (slow beat): 6 flashes in 30 s (beat rate gives 6), shortest interval 2217 ms, envelope swing +-1436 mV, LED 2.11 mA: ok
+  440 + 441 Hz, +4 and -8 dBu (unequal): 6 flashes in 6 s (beat rate gives 6), shortest interval 478 ms, envelope swing +-363 mV, LED 2.11 mA: ok
+  440 + 441 Hz at +4 dBu, one cue side only: 6 flashes in 6 s (beat rate gives 6), shortest interval 458 ms, envelope swing +-629 mV, LED 2.11 mA: ok
+
+Bass (the half-wave question)
+  40 + 40.5 Hz at +4 dBu: 5 flashes in 10 s (beat rate gives 5), shortest interval 893 ms, envelope swing +-1519 mV, LED 2.11 mA: ok
+  40 + 40.5 Hz, sawtooth, +4 dBu: 5 flashes in 10 s (beat rate gives 5), shortest interval 872 ms, envelope swing +-1031 mV, LED 2.11 mA: ok
+  40 + 40.5 Hz at +18 dBu (cue amplifier clipping): 5 flashes in 10 s (beat rate gives 5), shortest interval 680 ms, envelope swing +-4207 mV, LED 2.11 mA: ok
+  30 + 30.25 Hz at +4 dBu: 4 flashes in 16 s (beat rate gives 4), shortest interval 1790 ms, envelope swing +-1527 mV, LED 2.11 mA: ok
+  30 + 32 Hz at +4 dBu: 10 flashes in 5 s (beat rate gives 10), shortest interval 238 ms, envelope swing +-822 mV, LED 2.11 mA: ok
+
+Level range
+  440 + 441 Hz at +18 dBu: 6 flashes in 6 s (beat rate gives 6), shortest interval 366 ms, envelope swing +-3386 mV, LED 2.11 mA: ok
+  440 + 441 Hz at -10 dBu: 6 flashes in 6 s (beat rate gives 6), shortest interval 459 ms, envelope swing +-251 mV, LED 2.11 mA: ok
+  440 + 441 Hz at -20 dBu: 6 flashes in 6 s (beat rate gives 6), shortest interval 467 ms, envelope swing +-79 mV, LED 2.11 mA: ok
+  440 + 441 Hz at -26 dBu: 6 flashes in 6 s (beat rate gives 6), shortest interval 486 ms, envelope swing +-40 mV, LED 2.11 mA: ok
+  440 + 441 Hz at -32 dBu: 0 flashes in 6 s (beat rate gives 6), no flashes, envelope swing +-20 mV, LED 2.11 mA: ok, below the hysteresis
+
+No beat: the LED must hold its state
+  440 Hz alone at +4 dBu: 0 flashes in 6 s (beat rate gives 0), no flashes, ripple +-0 mV, LED 2.11 mA: ok
+  30 Hz alone at +18 dBu (largest ripple): 0 flashes in 6 s (beat rate gives 0), no flashes, ripple +-22 mV, LED 2.11 mA: ok
+  40 Hz sawtooth alone at +18 dBu: 0 flashes in 6 s (beat rate gives 0), no flashes, ripple +-8 mV, LED 2.11 mA: ok
+
+PFL_ACT high (no PFL pressed): LED off
+  440 + 441 Hz at +4 dBu, PFL_ACT 5 V: LED peak 0.3 uA
+
+LED current edges (10-90 %): rise 2.07 ms, fall 1.09 ms
+
+Alternative B for comparison: full-wave rectifier (one more op amp half; not needed)
+  40 + 40.5 Hz at +4 dBu, full-wave: 5 flashes in 10 s (beat rate gives 5), shortest interval 892 ms, envelope swing +-1211 mV, LED 2.11 mA: ok
+  30 + 32 Hz at +4 dBu, full-wave: 10 flashes in 5 s (beat rate gives 10), shortest interval 234 ms, envelope swing +-886 mV, LED 2.11 mA: ok
