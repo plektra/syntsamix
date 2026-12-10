@@ -41,7 +41,7 @@ def side(Pn,o,y0,ssi,ota,pre,iv,post,dg_dry,dg_filt):
     s.wire((25.4,yi),(31.75,yi)); s.label(f"{Pn}_PREFILT",(25.4,yi),180,"hierarchical","input")
     ci=CP(cc(101),35.56,yi); cj=CP(cc(108),45.72,yi,270); s.wire(ci(2),cj(2))   # back to back (decision 160)
     fac=(50.8,yi); s.wire(cj(1),fac)
-    s.wire(fac,(fac[0],yi-10.16)); s.label(f"{Pn}_FAC",(fac[0],yi-10.16),90)
+    s.wire(fac,(fac[0],yi-10.16)); s.label(f"{Pn}_FAC",(fac[0],yi-10.16),90,"hierarchical","output")   # also the HPF sheet's input (decision 217)
     r1=R(rr(101),"10k","SX-R-002",58.42,yi); s.wire(fac,r1(1))
     ps=(76.2,yi); s.wire(r1(2),ps)
     a=OA("NE5532",pre[0],pre[1],91.44,y0-12.7,"SX-IC-004")
@@ -123,7 +123,7 @@ def side(Pn,o,y0,ssi,ota,pre,iv,post,dg_dry,dg_filt):
     nf=(220.98,out[1]); s.wire(out,nf); s.wire(nf,b(iv[2][0]))
     s.wire(b(iv[2][1]),lt(b(iv[2][1])),up(lt(b(iv[2][1])))); gnd(up(lt(b(iv[2][1]))),180)
     ivn=(243.84,out[1]-2.54); s.wire(b(iv[2][2]),ivn)
-    rf=R(rr(111),"9k1","SX-R-095",XI-1.27,out[1]+10.16,Note=PROV); cf=C(cc(106),"100p C0G","SX-C-008",XI-1.27,out[1]+20.32)
+    rf=R(rr(111),"8k2","SX-R-105",XI-1.27,out[1]+10.16,Note="Output scale for the hot drive default (decision 219)"); cf=C(cc(106),"100p C0G","SX-C-008",XI-1.27,out[1]+20.32)
     s.wire(nf,(nf[0],out[1]+10.16)); s.wire((nf[0],out[1]+10.16),(nf[0],out[1]+20.32))
     s.wire((nf[0],out[1]+10.16),rf(1)); s.wire((nf[0],out[1]+20.32),cf(1))
     s.wire(rf(2),(ivn[0],out[1]+10.16)); s.wire(cf(2),(ivn[0],out[1]+20.32))
@@ -145,7 +145,9 @@ def side(Pn,o,y0,ssi,ota,pre,iv,post,dg_dry,dg_filt):
     XD=320.04; pnode=(332.74,fo[1])
     for (ref,unit,rot,pin_in,pin_s,pin_d,src,ys) in (dg_filt+(f"{Pn}_FILT",fo[1]),dg_dry+(f"{Pn}_FAC",fo[1]-15.24)):
         d=s.place("Analog_Switch","DG413xY",ref,"DG413DY",XD,ys,rot,unit,SO16,P("SX-IC-005",**VI))
-        if src.endswith("FILT"): s.wire(fo,d(pin_s))
+        if src.endswith("FILT"):   # the wet path runs through the HPF sheet's LPF / HPF select U620 (decision 217)
+            s.wire(fo,up(fo,5.08)); s.label(src,up(fo,5.08),90,"hierarchical","output")
+            s.wire(d(pin_s),lt(d(pin_s),2.54)); s.label(f"{Pn}_FSEL",lt(d(pin_s),2.54),180,"hierarchical","input")
         else: s.wire(d(pin_s),lt(d(pin_s),7.62)); s.label(src,lt(d(pin_s),7.62),180)
         s.wire(d(pin_d),(pnode[0],ys))
         e=up(d(pin_in),2.54) if rot==180 else dn(d(pin_in),2.54)
@@ -204,7 +206,7 @@ r193=R("R193","12k","SX-R-008",45.72,YL); s.wire(kl(2),r193(2)); s.wire(r193(1),
 NOCONNECT.append(kb(4))
 sm=OA("TL072","U107",1,86.36+DX,Y-2.54,"SX-IC-007")   # DC control stage: TL072 (power lever 1, 2026-10-09)
 s.wire(FS,sm(2)); s.wire(sm(3),lt(sm(3)),up(lt(sm(3)))); gnd(up(lt(sm(3))),180)
-fcv=(99.06+DX,sm(1)[1]); s.wire(sm(1),fcv); s.wire(fcv,(106.68+DX,fcv[1])); s.label("FCV",(106.68+DX,fcv[1]),0)
+fcv=(99.06+DX,sm(1)[1]); s.wire(sm(1),fcv); s.wire(fcv,(106.68+DX,fcv[1])); s.label("FCV",(106.68+DX,fcv[1]),0,"hierarchical","output")   # also the HPF sheet's cutoff control
 # FCV clamp: D184/D185 BZT52C11 back to back across the summer, about +-10.4 to 12 V (decision 165)
 YZ=FS[1]-17.78
 z1=s.place("Device","D","D184","BZT52C11",88.9,YZ,0,fp="Diode_SMD:D_SOD-123",props=P("SX-D-018",Manufacturer="hongjiacheng",MPN="BZT52C11",Supplier="LCSC",SupplierPN="C19077409"))
@@ -261,7 +263,7 @@ s.wire(rp(1),(rp(1)[0],yd),d1(2)); s.wire(d1(1),d2(2)); s.wire(d2(1),rt(d2(1),2.
 # resonance limit jumper and L/R link (decision 200)
 jl=s.place("Connector_Generic","Conn_01x02","JP182","RES LIMIT: fitted = full",160.02,Y-20.32,0,fp="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
            props=P("SX-CONN-030",Note="Underside (decision 112). Fitted (default): resonance reaches self-oscillation; open: limited to about k = 3 (decision 200)"))
-s.wire(jl(1),lt(jl(1),5.08)); s.label("QW",lt(jl(1),5.08),180); s.wire(jl(2),lt(jl(2),5.08)); s.label("QLIM",lt(jl(2),5.08),180)
+s.wire(jl(1),lt(jl(1),5.08)); s.label("QW",lt(jl(1),5.08),180,"hierarchical","output"); s.wire(jl(2),lt(jl(2),5.08)); s.label("QLIM",lt(jl(2),5.08),180,"hierarchical","output")   # both also to the HPF sheet's damping control (decision 220)
 r94=R("R194","10k","SX-R-002",185.42,Y-20.32,Note="L/R resonance link, locks the two oscillations (about 5 %); provisional (decision 200)")
 s.wire(r94(1),lt(r94(1),5.08)); s.label("L_QSUM",lt(r94(1),5.08),180); s.wire(r94(2),rt(r94(2),5.08)); s.label("R_QSUM",rt(r94(2),5.08),0)
 # bypass button

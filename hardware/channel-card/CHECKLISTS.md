@@ -85,7 +85,7 @@ This board owns its value selection (rule in `CLAUDE.md`). Since decision 140 (2
 |---|---|---|---|
 | (none) | | | |
 
-E24 pairs (one extra placement each, no fee): R183 + R187 (162k, V/oct feedback), R207 + R223 (113k), R208 + R224 (450k), R213 + R225 (124k) (fader law). R120/R170 36k is final (decision 218); R111/R161 become 8k2 (decision 219, to draw); R123/R173 30k and the ladder capacitors stay provisional (breadboard, `STATUS.md`). The master still uses the old fader-law set for its AUX returns and master out (its own session; noted in `hardware/master/STATUS.md`).
+E24 pairs (one extra placement each, no fee): R183 + R187 (162k, V/oct feedback), R207 + R223 (113k), R208 + R224 (450k), R213 + R225 (124k) (fader law). R120/R170 36k is final (decision 218); R111/R161 are 8k2 (decision 219, drawn 2026-12-10); R123/R173 30k and the ladder capacitors stay provisional (breadboard, `STATUS.md`). The master still uses the old fader-law set for its AUX returns and master out (its own session; noted in `hardware/master/STATUS.md`).
 
 ### Fee-free swaps (decision 137, LCSC search 2026-10-10; four made 2026-10-10, see Where it stands)
 
@@ -96,6 +96,8 @@ E24 pairs (one extra placement each, no fee): R183 + R187 (162k, V/oct feedback)
 | 6.2 V zener (SX-D-001, 4 here, 4 on the master) | no part chosen | BZT52C6V2 (hongjiacheng), LCSC C19077403, preferred | done 2026-10-10: RoHS in the maker's datasheet, land pattern matches |
 | 13k, 680k, 750 R | counted as extended | UNI-ROYAL 0805W8F series, LCSC C17455, C17797, C17818, preferred | done 2026-10-10 |
 | 110 R (SX-R-022) | extended | none found: 110 Ω 1 % 0805 had no fee-free part | done 2026-10-10: the meter ladder no longer uses it (decision 140) |
+
+HPF fee parts (2026-12-10, values [proposed] until breadboard test 15): the 15 nF C0G integrator capacitors (SX-C-030, extended; no fee-free 15 nF C0G 0805 found; a 3.3 nF or 1 nF value may have one: check when the value is settled) and R662 620 Ω (SX-R-057, extended; a fee-free pair for the cutoff divider, for example 3k3 + 560 Ω, changes the scale by about 1.6 %, to weigh with the tracking result of test 15). The 2M and 3k6 are preferred, 5k6 and 1M basic; 10M (DNP) is never placed.
 
 No fee-free part was found for the LM339, the 220 pF C0G 0805 or the 10 µF 35 V SMD electrolytic. `python3 tools/costs.py extended` lists every type that still costs a fee.
 

@@ -8,6 +8,7 @@ Rebuilding **replaces the whole sheet**. Edits made by hand in KiCad are lost.
 |---|---|---|
 | Input | `input_wired.py` | `reference/input.json` (frozen from the verified label-connected sheet with `make_reference.py Input input`) |
 | Filter | `filter_wired.py` | `filter_build.py` (writes `build/filter.json`) |
+| HPF | `hpf_wired.py` | `hpf_build.py` (writes `build/hpf.json`) |
 | Level | `level_wired.py` | `level_build.py` (writes `build/level.json`) |
 | Routing | `routing_wired.py` | `routing_build.py` (writes `build/routing.json`) |
 | Meter | `meter_wired.py` | `meter_build.py` (writes `build/meter.json`) |
@@ -30,7 +31,7 @@ python3 fix_paths.py
 python3 check_netlist.py level.json             # must report 0 problems and no duplicate references
 ```
 
-Use `filter` with power-reference prefix `1`, `input` with `0`, `routing` with `3`, `meter` with `4` and `chain` with `5` the same way. After adding a sheet, run `root_links.py`: it labels the root sheet pins that appear on more than one sheet, so outputs of one sheet reach inputs of another. Then run ERC on `channel-card.kicad_sch`.
+Use `filter` with power-reference prefix `1`, `input` with `0`, `routing` with `3`, `meter` with `4`, `chain` with `5` and `hpf` with `6` the same way. After adding a sheet, run `root_links.py`: it labels the root sheet pins that appear on more than one sheet, so outputs of one sheet reach inputs of another. Then run ERC on `channel-card.kicad_sch`.
 
 ## The scripts
 
@@ -52,7 +53,7 @@ Use `filter` with power-reference prefix `1`, `input` with `0`, `routing` with `
 - Keep labels at wire ends. Keep two-pin parts at least about 10 mm apart on the same axis so their text does not collide.
 - Multi-gang parts (the dual trim pot) are drawn as their own block with labels.
 - Test pads: `Sheet.tp()` puts a bare pad on a short stub from a wire point; give it the net name as value and add it to the reference netlist. `post_wired.py` keeps `TP` references out of the BOM.
-- Reference blocks per sheet: Input 1-99, Filter 101-199 (decoupling C191-C206), Level 201-299 (capacitors from C221), Routing 301-399, Meter 401-499, Chain and power 501-599. Power flags live only on the Chain and power sheet.
+- Reference blocks per sheet: Input 1-99, Filter 101-199 (decoupling C191-C206), Level 201-299 (capacitors from C221), Routing 301-399, Meter 401-499, Chain and power 501-599, HPF 601-699 (per side 601-629 left and 631-659 right, shared 661-, decoupling C671-C688). Power flags live only on the Chain and power sheet.
 - KiCad files allow no comments; generated root items are marked by the uuid prefix `c0ffee00` instead.
 
 ## PCB routing (a build, not hand edits)

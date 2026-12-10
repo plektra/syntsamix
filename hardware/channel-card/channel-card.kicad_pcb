@@ -60121,7 +60121,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "9k1"
+		(property "Value" "8k2"
 			(at 0 -1.65 0)
 			(layer "B.Fab")
 			(uuid "8f7d8c54-0ac9-4c9e-9db1-c7d29fed5db6")
@@ -60170,7 +60170,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-R-095"
+		(property "ProjectPN" "SX-R-105"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -60183,7 +60183,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "Provisional: set from the SSI2144 breadboard (simulation/filter/BREADBOARD.md)"
+		(property "Note" "Output scale for the hot drive default (decision 219)"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -66500,7 +66500,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "9k1"
+		(property "Value" "8k2"
 			(at 0 -1.65 0)
 			(layer "B.Fab")
 			(uuid "52ad88f5-3e88-4852-9a46-cd8e39d40a15")
@@ -66549,7 +66549,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-R-095"
+		(property "ProjectPN" "SX-R-105"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -66562,7 +66562,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "Provisional: set from the SSI2144 breadboard (simulation/filter/BREADBOARD.md)"
+		(property "Note" "Output scale for the hot drive default (decision 219)"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
