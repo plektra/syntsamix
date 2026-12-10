@@ -114,6 +114,16 @@ The pot path is right (R12 296 kΩ, R13 100.8 kΩ): the knob's span falls short 
 
 Third EKB14 chip (2026-12-02), from the oscillation frequency: 45 to 48 Hz with RV1 fully counter-clockwise (pin 15 about +73 mV), 1.05 kHz at wiper 0 V, 5.5 kHz at wiper +8.7 V, 12 kHz fully clockwise. Second EKB14 chip (2026-12-01), from the oscillation frequency: 1.08 kHz at RV1's wiper 0 V (pin 15 −14.1 mV), 10.8 kHz fully clockwise (−89.7 mV): 3.3 octaves where the pin voltage asks for about 4, the same sag as chip 1.
 
+Third EKB14 chip (2026-12-10), response with RV2 at zero, 0.5 V in from the generator, scope AC RMS, R6 = 50.3 kΩ, RV4 and RV5 as left by the earlier tests. The cutoff is read where the output is a quarter of the passband (−12 dB, the 4-pole's corner); the −3 dB point sits at 0.435 of it.
+
+| RV1 | Passband | −3 dB point | Cutoff (−12 dB) | Other readings |
+|---|---|---|---|---|
+| Fully counter-clockwise | 489 mV (taken at wiper 0 V) | about 22 Hz (from the fit) | 50 Hz (123 mV) | 367 / 261 / 182 / 56.5 mV at 20 / 30 / 40 / 70 Hz |
+| Wiper 0 V | 489 mV at 50 Hz | 451 Hz | 1.04 kHz | health check 490 mV at 100 Hz |
+| Fully clockwise | 499 mV at 100 Hz | 5.0 kHz (353 mV) | 12 kHz (125 mV) | 233 / 168 mV at 8 / 10 kHz |
+
+All three sets fit a 4-pole curve of four equal poles within about 3 %, and the cutoffs match the oscillation frequencies of 2026-12-02 (45 to 48 Hz, 1.05 kHz, 12 kHz). The knob's range on this chip is 50 Hz to 12 kHz, about 7.9 octaves against the planned 20 Hz to 20 kHz (10 octaves): the top is the tracking sag (test 14), the bottom can be moved with RV4. Mechanical noon was not measured (no way to find the centre); wiper 0 V stands in for it, a little above the electrical centre of the −15 to +13.1 V travel.
+
 ### Test 2: Resonance onset and limit
 With the 33 kΩ series resistor and cutoff at about 1 kHz, raise resonance slowly until the output sine-oscillates with no input. Record the wiper voltage and compute the current. Then change to 51 kΩ and confirm no oscillation at full resonance.
 
