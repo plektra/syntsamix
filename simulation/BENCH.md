@@ -4,7 +4,7 @@ Test equipment, cables and soldering supplies for testing the breadboard and the
 
 ## Equipment
 
-- **Signal generator: Rigol DG1022Z** (ordered 2026-12-01). 2 channels, 25 MHz, 50 Ω output, 20 Vpp into high-Z (±10 V: a ×1.5 op-amp stage is needed for the full ±12 V Eurorack input test). In the box: power cord, USB cable, one BNC-BNC cable, quick guide. **Set the output load to High-Z on both channels**: audio inputs are high-impedance, so with the default 50 Ω setting the real amplitude is twice what the display shows. Sine THD < 0.075 %: fine as a stimulus, not for measuring the mixer's distortion.
+- **Signal generator: Rigol DG1022Z** (ordered 2026-12-01). 2 channels, 25 MHz, 50 Ω output, 20 Vpp into high-Z (±10 V: a ×1.5 op-amp stage is needed for the full ±12 V Eurorack input test). In the box: power cord, USB cable, one BNC-BNC cable, quick guide. **Set the output load to High-Z on both channels**: audio inputs are high-impedance, so with the default 50 Ω setting the real amplitude is twice what the display shows. Sine THD < 0.075 %: fine as a stimulus, not for measuring the mixer's distortion. DC output (a CV source, up to ±10 V): Arb, Select Wform, DC, then Offset sets the voltage (checked by the user 2026-12-10); confirm with the meter at the board.
 - **Oscilloscope: Hantek DSO1060** with its two probes, in hand: no probes to buy (its meter's limits: `filter/BREADBOARD.md`, section 2). For millivolt nodes (the filter's ±19 mV input) use the probe's 1× setting if it has one.
 - **THD, noise and frequency response:** a good audio interface with REW (Room EQ Wizard). The interface must measure cleaner than the mixer.
 

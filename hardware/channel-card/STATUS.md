@@ -58,7 +58,7 @@ Settled 2026-12-09 from `simulation/filter/BREADBOARD.md` tests 2, 3 and 5; stil
 
 - R111/R161: **8k2, decision 219** (SX-R-105, basic; hot drive default), **to draw** (the schematic and board still carry 9k1): Next 0a. Revisited only if tests 4 and 7 (REW) move the default to medium drive (then 12k or 13k).
 - R120/R170: **36k final, decision 218** (jumper open: about 281 µA, k about 2.8 on the reference chip, no oscillation). R123/R173 30k (jumper fitted, about 480 µA, the oscillating default) stay provisional until the oscillation level is checked (Next 0; For /system 2026-11-25). Repeat the no-oscillation sweep on the third order's chips.
-- Cutoff range (the user, 2026-12-09): all three chips top out at 10 to 12 kHz with the datasheet's capacitors (the part's behaviour; about 9 dB down at 10 kHz with the knob open, calculated for an ideal 4-pole, not measured). The datasheet's 3 × 6n8 + 560p stay as drawn and provisional; breadboard test 14 tries 3 × 3.3 nF + 270 pF on a new chip and decides before the card is ordered. Same 0805 C0G footprints (SX-C-006, SX-C-007), so the layout does not wait. RV182's range fits chip 1's scale.
+- Cutoff range (the user, 2026-12-09): all three chips top out at 10 to 12 kHz with the datasheet's capacitors (the part's behaviour; 9.5 dB down at 10 kHz with the knob open, measured on the reference chip 2026-12-10, breadboard test 1: cutoff 50 Hz to 12 kHz over the knob). The datasheet's 3 × 6n8 + 560p stay as drawn and provisional; breadboard test 14 tries 3 × 3.3 nF + 270 pF on a new chip and decides before the card is ordered. Same 0805 C0G footprints (SX-C-006, SX-C-007), so the layout does not wait. RV182's range fits chip 1's scale.
 
 
 
