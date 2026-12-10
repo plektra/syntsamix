@@ -351,9 +351,9 @@ def estimate_lines(channels, o, per_design=False, sets=1):
     # Würth WR-CAB flat cable in 1 m cuts (decision 178)
     metres_a = o["chain_audio_section_m"] * sections * sets
     metres_p = (o["chain_power_first_m"] + o["chain_power_further_m"] * (sections - 1)) * sets
-    chain = (sockets_a * unit_eur(p["SX-CONN-023"], sockets_a) + sockets_p * unit_eur(p["SX-CONN-012"], sockets_p)
+    chain = (sockets_a * unit_eur(p["SX-CONN-023"], sockets_a) + sockets_p * unit_eur(p["SX-CONN-032"], sockets_p)
              + 2 * couplers * unit_eur(p["SX-CONN-007"], 2 * couplers)
-             + metres_a * unit_eur(p["SX-WIRE-004"], metres_a) + metres_p * unit_eur(p["SX-WIRE-005"], metres_p)
+             + metres_a * unit_eur(p["SX-WIRE-004"], metres_a) + metres_p * unit_eur(p["SX-WIRE-007"], metres_p)
              + (o["pcb_min_eur_per_design"] if couplers else 0))
     lines.append((f"Chain cables ({sections} section(s), {sockets_a + sockets_p} IDC sockets, {couplers} coupler(s))", chain))
     total += chain

@@ -22,15 +22,15 @@ Desktop unit. One PCB per channel strip under its own top panel strip; channel i
 
 Sixteen strips are 560 mm wide before the master section. Unit width: 35 mm × (channels + 5) plus the cheeks (master 4 strips, power bay 1; decision 162): about 315 mm for the prototype, 735 mm for 16 channels.
 
-## Channel strip panel layout (decisions 55, 106, 195, 197, 205)
+## Channel strip panel layout (decisions 55, 106, 195, 197, 205, 222)
 
-Rows from top (rear) to bottom (front), following the signal flow; within a row, left to right. Positions confirmed by decision 205; knobs by decision 208, panel art by decision 207; legend wording **[proposed]**:
+Rows from top (rear) to bottom (front), following the signal flow; within a row, left to right. Positions confirmed by decisions 205 and 222; knobs by decision 208, panel art by decision 207; legend wording **[proposed]**:
 
 1. TRIM (12 mm knob) | [LOW CUT] (decision 197)
 2. Cutoff CV IN | CV OUT jacks (3.5 mm Thonkiconn, vertical, on the channel card; decisions 118, 165), IN left and OUT right, 16 mm between centres, centred on the strip (decision 166)
 3. CV AMT (cutoff CV attenuator, 12 mm knob) | [+KNOB] (CV ONLY / CV + POT; decisions 197, 198)
 4. CUTOFF (19 mm knob, dark red)
-5. RESONANCE (12 mm knob) | [FILTER BYPASS]
+5. [HPF] in front of [FILTER BYPASS] in the left column | RESONANCE (12 mm knob) on the right, level with the middle of the two buttons (decision 222)
 6. AUX 1 and AUX 2, staggered left and right (decision 195)
 7. [SC SEND] [DUCK] [COMP BUS] in one row (caps at most about 10 mm on an 11 mm pitch; 8 mm caps, decision 195)
 8. [PFL] | [MUTE] (decision 195)
@@ -47,7 +47,9 @@ Positions (decision 205): d = distance from the card's front edge, u = from its 
 | SC SEND, DUCK, COMP BUS | 127 | 5.0, 16.5, 28.0 |
 | AUX 2 | 151 | 23.0 |
 | AUX 1 | 173 | 10.0 |
-| RESONANCE, BYPASS | 211 | 8.5, 24.5 |
+| BYPASS | 216.875 | 8.5 |
+| RESONANCE (pot turned 180°, pins behind the shaft: the audio header's body ends at d 206 underneath) | 211 | 24.5 |
+| HPF | 205.125 | 8.5 |
 | CUTOFF | 236 | 16.5 |
 | CV AMT, +KNOB | 261 | 8.5, 24.5 |
 | CV IN, CV OUT | 281 | 8.5, 24.5 |
@@ -78,15 +80,15 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 - A 3D-printed locating key under each panel end sits in the rail's top slot and stops the panel rotating in its plane (decision 120). Check rattle and twist on the prototype; the second screw per end (decision 108) returns if needed.
 - The card hangs from its panel by the pots and the fader (decision 107); nothing on the PCB reaches over a rail.
 
-## Chain headers (decisions 109, 175)
+## Chain headers (decisions 109, 175, 224)
 
 - Left to right: the channel strips, the master section (4 strips), the power bay (1 strip) (decision 162).
-- Every channel card: one audio header (2×17) and one power header (2×4) on the underside, long axis front to back, **pin 1 toward the front**, key on the same side on every card (decision 175). Every card is the same, so the sockets sit at the 35 mm strip pitch.
-- Header positions (decision 203): behind the fader zone, each header along one card edge where no control pins stand above its body, placed the same on every card; the audio and power headers need not share a line or a depth. The power header stays in front of the master's heatsink zone (less than about 185 mm behind the front rail's inner face, decision 188). Values (decision 205; u from the card's left edge, d from its front edge): power header J503 at the left edge, u 5.0, centre d 140.6 (body d 131.1 to 150.1, pin 1 at d 136.8); audio header J501 at the right edge, u 28.0, centre d 180 (body d 154.0 to 206.0, pin 1 at d 159.7); header band d 116 to 221.
+- Every channel card: one audio header (2×17) and one power header (2×5, decision 224) on the underside, long axis front to back, **pin 1 toward the front**, key on the same side on every card (decision 175). Every card is the same, so the sockets sit at the 35 mm strip pitch.
+- Header positions (decision 203): behind the fader zone, each header along one card edge where no control pins stand above its body, placed the same on every card; the audio and power headers need not share a line or a depth. The power header stays in front of the master's heatsink zone (less than about 185 mm behind the front rail's inner face, decision 188). Values (decision 205; u from the card's left edge, d from its front edge): power header J503 at the left edge, u 5.0, pin 1 at d 136.8 as before, body d 131.1 to 152.5 (centre d 141.8; one pin pair longer toward the rear than decision 205's 2×4 header, decision 224); audio header J501 at the right edge, u 28.0, centre d 180 (body d 154.0 to 206.0, pin 1 at d 159.7); header band d 116 to 221.
 - Master audio header (decision 203): at the same u (from the master card's left edge) and d as the channel card's audio header, same orientation, so it falls one strip pitch right of the last channel's header and its socket sits at the standard 37 mm spacing; on the first section it takes the place of the right end socket, crimped like a card socket.
 - Audio cable: multi-drop sections of 34-way flat cable. A standard section has 8 card sockets about 37 mm apart on the cable (35 mm pitch plus about 2 mm so it bows instead of pulling; marked on a crimping guide) and an end socket at each end. The first section's right end plugs into the master; a second section (cards 9-16) joins the first's left end through the coupler board; a free end socket stays unplugged. End-segment lengths: *set at the channel and master layouts*.
 - Coupler board (only for more than 8 cards): a small passive PCB with two shrouded 2×17 headers as on the cards, same orientation, pin n to pin n; held in the cable run under the strips by a cable tie or a printed clip, never on the bottom cover.
-- Power cable: one multi-drop section per group of 8 cards (decisions 80, 175), 8-way Würth WR-CAB flat cable (decision 178), a feed socket at the power board and 8 card sockets. Chain 1 feeds the group next to the master (the prototype's cards), chain 2 the far group (full-size module only, decision 185). Chain 1's feed runs under the master section; chain 2's (about 0.5 m) along the rear floor in front of the input modules on printed clips on the rear bottom angle, then forward to the power header position (no cross band under the cards). The master card has its own two-socket power ribbon.
+- Power cable: one multi-drop section per group of 8 cards (decisions 80, 175), 10-way Würth WR-CAB flat cable (decisions 178, 224), a feed socket at the power board and 8 card sockets. Chain 1 feeds the group next to the master (the prototype's cards), chain 2 the far group (full-size module only, decision 185). Chain 1's feed runs under the master section; chain 2's (about 0.5 m) along the rear floor in front of the input modules on printed clips on the rear bottom angle, then forward to the power header position (no cross band under the cards). The master card has its own two-socket power ribbon.
 - Unused card sockets may stay free: the prototype has one audio and one chain 1 power section with 4 of the 8 card sockets in use. Any card can be unplugged without breaking the chain.
 - Crimping (by hand, IDC press or smooth-jawed vise): every socket of a section on the same cable face, stripe along the front edge. At card sockets the cable passes straight through; end sockets may take the strain relief (check the Würth drawing).
 
@@ -145,7 +147,7 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 | Feet | on the side cheeks or the rails, not on the cover |
 | Inside height | 20 mm at the front rail, about 60 mm at the rear (decisions 160, 162); the channel card layout checks header, socket and cable depth against the inside height at the header distance (decision 175) |
 
-## Ventilation (decision 167)
+## Ventilation (decisions 167, 223)
 
 | Item | Value |
 |---|---|
@@ -154,7 +156,7 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 | Exhaust, channel rear strip | four routed slots 2 × 30 mm in the jack zone, two in each band beside the jack nuts (from the left edge 2.5-4.5, 6.5-8.5, 26.3-28.3, 30.3-32.3 mm; 2.5 mm edge margin, 2 mm bars): about 2.4 cm²; legends and the top screw on the 20 mm in front of the rail; jack nut taken as about 15 mm across (*measure the sample*) |
 | Exhaust, master and bay | slots where the jacks, rocker and brick jack leave room (about 3 and 2 cm²) |
 | No openings | cheeks, top panels (spills) |
-| Estimate | rise about 20 K (prototype), 22 K (8 cards), 24 K (16 cards) **[estimate]**, `tools/heat_budget.py` |
+| Estimate | rise about 23 K (prototype), 27 K (8 cards), 29 K (16 cards) **[estimate]** with the channel HPF, `tools/heat_budget.py` (rerun 2026-12-10); over the design point, which stays with the vents until the prototype is measured (decision 223) |
 | Measurement | prototype: probe at the master heatsinks and over the middle channel card, one hour with every LED lit; full-size cooling decided after it |
 | Check | the rear bottom angle (decision 160) must not cover the lower slots or the lower jack's body: under the jack zone or a shorter leg (input module layout) |
 
