@@ -16,7 +16,7 @@ n=1; max=${1:-5}
 while [ "$n" -le "$max" ]; do
   R="$WORK/run$n"; mkdir -p "$R/scripts"
   cp "$PROJ"/power.kicad_pro "$PROJ"/power.kicad_pcb "$PROJ"/*.kicad_sch "$PROJ"/fp-lib-table "$R"/
-  cp "$HERE"/placement.py "$HERE"/route_power.py "$HERE"/autoroute.py "$R/scripts/"
+  cp "$HERE"/placement.py "$HERE"/route_power.py "$HERE"/autoroute.py "$HERE"/fixed_routes.json "$R/scripts/"
   (cd "$R/scripts" && "$KPY" placement.py --apply && "$KPY" route_power.py "$R" && "$KPY" autoroute.py "$R") >"$R/build.log" 2>&1 || { echo "run $n: script failed, see $R/build.log"; exit 1; }
   "$KCLI" pcb drc --severity-error --severity-warning --schematic-parity -o "$R/drc.rpt" "$R/power.kicad_pcb" >/dev/null 2>&1 || true
   bad=$(grep -E '^\[' "$R/drc.rpt" | grep -v -E '^\[silk_' | wc -l | tr -d ' ')

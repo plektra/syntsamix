@@ -33,7 +33,11 @@ SILK_REFS = {"J101", "J102", "J103", "C212", "C312", "TP102", "TP103", "TP201", 
 # texts placed by hand (x, y, rotation): where the footprint's default spot overlaps pads or the edge
 REF_AT = {"J103": (110.8, 103.0, 90)}
 # the ribbon headers show their function on the silkscreen (what matters when plugging), not J401/J402
-VALUE_SILK = {"J401": (236.4, 124.3, 90), "J402": (276.2, 122.0, 90)}
+# (x, y, rotation): in the strip between each header and its fuses (the 2x5 headers of decision 224 leave no room beside them)
+VALUE_SILK = {"J401": (244.2, 120.0, 0), "J402": (265.9, 117.6, 0)}
+# free silkscreen texts (text, x, y, rotation, height mm), rebuilt on each run: the power ribbon warning of decision 224
+# above each header's fuses
+SILK_TEXT = [("\u00b120 V, NOT EURORACK", 247.6, 113.4, 0, 1.0), ("\u00b120 V, NOT EURORACK", 266.9, 111.6, 0, 1.0)]
 
 # ref: (x, y, rotation in degrees, KiCad counter-clockwise on screen)
 P = {
@@ -101,14 +105,15 @@ P = {
  "L301": (187.0, 126.8, 0),
  "C309": (202.0, 126.8, 0), "C310": (175.6, 128.6, 270),   # C310 at the diode anode: ceramic in the switching loop
  "L302": (213.8, 126.8, 0),
- "C311": (227.2, 126.8, 0),
+ "C311": (226.4, 126.8, 0),   # 0.8 mm to the rear for the 2x5 headers (decision 224)
  "C312": (243.0, 108.0, 0), "C313": (252.0, 109.0, 0),
  "TP301": (257.0, 109.0, 0), "TP302": (211.0, 120.5, 0),
  # --- outputs (front): headers lying along the bottom edge (ribbon folds flat to the floor), pin 1 (stripe, -20 V)
- # toward the front as on the cards; each header's fuses above it, +20 V over pins 7/8, -20 V over pins 1/2
+ # toward the front as on the cards; each header's fuses above it, +20 V over pins 8-10, -20 V over pins 1-3
+ # 2x5 since decision 224: each grew 2.54 mm to the rear, so J401 moved 1.2 mm to the rear and J402 1.2 mm to the front
  # each header sits on the sloped bottom edge, so the three step up toward the front
- "J401": (250.5, 124.3, 270), "F401": (244.0, 117.3, 0), "F402": (251.5, 117.3, 0),
- "J402": (269.8, 122.0, 270), "F403": (262.9, 115.0, 0), "F404": (270.4, 115.0, 0),
+ "J401": (249.3, 124.3, 270), "F401": (242.8, 117.3, 0), "F402": (250.3, 117.3, 0),
+ "J402": (271.0, 121.9, 270), "F403": (264.1, 115.0, 0), "F404": (271.6, 115.0, 0),
 }
 
 def outline_bottom(x):
@@ -222,7 +227,8 @@ def apply():
     pt = lambda x, y: pcbnew.VECTOR2I(mm(x + DX), mm(y + DY))
     board = pcbnew.LoadBoard(PCB)
     sch = schematic()
-    drawings = [d for d in board.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts]
+    drawings = [d for d in board.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts
+                or (d.GetLayer() == pcbnew.F_SilkS and d.GetClass() == "PCB_TEXT")]   # outline and SILK_TEXT are rebuilt
     footprints = [f for f in board.Footprints()]
     old_zones = [z for z in board.Zones() if z.GetIsRuleArea() and z.GetZoneName().startswith("bracket")]
     add = []
@@ -251,7 +257,8 @@ def apply():
         r = old.GetReference()
         if r in HOLES or r not in sch:   # holes are rebuilt; parts gone from the schematic are dropped
             continue
-        new = load(old.GetFPID()); new.SetFPID(old.GetFPID())
+        fpid = pcbnew.LIB_ID(*sch[r][0].split(":"))   # the schematic's footprint (a changed one replaces the board's)
+        new = load(fpid); new.SetFPID(fpid)
         for k, v in dict(old.GetFieldsText()).items():
             new.SetField(k, v)
         for k, v in sch[r][2].items():   # the schematic's part fields (ProjectPN, MPN, supplier ...), hidden
@@ -296,6 +303,10 @@ def apply():
             t = 2 * math.pi * k / 24
             o.Append(mm(x + DX + KEEPOUT_R * math.cos(t)), mm(y + DY + KEEPOUT_R * math.sin(t)))
         add.append(z)
+    for s, x, y, rot, h in SILK_TEXT:
+        tx = pcbnew.PCB_TEXT(board); tx.SetText(s); tx.SetLayer(pcbnew.F_SilkS); tx.SetPosition(pt(x, y))
+        tx.SetTextAngleDegrees(rot); tx.SetTextSize(pcbnew.VECTOR2I(mm(h), mm(h))); tx.SetTextThickness(mm(0.15))
+        add.append(tx)
     for a, b in zip(OUTLINE, OUTLINE[1:] + OUTLINE[:1]):
         seg = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT)
         seg.SetStart(pt(*a)); seg.SetEnd(pt(*b)); seg.SetLayer(pcbnew.Edge_Cuts); seg.SetWidth(mm(0.05))
