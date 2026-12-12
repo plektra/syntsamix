@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Chain and power sheet reference netlist (build/chain.json), written independently of the drawing.
 
-One audio (34-pin) and one power (8-pin) header on the multi-drop chain cables
+One audio (34-pin) and one power (10-pin, decision 224) header on the multi-drop chain cables
 (docs/CHAIN.md, decision 175); the reserved filter buses FLT1/FLT2 go to the routing sheet (decision 192). LM317/LM337 make ±15.1 V from the raw ±20 V rails
 (200 Ω / 2.2 kΩ, 10 µF on ADJ, protection diodes per the TI datasheets), a 78L05
 behind 2 x 150 Ω (decision 193) makes +5 V for logic and LEDs, a zener from -15 V makes VEE (about -6.2 V) for the
@@ -18,7 +18,8 @@ AUDIO={2:"MAIN_L",4:"MAIN_R",6:"COMP_L",8:"COMP_R",10:"AUX1_L",12:"AUX1_R",14:"A
        18:"CUE_L",20:"CUE_R",22:"SC",24:"SC_ENV",26:"FLT1_L",28:"FLT1_R",30:"FLT2_L",32:"FLT2_R",34:"PFL_ACT"}   # FLT1/FLT2: reserved filter buses (decision 192)
 for p in range(1,35,2): N("AGND",f"J501.{p}")
 for p,net in AUDIO.items(): N(net,f"J501.{p}")
-N("-20V_RAW","J503.1","J503.2"); N("PGND","J503.3","J503.4","J503.5","J503.6"); N("+20V_RAW","J503.7","J503.8")
+# power ribbon, 10-way since decision 224: 1-3 V-, 4-7 PGND, 8-10 V+ (docs/CHAIN.md)
+N("-20V_RAW","J503.1","J503.2","J503.3"); N("PGND","J503.4","J503.5","J503.6","J503.7"); N("+20V_RAW","J503.8","J503.9","J503.10")
 # +15 V: LM317 (1 ADJ, 2 VO, 3 VI)
 N("+20V_RAW","U501.3","C501.1","C502.1","D501.1"); N("PGND","C501.2","C502.2")
 N("+15V","U501.2","D501.2","R501.1","D502.1","C504.1","C505.1","D505.1")
