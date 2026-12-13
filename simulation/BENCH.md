@@ -8,7 +8,7 @@ Test equipment, cables and soldering supplies for testing the breadboard and the
 - **Oscilloscope: Hantek DSO1060** with its two probes, in hand: no probes to buy (its meter's limits: `filter/BREADBOARD.md`, section 2). For millivolt nodes (the filter's ±19 mV input) use the probe's 1× setting if it has one.
 - **THD, noise and frequency response:** a good audio interface with REW (Room EQ Wizard). The interface must measure cleaner than the mixer.
 
-## Leads and clips (third Electrokit order, `filter/electrokit-order-3.csv`, added 2026-12-04)
+## Leads and clips (third Electrokit order, `filter/electrokit-order-3.csv`, added 2026-12-04, delivered 2026-12-12)
 
 | Qty | Electrokit | Part | Use |
 |---|---|---|---|
@@ -16,14 +16,14 @@ Test equipment, cables and soldering supplies for testing the breadboard and the
 | 2 + 2 | 41023091, 41023090 | Hirschmann KLEPS 2 hook clip, red and black, solder connection, hook up to 2 mm | Multimeter: hands-free on component legs, header pins and test points |
 | 1 + 1 | 41012828, 41012831 | 4 mm stackable banana plug, red and black, screw terminal | Meter end of the KLEPS 2 leads (short wire: banana plug to the hook's solder cup) |
 
-Ordered 2026-12-04 from elsewhere: an SSOP-10 (1.00 mm pitch) to DIP adapter for the SSI2162 makeup check (master, decision 89): Kubis Electronics on Tindie, SOP10/SSOP10 1.00 mm, 3 per pack (https://www.tindie.com/products/qbiselectronics/sop10-soic10-100mm004-to-dip-04-3-pcs/). The SSI2162 and TL072 for it are on the third Electrokit order.
+Ordered 2026-12-04 from elsewhere, arrived 2026-12-12: an SSOP-10 (1.00 mm pitch) to DIP adapter for the SSI2162 makeup check (master, decision 89): Kubis Electronics on Tindie, SOP10/SSOP10 1.00 mm, 3 per pack (https://www.tindie.com/products/qbiselectronics/sop10-soic10-100mm004-to-dip-04-3-pcs/). The SSI2162 and TL072 for it are on the third Electrokit order.
 
 Not bought, on purpose:
 - Scope probes: the DSO1060's two probes are in hand.
 - Balanced test cable, BNC/TRS adapter box, BNC tee, BNC-banana and BNC-RCA adapters: the input module is passive, so the two hook leads drive its jack lugs directly, and the probes read the outputs.
 - Hirschmann KLEPS 3 ST / MICRO-KLEPS grippers and BNC-AL 0.64 leads: dupont-type contacts, not wanted. KLEPS 30 (41017411) is too coarse.
 - SMD grabbers (Pomona 72906, about 20 USD each at Mouser): KLEPS 2 is not small enough for SOIC/SSOP pins; buy these if the SMD boards need hands-free readings.
-- Flux: Kester 951 no-clean flux pen, 10 ml, ordered 2026-12-04 from NileTech (niletech.fi, IS18-185, 6.90 €; the user identified it as Kester 951, the shop page names no maker and says "rosin flux"). Kester 951 is low-solids, halide-free, no-clean, J-STD-004 ORL0, for leaded and lead-free solder. Still clean it off the filter and other high-impedance nodes with isopropyl alcohol, and run the EKB14 health checks (`filter/BREADBOARD.md`, section 2) after soldering a chip. Why local: Electrokit does not ship its TK83 pen, its isopropyl alcohol or the spray nozzle to Finland (2026-12-04), and Partco listed no flux (2026-12-04). Electrokit's flux gel (41017828) is ROM0 (moderate activity): not for the high-impedance nodes. SMD291 (REL0) from Mouser or RS if the pen is not enough.
+- Flux: Kester 951 no-clean flux pen, 10 ml, ordered 2026-12-04 from NileTech, arrived 2026-12-12 (niletech.fi, IS18-185, 6.90 €; the user identified it as Kester 951, the shop page names no maker and says "rosin flux"). Kester 951 is low-solids, halide-free, no-clean, J-STD-004 ORL0, for leaded and lead-free solder. Still clean it off the filter and other high-impedance nodes with isopropyl alcohol, and run the EKB14 health checks (`filter/BREADBOARD.md`, section 2) after soldering a chip. Why local: Electrokit does not ship its TK83 pen, its isopropyl alcohol or the spray nozzle to Finland (2026-12-04), and Partco listed no flux (2026-12-04). Electrokit's flux gel (41017828) is ROM0 (moderate activity): not for the high-impedance nodes. SMD291 (REL0) from Mouser or RS if the pen is not enough.
 - Flux remover: optional, no-clean residue comes off with isopropyl alcohol. If wanted, from an EU shop (aerosols often cannot ship from Mouser), e.g. Chemtronics Flux-Off No Clean Plus, MG Chemicals 4140A, Electrolube FLU.
 
 ## Drive and measurement
