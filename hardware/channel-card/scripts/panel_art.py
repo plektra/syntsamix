@@ -142,7 +142,7 @@ def knob(x, y, dia, name, marks, dy=None, ticks=None):
         t = math.radians(-150 + 300 * f); s, c = math.sin(t), math.cos(t)
         anchor = "middle" if abs(s) < 0.3 else ("end" if s < 0 else "start")
         o.append(f'<text x="{x + (r + 2.7) * s:.2f}" y="{y - (r + 3.0) * c + 0.65:.2f}" class="sca" text-anchor="{anchor}">{text}</text>')
-    o.append(f'<text x="{x}" y="{y + (dy if dy is not None else r + 6.2)}" class="lega" text-anchor="middle">{name}</text>')
+    o.append(f'<text x="{x}" y="{y + (dy if dy is not None else r + pr.master.ROW_DY - 6.0)}" class="lega" text-anchor="middle">{name}</text>')
     return "".join(o)
 
 
@@ -166,7 +166,7 @@ def strip(x0, style, title):
         elif kind == "button":
             c = pr.master.CAP
             o.append(f'<rect x="{x - c / 2}" y="{y - c / 2}" width="{c}" height="{c}" rx="1.4" fill="{pr.LED[arg]}" class="capbtn"/>')
-            o.append(f'<text x="{x}" y="{y + pr.LABEL_DY.get(name, c / 2 + 3.5)}" class="lega" text-anchor="middle">{name}</text>')
+            o.append(f'<text x="{x}" y="{y + pr.master.button_dy(pr.ROW[row], pr.POT_ROWS)}" class="lega" text-anchor="middle">{name}</text>')
         else:
             o.append(f'<circle cx="{x}" cy="{y}" r="4" class="nut"/><circle cx="{x}" cy="{y}" r="1.8" class="hole"/>')
             o.append(f'<text x="{x}" y="{y + 7.5}" class="lega" text-anchor="middle">{name}</text>')
@@ -210,14 +210,16 @@ def master_strip(x0, style, title=""):
             o.append(f'<circle cx="{x0 + sx}" cy="{y + 10}" r="2.6" class="screw"/>')
     for d, name in M_STAGES:
         o.append(header(x0, d, name, style, M.PW))
-    for name, cx, d, kind, arg in M.controls(aux_hi, aux_lo):
+    ctrl = M.controls(aux_hi, aux_lo)
+    pot_rows = {c[2] for c in ctrl if c[3] == "pot"}
+    for name, cx, d, kind, arg in ctrl:
         x, y = x0 + cx, Y(d)
         if kind == "pot":
             o.append(knob(x, y, arg, name, M.SCALES[name], M.LABEL_DY.get(name)))
         elif kind == "button":
             c = M.CAP
             o.append(f'<rect x="{x - c / 2}" y="{y - c / 2}" width="{c}" height="{c}" rx="1.4" fill="{M.LED[arg]}" class="capbtn"/>')
-            o.append(f'<text x="{x}" y="{y + M.LABEL_DY.get(name, c / 2 + 3.5)}" class="lega" text-anchor="middle">{name}</text>')
+            o.append(f'<text x="{x}" y="{y + M.button_dy(d, pot_rows)}" class="lega" text-anchor="middle">{name}</text>')
         elif kind == "jack63":
             o.append(f'<circle cx="{x}" cy="{y}" r="6.5" class="nut"/><circle cx="{x}" cy="{y}" r="3.2" class="hole"/>')
             o.append(f'<text x="{x}" y="{y + 10}" class="lega" text-anchor="middle">{name}</text>')

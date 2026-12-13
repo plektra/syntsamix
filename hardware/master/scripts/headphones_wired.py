@@ -6,7 +6,7 @@ Reference netlist: headphones_build.py (check_netlist.py headphones.json).
 Left: the main/cue source switch (DG413 on PFL_ACT) and the volume pot block.
 Middle: the TPA6120A2 with its input, feedback and output resistors.
 Right: the protection relay (drawn rotated, commons on top) and the header J751 for the panel jack.
-Bottom: PFL-active LED, supplies and decoupling.
+Bottom: PFL-active LED, supplies and decoupling; bottom right: the beat LED on the cue bus (decision 216).
 """
 import json,os
 from schlayout import Sheet
@@ -14,10 +14,13 @@ R0805="Resistor_SMD:R_0805_2012Metric"; R2512="Resistor_SMD:R_2512_6332Metric"; 
 SO16="Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"; CP="Capacitor_SMD:CP_Elec_5x5.4"
 KK3="Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
 VI={"Manufacturer":"Vishay"}
+SO8="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+ST072={"Manufacturer":"STMicroelectronics","MPN":"TL072CDT","Supplier":"LCSC","SupplierPN":"C6961"}   # SX-IC-007 fee-free (decision 137)
 s=Sheet(); NC=[]
 P=lambda pn,**k: {"ProjectPN":pn,**k}
 def R(ref,val,pn,x,y,rot=90,fp=R0805,**kw): return s.place("Device","R",ref,val,x,y,rot,fp=fp,props=P(pn,**kw))
 def C(ref,val,pn,x,y,rot=0): return s.place("Device","C",ref,val,x,y,rot,fp=C0805,props=P(pn))
+def TL(ref,unit,x,y): return s.place("Amplifier_Operational","TL072",ref,"TL072",x,y,0,unit,SO8,P("SX-IC-007",**ST072))
 def DG(ref,unit,x,y): return s.place("Analog_Switch","DG413xY",ref,"DG413DY",x,y,0,unit,SO16,P("SX-IC-005",**VI,Assembly="hand (decision 150)",))
 gnd=lambda at,rot=0: s.power("GNDA",at,rot)
 up=lambda p,d=2.54:(p[0],p[1]-d); dn=lambda p,d=2.54:(p[0],p[1]+d); lt=lambda p,d=2.54:(p[0]-d,p[1]); rt=lambda p,d=2.54:(p[0]+d,p[1])
@@ -104,6 +107,54 @@ for ref in ("C753","C754","C758"):
 c=s.place("Device","C_Polarized","C755","10u 35V",x+5.08,Y2-7.62,0,fp=CP,props=P("SX-C-024",Manufacturer="ROQANG",MPN="RVT1V100M0505",Supplier="LCSC",SupplierPN="C72486",Note="TPA6120A2 bulk decoupling")); s.power("+15V",c(1)); gnd(c(2))
 c=s.place("Device","C_Polarized","C756","10u 35V",x+5.08,Y2+17.78,0,fp=CP,props=P("SX-C-024",Manufacturer="ROQANG",MPN="RVT1V100M0505",Supplier="LCSC",SupplierPN="C72486",Note="TPA6120A2 bulk decoupling")); s.wire(c(1),up(c(1),5.08)); gnd(up(c(1),5.08),180)
 s.wire(c(2),dn(c(2),5.08)); s.power("-15V",dn(c(2),5.08))
+
+# ======================================================================== beat LED on the cue bus (decision 216; simulation/beat)
+# U753A: inverting half-wave rectifier summing both cue sides, averaging feedback; envelope negative-going on BT_RECT
+YB=190.5; XS=185.42; XR=222.25
+def Ch(ref,val,pn,x,y): return s.place("Device","C",ref,val,x,y,90,fp=C0805,props=P(pn))
+def D48(ref,x,y): return s.place("Device","D",ref,"1N4148W",x,y,0,fp="Diode_SMD:D_SOD-123",props=P("SX-D-003"))
+def NPN(ref,x,y,note): return s.place("Transistor_BJT","Q_NPN_BEC",ref,"MMBT3904",x,y,0,fp="Package_TO_SOT_SMD:SOT-23",props=P("SX-Q-001",Manufacturer="onsemi",MPN="MMBT3904LT1G",Note=note))
+ra=R("R763","22k","SX-R-047",170.18,YB); rb=R("R764","22k","SX-R-047",170.18,YB+10.16)
+s.wire(lt(ra(1),5.08),ra(1)); lab(lt(ra(1),5.08),"CUE_L_SUM",180); s.wire(lt(rb(1),5.08),rb(1)); lab(lt(rb(1),5.08),"CUE_R_SUM",180)
+ua=TL("U753",1,198.12,YB-2.54)
+s.wire(ra(2),(180.34,YB)); s.wire(rb(2),(180.34,YB+10.16),(180.34,YB)); s.wire((180.34,YB),(XS,YB)); s.wire((XS,YB),ua(2))
+s.wire(ua(3),lt(ua(3)),up(lt(ua(3)))); gnd(up(lt(ua(3))),180)
+o1=(207.01,ua(1)[1]); s.wire(ua(1),o1)
+d1=D48("D753",213.36,o1[1]); s.wire(o1,d1(1)); s.wire(d1(2),(XR,o1[1]))
+d2=D48("D754",198.12,YB-15.24); s.wire((XS,YB),(XS,YB-15.24)); s.wire((XS,YB-15.24),d2(1)); s.wire(d2(2),(o1[0],YB-15.24),o1)
+rf=R("R765","47k","SX-R-032",203.2,YB-25.4); s.wire((XS,YB-15.24),(XS,YB-25.4)); s.wire((XS,YB-25.4),rf(1)); s.wire(rf(2),(XR,YB-25.4)); s.wire((XR,YB-25.4),(XR,o1[1]))
+cf=Ch("C759","1u","SX-C-010",203.2,YB-35.56); s.wire((XS,YB-25.4),(XS,YB-35.56),cf(1)); s.wire(cf(2),(XR,YB-35.56),(XR,YB-25.4))
+s.tp("TP753","BEAT_RECT",(XR,o1[1]),"down",7.62)
+# two passive low-pass sections, then the DC block
+YE=o1[1]
+r=R("R766","47k","SX-R-032",231.14,YE); s.wire((XR,YE),r(1)); na=(240.03,YE); s.wire(r(2),na)
+c=C("C760","1u","SX-C-010",na[0],YE+7.62); s.wire(na,c(1)); gnd(c(2))
+r=R("R767","220k","SX-R-103",248.92,YE); s.wire(na,r(1)); nb=(257.81,YE); s.wire(r(2),nb)
+c=C("C761","220n","SX-C-014",nb[0],YE+7.62); s.wire(nb,c(1)); gnd(c(2))
+c=Ch("C762","1u","SX-C-010",266.7,YE); s.wire(nb,c(1)); nbp=(275.59,YE); s.wire(c(2),nbp)
+r=R("R768","1M","SX-R-060",nbp[0],YE+7.62,0); s.wire(nbp,r(1)); gnd(r(2))
+# U753B: comparator, hysteresis on the + input
+ub=TL("U97532",2,290.83,YE-2.54); s.wire(nbp,ub(6))
+nh=(279.4,YE-17.78); s.wire(ub(5),(nh[0],ub(5)[1]),nh)
+r=R("R769","100k","SX-R-007",290.83,nh[1]); s.wire(nh,r(1)); nc=(303.53,ub(7)[1]); s.wire(r(2),(nc[0],nh[1]),nc); s.wire(ub(7),nc)
+r=R("R770","220","SX-R-106",270.51,nh[1],270); s.wire(nh,r(1)); s.wire(r(2),lt(r(2),2.54)); gnd(lt(r(2),2.54),270)
+# LED driver: Q751 switches the LED to PGND, C763 slows its edges, Q752 holds it off while PFL_ACT is high
+YQ=nc[1]
+r=R("R771","100k","SX-R-007",312.42,YQ); s.wire(nc,r(1)); nq=(318.77,YQ); s.wire(r(2),nq); nb2=(326.39,YQ); s.wire(nq,nb2)
+q=NPN("Q751",334.01,YQ,"Beat LED switch"); s.wire(nb2,q(1)); s.wire(q(2),dn(q(2),2.54)); s.power("GNDPWR",dn(q(2),2.54))
+r=R("R772","22k","SX-R-047",nb2[0],YQ+7.62,0); s.wire(nb2,r(1)); s.wire(r(2),dn(r(2),2.54)); s.power("GNDPWR",dn(r(2),2.54))
+c=Ch("C763","100n","SX-C-002",331.47,YQ-10.16); s.wire(nb2,(nb2[0],YQ-10.16),c(1)); nk=(q(3)[0],YQ-10.16); s.wire(c(2),nk); s.wire(q(3),nk)
+led=s.place("Device","LED","D755","TUNE green",340.36,YQ-15.24,0,fp="LED_SMD:LED_0805_2012Metric",
+            props=P("SX-D-011",Manufacturer="Hubei KENTO",MPN="KT-0805G",Supplier="LCSC",SupplierPN="C2297",Note="Beat LED beside the PFL light (decision 216): blinks at the beat rate of the summed cue while PFL_ACT is low; 0805 under a printed bezel window"))
+s.wire(nk,(nk[0],YQ-15.24)); r=R("R773","1k","SX-R-035",led(2)[0]+7.62,led(2)[1],270); s.wire(led(2),r(2)); s.wire(r(1),rt(r(1),2.54)); s.power("+5V",rt(r(1),2.54),270)
+q2=NPN("Q752",316.23,YQ+20.32,"Beat LED enable: on (LED off) while PFL_ACT is high"); s.wire(nq,(nq[0],q2(3)[1])); s.wire(q2(2),dn(q2(2),2.54)); s.power("GNDPWR",dn(q2(2),2.54))
+r=R("R774","100k","SX-R-007",303.53,q2(1)[1]); s.wire(r(2),q2(1)); s.wire(lt(r(1),5.08),r(1)); lab(lt(r(1),5.08),"PFL_ACT",180)
+# U753 supply and decoupling
+Y3=241.3
+p=TL("U97533",3,165.1,Y3+2.54)
+s.wire(p(8),up(p(8),5.08)); s.power("+15V",up(p(8),5.08)); s.wire(p(4),dn(p(4),5.08)); s.power("-15V",dn(p(4),5.08))
+c=C("C764","100n","SX-C-002",180.34,Y3-7.62); s.power("+15V",c(1)); gnd(c(2))
+c=C("C765","100n","SX-C-002",180.34,Y3+17.78); s.wire(c(1),up(c(1),2.54)); s.power("-15V",up(c(1),2.54),180); gnd(c(2))
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

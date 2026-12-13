@@ -1,0 +1,7 @@
+{"title":"Channel card: HPF","date":"2026-12-10","rev":"0.1","dnp":["R610","R616","R640","R646","R663"],
+ "left_fields":["R613","C603","R643","C633"], "clean_justify":true,
+ "field_at":{"U620":{"Reference":[-8.89,-5.08],"Value":[-8.89,5.08]}},
+ "comments":["12 dB/oct state-variable high-pass beside the ladder (decisions 217, 220): circuit and values PROPOSED until breadboard test 15",
+ "SSI2162 cells as integrators and damping (AN701); U611 = integrator 1 L/R, U612 / U613 = integrator 2 + damping per side (matched cells)",
+ "Cutoff from FCV (198 mV/oct at the pins); damping control from QW and QLIM: RESONANCE and JP182 act as on the ladder",
+ "DNP for a smaller integrator capacitor: R610, R616, R640, R646 across the capacitors, R663 control offset; HPF button pressed = HPF"]}

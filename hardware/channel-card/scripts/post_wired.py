@@ -11,6 +11,7 @@ import json,re,sys,uuid,os
 from schlayout import add_junctions
 p,pre,extra,title=sys.argv[1],sys.argv[2],json.load(open(sys.argv[3])),json.load(open(sys.argv[4]))
 LEFT=set(title.get('left_fields',[])); FIELD_AT=title.get('field_at',{})
+CLEAN=title.get('clean_justify',False)   # opt-in: drop the justification the builder writes after the font, so the one set here holds
 s=open(p).read()
 s=re.sub(r'"U9(\d{3})[1-9]"',lambda m:f'"U{int(m.group(1))}"',s)
 s=re.sub(r'"#PWR0*([0-9]+)"',lambda m:f'"#PWR{pre}{int(m.group(1)):03d}"',s)
@@ -40,7 +41,9 @@ def place_fields(blk):
                 j={'left':'right','right':'left'}[just] if rot in (180,270) else just   # KiCad mirrors justification on these rotations
                 prop=prop.replace('(effects','(effects (justify '+j+')',1)
             return prop
-        return re.sub(r'\(property "'+name+r'" "[^"]*"\s*\(at [^)]*\).*?\(effects',r,b,count=1,flags=re.S)
+        b=re.sub(r'\(property "'+name+r'" "[^"]*"\s*\(at [^)]*\).*?\(effects',r,b,count=1,flags=re.S)
+        if CLEAN: b=re.sub(r'(\(property "'+name+r'" "[^"]*".*?\(font\s*\(size [\d.]+ [\d.]+\)\s*\))\s*\(justify[^)]*\)',r'\1',b,count=1,flags=re.S)
+        return b
     ref=re.search(r'\(property "Reference" "([^"]+)"',blk).group(1)
     if lib.startswith('power:'):
         return re.sub(r'(\(property "(?:Value|Reference)" "[^"]*"\s*\(at [-\d.]+ [-\d.]+ )180\)',r'\g<1>0)',blk)

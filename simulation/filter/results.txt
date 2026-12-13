@@ -37,20 +37,77 @@ k = 2: THD 0.069 %
 k = 3: THD 0.029 %
 
 == HPF study [proposed]: 12 dB/oct state-variable high-pass, shared cutoff and resonance ==
-Values: integrators 10k and 15n (unity cell gain at 1061 Hz), damping 7.5k,
+Values: integrators 10k and 15n (unity cell gain at 1061 Hz), damping 6.2k,
 cutoff control FCV x 0.1032 (3k6, 620R and four 5k control pins): 198.2 mV per octave at the pins
-(the cell needs 198.7); resonance control 60.9 mV per volt of the pot's wiper.
+(the cell needs 198.7).
+Resonance: regeneration 33k (damping -0.303) against the damping cell (1.613 at the pot's low end);
+damping control 76.1 mV per volt of the wiper with JP182 fitted (QW and QLIM together), 27.4 mV per volt of QW alone;
+limiter 10k / 5.6k and a 1N4148W pair from the band-pass output into integrator 1's cell.
 
-== HPF response against the RESONANCE pot (cutoff control 0 V, JP182 fitted) ==
+== HPF response against the RESONANCE pot (cutoff control 0 V, small signal) ==
 LPF columns: the ladder at the same pot position (k = LM13700 bias / 100 uA, half compensation).
-Pot taper taken as Alpha C: 85 % of the track at half travel [assumption].
- pot %  bias uA  LPF k  LPF peak dB  HPF Q  HPF peak dB  peak Hz  -3 dB Hz  f0/10 dB  20 kHz dB
-     0        0   0.00            -   0.75            -        -      1013     -40.0       0.03
-    25      313   3.13         10.8   2.23          7.2     1123       709     -39.9       0.03
-    50      417   4.17         osc.   3.19         10.2     1085       701     -39.9       0.03
-    75      462   4.62         osc.   3.73         11.6     1085       693     -39.9       0.03
-   100      482   4.82         osc.   4.00         12.2     1073       693     -39.9       0.03
-JP182 open (resonance limit): bias at the pot's end 280 uA (k = 2.80); the wiper then rises to 10.1 V and the HPF Q to 6.4 unless its tap is buffered.
+Pot taper taken as Alpha C: 85 % of the track at half travel [assumption]. osc. = self-oscillation.
+  JP182  pot %  bias uA  LPF k  LPF peak dB  HPF 1/Q  HPF Q  HPF peak dB  peak Hz  -3 dB Hz  f0/10 dB
+ fitted      0        0   0.00            -    1.310   0.76            -        -       990     -40.0
+ fitted     10      184   1.84          2.3    0.422   2.37          7.7     1110       709     -39.9
+ fitted     25      313   3.13         10.8    0.110   9.05         19.3     1067       685     -39.9
+ fitted     35      365   3.65         19.0    0.027  36.86         31.8     1060       685     -39.9
+ fitted     50      417   4.17         osc.   -0.039      -         osc.        -         -         -
+ fitted     75      462   4.62         osc.   -0.086      -         osc.        -         -         -
+ fitted    100      482   4.82         osc.   -0.104      -         osc.        -         -         -
+   open     25      176   1.76          1.9    0.578   1.73          5.2     1163       729     -39.9
+   open     50      240   2.40          5.2    0.402   2.49          8.1     1104       705     -39.9
+   open    100      280   2.80          7.8    0.312   3.20         10.3     1085       697     -39.9
+
+== Where the HPF starts to oscillate (JP182 fitted): wiper volts, the ladder's bias there, pot position ==
+The pot's end is 7.88 V (482 uA). The ladder starts at about 406 to 424 uA on the reference chip
+(pot 46 to 53 %), 350 to 450 uA by the datasheet. Cell gain matching and the control law's change with
+temperature are not from the datasheet [assumption: 1 dB, and +0.33 % per K].
+case                                      wiper V  bias uA  pot %  1/Q at the end
+nominal, 25 C, low and mid cutoff            6.30      385     40          -0.104
+damping path gain +1 dB                      6.73      412     48          -0.080
+damping path gain -1 dB                      5.87      358     33          -0.126
+inside air 57 C (decision 167)               6.97      426     54          -0.060
+5 C                                          5.88      360     34          -0.131
+control mix +0.3 V (rails 2 % apart)         6.60      403     45          -0.087
+control mix -0.3 V                           6.00      367     35          -0.119
+57 C, +1 dB and +0.3 V together              7.74      473     87          -0.010
+5 C, -1 dB and -0.3 V together               5.18      316     26          -0.162
+op amps at f0 = 45 Hz                        6.29      385     40          -0.104
+op amps at f0 = 1050 Hz                      6.28      384     40          -0.105
+op amps at f0 = 12000 Hz                     6.06      370     36          -0.124
+op amps at f0 = 34000 Hz                     5.88      359     34          -0.140
+
+== Self-oscillation: level at the HPF output, largest internal node, distortion (JP182 fitted) ==
+Ladder on the bench: up to about 0.9 V rms, 45 Hz to 12 kHz.
+  f0 Hz  pot %     1/Q  osc. Hz  V rms  node V pk  THD %
+   1050     35   0.027 none
+   1050     50  -0.039     1060   0.77       1.08   0.41
+   1050     60  -0.064     1058   0.85       1.21   1.26
+   1050     75  -0.086     1055   0.92       1.31   1.80
+   1050    100  -0.104     1053   0.97       1.38   1.85
+     45    100  -0.104       45   0.97       1.38   1.29
+  12000    100  -0.104    11944   1.02       1.46   1.42
+  34000    100  -0.104    33643   1.13       1.60   1.69
+JP182 open, pot at the end: no oscillation
+
+== Sine at the resonant frequency (1.06 kHz): gain in dB / largest internal node in V peak, against level ==
+The op amps clip at about 13 V. Nominal level +4 dBu; the input stage's soft clip starts at about +14 dBu.
+RESONANCE                        -20 dBu          -6 dBu          +4 dBu         +14 dBu         +20 dBu
+0                             -2.3 / 0.1      -2.3 / 0.7      -2.8 / 2.1      -4.5 / 6.1     -5.0 / 11.6
+25 %                         +18.1 / 0.9     +10.3 / 1.8      +5.8 / 3.4      +3.5 / 8.2     +2.4 / 13.3
+100 % (oscillating)          +23.5 / 1.7     +13.1 / 2.5      +8.2 / 4.5     +5.6 / 10.5     +2.9 / 13.3
+100 %, JP182 open            +10.1 / 0.4      +7.8 / 1.4      +3.8 / 2.9      +1.7 / 6.8     +1.1 / 12.4
+
+== Distortion the limiter adds, RESONANCE at 0: THD % of a sine at multiples of the cutoff (1.06 kHz) ==
+(ideal cells: the SSI2162's own 0.05 % typical comes on top. Ladder, hot drive, cutoff a decade above
+the tone: 1.3 % at +4 dBu.)
+ f / f0   +4 dBu  +14 dBu  +20 dBu
+    0.5    0.583    6.001    4.862
+      1    0.487    1.129    0.853
+      2    0.090    0.146    0.125
+      5    0.036    0.037    0.039
+     10    0.016    0.016    0.016
 
 == Shared cutoff: both filters against the total cutoff control (1 V/oct) ==
 Ladder: 1050 Hz x 2^CV (measured on the breadboard: 45 Hz to 12 kHz at the pot's ends).
@@ -61,41 +118,35 @@ HPF f0 simulated (Q at minimum); worst case = V/oct trim at 182k or 202k and con
  -2.00        262        266    -12.0      0.020       0.18
   0.00       1050       1061      0.0      0.015       0.02
   2.00       4200       4234     12.0      0.012       0.17
-  4.00      16800      16939     24.0      0.012       0.33
-  5.03      34385      34815     30.2      0.018       0.41
+  4.00      16800      16941     24.0      0.012       0.33
+  5.03      34385      34827     30.2      0.018       0.41
 
-== Top of the range: Q rise and stability (TL072-like op amp, ideal cells) ==
-CV 5.03 V is the pot's end; about 6 V is the FCV clamp (decision 165). ring = late / early step ringing.
-  CV V    f0 Hz  cell dB  peak dB, Q min  peak dB, Q max  ring, Q max
-  3.50    11936     21.0             0.3            12.9        0.000
-  4.20    19369     25.2             0.5            13.4        0.000
-  5.03    34464     30.2             0.9            14.5        0.000
-  5.50    47591     33.0             1.2            15.6        0.000
-  6.00    67249     36.0             1.8            17.6        0.000
-
-== Headroom: input level at which the first op amp reaches +-13 V (sine at the worst frequency) ==
-Clip at the op amp outputs: 21.5 dBu. Nominal level +4 dBu, soft-clip onset about +14 dBu.
- pot %  HPF Q  max node gain dB  node  clean up to dBu
-     0   0.75               2.3    lp             19.2
-    50   3.19              10.6    lp             10.9
-    75   3.73              11.9    lp              9.6
-   100   4.00              12.4    lp              9.1
+== Top of the range (TL072-like op amp, ideal cells) ==
+CV 5.03 V is the pot's end; about 6 V is the FCV clamp (decision 165). Peaks are small-signal; the last
+columns are the self-oscillation with the pot at its end, JP182 fitted.
+  CV V    f0 Hz  cell dB  peak dB, RES 0  peak dB, JP182 open end  osc. V rms  node V pk
+  3.50    11936     21.0             0.4                     10.8        1.02       1.45
+  4.20    19369     25.2             0.6                     11.2        1.06       1.50
+  5.03    34464     30.2             1.0                     12.1        1.14       1.61
+  5.50    47591     33.0             1.3                     12.9        1.19       1.70
+  6.00    67249     36.0             1.9                     14.4        1.29       1.84
 
 == Output noise of the HPF, 20 Hz to 20 kHz (datasheet typical figures; cell noise against gain assumed) ==
-  f0 Hz  pot %     dBu   dBu A  SNR at +4 dBu, A
-     45      0   -95.1   -99.1             103.1
-     45    100   -90.1   -99.1             103.1
+res: 0 = RESONANCE at 0; lim = the pot's end with JP182 open (Q about 3.2).
+  f0 Hz    res     dBu   dBu A  SNR at +4 dBu, A
+     45      0   -95.0   -99.1             103.1
+     45    lim   -90.9   -99.1             103.1
    1050      0   -97.4   -99.3             103.3
-   1050    100   -95.5   -96.5             100.5
-  12000      0   -98.6  -101.4             105.4
-  12000    100   -90.4   -94.3              98.3
+   1050    lim   -95.8   -96.9             100.9
+  12000      0   -98.4  -101.2             105.2
+  12000    lim   -91.2   -95.1              99.1
 
 == DC at the HPF output before its coupling capacitor ==
 Every cell 150 nA output offset (typical) and every op amp 3 mV, all one sign.
   f0 Hz  cell dB    DC mV
      35    -29.5     38.6
      45    -27.3     28.7
-    100    -20.4      9.7
+    100    -20.4      9.6
     300    -10.9     -0.8
    1000     -0.4     -4.4
   12000     21.1     -5.9

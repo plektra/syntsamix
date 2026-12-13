@@ -60,3 +60,10 @@ Order 2,2,10 V zener,BZX55C10V 0.5 W DO-35 (Electrokit 40310030),,Electrokit,Tes
 Order 2,2,12 V zener,BZX55C12V 0.5 W DO-35 (Electrokit 40310033),,Electrokit,Test 13 summer clamp: the other neighbour of C11
 —,2,Female header 1x8,"2.54 mm female header strip, 8 pins (or cut from a longer strip)",,Electrokit or any,"In hand (2026-11-14), not from either order: the U1 adapter's sockets on the EKB14 (rows D and G), so chips can be swapped"
 —,1,Pin header 1x2 + jumper shunt,2.54 mm,,Electrokit or any,"In hand (2026-11-14): J1 drive jumper on the EKB14"
+Order 4,2,SSI2162,Sound Semiconductor SSI2162SS-TU (Electrokit 41019302),,Electrokit,"Test 15 (channel HPF, one side): two chips; the third order's two stay with the master makeup check"
+Order 4,4,15 nF,"R82 film 100 V 10 % 5 mm (Electrokit 41015668)",,Electrokit,"Test 15 integrator capacitors (socketed), two and two spares"
+Order 4,6,3.3 nF,"Polystyrene 160 V 2.5 % axial (Electrokit 41015974)",,Electrokit,"Test 15 second integrator value (2), test 14 ladder capacitors (3), spare"
+Order 4,4,2.2 nF,"R82 film 100 V 10 % 5 mm (Electrokit 41015663)",,Electrokit,"Test 15 SSI2162 input networks (3) and a spare"
+Order 4,2,270 pF,"Ceramic NP0 50 V 2.54 mm (Electrokit 41011986)",,Electrokit,"Test 14 fourth ladder capacitor and a spare"
+Order 4,2,1 kΩ,"Multiturn trimmer Bourns 3296W type, 25 turns (Electrokit 40900263)",,Electrokit,"Test 15 damping control and a spare"
+Order 4,4,1 nF,"FKP2 polypropylene 100 V 2.5 % 5 mm (Electrokit 40512210)",,Electrokit,"Test 15 third integrator value [proposed] (2) and two spares"

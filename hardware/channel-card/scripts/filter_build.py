@@ -55,7 +55,7 @@ def side(P,o,dy,ssi,ota_unit,ota_ref,ota_pins,pre,iv,post,dgA,dgB):
     N("+15V",rv+".1"); N(f"{P}_OFS",rv+".2"); N("-15V",rv+".3")
     R(r(110),"100k","SX-R-007","FCV",f"{P}_FC",185,y(145))
     u,pins=iv; N(f"{P}_OUTI",f"{u}.{pins[0]}"); N("AGND",f"{u}.{pins[1]}"); N(f"{P}_IV",f"{u}.{pins[2]}")
-    R(r(111),"9k1","SX-R-095",f"{P}_OUTI",f"{P}_IV",255,y(45),props=PROV)
+    R(r(111),"8k2","SX-R-105",f"{P}_OUTI",f"{P}_IV",255,y(45),props={"Note":"Output scale for the hot drive default (decision 219)"})
     C(c(106),"100p C0G","SX-C-008",f"{P}_OUTI",f"{P}_IV",272,y(45))
     CP(c(107),f"{P}_IV",f"{P}_PA_M",286,y(75)); CP(c(109),f"{P}_PA",f"{P}_PA_M",294,y(75))
     R(r(112),"100k","SX-R-007",f"{P}_PA","AGND",300,y(95))
@@ -79,14 +79,15 @@ def side(P,o,dy,ssi,ota_unit,ota_ref,ota_pins,pre,iv,post,dgA,dgB):
     R(r(121),"100k","SX-R-007",f"{P}_POSTFILT","AGND",395,y(90))
     for k,net in ((101,"SIN"),(102,"IV"),(103,"POSTFILT")):
         S("Connector","TestPoint",f"TP{k+o}",f"{P}_{net}",400,y(100),"TestPoint:TestPoint_Pad_D1.5mm","none (PCB test pad)"); N(f"{P}_{net}",f"TP{k+o}.1")
+    # the wet path comes back from the HPF sheet's LPF / HPF select U620 as FSEL (decision 217)
     for (u,unit,pin_in,pin_d,pin_s,src) in (dgA,dgB):
         S("Analog_Switch","DG413xY",u,"DG413DY",370,y(60 if src=='FAC' else 100),"Package_SO:SOIC-16_3.9x9.9mm_P1.27mm","SX-IC-005",unit,{"Manufacturer":"Vishay"})
         N("BYP_A",f"{u}.{pin_in}"); N(f"{P}_POSTFILT",f"{u}.{pin_d}"); N(f"{P}_{src}",f"{u}.{pin_s}")
 # L: OTA A = unit 3 (+3,-4,out5,IABC1); R: OTA B = unit 1 (+14,-13,out12,IABC16)
 side("L",0,0,"U101",3,"U103",(3,4,5,1),("U104",(2,3,1)),("U105",(2,3,1)),("U106",(3,2,1)),
-     ("U108",1,1,2,3,"FAC"),("U91084",4,16,15,14,"FILT"))
+     ("U108",1,1,2,3,"FAC"),("U91084",4,16,15,14,"FSEL"))
 side("R",50,165,"U102",1,"U91031",(14,13,12,16),("U91042",(6,5,7)),("U91052",(6,5,7)),("U91062",(5,6,7)),
-     ("U91082",2,8,7,6,"FAC"),("U91083",3,9,10,11,"FILT"))
+     ("U91082",2,8,7,6,"FAC"),("U91083",3,9,10,11,"FSEL"))
 ne("U104",1,90,75); ne("U104",2,90,240,"U91042")
 ne("U105",1,255,75); ne("U105",2,255,240,"U91052")
 ne("U106",1,320,75); ne("U106",2,320,240,"U91062")
@@ -170,7 +171,8 @@ netl=[]
 for n,p in nets.items():
     d={"name":n,"pins":p}
     if n in ("L_PREFILT","R_PREFILT"): d.update(scope="hierarchical",shape="input")
-    elif n in ("L_POSTFILT","R_POSTFILT"): d.update(scope="hierarchical",shape="output")
+    elif n in ("L_POSTFILT","R_POSTFILT","L_FAC","R_FAC","L_FILT","R_FILT","FCV","QW","QLIM"): d.update(scope="hierarchical",shape="output")
+    elif n in ("L_FSEL","R_FSEL"): d.update(scope="hierarchical",shape="input")
     elif n not in ("+15V","-15V","+5V","AGND","PGND"): d["scope"]="local"
     netl.append(d)
 out={"auto_layout":False,"max_paper":"A2","symbols":syms,"nets":netl}
@@ -182,4 +184,4 @@ json.dump([["kicad_set_project",{"project_dir":CARD.rstrip('/'),"sch_file":CARD+
 print(len(syms),"symbols",len(netl),"nets")
 # sanity: nets with a single pin
 for n,p in nets.items():
-    if len(p)<2: print("single-pin net",n,p)
+    if len(p)<2 and not n.endswith(("_PREFILT","_FSEL")): print("single-pin net",n,p)

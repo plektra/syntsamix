@@ -23,18 +23,20 @@ RDROP=300.0   # R506 + R507 in front of the 78L05 (decision 193)
 # part: (count, typ mA, max mA, rails) -- "pm" = both ±15 V, "p" = +15 V only
 parts={
  "NE5532":(8,6.0,16.0,"pm"),
- "TL072 (incl. U1 receiver, decision 143)":(5,2.8,5.0,"pm"),
+ "TL072 (incl. U1 receiver, decision 143; U601-U605 of the HPF, decision 217)":(10,2.8,5.0,"pm"),
  "TL062 (U401, U404)":(2,0.4,0.5,"pm"),
  "OPA2171 (U204, fader buffer and control summer)":(1,0.95,1.19,"pm"),
  "SSI2144 (ICC/IEE, worse rail)":(2,5.2,6.4,"pm"),
- "SSI2162":(1,6.0,8.0,"pm"),
+ "SSI2162 (U201; U611-U613 of the HPF, decision 217)":(4,6.0,8.0,"pm"),
  "LM13700 incl. Q current (both IABC at 482 uA, JP182 fitted, decision 200)":(1,3.6,5.0,"pm"),
  "LM339 (meter)":(2,0.8,2.5,"p"),
 }
-led_btn=(V15-2.0)/12.0                     # 8 button LEDs, 12k from +15 V
+led_btn=(V15-2.0)/12.0                     # 9 button LEDs (HPF added, decision 217), 12k from +15 V
 fixed_p={"LM317 divider 2k4":(6.25,6.25),"CUTOFF and offset pots, refs (+15 V)":(1.8,1.8)}
 fixed_m={"LM337 divider 2k4":(6.25,6.25),"fader and pots (-15 V)":(1.5,1.5),"VEE zener, R505 10k (BZT52C6V2, 5.89 V min)":((V15-6.2)/10.0,(V15-5.89)/10.0)}
-btn=(4*led_btn,8*led_btn)                # typical: about half the buttons lit
+btn=(4.5*led_btn,9*led_btn)              # typical: about half the buttons lit
+# HPF cutoff divider R661 + R662 (4k22) on FCV: U107 sources or sinks it, so it loads either rail
+fcv=(0.5,2.6)
 # +5 V from the 78L05, taken from +15 V: 8 meter LEDs, 1k5 from +5 V (about 2 mA each)
 led5=(8.0,16.0)                            # typical: about half the meter lit
 iq78=(3.6,6.0)
@@ -45,7 +47,7 @@ def total(i):
     mneg=sum(n*(t,m)[i] for n,t,m,r in parts.values() if r=="pm")
     p+=sum(v[i] for v in fixed_p.values())+btn[i]; mneg+=sum(v[i] for v in fixed_m.values())
     i5=led5[i]+iq78[i]; p+=i5
-    p+=sig[i]; mneg+=sig[i]
+    p+=sig[i]+fcv[i]; mneg+=sig[i]+fcv[i]
     return p,mneg,i5
 def p78(i):
     vin=V15-RDROP*(led5[i]+iq78[i])/1000   # V at the 78L05 input
@@ -59,6 +61,6 @@ for i,k in enumerate(("typ","max")):
 # use-dependent loads (LEDs, signal) at their maximum. Read by tools/system_power_budget.py.
 K=1.5
 ic_p=sum(n*t for n,t,m,r in parts.values()); ic_m=sum(n*t for n,t,m,r in parts.values() if r=="pm")
-sp=K*(ic_p+iq78[0])+sum(v[1] for v in fixed_p.values())+btn[1]+led5[1]+sig[1]
-sm=K*ic_m+sum(v[1] for v in fixed_m.values())+sig[1]
+sp=K*(ic_p+iq78[0])+sum(v[1] for v in fixed_p.values())+btn[1]+led5[1]+sig[1]+fcv[1]
+sm=K*ic_m+sum(v[1] for v in fixed_m.values())+sig[1]+fcv[1]
 print(f"sizing: +15 V {sp:.0f} mA, -15 V {sm:.0f} mA")

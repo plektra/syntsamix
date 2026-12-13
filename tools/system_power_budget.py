@@ -23,5 +23,9 @@ for n in (4,16):
     for k in ("typ","max","sizing"):
         p=n*ch[k][0]+ms[k][0]; m=n*ch[k][1]+ms[k][1]
         print(f"{n:2d} cards + master, {k:6s}: +15 V {p/1000:.2f} A, -15 V {m/1000:.2f} A, {(p+m)*float(RAW)/1000:.0f} W")
+PINS=3   # conductors per rail on the 10-way power ribbon (decision 224; 2 on the former 8-way ribbon)
+for n in (4,8):
+    for k in ("typ","max","sizing"):
+        print(f"power ribbon, {n} cards on {PINS} pins per rail, {k}: {n*max(ch[k])/PINS/1000:.2f} A per pin")
 for k in ("typ","max","sizing"):
-    print(f"power ribbon, 8 cards on 2 pins per rail, {k}: {8*max(ch[k])/2/1000:.2f} A per pin")
+    print(f"power ribbon, master on {PINS} pins per rail, {k}: {max(ms[k])/PINS/1000:.2f} A per pin")

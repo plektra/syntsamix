@@ -42,7 +42,7 @@ P={
  "SS510C":("SX-D-013","Diode_SMD:D_SMC",lcsc("SX-D-013","MDD","SS510C","C19229")),
  # connectors and switch
  "VH 4P":("SX-CONN-026","Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical",lcsc("SX-CONN-026","JST","B4P-VH(LF)(SN)","C160317")),
- "HDR 2x4":("SX-CONN-008","Connector_IDC:IDC-Header_2x04_P2.54mm_Vertical",{"ProjectPN":"SX-CONN-008","Manufacturer":"Wurth Elektronik","MPN":"61200821621","Supplier":"","SupplierPN":""}),
+ "HDR 2x5":("SX-CONN-031","Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical",{"ProjectPN":"SX-CONN-031","Manufacturer":"Wurth Elektronik","MPN":"61201021621","Supplier":"Mouser","SupplierPN":"710-61201021621"}),   # power ribbon 2x5 (decision 224)
  "XH 2P":("SX-CONN-016","Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",lcsc("SX-CONN-016","JST","B2B-XH-A(LF)(SN)","C158012")),
 }
 def part(key,**extra):

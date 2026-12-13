@@ -10,7 +10,7 @@ the rear edge at 100 to the front at 295, y from the top edge at 99). The top la
 bottom layer is the PGND plane with the inverter's -20V_CONV island (added by autoroute.py), cut only by the
 -20V_RAW feed to the front headers (it would cross the +20V_RAW feed on top).
 """
-import math, os, sys
+import json, math, os, sys
 import pcbnew
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from placement import DX, DY   # design coordinates to the drawing sheet
@@ -63,17 +63,23 @@ TRACKS = [
     (DK, 0.8, F, [(114.35, 112.0), (114.35, 110.0), (115.55, 108.8), (115.55, 108.0)]),   # to C101
     (P20, 1.2, F, [(213.8, 106.6), (213.8, 101.6), (228.2, 101.6), (228.2, 105.0)]),      # C211 to C212
     (P20, 1.2, F, [(228.2, 105.0), (232.0, 105.0), (232.0, 115.08), (229.6, 115.08)]),    # to C213
-    (P20, 1.2, F, [(232.0, 113.0), (234.0, 113.0), (234.0, 113.4), (260.76, 113.4), (260.76, 114.2)]),  # bus, F403
-    (P20, 1.2, F, [(241.86, 113.4), (241.86, 116.0)]),                                    # F401
-    (M20, 1.2, B, [(234.2, 126.8), (234.2, 121.2), (249.36, 121.2), (268.26, 118.7)]),  # bottom feed
-    (M20, 1.0, F, [(249.36, 121.2), (249.36, 118.5)]),                                    # F402
-    (M20, 1.0, F, [(268.26, 118.7), (268.26, 116.2)]),                                    # F404
+    (P20, 1.2, F, [(232.0, 113.0), (234.0, 113.0), (234.0, 113.4), (261.96, 113.4), (261.96, 114.2)]),  # bus, F403
+    (P20, 1.2, F, [(240.66, 113.4), (240.66, 116.0)]),                                    # F401
+    (M20, 1.2, B, [(234.2, 126.8), (234.2, 121.2), (248.16, 121.2), (269.46, 118.7)]),  # bottom feed
+    (M20, 1.0, F, [(248.16, 121.2), (248.16, 118.5)]),                                    # F402
+    (M20, 1.0, F, [(269.46, 118.7), (269.46, 116.2)]),                                    # F404
     (M20, 1.0, F, [(245.5, 108.0), (246.6, 106.2), (253.47, 106.2), (253.47, 109.0), (258.6, 109.0)]),  # C312, C313, TP301
     (M20, 1.0, B, [(258.6, 109.0), (258.6, 119.98)]),
-    ("/Outputs/+20V_M", 1.0, F, [(246.14, 118.4), (246.14, 120.6), (242.88, 122.6), (242.88, 126.84)]),
-    ("/Outputs/-20V_M", 1.0, F, [(253.64, 118.4), (253.64, 120.8), (250.5, 122.6), (250.5, 126.84)]),
-    ("/Outputs/+20V_C1", 1.0, F, [(265.04, 116.2), (265.04, 118.0), (262.18, 119.8), (262.18, 124.54)]),
-    ("/Outputs/-20V_C1", 1.0, F, [(272.54, 116.2), (272.54, 118.2), (269.8, 120.0), (269.8, 124.54)]),
+    # fuses to the 2x5 headers (decision 224; pin 1 at the header's origin, odd pins on the upper row, pairs stepping
+    # 2.54 mm to the rear): V+ lands on pin 9 from above (pin 7 under pin 8 is PGND), then 9-10-8; V- on pin 2, and 1-3
+    ("/Outputs/+20V_M", 1.0, F, [(244.94, 118.4), (244.94, 120.6), (243.94, 121.6), (239.14, 121.6), (239.14, 124.3)]),
+    ("/Outputs/+20V_M", 1.0, F, [(239.14, 124.3), (239.14, 126.84), (241.68, 126.84)]),
+    ("/Outputs/-20V_M", 1.0, F, [(252.44, 118.4), (252.44, 120.8), (249.3, 122.6), (249.3, 126.84)]),
+    ("/Outputs/-20V_M", 1.0, F, [(249.3, 124.3), (246.76, 124.3)]),
+    ("/Outputs/+20V_C1", 1.0, F, [(266.24, 116.2), (266.24, 118.0), (265.04, 119.2), (260.84, 119.2), (260.84, 121.9)]),
+    ("/Outputs/+20V_C1", 1.0, F, [(260.84, 121.9), (260.84, 124.44), (263.38, 124.44)]),
+    ("/Outputs/-20V_C1", 1.0, F, [(273.74, 116.2), (273.74, 118.2), (271.0, 120.0), (271.0, 124.44)]),
+    ("/Outputs/-20V_C1", 1.0, F, [(271.0, 121.9), (268.46, 121.9)]),
     (GND, 1.0, F, [(176.95, 127.1), (178.8, 127.1), (178.8, 131.0), (190.0, 131.0), (191.5, 129.0)]),  # C310 to L301
     # spines through the copper areas: same-net areas do not join each other, and a fill can pinch off
     (VIN, 1.5, F, [(149.5, 113.6), (152.5, 111.7), (155.4, 111.7)]),                     # spine to buck VIN area
@@ -163,10 +169,10 @@ KEEPOUTS = [
 
 # vias: (net, x, y); 0.8/0.4 for the feeds, 0.6/0.3 for ground stitching at pads
 VIAS = [
-    (M20, 234.2, 126.8, 0.8), (M20, 249.36, 121.2, 0.8), (M20, 268.26, 118.7, 0.8),
+    (M20, 234.2, 126.8, 0.8), (M20, 248.16, 121.2, 0.8), (M20, 269.46, 118.7, 0.8),
     (M20, 258.6, 109.0, 0.8),
     (GND, 147.6, 125.35, 0.6), (GND, 147.45, 132.4, 0.6),       # C303, C104 ground pads inside the VIN area
-    (GND, 197.0, 107.85, 0.6), (GND, 223.0, 128.05, 0.6), (GND, 224.5, 128.05, 0.6),   # C209, C311
+    (GND, 197.0, 107.85, 0.6), (GND, 222.2, 128.05, 0.6), (GND, 223.7, 128.05, 0.6),   # C209, C311
     (GND, 250.53, 110.6, 0.6),                                    # C313
     (GND, 151.55, 101.3, 0.6), (GND, 151.55, 104.9, 0.6), (GND, 151.55, 108.5, 0.6),   # buck input ceramics
     (GND, 167.2, 110.0, 0.6), (GND, 168.2, 110.0, 0.6),          # D201 anode
@@ -183,6 +189,8 @@ VIAS = [
     (GND, 169.75, 102.25, 0.6), (CONV, 177.6, 122.45, 0.6),       # snubbers C215, C315 (decision 189)
     ("Net-(U201-COMP)", 161.3, 114.0, 0.6),
 ]
+
+
 
 
 def apply():
@@ -224,6 +232,22 @@ def apply():
     for net, x, y, d in VIAS:
         v = pcbnew.PCB_VIA(board); v.SetPosition(pt(x, y)); v.SetWidth(mm(d)); v.SetDrill(mm(d / 2))
         v.SetNet(nets[net]); v.SetLocked(True); add.append(v)
+    # the reviewed board's autorouted copper, frozen by freeze_routes.py (Freerouting no longer completes the board)
+    fixed = os.path.join(HERE, "fixed_routes.json")
+    if os.path.exists(fixed):
+        fr = json.load(open(fixed))
+        for name in {t[0] for t in fr["tracks"]} | {v[0] for v in fr["vias"]}:
+            if name not in nets:
+                nets[name] = board.FindNet(name)
+                if nets[name] is None:
+                    sys.exit(f"fixed_routes.json: unknown net {name}")
+        for net, w, layer, a, b in fr["tracks"]:
+            t = pcbnew.PCB_TRACK(board); t.SetStart(pt(*a)); t.SetEnd(pt(*b)); t.SetWidth(mm(w))
+            t.SetLayer(F if layer == "F" else B); t.SetNet(nets[net]); t.SetLocked(True); add.append(t)
+        for net, x, y, d, drill in fr["vias"]:
+            v = pcbnew.PCB_VIA(board); v.SetPosition(pt(x, y)); v.SetWidth(mm(d)); v.SetDrill(mm(drill))
+            v.SetNet(nets[net]); v.SetLocked(True); add.append(v)
+        print(f"frozen routes: {len(fr['tracks'])} track segments, {len(fr['vias'])} vias")
     for item in old:
         board.Remove(item)
     for item in add:

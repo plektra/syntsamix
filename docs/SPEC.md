@@ -15,7 +15,7 @@ Items marked **[confirmed]** were agreed with the user. Items marked **[proposed
 ## 2. Architecture
 
 - Identical stereo channel cards, 1 to 16 (the prototype has 4), chained by multi-drop ribbon cables in 8-card sections (decision 175), with the master card at one end. No backplane PCB **[confirmed]**
-- Each channel card has one connector of each kind, on multi-drop cables (decision 175): a 34-pin IDC audio ribbon (buses, logic lines, interleaved audio grounds, two reserved stereo filter buses (decision 192)) and a keyed 8-pin IDC power ribbon (2× V+, 2× V−, 4× ground; 10- and 16-pin avoided so Eurorack cables cannot be plugged in) **[confirmed]**
+- Each channel card has one connector of each kind, on multi-drop cables (decision 175): a 34-pin IDC audio ribbon (buses, logic lines, interleaved audio grounds, two reserved stereo filter buses (decision 192)) and a keyed 10-pin IDC power ribbon (3× V+, 3× V−, 4× ground, decision 224; the same size as a Eurorack power connector but not compatible with it: the pinout differs and the rails are ±20 V, so the user documentation and the boards' silkscreen warn against it) **[confirmed]**
 - Chain power: about ±20 V nominal (unregulated in general; on the prototype it comes from the converters on the power board, decision 100), entering at the power board; each card regulates its own ±15 V; audio ground and power ground on separate conductors **[confirmed]**
 - Pinouts, signal definitions and grounding rules: see `CHAIN.md` **[confirmed]**
 - Summing buses: main L/R, compressor L/R, AUX1 L/R, AUX2 L/R (8 lines), plus cue L/R (2 lines), a "PFL active" logic line and the sidechain bus (pinout in `CHAIN.md`) **[confirmed]**
@@ -65,10 +65,10 @@ Signal flow per channel: input receiver and trim (with soft clip) → low-cut (s
 | AUX pre/post | Post-fader by default; a PCB jumper per send selects pre-fader | confirmed |
 | Cutoff CV input | Per-channel 3.5 mm jack (Thonkiconn, decision 118) into the filter control summer, driving L and R together; about 1 V/octave (Eurorack convention) at full turn of the CV AMT attenuator (passive B100K, decision 197; replaces decision 53's no amount knob); DC-coupled, about 50 kΩ input impedance at full turn, survives ±12 V; the +KNOB button selects CV ONLY or CV + POT (the knob as an offset, default; decisions 165, 197); CV OUT carries the total cutoff control including the attenuated CV; knob plus CV is limited to the chip's safe control range by a zener clamp on the summer (frequency pin within about ±128 mV, decision 165) | confirmed |
 | Cutoff CV chaining | Per-channel 3.5 mm CV OUT jack beside the CV input: the channel's total cutoff control at 1 V/oct, so one knob or CV can drive several channels by patching CV OUT into the next CV IN. The +KNOB panel button selects CV ONLY (a plugged CV replaces the knob) or CV + POT (the knob adds an offset, default; decisions 197, 198). Beside CV IN, IN left and OUT right (decisions 165, 166) | confirmed |
-| HPF | 12 dB/oct high-pass beside the ladder, sharing CUTOFF, RESONANCE, CV IN and CV OUT, chosen by a lit latching HPF button beside BYPASS (decision 217, replacing 8). The fixed switchable 100 Hz low-cut stays | confirmed; circuit, self-oscillation and panel position **[proposed]** |
+| HPF | 12 dB/oct high-pass beside the ladder, sharing CUTOFF, RESONANCE, CV IN and CV OUT, chosen by a lit latching HPF button beside BYPASS (decision 217, replacing 8). The fixed switchable 100 Hz low-cut stays | confirmed; drawn 2026-12-10 on its own sheet; panel row settled by decision 222 (HPF in front of BYPASS in the left column, RESONANCE on the right); circuit values **[proposed]** until breadboard test 15 |
 
 Panel layout, top to bottom, following the signal flow (post-fader AUX knobs sit above the fader, as on any console) **[confirmed]**:
-TRIM beside [LOW-CUT], CV IN + CV OUT jacks, CV AMT beside [+KNOB], CUTOFF, RESONANCE beside [FILTER BYPASS], AUX 1 and AUX 2 (staggered), [SC SEND] [DUCK] [COMP BUS], [PFL] beside [MUTE], then the 8-LED meter beside the 60 mm fader at the bottom edge (decisions 195, 197; rows and distances in `MECHANICAL.md`).
+TRIM beside [LOW-CUT], CV IN + CV OUT jacks, CV AMT beside [+KNOB], CUTOFF, [HPF] in front of [FILTER BYPASS] in the left column beside RESONANCE on the right (decision 222), AUX 1 and AUX 2 (staggered), [SC SEND] [DUCK] [COMP BUS], [PFL] beside [MUTE], then the 8-LED meter beside the 60 mm fader at the bottom edge (decisions 195, 197, 222; rows and distances in `MECHANICAL.md`).
 Channel input jacks (L/MONO and R, on the input module) on the rear panel; the cutoff CV IN and CV OUT jacks sit side by side on the top panel behind the CV AMT / +KNOB row, mounted on the channel card (decisions 166, 197); strip pitch 35 mm (decision 106, `MECHANICAL.md`) **[confirmed]**
 
 Notes on the filter (SSI2144 datasheet Rev 3.0, January 2018, verified):
@@ -79,7 +79,7 @@ Notes on the filter (SSI2144 datasheet Rev 3.0, January 2018, verified):
 - Q current at oscillation 350 to 450 µA; more Q lowers the passband and bass gain.
 - Current output, ±300 µA minimum; can drive an SSI2164 VCA input directly.
 - SSOP-16 only. The chip is a reissue of the SSM2044 (Rossum improved ladder).
-- Resonance is on the LPF only as drawn; the HPF of decision 217 is to share it (circuit **[proposed]**). Two filter cores per channel card (8 in the 4-channel prototype).
+- Resonance is on the LPF only as drawn; the HPF of decision 217 is to share it, self-oscillation and the JP182 limit included (decision 220; circuit **[proposed]**). Two filter cores per channel card (8 in the 4-channel prototype).
 
 Notes on input levels:
 - Eurorack audio is typically 10 Vpp (±5 V), about +13 dBu for a sine (Doepfer A-100 technical details). Many modules swing further toward the ±12 V rails; ±10 V outputs are common. Eurorack is unbalanced, on 3.5 mm TS.
@@ -127,7 +127,7 @@ Notes on mono/stereo (L/MONO convention everywhere):
   - Main/compressor bus switch, so for example a reverb return can pump with the kick
 - Headphone output: master bus normally, cue bus automatically while any PFL is active **[confirmed]**
 - PFL-active LED **[confirmed]**
-- Beat LED (tuning aid, decision 216): with PFL on a reference channel and on the channel being tuned, an LED blinks at the beat rate of the cue sum (about 0.25 Hz per cent at A440; steady at unison); relative tuning only; lit only while PFL is active **[confirmed]**; LED position and legend **[proposed]**
+- Beat LED (tuning aid, decision 216): with PFL on a reference channel and on the channel being tuned, an LED blinks at the beat rate of the cue sum (about 0.25 Hz per cent at A440; steady at unison); relative tuning only; lit only while PFL is active **[confirmed]**; legend TUNE (decision 221); LED position and colour **[proposed]**
 - Stereo LED level meter on the master bus after the master level control (no cue switching): 12 segments per side, -30, -20, -15, -10, -6, -3, 0, +3, +6, +9, +12, clip; 0 = +4 dBu; clip about +17 dBu internal (+23 dBu at the balanced outputs); peak-reading with a 1 to 2 s fall **[confirmed]**
 - Balanced stereo outputs on 6.3 mm TRS **[confirmed]**
 - No solo-in-place **[confirmed]**

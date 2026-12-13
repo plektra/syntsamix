@@ -19,6 +19,7 @@ import math
 PW, PL = 104.8, 360.0
 OFF_D = 21.0
 LED = {"red": "#e0483f", "yellow": "#e6bd3a", "green": "#46b46a", "white": "#ecebe6"}
+ROW_DY = 11.0     # legend baseline below a row that holds a 12 mm pot: one baseline for every legend of the row
 CAP = 8.0         # visible button cap, square (the user, 2026-11-24: smaller than 10 mm, room between neighbours)
 JACK_D = 92.0     # headphone jack: decision 162 keeps it about 90 mm behind the front edge (its depth under the panel)
 ENDS = lambda a, b: [(0.0, a), (1.0, b)]
@@ -54,8 +55,14 @@ def knob(x, y, dia, name, marks, dy=None, ticks=None):
         t = math.radians(-150 + 300 * f); s, c = math.sin(t), math.cos(t)
         anchor = "middle" if abs(s) < 0.3 else ("end" if s < 0 else "start")
         o.append(f'<text x="{x + (r + 2.6) * s:.2f}" y="{y - (r + 2.9) * c + 0.65:.2f}" class="sc" text-anchor="{anchor}">{text}</text>')
-    o.append(f'<text x="{x}" y="{y + (dy if dy is not None else r + 6.2)}" class="leg" text-anchor="middle">{name}</text>')
+    o.append(f'<text x="{x}" y="{y + (dy if dy is not None else r + ROW_DY - 6.0)}" class="leg" text-anchor="middle">{name}</text>')
     return "".join(o)
+
+
+def button_dy(d, rows):
+    """Legend baseline below a button at row d: on the pots' baseline when the row holds a pot (rows = the d of every
+    pot), otherwise close under the cap."""
+    return ROW_DY if d in rows else CAP / 2 + 3.5
 
 
 # (legend, x, d, kind, knob diameter or LED colour); AUX rows are set by the caller
@@ -74,11 +81,12 @@ def controls(aux_hi, aux_lo):
         ("SEND 2", 16, aux_lo, "pot", 12), ("RETURN 2", 42, aux_lo, "pot", 12),
         ("MUTE", 66, aux_lo, "button", "red"), ("DUCK", 77, aux_lo, "button", "green"), ("COMP", 88, aux_lo, "button", "green"),
         # master
-        ("PFL", 76, 120, "led", "yellow"), ("PHONES LEVEL", 90, 118, "pot", 12), ("PHONES", 90, JACK_D, "jack63", None),
+        ("TUNE", 66, 120, "led", "green"), ("PFL", 76, 120, "led", "yellow"),   # TUNE: the beat LED of decisions 216/221; legend confirmed 2026-12-10, position and colour [proposed]
+        ("PHONES LEVEL", 90, 118, "pot", 12), ("PHONES", 90, JACK_D, "jack63", None),
     ]
 
 
-LABEL_DY = {"SC LPF": 11.0, "LPF": 11.0}
+LABEL_DY = {}     # pot legends off the row baseline: none
 # AUX rows from the channels' AUX lines: room for a printed stage header on each line (panel art, 2026-12-04)
 AUX_HI_DY, AUX_LO_DY = 12.0, 16.6
 TOP_TITLE = "COMPRESSOR"
@@ -111,13 +119,15 @@ def svg(x0, aux_band, title="master section, third draft"):
     for d, name in lines:
         o.append(f'<path d="M{x0 + 2} {Y(d)}h{PW - 4}" class="sect"/>')
         o.append(f'<text x="{x0 + PW - 3}" y="{Y(d) + 3.6}" class="sm" text-anchor="end">{name}</text>')
-    for name, cx, d, kind, arg in controls(aux_hi, aux_lo):
+    ctrl = controls(aux_hi, aux_lo)
+    pot_rows = {c[2] for c in ctrl if c[3] == "pot"}
+    for name, cx, d, kind, arg in ctrl:
         x, y = x0 + cx, Y(d)
         if kind == "pot":
             o.append(knob(x, y, arg, name, SCALES[name], LABEL_DY.get(name)))
         elif kind == "button":
             o.append(f'<rect x="{x - CAP / 2}" y="{y - CAP / 2}" width="{CAP}" height="{CAP}" rx="1.4" fill="{LED[arg]}" class="capbtn"/>')
-            o.append(f'<text x="{x}" y="{y + LABEL_DY.get(name, CAP / 2 + 3.5)}" class="leg" text-anchor="middle">{name}</text>')
+            o.append(f'<text x="{x}" y="{y + button_dy(d, pot_rows)}" class="leg" text-anchor="middle">{name}</text>')
         elif kind == "jack63":
             o.append(f'<circle cx="{x}" cy="{y}" r="6.5" class="nut"/><circle cx="{x}" cy="{y}" r="3.2" class="hole"/>')
             o.append(f'<text x="{x}" y="{y + 10}" class="leg" text-anchor="middle">{name}</text>')
@@ -159,5 +169,5 @@ def table():
     groups = [("Compressor (rear)", "COMP ON button, AMOUNT, RELEASE and MIX knobs, five gain-reduction LEDs (1, 3, 6, 10, 15 dB) at the right"),
               ("Sidechain", "SC BUS and LISTEN buttons, SC LPF knob with its LPF button (lit = filter in); below them THRESHOLD, DECAY and DEPTH with the DUCKING LED"),
               ("AUX", "one row per bus: SEND and RETURN knobs, then MUTE, DUCK and COMP buttons for the return; between the same lines as the channels' AUX section"),
-              ("Master (front)", "stereo meter of 2 × 12 LEDs at the left, MASTER fader, PFL light, PHONES LEVEL knob and the headphone jack at the right")]
+              ("Master (front)", "stereo meter of 2 × 12 LEDs at the left, MASTER fader, TUNE LED (beat LED, a tuning aid, decision 216) and PFL light, PHONES LEVEL knob and the headphone jack at the right")]
     return "\n".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in groups)

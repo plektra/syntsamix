@@ -13,7 +13,7 @@ Read for layout, assembly, cost and value work; the session state is in `STATUS.
 ## Check on delivery
 
 - Press one test input cable (Würth 12-way SX-WIRE-006 into two FCS-12-SG, SX-CONN-025; the FCS drawing names no cable pitch or gauge) and check it 1:1 with a meter.
-- Dry-fit a 2x4 power socket in the BHR-12-VUA shroud once: it should sit centred on pins 3-10 (decision 181, misplug rule).
+- Dry-fit a 2x5 power socket in the BHR-12-VUA shroud once: it should sit half a pitch off the pins and not mate (decision 224; the 2x4 socket of decision 181's misplug rule is no longer used).
 
 ## Cost-cut levers
 

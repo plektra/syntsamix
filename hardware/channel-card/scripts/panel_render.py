@@ -7,7 +7,8 @@ Positions are distances from the card's front edge (d), as in floorplan.py; the 
 Layout rules from the user (2026-11-24): fader 9 mm right of the centreline; a 25 mm strip for tape in front of the
 fader; the controls pushed up to the rear rail with the freed depth as finger room; RESONANCE (small knob) beside
 BYPASS, CUTOFF with a larger knob; AUX 1 and AUX 2 staggered 8 mm left and right; a line between sections;
-every legend below its control (toward the operator), where the control does not hide it. Rear rows from panel
+every legend below its control (toward the operator), where the control does not hide it; in a row with a 12 mm
+pot every legend, the buttons' too, on one baseline (master.ROW_DY; the user asked for better alignment, 2026-12-11). Rear rows from panel
 option C (decision 197): TRIM beside LOW CUT, the CV jacks, CV AMT beside +KNOB, CUTOFF, RESONANCE beside BYPASS.
 Usage: python3 panel_render.py
 """
@@ -26,14 +27,14 @@ FADER_D = 57.0                # travel centre; travel 60 mm
 FADER_U = 25.5                # 9 mm right of the card's centreline (the user, 2026-11-24)
 METER_U = 4.0
 TAPE = (14.0, 39.0)           # tape strip, from the panel's front end: behind the screw head, in front of the fader
-LABEL_DY = {"RESONANCE": 11.0, "BYPASS": 11.0, "CV AMT": 11.0, "+KNOB": 11.0, "TRIM": 11.0, "LOW CUT": 11.0,
-            "CUTOFF": 14.7}
+LABEL_DY = {"CUTOFF": 14.7}   # pot legends off the row baseline (master.ROW_DY): the larger knob
+POT_ROWS = None               # set below CONTROLS: the d of every row that holds a pot
 # scale marks (fraction of the rotation, text): TRIM decision 26; CUTOFF decision 52, one octave per tick on a linear
 # pot; AUX sends decision 74 (audio taper, so only the ends carry a value); RESONANCE has no unit: 0, 5 and 10 (no room for 1-3 left of the knob)
 SCALES = {"TRIM": [(0.0, "\u221214"), (1.0, "+28")],
           "CUTOFF": [(0.0, "20"), (0.2, "80"), (0.4, "320"), (0.6, "1.2k"), (0.8, "5k"), (1.0, "20k")],
           "RESONANCE": [(0.0, "0"), (0.5, "5"), (1.0, "10")],
-          "AUX 1": [(0.0, "\u2212\u221e"), (1.0, "0")], "AUX 2": [(0.0, "\u2212\u221e"), (1.0, "0")]}   # one baseline for the two legends of a shared row
+          "AUX 1": [(0.0, "\u2212\u221e"), (1.0, "0")], "AUX 2": [(0.0, "\u2212\u221e"), (1.0, "0")]}
 
 
 def cv_amt_rotation(g):
@@ -59,6 +60,7 @@ CONTROLS = [
     ("COMP", "ROW3", 28.0, "button", "green"),   # 11.5 mm apart, the widest the card allows
     ("PFL", "PFL", CEN - 7, "button", "yellow"), ("MUTE", "MUTE", CEN + 7, "button", "red"),
 ]
+POT_ROWS = {ROW[row] for _, row, _, kind, _ in CONTROLS if kind == "pot"}   # a button in one shares the pots' legend baseline
 METER = [("CLIP", "red"), ("+6", "yellow"), ("+3", "yellow"), ("0", "green"), ("−5", "green"),
          ("−10", "green"), ("−20", "green"), ("−30", "green")]
 # fader marks: (label, % of travel), decision 72's law (0 dB at 75 %); +5, -5 and -30 interpolated on its segments
@@ -88,7 +90,7 @@ def strip(x0, title):
         elif kind == "button":
             c = master.CAP
             o.append(f'<rect x="{x - c / 2}" y="{y - c / 2}" width="{c}" height="{c}" rx="1.4" fill="{LED[arg]}" class="capbtn"/>')
-            o.append(f'<text x="{x}" y="{y + LABEL_DY.get(name, c / 2 + 3.5)}" class="leg" text-anchor="middle">{name}</text>')
+            o.append(f'<text x="{x}" y="{y + master.button_dy(ROW[row], POT_ROWS)}" class="leg" text-anchor="middle">{name}</text>')
         else:
             o.append(f'<circle cx="{x}" cy="{y}" r="4" class="nut"/><circle cx="{x}" cy="{y}" r="1.8" class="hole"/>')
             o.append(f'<text x="{x}" y="{y + 7.5}" class="leg" text-anchor="middle">{name}</text>')
@@ -399,7 +401,7 @@ __MTABLE__
 <li><strong>Knobs (proposed, for review).</strong> Two sizes, both black, both from Thonk for the 6 mm T18 shaft (push-on), one family: the Davies 1900h clone (12 mm at the base, 16 mm tall) on every pot except CUTOFF, which takes the Mini MXR (19 mm wide, 15.5 mm tall, ribbed) so the filter knob stands out by size and shape. Colour by section (Thonk colour names): CUTOFF Dark Red, the sends and the master AUX knobs Dark Blue, the compressor Mustard, the sidechain Forest, everything else Black; the shades on screen are approximate. 32 Davies (13 Black, 12 Dark Blue, 3 Mustard, 4 Forest) and 4 Dark Red Mini MXR for the prototype. Thonk gives no skirt diameter for the Davies; the full-size MXR (25 mm skirt) is too wide for the strip with its scale.</li>
 <li><strong>AUX sends.</strong> 22 mm apart front to back and 13 mm across (6.5 mm each side, so the printed scales stay on the panel); the knob centres are 26 mm apart. AUX 2 cannot move further back: the audio header underneath needs the run between it and BYPASS.</li>
 <li><strong>Scales.</strong> Eleven ticks around each pot. CUTOFF is marked in octaves from 20 Hz to 20 kHz, TRIM with its ends in dB, the sends from off to 0 dB, CV AMT from 0 to 1 V/oct with ½ marked; its ticks follow the pot's loaded law (one per ⅛ V/oct; half depth sits at 62 % of the turn), so they are not evenly spaced. Where only the end values are known, only the ends carry a number; the marks in between depend on the pot's taper and would need measuring.</li>
-<li><strong>Legends below the controls,</strong> on the operator's side, so a knob or cap does not hide its own name. MUTE's legend stays 4.7 mm clear of the fader cap at the top of its travel.</li>
+<li><strong>Legends below the controls,</strong> on the operator's side, so a knob or cap does not hide its own name. In a row with a pot every legend, the buttons' too, sits on one baseline 11 mm below the row; a row of buttons alone keeps its legends close under the caps. The same rule holds on the master section. MUTE's legend stays 4.7 mm clear of the fader cap at the top of its travel.</li>
 <li><strong>Button caps 8 mm square</strong> instead of 10 mm, so a finger on one does not press its neighbour: 3.5 mm between the caps in the row of three (they are 11.5 mm apart, the widest the card allows), 6 mm between PFL and MUTE. The switch body under the panel is 8.5 mm, and each cap is lit by an LED beside the switch, so the printed cap needs a wider skirt under the panel to catch the light: to try on a print.</li>
 <li><strong>Legend wording.</strong> SC, DUCK and COMP are short forms of SC SEND, DUCK and COMP BUS; BYPASS stands for FILTER BYPASS.</li>
 </ul>

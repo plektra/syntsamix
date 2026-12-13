@@ -4,7 +4,7 @@
 
 Reference netlist: chain_build.py (check_netlist.py chain.json).
 Layout: audio header (top) and power header (left), one each on the multi-drop
-chain cables (decision 175), LM317 (+15 V),
+chain cables (decision 175; power 2x5 since decision 224), LM317 (+15 V),
 LM337 (-15 V) and 78L05 (+5 V) regulators (middle), with their test pads, and
 the zener VEE for the routing CD4052Bs (bottom left).
 """
@@ -42,17 +42,20 @@ for p,net in AUDIO.items():
     e=rt(j(p),5.08); s.wire(j(p),e)
     s.label(net,e,0,"hierarchical","output" if net=="SC_ENV" else "input")
 
-# ------------------------------------------------------------- power header on the multi-drop cable (decision 175)
+# ------------------------------------------------------------- power header on the multi-drop cable (decisions 175, 224)
+# 10-way ribbon, three conductors per rail: pins 1-3 V-, 4-7 PGND, 8-10 V+ (docs/CHAIN.md)
 for ref,y,val in (("J503",180.34,"POWER"),):
-    j=s.place("Connector_Generic","Conn_02x04_Odd_Even",ref,val,60.96,y,0,fp="Connector_IDC:IDC-Header_2x04_P2.54mm_Vertical",
-              props=P("SX-CONN-008",Manufacturer="Wurth Elektronik",MPN="61200821621",Supplier="Mouser",SupplierPN="710-61200821621",Note="8-pin shrouded keyed box header: 1-2 V-, 3-6 PGND, 7-8 V+ (docs/CHAIN.md); underside, pin 1 toward the front (decisions 109, 175)"))
-    for side,pins,x in (("L",(1,3,5,7),j(1)[0]-5.08),("R",(2,4,6,8),j(2)[0]+5.08)):
-        a,b,c,d=pins
-        for p in pins: s.wire(j(p),(x,j(p)[1]))
-        s.wire((x,j(b)[1]),(x,j(c)[1])); pg=(x+(-10.16 if side=="L" else 10.16),j(b)[1])
-        s.wire((x,j(b)[1]),pg); pgnd(pg,90 if side=="L" else 270)
-        e1=(x+(-7.62 if side=="L" else 7.62),j(a)[1]); s.wire((x,j(a)[1]),e1); s.label("-20V_RAW",e1,180 if side=="L" else 0)
-        e2=(x+(-7.62 if side=="L" else 7.62),j(d)[1]); s.wire((x,j(d)[1]),e2); s.label("+20V_RAW",e2,180 if side=="L" else 0)
+    j=s.place("Connector_Generic","Conn_02x05_Odd_Even",ref,val,60.96,y,0,fp="Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical",
+              props=P("SX-CONN-031",Manufacturer="Wurth Elektronik",MPN="61201021621",Supplier="Mouser",SupplierPN="710-61201021621",Note="10-pin shrouded keyed box header: 1-3 V-, 4-7 PGND, 8-10 V+ (docs/CHAIN.md, decision 224); +/-20 V, not a Eurorack power header; underside, pin 1 toward the front (decisions 109, 175)"))
+    for side,(vm,pg_,vp),x in (("L",((1,3),(5,7),(9,)),j(1)[0]-5.08),("R",((2,),(4,6),(8,10)),j(2)[0]+5.08)):
+        for grp in (vm,pg_,vp):
+            for p in grp: s.wire(j(p),(x,j(p)[1]))
+            if len(grp)>1: s.wire((x,j(grp[0])[1]),(x,j(grp[-1])[1]))
+        gp=pg_[0]
+        pg=(x+(-17.78 if side=="L" else 10.16),j(gp)[1])   # left: beyond the rail labels, so the PGND text clears +20V_RAW
+        s.wire((x,j(gp)[1]),pg); pgnd(pg,90 if side=="L" else 270)
+        e1=(x+(-7.62 if side=="L" else 7.62),j(vm[0])[1]); s.wire((x,j(vm[0])[1]),e1); s.label("-20V_RAW",e1,180 if side=="L" else 0)
+        e2=(x+(-7.62 if side=="L" else 7.62),j(vp[-1])[1]); s.wire((x,j(vp[-1])[1]),e2); s.label("+20V_RAW",e2,180 if side=="L" else 0)
 s.power("PWR_FLAG",(40.64,200.66)); s.wire((40.64,200.66),(40.64,205.74)); pgnd((40.64,205.74))
 
 # ------------------------------------------------------------- +15 V (LM317) and -15 V (LM337)
