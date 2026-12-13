@@ -249,6 +249,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 222 | HPF panel row, option B: RESONANCE at u 24.5 / d 211 with its pot turned 180° (pins behind the shaft, clear of the audio header), HPF at u 8.5 / d 205.125 and BYPASS at u 8.5 / d 216.875 in the left column; CUTOFF stays; HPF LED white; refines 195, 205, settles 217's panel row | confirmed (the user 2026-12-10); legends **[proposed]**; button pins against the underside parts checked by the re-placement | [mechanical](mechanical.md) |
 | 223 | Heat after the channel HPF: 167's 22 K design point and vents kept although the estimate is 23 K (4 cards) and 27 K (8 cards); the prototype measurement decides; keeps 167 | confirmed (the user 2026-12-10); estimate until the prototype is measured | [mechanical](mechanical.md) |
 | 224 | Power ribbon 10-way (2×5): three conductors per rail, pins 1-3 V−, 4-7 PGND, 8-10 V+, one Würth header, socket and cable type on every board (0.75 A per conductor at worst case for 8 cards); the Eurorack size rule of 41 given up for it, warnings in the user documentation and silkscreen instead; refines 41, 80, 96, 175, 178 | confirmed (the user 2026-12-10); boards to redraw; socket temperature rise measured on the first full group of 8 | [system](system.md) |
+| 225 | CV AMT scale: 0, ½ and 1V/O, ticks per ⅛ V/oct on the pot's loaded law (half depth at 62 % of the turn); refines 207 | confirmed (the user 2026-12-13) | [mechanical](mechanical.md) |
 
 ## Proposed but not confirmed
 
