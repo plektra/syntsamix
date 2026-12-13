@@ -29,7 +29,9 @@ for n,B in ((1,600),(2,620)):
     N(f"L{n}_N",r(1)+".2",r(2)+".1",f"{U}.2"); N("AGND",f"{U}.3"); N(f"L{n}_O",f"{U}.1",r(2)+".2",r(4)+".2",r(7)+".1",f"TP{B+1}.1")
     (ma,ma_l,ma_r,ma_in),(fb,fb_l,fb_r,fb_in)=DG[n]
     N(f"L{n}_N",f"{ma}.{ma_l}",f"{fb}.{fb_l}"); N(f"L{n}_MX",f"{ma}.{ma_r}",r(3)+".1"); N(f"L{n}_FB",f"{fb}.{fb_r}",r(4)+".1")
-    N(f"DET{n}" if n==2 else "MONO1",f"{ma}.{ma_in}",f"{fb}.{fb_in}")
+    N("DET2_S" if n==2 else "MONO1",f"{ma}.{ma_in}",f"{fb}.{fb_in}")
+    if n==2: N("DET2","R632.1"); N("DET2_S","R632.2")   # 10k at the DG413 control pins (decision 210)
+    N(f"RV{B+1}_FRAME",f"RV{B+1}.MP",f"JP{B+1}.1"); N("AGND",f"JP{B+1}.2")   # pot frame to AGND by bridged solder jumper (decision 210)
     if n==1:   # DET1 inverter: high (mono) when R1 is unplugged
         N("DET1","R612.1"); N("Q1B","R612.2","Q601.1"); N("PGND","Q601.2"); N("MONO1","Q601.3","R613.2"); N("+5V","R613.1")
     # R stage
@@ -37,6 +39,8 @@ for n,B in ((1,600),(2,620)):
     # outputs
     # jacks on the rear output row board (decision 163), reached through the ribbon header J603
     N(f"L{n}_T",r(7)+".2"); N(f"L{n}_RING",r(8)+".1"); N("AGND",r(8)+".2")
+    for tip,dp,dm in ((f"L{n}_T",f"D{B+1}",f"D{B+2}"),(f"R{n}_T",f"D{B+3}",f"D{B+4}")):   # tip clamps to +-15 V (decision 210)
+        N(tip,f"{dp}.2",f"{dm}.1"); N("+15V",f"{dp}.1"); N("-15V",f"{dm}.2")
     N(f"R{n}_T",r(9)+".2"); N(f"R{n}_RING",r(10)+".1"); N("AGND",r(10)+".2")
     N(f"DET{n}",r(11)+".2",f"C{B+1}.1"); N("+5V",r(11)+".1"); N("AGND",f"C{B+1}.2")
     # supplies

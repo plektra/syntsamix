@@ -15,7 +15,8 @@ nets={}
 def N(net,*pins):
     for p in pins:
         r,n=p.split('.'); nets.setdefault(net,[]).append({"ref":r,"pin":n})
-N("-20V_RAW","J901.1","J901.2"); N("PGND","J901.3","J901.4","J901.5","J901.6"); N("+20V_RAW","J901.7","J901.8")
+# power ribbon, 10-way since decision 224: 1-3 V-, 4-7 PGND, 8-10 V+ (docs/CHAIN.md)
+N("-20V_RAW","J901.1","J901.2","J901.3"); N("PGND","J901.4","J901.5","J901.6","J901.7"); N("+20V_RAW","J901.8","J901.9","J901.10")
 N("+20V_RAW","U901.3","C901.1","C902.1","D901.1"); N("PGND","C901.2","C902.2")
 N("+15V","U901.2","D901.2","R901.1","D902.1","C904.1","C905.1","D905.1")
 N("ADJ_P","U901.1","R901.2","R902.1","C903.1","D902.2"); N("AGND","R902.2","C903.2","C904.2","C905.2","D905.2")
@@ -29,6 +30,10 @@ N("CHASSIS","J902.1","R905.1","C913.1","J903.26"); N("AGND","R905.2","C913.2")
 for pin,net in ((2,"RET1_L+"),(3,"RET1_L-"),(5,"RET1_R+"),(6,"RET1_R-"),(8,"RET2_L+"),(9,"RET2_L-"),(11,"RET2_R+"),(12,"RET2_R-"),
                 (14,"EXT_T"),(16,"EXT_SEL")): N(net,f"J903.{pin}")
 N("AGND",*[f"J903.{p}" for p in (1,4,7,10,13,15,17,18,19,20,21,22,23,24,25)])
+# ESD (decision 210): TVS D907-D915 from each J903 jack line to AGND; C914/C915 2.2 nF AGND-PGND stitching (decision 212)
+for i,net in enumerate(("RET1_L+","RET1_L-","RET1_R+","RET1_R-","RET2_L+","RET2_L-","RET2_R+","RET2_R-","EXT_T")):
+    N(net,f"D{907+i}.1"); N("AGND",f"D{907+i}.2")
+N("AGND","C914.1","C915.1"); N("PGND","C914.2","C915.2")
 for tp,net in (("TP901","+20V_RAW"),("TP902","-20V_RAW"),("TP903","+15V"),("TP904","-15V"),("TP905","+5V"),("TP906","PGND")): N(net,f"{tp}.1")
 T=os.path.join(os.path.dirname(os.path.abspath(__file__)),'build')+'/'; os.makedirs(T,exist_ok=True)
 json.dump({"nets":[{"name":k,"pins":v} for k,v in nets.items()]},open(T+'power.json','w'))

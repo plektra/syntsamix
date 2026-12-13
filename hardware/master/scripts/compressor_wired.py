@@ -19,9 +19,15 @@ SO14="Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"; SO16="Package_SO:SOIC-16_3.9x9.9mm_
 TI={"Manufacturer":"Texas Instruments"}; VI={"Manufacturer":"Vishay"}
 ST072={"Manufacturer":"STMicroelectronics","MPN":"TL072CDT","Supplier":"LCSC","SupplierPN":"C6961"}   # SX-IC-007 fee-free (decision 137)
 SWFP="syntsamix:SW_Latching_8.5x8.5mm_CW_GPBS850L"; POT1="Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical"
+POT1MP="syntsamix:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_MP"   # frame legs numbered MP (decision 210)
 s=Sheet(); NC=[]
 P=lambda pn,**k: {"ProjectPN":pn,**k}
 def R(ref,val,pn,x,y,rot=90,fp=R0805,**kw): return s.place("Device","R",ref,val,x,y,rot,fp=fp,props=P(pn,**kw))
+def frame(pot,rv,jp,dy,side=1):
+    """Pot frame (MP) to AGND through a bridged solder jumper, cut for a metal panel (decision 210); side -1 puts it to the left."""
+    m=pot("MP"); yf=m[1]+dy
+    jf=s.place("Jumper","SolderJumper_2_Bridged",jp,"FRAME",m[0]+side*15.24,yf,0 if side>0 else 180,fp="Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",props=P("none (PCB solder jumper)",Note=f"{rv} frame to AGND (decision 210)"))
+    s.wire(m,(m[0],yf),jf(1)); s.wire(jf(2),dn(jf(2),2.54)); s.power("GNDA",dn(jf(2),2.54))
 def C(ref,val,pn,x,y,rot=90,fp=C0805): return s.place("Device","C",ref,val,x,y,rot,fp=fp,props=P(pn,**SMD.get(pn,{})))
 def CP(ref,x,y,rot=90): return s.place("Device","C_Polarized",ref,"10u 35V",x,y,rot,fp=CP10,props=P("SX-C-024",**SMD["SX-C-024"]))
 def D(ref,x,y,rot=0): return s.place("Device","D",ref,"1N4148W",x,y,rot,fp="Diode_SMD:D_SOD-123",props=P("SX-D-003"))
@@ -85,7 +91,7 @@ for side,(cin,rin,rrc,crc,riv,civ,rdi,rdf,iv,dinv,iin,iout,xrc,xjog,fb_up) in (
     s.wire(out,(180.34,out[1])); lab((180.34,out[1]),f"WET_{side}",0)
     if side=="L": s.tp("TP404","WET_L",(172.72,out[1]),"up")
 # MIX pot (dual linear): CCW = dry, CW = wet
-mp=s.place("Device","R_Potentiometer_Dual","RV401","MIX 10k lin dual",213.36,81.28,0,fp="Potentiometer_THT:Potentiometer_Alpha_RD902F-40-00D_Dual_Vertical",
+mp=s.place("Device","R_Potentiometer_Dual_MountingPin","RV401","MIX 10k lin dual",213.36,81.28,0,fp="syntsamix:Potentiometer_Alpha_RD902F-40-00D_Dual_Vertical_MP",
            props=P("SX-POT-007",Manufacturer="Alpha",Note="Panel MIX; CCW = dry, CW = wet (pin 3/6 = clockwise end)"))
 s.wire(mp(1),lt(mp(1),5.08)); lab(lt(mp(1),5.08),"DRY_L",180)
 s.wire(mp(3),dn(mp(3),7.62)); lab(dn(mp(3),7.62),"WET_L",270)
@@ -93,6 +99,7 @@ s.wire(mp(4),dn(mp(4),7.62)); lab(dn(mp(4),7.62),"DRY_R",270)
 s.wire(mp(6),rt(mp(6),5.08)); lab(rt(mp(6),5.08),"WET_R",0)
 s.wire(mp(2),up(mp(2),7.62)); lab(up(mp(2),7.62),"L_MIXW",90)
 s.wire(mp(5),up(mp(5),7.62)); lab(up(mp(5),7.62),"R_MIXW",90)
+frame(mp,"RV401","JP401",25.4)
 # followers and bus resistors
 for side,(ref,unit,(pp,pm,po)),y,rb in (("L",("U405",1,(3,2,1)),55.88,"R412"),("R",("U94052",2,(5,6,7)),106.68,"R413")):
     a=TL(ref,unit,256.54,y+2.54); s.wire(a(pp),lt(a(pp),5.08)); lab(lt(a(pp),5.08),f"{side}_MIXW",180)
@@ -158,29 +165,31 @@ s.wire(q4("11"),mir); s.wire(mir,(q3("6")[0]-2.54,mir[1]),(q3("6")[0]-2.54,q3("6
 s.wire(q4("9"),lt(q4("9"),2.54),(q4("9")[0]-2.54,mir[1]-5.08),(mir[0],mir[1]-5.08),mir)
 s.wire(q4("10"),dn(q4("10"),5.08)); s.power("-15V",dn(q4("10"),5.08))
 r424=R("R424","2M2","SX-R-056",q4("9")[0]-17.78,mir[1]-5.08); s.wire(r424(2),(q4("9")[0]-2.54,mir[1]-5.08))
-rv=s.place("Device","R_Potentiometer","RV402","RELEASE 100k rev. log",r424(1)[0]-12.7,r424(1)[1],0,fp=POT1,
+rv=s.place("Device","R_Potentiometer_MountingPin","RV402","RELEASE 100k rev. log",r424(1)[0]-12.7,r424(1)[1],0,fp=POT1MP,
            props=P("SX-POT-014",Manufacturer="Alpha",MPN="RD901F-40-15K-C100K",Supplier="Tayda",SupplierPN="A-5370",
                    Note="Panel RELEASE: reverse-log (C) taper, CCW = 44 ms, CW = 1.4 s per 10 dB; 100k keeps it at about 2 mW (Alpha non-B rating 0.02 W, decision 131)"))
 s.wire(rv(2),r424(1)); s.wire(rv(1),up(rv(1),5.08)); gnd(up(rv(1),5.08),180)
 r=R("R425","6k2","SX-R-091",rv(3)[0],rv(3)[1]+7.62,0); s.wire(rv(3),r(1)); s.wire(r(2),dn(r(2),5.08)); s.power("-15V",dn(r(2),5.08))
+frame(rv,"RV402","JP402",22.86,-1)
 q5=Q("U94024",4,q3("8")[0]+20.32,q3("6")[1])
 s.wire(q5("12"),lt(q5("12"),2.54),(q5("12")[0]-2.54,q5("13")[1]+2.54),(q5("13")[0],q5("13")[1]+2.54)); s.wire(q5("13"),dn(q5("13"),5.08))
 s.power("-15V",dn(q5("13"),5.08)); NC.append(q5("14"))
 
 # ======================================================================== Amount, on/off ramp, gain computer, VC summer
 YG=279.4
-rva=s.place("Device","R_Potentiometer","RV403","AMOUNT 10k lin",40.64,YG,0,fp=POT1,props=P("SX-POT-006",Note="Panel AMOUNT: CCW = 0 dB, CW = 30 dB (threshold down, makeup up)"))
+rva=s.place("Device","R_Potentiometer_MountingPin","RV403","AMOUNT 10k lin",40.64,YG,0,fp=POT1MP,props=P("SX-POT-006",Note="Panel AMOUNT: CCW = 0 dB, CW = 30 dB (threshold down, makeup up)"))
 s.wire(rva(1),up(rva(1),5.08)); gnd(up(rva(1),5.08),180)
+frame(rva,"RV403","JP403",22.86,-1)
 # AMOUNT top: 140k as an E24 pair, 120k + 20k (decision 147)
 r=R("R426","120k","SX-R-115",rva(3)[0],rva(3)[1]+7.62,0); s.wire(rva(3),r(1))
 r2=R("R457","20k","SX-R-051",rva(3)[0],rva(3)[1]+17.78,0); s.wire(r(2),r2(1)); s.wire(r2(2),dn(r2(2),5.08)); s.power("+15V",dn(r2(2),5.08),180)
-sw1=DG("U413",1,63.5,YG); s.wire(rva(2),sw1(2)); s.wire(sw1(1),dn(sw1(1),7.62)); lab(dn(sw1(1),7.62),"ON_CTRL",270)
+sw1=DG("U413",1,63.5,YG); s.wire(rva(2),sw1(2)); s.wire(sw1(1),dn(sw1(1),7.62)); lab(dn(sw1(1),7.62),"ON_S",270)
 r=R("R427","100k","SX-R-007",81.28,YG); s.wire(sw1(3),r(1)); ar=(91.44,YG); s.wire(r(2),ar)
 c=C("C409","220n","SX-C-014",ar[0],YG+10.16,0); s.wire(ar,c(1)); gnd(c(2))
 # discharge path when off: ramp node -> R428 -> NC switch -> AGND
 r428=R("R428","100k","SX-R-007",106.68,YG+20.32); s.wire((96.52,YG),(96.52,YG+20.32),r428(1))
 sw3=DG("U94133",3,124.46,YG+20.32); s.wire(r428(2),sw3(10)); s.wire(sw3(11),rt(sw3(11),2.54)); gnd(rt(sw3(11),2.54))
-s.wire(sw3(9),dn(sw3(9),7.62)); lab(dn(sw3(9),7.62),"ON_CTRL",270)
+s.wire(sw3(9),dn(sw3(9),7.62)); lab(dn(sw3(9),7.62),"ON_S",270)
 a10=TL("U94102",2,111.76,YG+2.54); s.wire(ar,(96.52,YG),a10(5))
 vam=follower(a10,6,7,below=7.62)
 vamt=(vam[0]+5.08,vam[1]); s.wire(vam,vamt); s.tp("TP403","VAMT",vamt,"up"); s.wire(vamt,dn(vamt,5.08)); lab(dn(vamt,5.08),"VAMT",270)
@@ -199,14 +208,14 @@ r=R("R435","75k","SX-R-061",XG+20.32,YG+22.86); s.wire((fb[0],YG+12.7),(fb[0],YG
 # off-state lift: -15 V -> NC switch -> 3M3 -> KILL (220n) -> 1M -> summing node; reset by the NO switch through 1k when on
 YK=YG+38.1
 sw4=DG("U94134",4,93.98,YK); s.wire(sw4(15),lt(sw4(15),2.54)); s.power("-15V",lt(sw4(15),2.54),90)
-s.wire(sw4(16),dn(sw4(16),7.62)); lab(dn(sw4(16),7.62),"ON_CTRL",270)
+s.wire(sw4(16),dn(sw4(16),7.62)); lab(dn(sw4(16),7.62),"ON_S",270)
 r=R("R432","3M3","SX-R-059",114.3,YK); s.wire(sw4(14),r(1)); kl=(127.0,YK); s.wire(r(2),kl)
 c=C("C410","220n","SX-C-014",kl[0],YK+10.16,0); s.wire(kl,c(1)); gnd(c(2))
 r=R("R433","1M","SX-R-060",152.4,YK); s.wire(kl,r(1)); s.wire(r(2),(XG,YK))
 kd=(134.62,YK); r434=R("R434","1k","SX-R-035",124.46,YK+25.4)
 s.wire(kd,(kd[0],YK+25.4),r434(2))
 sw2=DG("U94132",2,104.14,YK+25.4); s.wire(r434(1),sw2(7)); s.wire(sw2(6),lt(sw2(6),2.54)); gnd(lt(sw2(6),2.54))
-s.wire(sw2(8),dn(sw2(8),7.62)); lab(dn(sw2(8),7.62),"ON_CTRL",270)
+s.wire(sw2(8),dn(sw2(8),7.62)); lab(dn(sw2(8),7.62),"ON_S",270)
 # VC summer (A8): VC = -(GRN + 0.735 x VAMT), 100k || 2n2; R439 (DNP) halves the makeup
 XS=grn[0]+30.48; vs=(XS,YG)
 r=R("R436","100k","SX-R-007",grn[0]+15.24,grn[1]); s.wire(grn,r(1)); s.wire(r(2),(XS,grn[1]),vs)
@@ -262,7 +271,10 @@ for i,(ref,unit,(pp,pm,po)) in enumerate((("U94122",2,(7,6,1)),("U94123",3,(11,1
 b=s.place("Switch","SW_Push_DPDT","SW401","COMP ON (latching)",439.42,236.22,0,fp=SWFP,
           props=P("SX-SW-001",Manufacturer="CW Industries",MPN="GPBS850L",Supplier="Electrokit",SupplierPN="41012905"))
 s.wire(b(2),lt(b(2),5.08)); s.power("+5V",lt(b(2),5.08)); s.wire(b(5),lt(b(5),5.08)); s.power("GNDPWR",lt(b(5),5.08))
-nd=(b(3)[0]+10.16,b(3)[1]); s.wire(b(3),nd,rt(nd,10.16)); lab(rt(nd,10.16),"ON_CTRL",0)
+nd=(b(3)[0]+10.16,b(3)[1]); s.wire(b(3),nd)
+# DG413 control pins behind 10k at the pin (decision 210: CMOS input fed from a button)
+rs=R("R458","10k","SX-R-002",nd[0]+8.89,nd[1],Note="ESD series resistor at U413's IN pins, place at the pins (decision 210)")
+s.wire(nd,rs(1)); s.wire(rs(2),rt(rs(2),5.08)); lab(rt(rs(2),5.08),"ON_S",0)
 r=R("R455","100k","SX-R-007",nd[0],nd[1]-10.16,0); s.wire(nd,r(2))
 g=lt(up(r(1),2.54),5.08); s.wire(r(1),up(r(1),2.54),g); s.power("GNDPWR",g)   # PGND (decision 98); symbol points down beside the resistor
 ld=s.place("Device","LED","D412","COMP ON LED",b(6)[0]+22.86,b(6)[1],0,fp="LED_SMD:LED_0805_2012Metric",props=P("SX-D-011",Manufacturer="Hubei KENTO",MPN="KT-0805G",Supplier="LCSC",SupplierPN="C2297"))   # green (decision 117 scheme)

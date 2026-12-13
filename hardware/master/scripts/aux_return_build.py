@@ -47,6 +47,7 @@ def build(n):
     # level law (as the channel fader, decision 72): pot, buffer, two superdiodes, summer
     # U+6 = OPA2171 (buffer A, summer B; input range includes V-), U+7 = TL072 (superdiodes), as decision 102
     RV=f"RV{B+1}"
+    N(f"{RV}_FRAME",f"{RV}.MP",f"JP{B+1}.1"); N("AGND",f"JP{B+1}.2")   # pot frame to AGND by bridged solder jumper (decision 210)
     N("-15V",f"{RV}.1"); N("POTW",f"{RV}.2",f"{u(6)}.3"); N("AGND",f"{RV}.3"); N("VB",f"{u(6)}.2",f"{u(6)}.1",f"{r(22)}.1",f"{r(24)}.1",f"{r(27)}.1")
     N("VSUM",f"{r(42)}.2",f"{r(43)}.2",f"{r(26)}.2",f"{r(29)}.2",f"{r(30)}.1",f"{c(15)}.1",f"{r(31)}.2",f"{r(32)}.2",f"{t(6,2)}.6")
     N("+15V",f"{r(23)}.1",f"{r(25)}.1",f"{r(44)}.1")
@@ -59,7 +60,7 @@ def build(n):
     # bus assign: DG413 U+9, NC to MAIN, NO to COMP (pressed = COMP)
     N("L_BUS",f"{r(34)}.2",f"{t(9,4)}.15",f"{u(9)}.2"); N("MAIN_L",f"{t(9,4)}.14"); N("COMP_L",f"{u(9)}.3")
     N("R_BUS",f"{r(35)}.2",f"{t(9,3)}.10",f"{t(9,2)}.6"); N("MAIN_R",f"{t(9,3)}.11"); N("COMP_R",f"{t(9,2)}.7")
-    N("COMP_CTRL",f"{u(9)}.1",f"{t(9,4)}.16",f"{t(9,3)}.9",f"{t(9,2)}.8")
+    N("COMP_S",f"{u(9)}.1",f"{t(9,4)}.16",f"{t(9,3)}.9",f"{t(9,2)}.8"); N("COMP_CTRL",f"{r(53)}.1"); N("COMP_S",f"{r(53)}.2")   # 10k at the control pins (decision 210)
     # buttons. MUTE and DUCK (decision 177, as channel 142): pole 1 switches the control voltage itself (pressed 2-3: source into
     # R31/R32); pin 1 open and the 100k holds the line at AGND when released. COMP stays a logic line to the DG413 U+9
     for name,k,src in (("MUTE",1,"-15V"),("DUCK",2,"SC_ENV"),("COMP",3,None)):
