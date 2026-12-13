@@ -40,13 +40,14 @@ SCALES = {
 }
 
 
-def knob(x, y, dia, name, marks, dy=None):
-    """A knob with its scale and, below both, its legend (SVG, mm units)."""
+def knob(x, y, dia, name, marks, dy=None, ticks=None):
+    """A knob with its scale and, below both, its legend (SVG, mm units); ticks (rotation fractions) replaces the
+    evenly spaced ones where the pot's law is not linear (the channel's CV AMT)."""
     r = dia / 2
     o = [f'<circle cx="{x}" cy="{y}" r="{r}" class="knob"/><path d="M{x} {y - r + 0.7}v{r * 0.5}" class="pointer"/>']
     # evenly spaced ticks: ten steps, or eight when a named mark sits on a quarter (0 dB at 75 %, DEPTH's quarters)
     n = 10 if all(abs(f * 10 - round(f * 10)) < 1e-6 for f, _ in marks) else 8
-    fractions = [k / n for k in range(n + 1)]
+    fractions = ticks or [k / n for k in range(n + 1)]
     for f in fractions:
         t = math.radians(-150 + 300 * f); s, c = math.sin(t), math.cos(t)
         o.append(f'<path d="M{x + (r + 0.7) * s:.2f} {y - (r + 0.7) * c:.2f}L{x + (r + 1.7) * s:.2f} {y - (r + 1.7) * c:.2f}" class="tick"/>')
