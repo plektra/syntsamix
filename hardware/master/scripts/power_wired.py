@@ -28,15 +28,18 @@ def lt(p,d=2.54): return (p[0]-d,p[1])
 def rt(p,d=2.54): return (p[0]+d,p[1])
 
 # ------------------------------------------------------------- power ribbon in (from the power board)
-j=s.place("Connector_Generic","Conn_02x04_Odd_Even","J901","POWER IN",60.96,180.34,0,fp="Connector_IDC:IDC-Header_2x04_P2.54mm_Vertical",
-          props=P("SX-CONN-008",Manufacturer="Wurth Elektronik",MPN="61200821621",Supplier="Mouser",SupplierPN="710-61200821621",Note="8-pin shrouded keyed box header: 1-2 V-, 3-6 PGND, 7-8 V+ (docs/CHAIN.md); drill 1.1 mm"))
-for side,pins,x in (("L",(1,3,5,7),j(1)[0]-5.08),("R",(2,4,6,8),j(2)[0]+5.08)):
-    a,b,c,d=pins
-    for p in pins: s.wire(j(p),(x,j(p)[1]))
-    s.wire((x,j(b)[1]),(x,j(c)[1])); pg=(x+(-10.16 if side=="L" else 10.16),j(b)[1])
-    s.wire((x,j(b)[1]),pg); pgnd(pg,90 if side=="L" else 270)
-    e1=(x+(-7.62 if side=="L" else 7.62),j(a)[1]); s.wire((x,j(a)[1]),e1); s.label("-20V_RAW",e1,180 if side=="L" else 0)
-    e2=(x+(-7.62 if side=="L" else 7.62),j(d)[1]); s.wire((x,j(d)[1]),e2); s.label("+20V_RAW",e2,180 if side=="L" else 0)
+# 10-way ribbon since decision 224, three conductors per rail: pins 1-3 V-, 4-7 PGND, 8-10 V+ (docs/CHAIN.md)
+j=s.place("Connector_Generic","Conn_02x05_Odd_Even","J901","POWER IN",60.96,180.34,0,fp="Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical",
+          props=P("SX-CONN-031",Manufacturer="Wurth Elektronik",MPN="61201021621",Supplier="Mouser",SupplierPN="710-61201021621",Note="10-pin shrouded keyed box header: 1-3 V-, 4-7 PGND, 8-10 V+ (docs/CHAIN.md, decision 224); +/-20 V, not a Eurorack power header"))
+for side,(vm,pg_,vp),x in (("L",((1,3),(5,7),(9,)),j(1)[0]-5.08),("R",((2,),(4,6),(8,10)),j(2)[0]+5.08)):
+    for grp in (vm,pg_,vp):
+        for p in grp: s.wire(j(p),(x,j(p)[1]))
+        if len(grp)>1: s.wire((x,j(grp[0])[1]),(x,j(grp[-1])[1]))
+    gp=pg_[0]
+    pg=(x+(-17.78 if side=="L" else 10.16),j(gp)[1])   # left: beyond the rail labels, so the PGND text clears +20V_RAW
+    s.wire((x,j(gp)[1]),pg); pgnd(pg,90 if side=="L" else 270)
+    e1=(x+(-7.62 if side=="L" else 7.62),j(vm[0])[1]); s.wire((x,j(vm[0])[1]),e1); s.label("-20V_RAW",e1,180 if side=="L" else 0)
+    e2=(x+(-7.62 if side=="L" else 7.62),j(vp[-1])[1]); s.wire((x,j(vp[-1])[1]),e2); s.label("+20V_RAW",e2,180 if side=="L" else 0)
 s.power("PWR_FLAG",(40.64,200.66)); s.wire((40.64,200.66),(40.64,205.74)); pgnd((40.64,205.74))
 
 # ------------------------------------------------------------- +15 V (LM317) and -15 V (LM337)
@@ -148,6 +151,20 @@ h=s.place("Connector_Generic","Conn_02x13_Odd_Even","J903","REAR INPUTS",330.2,1
           props=P("SX-CONN-017",Manufacturer="Wurth Elektronik",MPN="61202621621",Supplier="Mouser",SupplierPN="710-61202621621",
                   Note="26-pin shrouded keyed box header to the rear input row board (decision 163); pin 25 = lift return to the star point; hand-soldered"))
 ribbon_header(h,IN_PINS,lambda net,e,rot: s.label(net,e,rot) if net=="CHASSIS" else s.label(net,e,rot,"hierarchical","output"))
+
+# ------------------------------------------------------------- ESD (decision 210, invariant 10)
+# J903 input clamps: the system TVS (SX-D-019, bidirectional, 24 V standoff) from each jack line to AGND, placed at the
+# header, ahead of the 10 kOhm receiver legs and the 100 kOhm SC EXT buffer; the same part on both legs of a pair.
+TVS=P("SX-D-019",Manufacturer="hongjiacheng",MPN="H24VND3BA",Supplier="LCSC",SupplierPN="C20615815",Note="ESD clamp at J903 (decision 210)")
+for i,net in enumerate(("RET1_L+","RET1_L-","RET1_R+","RET1_R-","RET2_L+","RET2_L-","RET2_R+","RET2_R-","EXT_T")):
+    x=307.34+i*15.24; tv=s.place("Device","D_TVS",f"D{907+i}","H24VND3BA",x,269.24,270,fp="Diode_SMD:D_SOD-323",props=dict(TVS))
+    e=up(tv(1),5.08); s.wire(tv(1),e); s.label(net,e,90); gnd(tv(2))
+# AGND-PGND stitching: two 2.2 nF C0G 50 V (SX-C-009, basic; decision 212); layout puts one near the panel controls
+# and one near J101 and the power header. High frequency only: the DC and audio-band join stays NT901.
+for c,xx in (("C914",104.14),("C915",119.38)):
+    k=s.place("Device","C",c,"2n2 C0G",xx,264.16,90,fp=C0805,props=P("SX-C-009",Note="AGND-PGND ESD stitching (decision 212)"))
+    s.wire(k(1),lt(k(1),2.54),dn(lt(k(1),2.54),2.54)); gnd(dn(lt(k(1),2.54),2.54))
+    s.wire(k(2),rt(k(2),2.54),dn(rt(k(2),2.54),2.54)); pgnd(dn(rt(k(2),2.54),2.54))
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

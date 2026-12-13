@@ -46,6 +46,7 @@ for side,(u,ccp,ccn,csp,csn,dpp,dpn,dnp,dnn,k,rgh,rgc,j) in (
     # the jack sits on the rear output row board (decision 163): HOT/COLD go to the ribbon header J603 on the AUX sends sheet
 # ---------------------------------------------------------------- master level law (as the channel fader, decision 72)
 # U705 = OPA2171 (buffer A, summer B), U706 = TL072 (superdiodes), as decision 102
+N("RV701_FRAME","RV701.MP","JP701.1"); N("AGND","JP701.2")   # fader frame to AGND by bridged solder jumper (decision 210)
 N("-15V","RV701.1"); N("POTW","RV701.2","U705.3"); N("AGND","RV701.3"); N("VB","U705.2","U705.1","R714.1","R716.1","R719.1")
 N("VSUM","R734.2","R735.2","R718.2","R721.2","R722.1","C711.1","U97052.6"); N("AGND","U97052.5"); N("VC","U97052.7","R722.2","C711.2")
 N("+15V","R715.1","R717.1","R736.1")

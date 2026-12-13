@@ -33,8 +33,20 @@ POT_ROWS = None               # set below CONTROLS: the d of every row that hold
 # pot; AUX sends decision 74 (audio taper, so only the ends carry a value); RESONANCE has no unit: 0, 5 and 10 (no room for 1-3 left of the knob)
 SCALES = {"TRIM": [(0.0, "\u221214"), (1.0, "+28")],
           "CUTOFF": [(0.0, "20"), (0.2, "80"), (0.4, "320"), (0.6, "1.2k"), (0.8, "5k"), (1.0, "20k")],
-          "RESONANCE": [(0.0, "0"), (0.5, "5"), (1.0, "10")], "CV AMT": [(0.0, "0"), (1.0, "1")],
+          "RESONANCE": [(0.0, "0"), (0.5, "5"), (1.0, "10")],
           "AUX 1": [(0.0, "\u2212\u221e"), (1.0, "0")], "AUX 2": [(0.0, "\u2212\u221e"), (1.0, "0")]}
+
+
+def cv_amt_rotation(g):
+    """Rotation (0-1) of the CV AMT pot for a depth g in V/oct. The linear B100K's wiper feeds R182 100k into the
+    summer's virtual earth, so the depth is g = x / (1 + x(1 - x)) (0.40 at half turn); solved here for x. Full turn is
+    exactly 1 V/oct whatever the pot's tolerance; the marks between hold to a few percent (track tolerance)."""
+    return g if g in (0.0, 1.0) else (-(1 - g) + ((1 - g) ** 2 + 4 * g * g) ** 0.5) / (2 * g)
+
+
+# CV AMT: ticks on the real depth law, one per 1/8 V/oct, numbered at 0, 1/2 and 1 V/oct
+SCALES["CV AMT"] = [(0.0, "0"), (cv_amt_rotation(0.5), "\u00bd"), (1.0, "1V/O")]
+TICKS = {"CV AMT": [cv_amt_rotation(k / 8) for k in range(9)]}   # pots not listed: evenly spaced ticks
 LED = {"red": "#e0483f", "yellow": "#e6bd3a", "green": "#46b46a", "white": "#ecebe6"}
 # (name on the panel, row, u, kind, knob diameter or LED colour)
 CONTROLS = [
@@ -74,7 +86,7 @@ def strip(x0, title):
     for name, row, u, kind, arg in CONTROLS:
         x, y = X(u), Y(ROW[row])
         if kind == "pot":
-            o.append(master.knob(x, y, arg, name, SCALES[name], LABEL_DY.get(name)))
+            o.append(master.knob(x, y, arg, name, SCALES[name], LABEL_DY.get(name), TICKS.get(name)))
         elif kind == "button":
             c = master.CAP
             o.append(f'<rect x="{x - c / 2}" y="{y - c / 2}" width="{c}" height="{c}" rx="1.4" fill="{LED[arg]}" class="capbtn"/>')
@@ -388,7 +400,7 @@ __MTABLE__
 <li><strong>CV controls.</strong> CV AMT sets how much of the CV IN signal reaches the cutoff; +KNOB (lit) adds the CUTOFF knob as an offset, dark lets a plugged CV replace it.</li>
 <li><strong>Knobs (proposed, for review).</strong> Two sizes, both black, both from Thonk for the 6 mm T18 shaft (push-on), one family: the Davies 1900h clone (12 mm at the base, 16 mm tall) on every pot except CUTOFF, which takes the Mini MXR (19 mm wide, 15.5 mm tall, ribbed) so the filter knob stands out by size and shape. Colour by section (Thonk colour names): CUTOFF Dark Red, the sends and the master AUX knobs Dark Blue, the compressor Mustard, the sidechain Forest, everything else Black; the shades on screen are approximate. 32 Davies (13 Black, 12 Dark Blue, 3 Mustard, 4 Forest) and 4 Dark Red Mini MXR for the prototype. Thonk gives no skirt diameter for the Davies; the full-size MXR (25 mm skirt) is too wide for the strip with its scale.</li>
 <li><strong>AUX sends.</strong> 22 mm apart front to back and 13 mm across (6.5 mm each side, so the printed scales stay on the panel); the knob centres are 26 mm apart. AUX 2 cannot move further back: the audio header underneath needs the run between it and BYPASS.</li>
-<li><strong>Scales.</strong> Eleven ticks around each pot. CUTOFF is marked in octaves from 20 Hz to 20 kHz, TRIM with its ends in dB, the sends from off to 0 dB. Where only the end values are known, only the ends carry a number; the marks in between depend on the pot's taper and would need measuring.</li>
+<li><strong>Scales.</strong> Eleven ticks around each pot. CUTOFF is marked in octaves from 20 Hz to 20 kHz, TRIM with its ends in dB, the sends from off to 0 dB, CV AMT from 0 to 1 V/oct with ½ marked; its ticks follow the pot's loaded law (one per ⅛ V/oct; half depth sits at 62 % of the turn), so they are not evenly spaced. Where only the end values are known, only the ends carry a number; the marks in between depend on the pot's taper and would need measuring.</li>
 <li><strong>Legends below the controls,</strong> on the operator's side, so a knob or cap does not hide its own name. In a row with a pot every legend, the buttons' too, sits on one baseline 11 mm below the row; a row of buttons alone keeps its legends close under the caps. The same rule holds on the master section. MUTE's legend stays 4.7 mm clear of the fader cap at the top of its travel.</li>
 <li><strong>Button caps 8 mm square</strong> instead of 10 mm, so a finger on one does not press its neighbour: 3.5 mm between the caps in the row of three (they are 11.5 mm apart, the widest the card allows), 6 mm between PFL and MUTE. The switch body under the panel is 8.5 mm, and each cap is lit by an LED beside the switch, so the printed cap needs a wider skirt under the panel to catch the light: to try on a print.</li>
 <li><strong>Legend wording.</strong> SC, DUCK and COMP are short forms of SC SEND, DUCK and COMP BUS; BYPASS stands for FILTER BYPASS.</li>

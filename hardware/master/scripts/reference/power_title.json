@@ -1,12 +1,15 @@
 {
  "title": "Master card: power",
- "date": "2026-10-06",
+ "date": "2026-12-12",
  "rev": "0.1",
  "dnp": [],
+ "field_at": {"J901": {"Reference": [1.27, -10.16], "Value": [1.27, -8.255]},
+  "D907": {"Reference": [2.54, -1.27], "Value": [2.54, 1.27]}, "D908": {"Reference": [2.54, -1.27], "Value": [2.54, 1.27]}, "D909": {"Reference": [2.54, -1.27], "Value": [2.54, 1.27]}, "D910": {"Reference": [2.54, -1.27], "Value": [2.54, 1.27]}, "D911": {"Reference": [2.54, -1.27], "Value": [2.54, 1.27]}, "D912": {"Reference": [2.54, -1.27], "Value": [2.54, 1.27]}, "D913": {"Reference": [2.54, -1.27], "Value": [2.54, 1.27]}, "D914": {"Reference": [2.54, -1.27], "Value": [2.54, 1.27]}, "D915": {"Reference": [2.54, -1.27], "Value": [2.54, 1.27]}},
  "comments": [
-  "Power ribbon in from the power board (decision 81); LM317/LM337 to +/-15.1 V, L7805 to +5 V",
+  "Power ribbon in from the power board (decision 81), 10-pin since decision 224; LM317/LM337 to +/-15.1 V, L7805 to +5 V",
   "NT901 is the system star point: the only AGND-PGND connection (docs/CHAIN.md)",
   "Frame bond J902 through ground lift SW901; lifted = 100R || 100n",
-  "LM317/LM337 on TO-220 heatsinks <= 10 C/W, live at the tabs (decision 95; power_budget.py)"
+  "LM317/LM337 on TO-220 heatsinks <= 10 C/W, live at the tabs (decision 95; power_budget.py)",
+  "ESD: TVS D907-D915 at J903 to AGND; C914/C915 2n2 C0G AGND-PGND stitching (decisions 210, 212)"
  ]
 }

@@ -131,11 +131,15 @@ def draw(n):
             d=DG(ref,unit,444.5,yy)
             if k: s.wire(bn,(bn[0],yy))
             s.wire((bn[0],yy),d(pl)); s.wire(d(pr),(462.28,yy)); s.label(bus,(462.28,yy),0,"hierarchical","bidirectional")
-            s.wire(d(pc),dn(d(pc),2.54)); s.label("COMP_CTRL",dn(d(pc),2.54),270)
+            s.wire(d(pc),dn(d(pc),2.54)); s.label("COMP_S",dn(d(pc),2.54),270)
     # ------------------------------------------------ level law (as the channel fader, decision 72)
     Y=300.0; VBX=96.52; SUMX=241.3
-    fv=s.place("Device","R_Potentiometer",f"RV{B+1}",f"RETURN {n} LEVEL 10k lin",45.72,Y,0,fp="Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical",
+    fv=s.place("Device","R_Potentiometer_MountingPin",f"RV{B+1}",f"RETURN {n} LEVEL 10k lin",45.72,Y,0,fp="syntsamix:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_MP",
                props=P("SX-POT-006",Note="Pin 1 = fully counter-clockwise (off)"))
+    # pot frame (MP) to AGND through bridged solder jumper, cut for a metal panel (decision 210)
+    yf=fv("MP")[1]+20.32; s.wire(fv("MP"),(fv("MP")[0],yf),(fv("MP")[0]+10.16,yf))
+    jf=s.place("Jumper","SolderJumper_2_Bridged",f"JP{B+1}","FRAME",fv("MP")[0]+15.24,yf,0,fp="Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",props=P("none (PCB solder jumper)",Note=f"RV{B+1} frame to AGND (decision 210)"))
+    s.wire(jf(2),dn(jf(2),2.54)); gnd(dn(jf(2),2.54))
     s.wire(fv(1),up(fv(1),5.08)); s.power("-15V",up(fv(1),5.08),180); s.wire(fv(3),dn(fv(3),5.08)); gnd(dn(fv(3),5.08))
     # U+6 = OPA2171: input range includes V- (the wiper reaches -15 V), no phase reversal (TI SBOS516H).
     # Its inputs have back-to-back diodes, so the superdiodes (open loop when off) stay on the TL072 U+7 (decision 102)
@@ -180,7 +184,10 @@ def draw(n):
         s.wire(b(5),lt(b(5),5.08)); s.power("GNDPWR",lt(b(5),5.08))
         if name=="COMP":   # logic line to the bus-assign DG413
             s.wire(b(2),lt(b(2),5.08)); s.power("+5V",lt(b(2),5.08))
-            nd=(b(3)[0]+10.16,b(3)[1]); s.wire(b(3),nd,rt(nd,10.16)); s.label(f"{name}_CTRL",rt(nd,10.16),0)
+            nd=(b(3)[0]+10.16,b(3)[1]); s.wire(b(3),nd)
+            # DG413 control pins behind 10k at the pin (decision 210: CMOS input fed from a button)
+            rs=R(53,"10k","SX-R-002",nd[0]+8.89,nd[1],Note="ESD series resistor at the bus-assign DG413's IN pins, place at the pins (decision 210)")
+            s.wire(nd,rs(1)); s.wire(rs(2),rt(rs(2),5.08)); s.label("COMP_S",rt(rs(2),5.08),0)
             r=R(rp,"100k","SX-R-007",nd[0],nd[1]-7.62,0); s.wire(nd,r(2))
             g=lt(up(r(1),2.54),5.08); s.wire(r(1),up(r(1),2.54),g); s.power("GNDPWR",g)   # PGND (decision 98); symbol points down beside the resistor
         else:   # decision 177 (as channel 142): common pin 2 = MUTE_V / DUCK_V, pin 3 = source, pin 1 open, 100k holds the line at AGND

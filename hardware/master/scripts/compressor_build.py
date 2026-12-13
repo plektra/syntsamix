@@ -56,7 +56,8 @@ N("GC","R429.2","R430.2","R431.2","R433.2","R435.1","U409.2","D406.1"); N("-15V"
 N("GC_O","U409.1","D405.1","D406.2"); N("GRN","D405.2","R435.2","R436.1","R441.1")
 N("-15V","U94134.15"); N("KILL_S","U94134.14","R432.1"); N("KILL","R432.2","C410.1","R433.1","R434.2"); N("AGND","C410.2")
 N("KILL_R","R434.1","U94132.7"); N("AGND","U94132.6")
-N("ON_CTRL","U413.1","U94132.8","U94133.9","U94134.16")
+N("ON_S","U413.1","U94132.8","U94133.9","U94134.16"); N("ON_CTRL","R458.1"); N("ON_S","R458.2")   # 10k at the control pins (decision 210)
+for rv,jp in (("RV401","JP401"),("RV402","JP402"),("RV403","JP403")): N(f"{rv}_FRAME",f"{rv}.MP",f"{jp}.1"); N("AGND",f"{jp}.2")   # pot frames to AGND by bridged solder jumpers (decision 210)
 # VC summer (U409B): VC = gain reduction - makeup
 N("VSUM","R436.2","R438.2","R440.1","C411.1","U94092.6"); N("AGND","U94092.5"); N("VC","U94092.7","R440.2","C411.2")
 N("MK","R437.2","R438.1","R439.1"); N("AGND","R439.2")

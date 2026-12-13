@@ -123,8 +123,9 @@ def fader_cap(x, y, colour="Grey"):
             f'<path d="M{x - w / 2 + 0.9:.2f} {y}h{w - 1.8:.2f}" stroke="{line}" stroke-width="0.45"/>')
 
 
-def knob(x, y, dia, name, marks, dy=None):
-    """Pot with a printed arc, long ticks at the numbered marks and short ones between."""
+def knob(x, y, dia, name, marks, dy=None, ticks=None):
+    """Pot with a printed arc, long ticks at the numbered marks and short ones between; ticks (rotation fractions)
+    replaces the evenly spaced ones where the pot's law is not linear (CV AMT)."""
     r = dia / 2
     o = [knob_top(x, y, dia, KNOBS.get(name, "Black"))]
     ra = r + 0.75
@@ -133,8 +134,7 @@ def knob(x, y, dia, name, marks, dy=None):
              f'{x + ra * math.sin(a1):.2f} {y - ra * math.cos(a1):.2f}" class="arc"/>')
     n = 10 if all(abs(f * 10 - round(f * 10)) < 1e-6 for f, _ in marks) else 8
     major = {round(f, 4) for f, _ in marks}
-    for k in range(n + 1):
-        f = k / n
+    for f in ticks or [k / n for k in range(n + 1)]:
         t = math.radians(-150 + 300 * f); s, c = math.sin(t), math.cos(t)
         r2 = r + (1.95 if round(f, 4) in major else 1.35)
         o.append(f'<path d="M{x + ra * s:.2f} {y - ra * c:.2f}L{x + r2 * s:.2f} {y - r2 * c:.2f}" class="tick"/>')
@@ -162,7 +162,7 @@ def strip(x0, style, title):
     for name, row, u, kind, arg in pr.CONTROLS:
         x, y = X(u), Y(pr.ROW[row])
         if kind == "pot":
-            o.append(knob(x, y, arg, name, pr.SCALES[name], pr.LABEL_DY.get(name)))
+            o.append(knob(x, y, arg, name, pr.SCALES[name], pr.LABEL_DY.get(name), pr.TICKS.get(name)))
         elif kind == "button":
             c = pr.master.CAP
             o.append(f'<rect x="{x - c / 2}" y="{y - c / 2}" width="{c}" height="{c}" rx="1.4" fill="{pr.LED[arg]}" class="capbtn"/>')
