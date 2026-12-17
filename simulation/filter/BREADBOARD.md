@@ -122,7 +122,19 @@ Third EKB14 chip (2026-12-10), response with RV2 at zero, 0.5 V in from the gene
 | Wiper 0 V | 489 mV at 50 Hz | 451 Hz | 1.04 kHz | health check 490 mV at 100 Hz |
 | Fully clockwise | 499 mV at 100 Hz | 5.0 kHz (353 mV) | 12 kHz (125 mV) | 233 / 168 mV at 8 / 10 kHz |
 
-All three sets fit a 4-pole curve of four equal poles within about 3 %, and the cutoffs match the oscillation frequencies of 2026-12-02 (45 to 48 Hz, 1.05 kHz, 12 kHz). The knob's range on this chip is 50 Hz to 12 kHz, about 7.9 octaves against the planned 20 Hz to 20 kHz (10 octaves): the top is the tracking sag (test 14), the bottom can be moved with RV4. Mechanical noon was not measured (no way to find the centre); wiper 0 V stands in for it, a little above the electrical centre of the −15 to +13.1 V travel.
+All three sets fit a 4-pole curve of four equal poles within about 3 %, and the cutoffs match the oscillation frequencies of 2026-12-02 (45 to 48 Hz, 1.05 kHz, 12 kHz). The knob's range on this chip is 50 Hz to 12 kHz, about 7.9 octaves against the planned 20 Hz to 20 kHz (10 octaves): the top is the tracking sag (corrected 2026-12-17: mostly RV1's bad connection and the untrimmed RV5; test 14 reads 33 Hz to 20.2 kHz on the fourth chip), the bottom can be moved with RV4. Mechanical noon was not measured (no way to find the centre); wiper 0 V stands in for it, a little above the electrical centre of the −15 to +13.1 V travel.
+
+Fourth EKB14 chip (2026-12-17), tracking against the CV input, from the oscillation frequency: RV1 wiper 0 V, RV2 fully up, RV5 as trimmed in test 12 (0.99 oct/V below 1 kHz). This replaces chip 1's table above, taken on the loose breadboard.
+
+| CV | Frequency | Octaves above 0 V | Short of 1 V/oct |
+|---|---|---|---|
+| 0 V | 1.01 kHz (the same again at the end) | – | – |
+| +1 V | 1.94 kHz | 0.94 | about 70 cents |
+| +2 V | 3.70 kHz | 1.87 | about 150 cents |
+| +3 V | 6.84 kHz | 2.76 | about 290 cents |
+| +4 V | 12.1 kHz | 3.58 | about 500 cents |
+
+Against the 0.99 oct/V measured below 1 kHz, the shortfall grows nearly in step with the frequency, about 0.035 octave per kHz, and extrapolates to about 0.65 octave at 20 kHz (test 14 read 0.6): an error that follows the control current, as a series resistance in the chip's exponential stage would give (inferred, not in the datasheet). Halved ladder capacitors would need half the current for the same frequency and so should roughly halve it; not tried (test 14).
 
 ### Test 2: Resonance onset and limit
 With the 33 kΩ series resistor and cutoff at about 1 kHz, raise resonance slowly until the output sine-oscillates with no input. Record the wiper voltage and compute the current. Then change to 51 kΩ and confirm no oscillation at full resonance.
@@ -195,6 +207,8 @@ No real hysteresis at 1 kHz and 12 kHz (about 1 %). The 0.4 V gap at 45 Hz (abou
 | Peak: 1 kHz at 0.5 V in, RV2 fully up, RV1 tuned for the largest output | 525 mV at RV1 wiper about +0.45 V: out/in 1.05 (+0.4 dB) |
 
 So the open-jumper limit gives k about 2.9 on this chip (test 3's bass drop, 2026-12-09: 2.94 at 298 µA) and does not oscillate at 85 % of the lowest datasheet onset. The card's 36k (about 281 µA, 80 %) sits below the tested current and, by the plan above, stays. The peak height is no measure of k: 1/(4 − k) holds only exactly at the cutoff, and at 0.5 V in the peak is compressed (test 3). The tap-for-ringing look of step 3 was skipped: the peak reading covers it. One chip only: repeat the no-oscillation sweep on the new SSI2144s of the third order (delivered 2026-12-12) when they are fitted.
+
+**Fourth EKB14 chip (2026-12-17): passed too.** The 47 kΩ stayed across R6 (24.6 kΩ together), so RV2's wiper was set to 7.33 V for the same 298 µA. No input: no oscillation over RV1's whole travel. That current is about 73 % of this chip's stop point (411 µA). Bass drop at 100 Hz, 0.5 V in, RV1 wiper 0 V: 129 mV against 478 mV with RV2 at zero, −11.4 dB, k = 2.7 (reference chip −11.9 dB, 2.94).
 
 ### Test 3: Bass loss with resonance
 Frequency response at cutoff about 1 kHz, resonance at 0, 1/3, 2/3 and full (51 kΩ).
@@ -333,7 +347,7 @@ Scale of the fourth chip, RV5 untouched since the reference chip, RV2 fully up: 
 
 **Correction (2026-12-17) to "RV182 stays" above:** chip 1's 186.3 kΩ is an uncorrected meter reading (about 190 kΩ true) and its mV/oct was calculated, never read at the pin, so the gap is nearer 5 % (±2.5 %) with chip 1's divider and frequency band as further unknowns. The ±2 % question is open until the new chip is measured by the same pin 15 method as the reference chip. RV182 stays on the prototype either way.
 
-**Stop point (2026-12-17).** Test 12 is complete on both chips. On the board: the fourth chip, RV5 and RV3 as set for the reference chip, the 47 kΩ across R6 at 1A-3A (24.6 kΩ together), the new RV2, the 6E test point (pin 15). Next, test 14's reference readings with the datasheet's capacitors: oscillation start and stop with RV1's wiper at 0 V, CV 0 V and CH1 off (RV2's wiper voltage / 24.6 kΩ; the reference chip about 424 / 415 µA, so about 10.4 / 10.2 V), then the rest of test 14's first column. Then take the 47 kΩ out for the no-oscillation sweep (R6 = 50.3 kΩ, about 298 µA).
+**Stop point (2026-12-17).** Test 12 is complete on both chips. On the board: the fourth chip, RV5 and RV3 as set for the reference chip, the 47 kΩ across R6 at 1A-3A (24.6 kΩ together), the new RV2, the 6E test point (pin 15). Next, test 14's reference readings with the datasheet's capacitors: oscillation start and stop with RV1's wiper at 0 V, CV 0 V and CH1 off (RV2's wiper voltage / 24.6 kΩ; the reference chip about 424 / 415 µA, so about 10.4 / 10.2 V), then the rest of test 14's first column. Then take the 47 kΩ out for the no-oscillation sweep (R6 = 50.3 kΩ, about 298 µA). Later that day: test 14 read and closed without the swap, and the no-oscillation sweep passed with the 47 kΩ still fitted (RV2's wiper at 7.33 V; test 2). High-frequency tracking read on the fourth chip (test 1). Next, both without soldering: the pin range check (test 13, no-zener part on this board), then test 10 on the solderless breadboard (stage 1: buffer and summer alone give VC −0.33 / 0.00 / +0.29 V at wiper 0 / −3.75 / −7.05 V).
 
 Decide: if both chips need the same feedback within about ±2 % (about 70 cents over 3 octaves), an E24 pair can replace RV182 for the product (one part and one calibration step fewer per card). The warm-up drift tells whether the backlog item (decision 141) is worth bringing back.
 
@@ -352,21 +366,37 @@ First without the zeners: feed the CV input from a lab supply (or a ±12 V divid
 
 Decide: take C11's figures as midway between the C10 and C12 columns. Keep C11 if its pin voltage stays below the measured recovery level with margin and its pot ends are within about 20 cents; otherwise move one zener step (C10 if the dropout comes earlier than the datasheet says, C12 if the knee bends the ends), using that pair's measured column directly.
 
+**Pin range without the zeners, on the soldered board (planned 2026-12-17, next session; no soldering).** The V/OCT trimmer move (`hardware/channel-card/STATUS.md`, Next 0b **[proposed]**) lets the pin reach about ±134 mV at the clamp instead of ±128 mV, so this chip's real dropout and recovery count. Setup: CH2 (DC) off the CV lead and through a loose 47 kΩ to the 6E wire (pin 15), about 21 mV per volt; CV lead open; meter on 6E; scope DC-coupled on U2 pin 1; CH1 100 Hz at 0.5 Vrms; RV2 at zero, RV1 wiper 0 V (pin about −14 mV).
+
+| Step | Reading |
+|---|---|
+| DC at U2 pin 1 with the pin at +100 / +135 / +150 / +165 / +175 / +185 mV (never above +190 mV) | |
+| Pin voltage at dropout (a jump or shift of that DC level; not seen yet, so describe it) | |
+| Pin voltage at recovery, coming down slowly | |
+| From +185 mV straight to CH2 0 V: does the sine return at once, is there a thump? | |
+| CH2 about −5.8 V, pin −134 mV: 100 Hz clean at about 0.5 V? | |
+
+The 100 Hz sine fades well before the dropout, as the cutoff falls below it. The proposal is safe on this chip if nothing happens up to +135 mV and the filter recovers by itself; a dropout near +135 mV means the C10 zener pair.
+
 ### Test 14: Smaller ladder capacitors (cutoff range; the user, 2026-12-09)
-Every chip tops out at 10 to 12 kHz with the datasheet's 3 × 6.8 nF + 560 pF: the tracking sags above about 5 kHz and follows the control current (test 1). Halved capacitors give twice the frequency for the same current, so the top should land near 20 to 24 kHz. The datasheet (Rev 3.0) neither recommends nor rules this out, so it is tried on a new chip from the third order (not the reference chip): 3.3 nF at pins 6-7, 10-11 and 12-13 and 270 pF at pins 4-5, soldered across the adapter pins as before. Needed: three 3.3 nF and one 270 pF C0G: on the fourth order (`electrokit-order-4.csv`, drafted 2026-12-10: polystyrene 3300 pF 41015974 and NP0 270 pF 41011986).
+Every chip tops out at 10 to 12 kHz with the datasheet's 3 × 6.8 nF + 560 pF: the tracking sags above about 5 kHz and follows the control current (test 1). Halved capacitors give twice the frequency for the same current, so the top should land near 20 to 24 kHz. The datasheet (Rev 3.0) neither recommends nor rules this out, so it is tried on a new chip from the third order (not the reference chip): 3.3 nF at pins 6-7, 10-11 and 12-13 and 270 pF at pins 4-5, soldered across the adapter pins as before. The parts were taken off the fourth order on 2026-12-17, see below.
 
 First the health check and the reference readings with the datasheet's capacitors on the same chip (so chip spread is not mistaken for the capacitors), then the swap.
 
 | Measurement | Datasheet capacitors | 3 × 3.3 nF + 270 pF |
 |---|---|---|
-| 100 Hz at 0.5 V in, cutoff down, RV2 at zero (unity?) | | |
-| Oscillation range, RV1 end to end (Hz) | | |
-| Oscillation onset and stop (µA), RV1 wiper 0 V | | |
-| Oscillation level with RV2 fully up, bottom / middle / top (mV) | | |
-| Response with RV1 fully open, RV2 at zero: output at 1 / 5 / 10 / 20 kHz for 0.5 V in (mV) | | |
+| 100 Hz at 0.5 V in, cutoff down, RV2 at zero (unity?) | 478 mV, steady (test 12's health check) | |
+| Oscillation range, RV1 end to end (Hz) | 33.3 Hz to 20.2 kHz (1.02 kHz at wiper 0 V) | |
+| Oscillation onset and stop (µA), RV1 wiper 0 V | 415 / 411 (RV2 wiper 10.2 / 10.1 V into 24.6 kΩ); 132 mV at 1.07 kHz at the onset | |
+| Oscillation level with RV2 fully up, bottom / middle / top (mV) | 693 / 795 / 829 (about 610 µA) | |
+| Response with RV1 fully open, RV2 at zero: output at 1 / 5 / 10 / 20 kHz for 0.5 V in (mV) | 498 / 441 / 319 / 136 (pin 15 −111.9 mV) | |
 | Bass drop at RV2 fully up (k from 1/(1 + k)) | | |
 | Output scale for unity (RV3, kΩ on the meter) | | |
 | Noise with the input terminated (test 6, when REW is set up) | | |
+
+Reference readings (2026-12-17, fourth EKB14 chip): with the datasheet's capacitors the knob now spans 33 Hz to 20.2 kHz (9.2 octaves), and the open response fits a 4-pole with its cutoff at about 20 kHz (−3.9 dB at 10 kHz against −9.5 dB on 2026-12-10). The 12 kHz top of the reference chip was mostly the board: RV1's bad connection stopped its wiper at +13.1 V, and RV5 was not yet trimmed for 1 V/oct, so pin 15 reached only −89.7 mV against −111.9 mV now. The sag is real but smaller than thought: 4.3 octaves from wiper 0 V to the top where the pin voltage asks for 4.9. The channel card's pot path gives about the same pin voltage (±5.03 V of control into 100k / 202k, 101:1: about ±100 mV, inside the C11 clamp; simulation/cutoff). The reference chip was not measured again in this state. So the reason for the smaller capacitors is gone: halved, they would put the knob at about 66 Hz to 40 kHz.
+
+**Closed without the swap (the user, 2026-12-17):** the datasheet's 3 × 6.8 nF + 560 pF stay; the empty rows and the right-hand column, only needed for the comparison, are not measured. The plan below is kept for the record.
 
 Decide: take the smaller capacitors if the open response is clearly better at 10 kHz, the bottom of the range still reaches about 40 Hz or can be brought there with the control offset (RV4), the oscillation starts as cleanly and inside the datasheet's current range, and the noise is not audibly worse. Otherwise keep the datasheet's and rely on BYPASS for the full bandwidth. An in-between value (4.7 nF) is the fallback if the halved set misbehaves. The output scale (decision 219) and the open-jumper limit (decision 218) should not depend on the capacitors: the table shows it.
 
@@ -392,10 +422,9 @@ The kit is E12: 6k2 as 5k6 + 560 Ω, 3k6 as 3k3 + 330 Ω, 620 Ω as 560 + 56 Ω,
 |---|---|---|---|
 | 2 | 41019302 | SSI2162 SSOP-10 | The HPF's two chips, so the third order's two stay with the master's makeup check (one is then a spare). The Tindie pack has three SSOP-10 adapters: two here, one for the makeup check |
 | 4 | 41015668 | R82 film 15 nF 100 V 10 %, 5 mm | Integrator capacitors, two and two spares (Electrokit has no leaded C0G above 820 pF; measure and pair them) |
-| 6 | 41015974 | Polystyrene 3300 pF 160 V 2.5 %, axial | Integrator capacitors' second value (two); test 14's three ladder capacitors; one spare |
+| 3 | 41015974 | Polystyrene 3300 pF 160 V 2.5 %, axial | Integrator capacitors' second value (two) and a spare (was 6; test 14's swap dropped 2026-12-17) |
 | 4 | 41015663 | R82 film 2.2 nF 100 V 10 %, 5 mm | Cell input networks (three) and a spare |
 | 4 | 40512210 | FKP2 polypropylene 1000 pF 100 V 2.5 %, 5 mm | Integrator capacitors' third value **[proposed]** (two) and two spares |
-| 2 | 41011986 | Ceramic 270 pF 50 V NP0, 2.54 mm | Test 14's fourth ladder capacitor and a spare |
 | 2 | 40900263 | Trimmer 3296W 1 kΩ, 25 turns | Damping control VQ, and a spare |
 
 **Readings**, each first with 15 nF, then with 3.3 nF (unity cell gain at 1.06 kHz and 4.8 kHz); with 1 nF (15.9 kHz) at least readings 2, 3, 5, 6 and 10. For 1 nF the pins must reach about +1.8 V for 33 Hz: fit 1k5 in place of the 3k6 so the source's ±10 V covers it, and take the cutoff from the pins' voltage as before. Levels in Vrms at the input; the pins' voltage and VQ on the meter.
