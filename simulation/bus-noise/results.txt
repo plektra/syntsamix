@@ -1,4 +1,7 @@
 A-weighted equivalent bandwidth 12477 Hz (flat 19980 Hz)
+idle channel at POSTFADE: 26.8 nV/rtHz, -108.2 dBu A
+
+Summer alone
 bus   channels  inputs  noise gain  nV/rtHz  flat dBu  A dBu  SNR at +4 dBu (A)
 MAIN         4       7         7.9     68.6     -98.1 -100.1      104 dB
 MAIN         8      11        11.9     90.1     -95.7  -97.7      102 dB
@@ -6,3 +9,12 @@ MAIN        16      19        19.8    131.5     -92.4  -94.4       98 dB
 AUX          4       4         5.0     51.6    -100.5 -102.6      107 dB
 AUX          8       8         8.9     74.1     -97.4  -99.4      103 dB
 AUX         16      16        16.9    116.1     -93.5  -95.5      100 dB
+
+Summer plus every channel idle (faders down; AUX pots fully up, post-fader)
+bus   channels  summer A dBu  channels A dBu  total A dBu  SNR at +4 dBu (A)
+MAIN         4        -100.1          -102.3        -98.1      102 dB
+MAIN         8         -97.7           -99.3        -95.4       99 dB
+MAIN        16         -94.4           -96.3        -92.3       96 dB
+AUX          4        -102.6          -102.3        -99.4      103 dB
+AUX          8         -99.4           -99.3        -96.4      100 dB
+AUX         16         -95.5           -96.3        -92.9       97 dB

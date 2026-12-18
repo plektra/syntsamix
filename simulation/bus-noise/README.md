@@ -14,4 +14,16 @@ Each MAIN or AUX summer's noise gain is about one plus the number of 22 kΩ inpu
 - CUE and SC do not grow with the channel count: decision 183 grounds a released PFL or SC-send resistor at the channel.
 - 10 kΩ bus resistors would gain only about 1 to 2 dB at 16 channels (the op amp's voltage noise times the noise gain stays) and would double every channel driver's load: 22 kΩ stays.
 
-Open: each channel's idle output noise on the bus with the fader down (also about +3 dB per doubling), the stages after the summer, and the NE5532 figures against the datasheet.
+## With every channel idle (added 2026-12-18)
+
+An idle channel (fader down or muted) still puts its I-V stage and unity inverter on the bus: about 26.8 nV/√Hz, −108.2 dBu A-weighted per channel. Summed over the channels it sits about 2 dB below the summer's own noise, so the two together:
+
+| Channels | MAIN total, A-weighted | SNR at +4 dBu | AUX total (pots up, post-fader) |
+|---|---|---|---|
+| 4 | −98.1 dBu | 102 dB | −99.4 dBu |
+| 8 | −95.4 dBu | 99 dB | −96.4 dBu |
+| 16 | −92.3 dBu | 96 dB | −92.9 dBu |
+
+This is the MAIN bus's floor with every fader down, before the master's own stages. Still about 15 dB below what 16 engaged ladders at unity add.
+
+Open: the SSI2162's own output noise at full attenuation (datasheet figure not looked up), the idle noise of the three master feeds (AUX returns, compressor mix), the stages after the summer, and the NE5532 figures against the datasheet.
