@@ -26,4 +26,4 @@ An idle channel (fader down or muted) still puts its I-V stage and unity inverte
 
 This is the MAIN bus's floor with every fader down, before the master's own stages. Still about 15 dB below what 16 engaged ladders at unity add.
 
-Open: the SSI2162's own output noise at full attenuation (datasheet figure not looked up), the idle noise of the three master feeds (AUX returns, compressor mix), the stages after the summer, and the NE5532 figures against the datasheet.
+Open: the SSI2162's own output noise at full attenuation (datasheet figure not looked up), the idle noise of the three master feeds (AUX returns, compressor mix), and the stages after the summer. The NE5532 figures were checked on 2026-12-18 against TI SLOS075K (December 2025): 5 nV/√Hz and 0.7 pA/√Hz typical at 1 kHz, as used; no maximum is given, so the results are typical values.

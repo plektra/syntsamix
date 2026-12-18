@@ -20,14 +20,15 @@ take the same noise scaled by the AUX pot; the worst case (pot fully up) is show
 
 Counted: op-amp voltage noise times the noise gain, thermal noise of the input and feedback resistors,
 op-amp current noise into the feedback resistor. White noise, 20 Hz to 20 kHz, 300 K; A-weighting by
-integrating the IEC A curve. NE5532 figures are typical values at 1 kHz recalled from TI's datasheet,
-not rechecked. Not counted: each channel's own idle output noise on the bus, the stages after the summer,
+integrating the IEC A curve. NE5532 figures: TI SLOS075K (December 2025), section 5.5 at ±15 V and 25 °C,
+typical at 1 kHz (no maximum given); 8 nV/√Hz and 2.7 pA/√Hz at 30 Hz, so 1/f noise adds about 0.1 dB flat
+and nothing visible A-weighted. Not counted: each channel's own idle output noise on the bus, the stages after the summer,
 1/f noise, the 100 pF feedback pole (72 kHz).
 """
 import math
 
 K, T = 1.380649e-23, 300.0
-EN, IN = 5e-9, 0.7e-12            # NE5532 typical, V/rtHz and A/rtHz
+EN, IN = 5e-9, 0.7e-12            # NE5532 typical at 1 kHz (TI SLOS075K, 5.5), V/rtHz and A/rtHz
 RF = 22e3                          # summer feedback
 RIN = 22e3 + 200                   # bus resistor + CD4052B rON
 MASTER_FEEDS = 3                   # AUX return 1 and 2, compressor mix (MAIN only)
