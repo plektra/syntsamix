@@ -476,7 +476,15 @@ If this holds, a hot Eurorack source goes from clean to clipping within the firs
 
 **c) A/B the soft clip:** lift R9 so the trim stage runs clean up to its rails (about +22 dBu) and the ladder alone saturates; repeat the loudest rows of b).
 
-Decide with the user: keep the soft clip as it is, change its onset or shape, or drop it (decision 64 is confirmed: a change goes through /system); whether the trim needs a different law or scale marks (the Eurorack range bunched at the bottom of the travel); and the drive default, with test 7 (decision 219).
+**d) Option: a separate DRIVE knob (the user, 2026-12-18) [proposed]:** today the trim sets the level into both the soft clip and the ladder, and the ladder's drive is fixed by the attenuator (decision 219). To try the ladder's drive on its own knob, replace the attenuator's 18 kΩ (R1) with 10 kΩ in series with a 25 kΩ linear pot wired as a rheostat: 10 k to 35 k gives about +5.0 dB to −5.7 dB of drive against today's hot setting (the chip clips at ±50 mV, about +8.4 dB above the ±19 mV nominal). The filter's output level follows the drive, so set the trim at nominal and compare settings at equal loudness: after each drive change, turn RV3 (output gain) until a +4 dBu sine with the cutoff open comes out at +4 dBu again, or note the level difference, since louder tends to sound better. With the cutoff near 1 kHz and resonance 0 and just below the onset, sweep the drive with the same sources as b).
+
+| Source | Drive pot (series R, power off) | Cutoff / resonance | What is heard | Good / bad |
+|---|---|---|---|---|
+| | | | | |
+
+If a separate drive knob wins, it is a design change: a new panel control (the strip's rows are settled by decisions 195 and 222, so it goes through /system), a way to keep the output level as the drive changes (a dual pot with the output gain, or make-up in the I-V stage), and it could replace the medium-drive jumper. Extra parts for d): 10 kΩ and a 25 kΩ linear pot (B25K).
+
+Decide with the user: keep the soft clip as it is, change its onset or shape, or drop it (decision 64 is confirmed: a change goes through /system); whether the trim needs a different law or scale marks (the Eurorack range bunched at the bottom of the travel); the drive default, with test 7 (decision 219); and whether a separate DRIVE knob is worth a panel position.
 
 ## 4. After the tests
 
