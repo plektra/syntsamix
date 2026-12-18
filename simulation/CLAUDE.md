@@ -8,6 +8,7 @@ ngspice models and results. Each folder has a `run.py` (or netlists), a `results
 - `beat/`: beat LED on the cue bus, a tuning aid (decisions 216, 221).
 - `level/`: channel fader law and ducking in the control summer (decisions 72, 97, 102).
 - `cutoff/`: channel cutoff summer with the zener clamp (decision 165).
+- `bus-noise/`: noise of the master's bus summers at 4, 8 and 16 channels (calculated, no ngspice).
 - `BENCH.md`: test equipment, leads and clips, how to drive and measure, the bench test plan, soldering and cleaning.
 
 Working knowledge:

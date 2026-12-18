@@ -445,6 +445,39 @@ The kit is E12: 6k2 as 5k6 + 560 Ω, 3k6 as 3k3 + 330 Ω, 620 Ω as 560 + 56 Ω,
 
 Noise (REW) follows with test 6. Decide: the capacitor value (15 nF if the cell behaves above +20 dB and stays cool; otherwise a smaller value with its DC at the low end, where AN701 offers a high-value resistor across each capacitor or a limit on the control range; or a clamp on the HPF's control at the top), and whether the onset and level are close enough to the ladder's for decision 220's values to be drawn.
 
+### Test 16: Trim stage, soft clip and ladder drive by ear (the user, 2026-12-18) **[proposed plan]**
+The user doubts how the input soft clip (decision 64) and the hot ladder drive (decision 219) sound together, and players of mixer-into-ladder modules use input overdrive as a sound (ModWiggler, AJH ladder: distortion "past 2/3 o'clock"). This test builds the channel's trim stage in front of the breadboard's attenuator and judges it by ear. Run it with test 7, after test 4 if possible.
+
+**Build (the card's Input sheet, left side):** an NE5532 (U2A) as an inverting stage: R5 3k9 from the coupled input to the − input; feedback R7 820 Ω in series with a 100 kΩ A-taper pot as a rheostat (pin 1 to R7, pins 2 and 3 to the output; a single gang of the A100K dual is fine), 56 pF C0G across the feedback (C7); soft-clip branch from the output through R9 1k8 into two 6V2 zeners back to back to the − input. + input to ground. Gain (820 + pot) / 3900: about −13.5 to +28.3 dB. The output feeds the existing 18 kΩ / 200 Ω attenuator in place of the input jack (the low-cut is left out). Parts: one NE5532 (or a TL072, as the order allows), 3k9, 820 Ω, 1k8, 56 pF, two 6V2 zeners (0.5 W through-hole), one A100K pot; check them against order 4 before the session.
+
+**Where the clip should start on the knob (estimate; A taper assumed to give 10 % or 20 % of the track at mid-travel, the real Alpha law not looked up):**
+
+| Source | Trim at nominal (+4 dBu inside) | Soft-clip onset (+14 dBu inside) |
+|---|---|---|
+| −10 dBV consumer | 52 % / 36 % of travel | 71 % / 67 % |
+| +4 dBu line | 15 % / 8 % | 51 % / 29 % |
+| Eurorack 10 Vpp sine (+13 dBu) | 3 % / 1 % | 18 % / 9 % |
+| Eurorack ±10 V (+19 dBu) | below the minimum gain | 7 % / 3 % |
+
+If this holds, a hot Eurorack source goes from clean to clipping within the first fifth of the trim's travel, and line sources clip around noon.
+
+**a) Scope check:** 1 kHz sine at +4 dBu, then a Eurorack oscillator's saw. Turn the trim up from minimum and note the knob position (and, power off, the pot's resistance) where the trim output reaches 1.228 V RMS and where the peaks start to round.
+
+| Source | Measured trim at nominal | Measured onset |
+|---|---|---|
+| +4 dBu sine | | |
+| Eurorack saw | | |
+
+**b) Listening:** start with the monitor turned down. Sources: a Eurorack oscillator (saw, hot), a synth bass, a drum loop, a full mix. For each, trim at nominal, at the onset and about 6 dB past it; cutoff open and near 1 kHz; resonance 0 and just below the onset; hot and medium drive. Note what is heard (ladder drive, zener clip, both), whether it is pleasant, and whether the change from clean to driven is gradual or sudden on the knob.
+
+| Source | Trim | Cutoff / resonance | Drive | What is heard | Good / bad |
+|---|---|---|---|---|---|
+| | | | | | |
+
+**c) A/B the soft clip:** lift R9 so the trim stage runs clean up to its rails (about +22 dBu) and the ladder alone saturates; repeat the loudest rows of b).
+
+Decide with the user: keep the soft clip as it is, change its onset or shape, or drop it (decision 64 is confirmed: a change goes through /system); whether the trim needs a different law or scale marks (the Eurorack range bunched at the bottom of the travel); and the drive default, with test 7 (decision 219).
+
 ## 4. After the tests
 
 - Copy the measured values into `README.md` next to the simulated ones.
