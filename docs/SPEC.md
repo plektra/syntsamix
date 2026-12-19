@@ -141,7 +141,7 @@ Notes on mono/stereo (L/MONO convention everywhere):
 - One module per channel strip: a horizontal PCB carrying the pots, fader and buttons, with its own top panel strip (35 mm pitch, 34.8 mm wide, control area at most 320 mm deep between the rails; decisions 106, 108, `MECHANICAL.md`); the PCB sits 10 mm below the panel, the pots hold the panel and the fader is screwed to it (decision 107)
 - Top and rear panel strips are black FR4 with white printed legends, made by the PCB maker (aluminium panels can come with a product version)
 - Channel input jacks are on the passive input module behind a small FR4 rear panel strip, cabled to the channel card (decisions 62, 99; on edge with the jacks stacked, decision 160); the headphone jack is on the master section's top panel (decision 162)
-- Frame: front and back aluminium rails (2020 extrusion, cut to length) that the strips screw onto (one centred M3 button-head screw per panel end into a T-nut, plus a printed locating key; decisions 108, 120), with wedge side cheeks (sloped, decisions 160, 162); longer rails for more strips
+- Frame: front and back aluminium rails (2020 extrusion, cut to length) that the strips screw onto (one centred M3 button-head screw per panel end into a T-nut, plus a printed locating key; decisions 108, 120), with wedge side cheeks in oak or a similar hardwood (sloped, decisions 160, 162, 234); longer rails for more strips
 - One multi-drop chain cable per 8-card section runs under the strips (decision 175)
 - Knobs: Thonk Davies 1900h clone on every pot, Mini MXR on CUTOFF, coloured by section (decision 208); fader caps Sifam Sleek **[proposed]** (208)
 

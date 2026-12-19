@@ -19,6 +19,7 @@ ETA=0.88            # power board conversion efficiency [estimate]; TPS54560 buc
 DEPTH=0.36          # m, top panel length (decision 108)
 H_FRONT,H_REAR=0.020,0.060   # m inside (decisions 160, 162)
 H_TOP,H_BOTTOM,H_SIDE=6.0,3.0,5.0   # W/m2K, convection plus radiation [estimate]
+H_CHEEK=1/(1/H_SIDE+0.020/0.17)     # W/m2K, 20 mm oak cheeks, 0.17 W/mK across the grain (decision 234) [estimate]
 DESIGN=22.0         # K, design rise of the inside air above room temperature (decision 167)
 REF=15.0            # K, rise for the comparison area
 AMBIENT=35.0        # C, warm stage
@@ -47,7 +48,7 @@ print(f"channel card {ch:.1f} W, master {ms:.1f} W typical at {RAW} V raw")
 for n in (4,8,16):
     cards=n*ch+ms; loss=cards*(1/ETA-1); total=cards+loss
     w=0.035*(n+5)
-    ha=H_TOP*w*DEPTH+H_BOTTOM*w*DEPTH+H_SIDE*(w*(H_FRONT+H_REAR)+DEPTH*(H_FRONT+H_REAR))
+    ha=H_TOP*w*DEPTH+H_BOTTOM*w*DEPTH+H_SIDE*w*(H_FRONT+H_REAR)+H_CHEEK*DEPTH*(H_FRONT+H_REAR)
     v=CD*math.sqrt(2*9.81*STACK*REF/(AMBIENT+273.15))
     area=max(0.0,total-ha*REF)/(1.2*1005*v*REF)
     slots=SLOTS_STRIP*n+SLOTS_FIXED

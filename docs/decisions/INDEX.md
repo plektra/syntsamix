@@ -258,6 +258,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 231 | Full-size brick GSM220B24-R7B kept as provisional (about 79 % at sizing, 99 % at worst case with HPF and BALANCE) until the prototype is measured; every new channel feature states its effect on it; keeps 145, refines 96 | confirmed (the user 2026-12-19); load **[estimate]** | [system](system.md) |
 | 232 | System noise targets at the main output, 16 channels, SNR at +4 dBu A-weighted: faders down ≥ 90 dB, all open bypassed ≥ 85 dB, all ladders engaged ≥ 78 dB; compressor makeup recorded without a limit; refines 46 | confirmed (the user 2026-12-19); calculated, to verify on the bench | [system](system.md) |
 | 233 | Channel meter 9 mm forward (CLIP / −30 at d 78 / 36), centred on the fader's travel, clear of MUTE's legend; every button legend hangs from its own cap, channel and master, not on the pots' baseline; refines 119, 205, 228 | confirmed (the user 2026-12-19); bezel peg holes at d 57 / 39 **[proposed]**; fit checked by the re-placement | [mechanical](mechanical.md) |
+| 234 | Side cheeks in oak or similar hardwood, CNC-routed by the user; rails, bottom angle and cover joined by bonding wires instead of metal cheeks; refines 59, 160, 188 | confirmed (the user 2026-12-19); construction (rail pockets, M5 screws) and the shield beside the power board **[proposed]** | [mechanical](mechanical.md) |
 
 ## Proposed but not confirmed
 
