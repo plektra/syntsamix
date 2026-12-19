@@ -70,7 +70,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 43 | 8-segment channel meter (meter form: 119) | confirmed, refined | [channel-card](channel-card.md) |
 | 44 | Compressor performance controls | confirmed | [master-card](master-card.md) |
 | 45 | Sidechain source selection INT/BUS/EXT | confirmed | [master-card](master-card.md) |
-| 46 | Signal levels, performance targets, coupling | confirmed | [system](system.md) |
+| 46 | Signal levels, performance targets, coupling | confirmed, refined (232: system noise) | [system](system.md) |
 | 47 | Tooling | confirmed | [process](process.md) |
 | 48 | Fader part: Bourns PTA6043 | confirmed | [channel-card](channel-card.md) |
 | 49 | Master meter: 12 segments per side | confirmed | [master-card](master-card.md) |

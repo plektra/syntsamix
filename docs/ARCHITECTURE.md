@@ -84,7 +84,7 @@ SNR at the main output against +4 dBu, A-weighted, master fader at 0 dB (decisio
 |---|---|---|---|
 | Every fader down | at least 90 dB | 95-98 / 93-96 / 91-95 dB (range: the SSI2162 at full attenuation is not specified) | decision 232, `simulation/noise-budget/`, typical datasheet figures |
 | Every channel open at 0 dB, filters bypassed | at least 85 dB | 94 / 91 / 88 dB | same |
-| Every channel open at 0 dB, ladders engaged | at least 78 dB | 86 / 83 / 80 dB | same; ladder −89 dBu A per channel, `simulation/filter/README.md` |
+| Every channel open at 0 dB, ladders engaged | at least 78 dB | 86 / 83 / 80 dB | same; ladder −89 dBu A per channel at the default hot drive, `simulation/filter/README.md`; medium drive (jumper, decision 50) about 4 dB worse, under the target at 16 channels; the HPF is calculated quieter than the ladder |
 | Compressor fully wet, nothing playing, four ladder channels on COMP | none | 76 dB at +10 dB of makeup, 64 dB at +22 dB | same |
 
 ### Chain lines (audio ribbon)
