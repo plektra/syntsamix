@@ -44,7 +44,7 @@ Positions (decision 205): d = distance from the card's front edge, u = from its 
 | Tape strip | 25 mm of blank panel in front of the fader | |
 | Meter column (CLIP / −30) | 87 / 45 | 4.0 |
 | MUTE | 99 | 8.5 |
-| BALANCE (pins in front of the shaft) | 107 | 24.5 |
+| BALANCE (pins in front of the shaft; legend at d 91.5, on MUTE's baseline, **[proposed]**) | 107 | 24.5 |
 | PFL | 110.75 | 8.5 |
 | SC SEND, DUCK, COMP BUS | 127 | 5.0, 16.5, 28.0 |
 | AUX 2 | 151 | 23.0 |

@@ -6,14 +6,14 @@ ngspice models and results. Each folder has a `run.py` (or netlists), a `results
 - `compressor/`: detector and gain computer (decision 89).
 - `sidechain/`: sidechain LPF and ducker (decision 90).
 - `beat/`: beat LED on the cue bus, a tuning aid (decisions 216, 221).
-- `level/`: channel fader law and ducking in the control summer (decisions 72, 97, 102).
+- `level/`: channel fader law and ducking in the control summer (decisions 72, 97, 102); `balance.py` and `balance-results.txt`: the BALANCE control split (decision 227, **[proposed]**).
 - `cutoff/`: channel cutoff summer with the zener clamp (decision 165).
 - `bus-noise/`: noise of the master's bus summers at 4, 8 and 16 channels (calculated, no ngspice).
 - `BENCH.md`: test equipment, leads and clips, how to drive and measure, the bench test plan, soldering and cleaning.
 
 Working knowledge:
 - `compressor/run.py` and `sidechain/run.py` share a TL072-like op-amp model (GBW from 53 pF, about ±0.69 mA output current limit).
-- `level/run.py` adds an OPA2171-like rail-to-rail model (`rro`). The shared `run()` parser reads only `name = value` lines: in a `.control` block, `let x=v(node)` then `print x`.
+- `level/run.py` adds an OPA2171-like rail-to-rail model (`rro`). A second script beside a `run.py` cannot `from run import` it once another folder's `run.py` is on the path: load it by file with `importlib` (`level/balance.py`). A diode mixed into a node that sits at a control voltage has its knee follow that voltage: refer the knee to ground and add the result (`balance.py`). The shared `run()` parser reads only `name = value` lines: in a `.control` block, `let x=v(node)` then `print x`.
 - AC `.measure` needs `.save v(node)`; `vm()`/`vdb()` give a harmless parse warning. Avoid the node name `in` and the parameter name `sgn` (an ngspice function).
 - Record outcomes in the decision files (`docs/decisions/`) and keep `results.txt` in sync with the scripts.
 - Electrokit SKU to product name: the site search is JavaScript-only; read `"ProductID"` and the name from the `dataLayer` line of product pages, found through `sitemap_products_N.xml` (`robots.txt`). The breadboard page's `SKUS` in `filter/breadboard_page.py` holds the mapping.
