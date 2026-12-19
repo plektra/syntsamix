@@ -8,7 +8,7 @@ Layout rules from the user (2026-11-24): fader 9 mm right of the centreline; a 2
 fader; the controls pushed up to the rear rail with the freed depth as finger room; RESONANCE (small knob) beside
 BYPASS, CUTOFF with a larger knob; AUX 1 and AUX 2 staggered 8 mm left and right; a line between sections;
 every legend below its control (toward the operator), where the control does not hide it; a button's
-legend hangs from its own cap (master.button_dy, decision 232), a pot's 11 mm below the shaft. Rear rows from panel
+legend hangs from its own cap (master.button_dy, decision 233), a pot's 11 mm below the shaft. Rear rows from panel
 option C (decision 197): TRIM beside LOW CUT, the CV jacks, CV AMT beside +KNOB, CUTOFF, RESONANCE beside BYPASS.
 Usage: python3 panel_render.py
 """

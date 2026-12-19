@@ -60,7 +60,7 @@ def knob(x, y, dia, name, marks, dy=None, ticks=None):
 
 
 def button_dy():
-    """Legend baseline below a button: from its own cap, whatever else the row holds (decision 232)."""
+    """Legend baseline below a button: from its own cap, whatever else the row holds (decision 233)."""
     return CAP / 2 + 3.5
 
 
