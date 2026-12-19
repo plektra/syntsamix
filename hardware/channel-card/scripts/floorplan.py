@@ -58,7 +58,7 @@ GROUNDS = {"AGND", "PGND"}
 
 # ---- panel rows: distance of each control's centre from the card's front edge (MECHANICAL.md row order) --------
 FADER_D, FADER_U = 57.0, 25.5     # fader travel centre; travel 60 mm, so its top end is at d = 72
-METER_U = 4.0                     # meter LED column; CLIP level with the fader's top travel end, 6.0 mm pitch
+METER_U = 4.0                     # meter LED column; CLIP level with the fader's top travel end (old: decision 233 puts CLIP / -30 at d 78 / 36, enters with the re-placement), 6.0 mm pitch
 ROW = dict(MUTE=108, PFL=108, ROW3=127, AUX2=151, AUX1=173, BYPASS=211, RES=211, CUTOFF=236, CVAMT=261,
            JACKS=281, LOWCUT=303, TRIM=303)   # rear rows: panel option C (decision 197)
 CEN = 16.5
@@ -97,7 +97,8 @@ BEZEL = (FADER_D + 30 - 42 - 3.5, FADER_D + 30 + 3.5, METER_U - 2.5, METER_U + 2
 # (the +15V area ends 1 mm earlier: its output capacitor must fit in front of the fader's joints at d 87)
 REG_COPPER = [(61.5, 81.5, 0.5, 16.3), (61.5, 80.5, 16.7, 32.5)]
 # non-plated holes: name -> (d, u, diameter). The 3 mm hole under each Thonkiconn barrel (Thonk note; the footprint
-# has none) and the two 1.5 mm holes for the meter bezel's pegs ([proposed]: between the end LED pairs)
+# has none) and the two 1.5 mm holes for the meter bezel's pegs ([proposed]: between the end LED pairs;
+# with the meter of decision 233 use d 57 and 39 instead, d 75 would land on U502)
 HOLES = {"H181": (ROW["JACKS"], CEN - 8, 3.0), "H182": (ROW["JACKS"], CEN + 8, 3.0),
          "H401": (FADER_D + 30 - 3.0, METER_U, 1.5), "H402": (FADER_D + 30 - 39.0, METER_U, 1.5)}
 SHROUD_GAP = 2.0               # underside SMD parts to the chain header shrouds (decision 201)

@@ -27,7 +27,7 @@ FADER_D = 57.0                # travel centre; travel 60 mm
 FADER_U = 25.5                # 9 mm right of the card's centreline (the user, 2026-11-24)
 METER_U = 4.0
 TAPE = (14.0, 39.0)           # tape strip, from the panel's front end: behind the screw head, in front of the fader
-LABEL_DY = {"CUTOFF": 14.7}   # pot legends off master.ROW_DY : the larger knob
+LABEL_DY = {"CUTOFF": 14.7}   # pot legends off master.ROW_DY: the larger knob
 # scale marks (fraction of the rotation, text): TRIM decision 26; CUTOFF decision 52, one octave per tick on a linear
 # pot; AUX sends decision 74 (audio taper, so only the ends carry a value); RESONANCE has no unit: 0, 5 and 10 (no room for 1-3 left of the knob)
 SCALES = {"TRIM": [(0.0, "\u221214"), (1.0, "+28")],
@@ -92,7 +92,7 @@ def strip(x0, title):
         else:
             o.append(f'<circle cx="{x}" cy="{y}" r="4" class="nut"/><circle cx="{x}" cy="{y}" r="1.8" class="hole"/>')
             o.append(f'<text x="{x}" y="{y + 7.5}" class="leg" text-anchor="middle">{name}</text>')
-    # meter: bezel 5 x 49 mm, 8 windows at 6.0 mm pitch, CLIP level with the fader's top travel end
+    # meter: bezel 5 x 49 mm, 8 windows at 6.0 mm pitch, CLIP level with the fader's top travel end (old; decision 233: d 78 / 36)
     top = FADER_D + 30
     mx = X(METER_U)
     o.append(f'<rect x="{mx - 2.5}" y="{Y(top) - 3.5}" width="5" height="49" rx="0.6" class="bezel"/>')
