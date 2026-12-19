@@ -106,6 +106,7 @@ Chosen (fields on the symbols, sources and RoHS in `docs/parts.csv`): regulators
 ## For /system
 
 - **Settled by /system 2026-12-19 (decision 231):** the system budgets in `ARCHITECTURE.md`, `CHAIN.md` and `MECHANICAL.md` carry BALANCE (227) and the V/OCT change (230). The full-size brick stays provisional at about 79 % of its rating at sizing and 99 % at worst case **[estimate]**, so every new feature on this card is proposed with its effect on it (`tools/system_power_budget.py`).
+- **Settled by /system 2026-12-19 (decision 232):** noise targets in `docs/ARCHITECTURE.md`, Noise. The ladder sets the figure with filters engaged: breadboard test 6 (REW) checks its −89 dBu A; at bring-up measure the channel with the fader down.
 
 - **Settled by /system 2026-12-10 (decision 224): the power ribbon is 10-way (2×5), three conductors per rail.** Pins 1-3 V−, 4-7 PGND, 8-10 V+ (`docs/CHAIN.md`); header Würth 61201021621 (SX-CONN-031, stock footprint `Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical`; check its holes and pin 1 against the Würth drawing), socket 61201023021 (SX-CONN-032), cable 63911015521CAB (SX-WIRE-007). Print "±20 V, NOT EURORACK" in the silkscreen beside the header. For this board: J503 is redrawn on the chain sheet as the 2×5 header (done 2026-12-12); in the PCB session keep pin 1 at d 136.8 / u 5.0 and let the body grow one pin pair to the rear (body d 131.1 to 152.5; test pad TP507 is in the way and moves; `docs/MECHANICAL.md`). A full group of 8 then carries 0.75 A per conductor at worst case.
 

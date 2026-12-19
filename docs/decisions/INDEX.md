@@ -256,6 +256,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 229 | Panel pots stay Alpha from Thonk and Tayda for the prototype despite EU import costs; every panel pot has a threaded bushing with a nut; real import costs then decide on re-sourcing from the EU (Alps RK09L114001E first for BALANCE); SX-POT-016 from Thonk; keeps 114 | confirmed (the user 2026-12-19) | [channel-card-parts](channel-card-parts.md) |
 | 230 | V/OCT trimmer RV182 moved from the cutoff summer into the ladder branch (10k rheostat, SX-TRIM-003; R110/R160 91k, summer feedback fixed 192k, R191 2k): CV OUT and the HPF no longer follow the trim; refines 165, 140, 184 | confirmed (the user 2026-12-19); simulated and drawn the same day | [channel-card](channel-card.md) |
 | 231 | Full-size brick GSM220B24-R7B kept as provisional (about 79 % at sizing, 99 % at worst case with HPF and BALANCE) until the prototype is measured; every new channel feature states its effect on it; keeps 145, refines 96 | confirmed (the user 2026-12-19); load **[estimate]** | [system](system.md) |
+| 232 | System noise targets at the main output, 16 channels, SNR at +4 dBu A-weighted: faders down ≥ 90 dB, all open bypassed ≥ 85 dB, all ladders engaged ≥ 78 dB; compressor makeup recorded without a limit; refines 46 | confirmed (the user 2026-12-19); calculated, to verify on the bench | [system](system.md) |
 
 ## Proposed but not confirmed
 

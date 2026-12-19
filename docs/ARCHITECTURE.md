@@ -76,6 +76,17 @@ Sizing rule (decision 96): a card's own parts are sized for its worst case (ever
 | Buses | current summing: each card drives each bus through 22 kΩ, the master sums with 22 kΩ feedback (unity per channel) | decisions 74, 79; `CHAIN.md` |
 | Meters | 0 = +4 dBu; master clip about 3 dB below the internal limit | decisions 43, 49 |
 
+### Noise
+
+SNR at the main output against +4 dBu, A-weighted, master fader at 0 dB (decision 232). Calculated from typical datasheet figures, not measured **[estimate]**.
+
+| Condition | Target, 16 channels | Calculated, 4 / 8 / 16 channels | Source |
+|---|---|---|---|
+| Every fader down | at least 90 dB | 95-98 / 93-96 / 91-95 dB (range: the SSI2162 at full attenuation is not specified) | decision 232, `simulation/noise-budget/`, typical datasheet figures |
+| Every channel open at 0 dB, filters bypassed | at least 85 dB | 94 / 91 / 88 dB | same |
+| Every channel open at 0 dB, ladders engaged | at least 78 dB | 86 / 83 / 80 dB | same; ladder −89 dBu A per channel, `simulation/filter/README.md` |
+| Compressor fully wet, nothing playing, four ladder channels on COMP | none | 76 dB at +10 dB of makeup, 64 dB at +22 dB | same |
+
 ### Chain lines (audio ribbon)
 
 | Line | Driven by | Read by | Notes |
@@ -110,7 +121,7 @@ Sizing rule (decision 96): a card's own parts are sized for its worst case (ever
 - Beat LED (decisions 216, 221): drawn and in the budgets above (2026-12-10); its behaviour on real synth sounds is still to check on the bench (`hardware/master/CHECKLISTS.md`, Breadboard).
 - Channel HPF (decisions 217, 220; drawn 2026-12-10, circuit values **[proposed]** until breadboard test 15, `hardware/channel-card/STATUS.md`, For /system): the budget rows above carry it since 2026-12-10. It leaves these points, none of which stops the 4-card prototype: (1) the panel row is settled by decision 222 (RESONANCE and the two filter buttons swap sides), the re-placement follows; (2) the power ribbon is settled by decision 224 (10-way, three conductors per rail: 0.78 A at worst case for a full group of 8); (3) heat, next item; (4) the full-size brick, its own item below.
 - Full-size brick (decisions 145, 231): with the HPF and BALANCE the GSM220B24 runs at about 79 % of its rating at sizing and 99 % at worst case **[estimate]**. It stays as the provisional choice; the prototype's measured current and converter efficiency settle it before the full-size power module is designed. Until then every new channel feature brings its effect on the brick.
-- Noise: no system noise budget yet (flag from the master session, 2026-12-18); the bus summer's figures are in `simulation/bus-noise/`, a target for the 16-channel chain is still to set.
+- Noise (decision 232): the figures are calculated. To verify: the ladder's noise (breadboard test 6), the SSI2162's noise at full attenuation (not in its datasheet) and the prototype's 4-channel figures; the compressor's makeup hiss is judged by ear on the prototype.
 - Heat (decision 167): with the HPF and BALANCE the estimate is 24 K above room for the prototype's 4 cards and 27 K for 8, against the 22 K design point; the tightest parts keep about 11 K (4 cards) and 8 K (8 cards) on a 35 °C stage. Design point and vents stay until the measurement (decision 223): a result above 22 K brings the vents or the design point back to /system before a build of more than 4 cards. Measure the prototype (one hour, every LED lit) to replace the convection estimates; the full-size cooling follows.
 
 Earlier items are closed: the system validation `docs/reviews/2026-10-06-system.md` findings 1, 2 and 4-7 are settled by decisions 96-99 and wording fixes, finding 3 (R421 footprint) by the master card fix in bad26be.

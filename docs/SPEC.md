@@ -152,8 +152,10 @@ With the filter bypassed:
 - THD+N below 0.05% at +4 dBu (relaxed from 0.01% for the SSI2162 VCA)
 - Dynamic range above 100 dB
 - Crosstalk below -80 dB
+- Main output, 16 channels, SNR at +4 dBu A-weighted (decision 232): every fader down at least 90 dB, every channel open at 0 dB at least 85 dB
 
 With the filter engaged:
+- Main output, 16 channels open with every ladder engaged: SNR at +4 dBu at least 78 dB A-weighted (decision 232)
 - SNR at +4 dBu: about 93 dB A-weighted with hot drive, about 89 dB with medium drive (estimated from the datasheet's 92 dB dynamic range and the simulated 1% THD point)
 - Distortion is part of the filter character: with hot drive and the cutoff lowered, about 1.3% THD at +4 dBu and clear saturation from about +8 dBu (simulated)
 

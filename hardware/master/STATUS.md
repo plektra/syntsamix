@@ -50,7 +50,7 @@ A top panel draft, drawn only: `scripts/panel_draft.py`, shown beside two channe
 
 ## For /system
 
-- **Noise budget (2026-12-18):** `docs/ARCHITECTURE.md` has headroom and supply budgets but no noise budget. The bus summer's figures at 4, 8 and 16 channels are in `simulation/bus-noise/`; a system budget would add each channel's idle noise, the filter floor and the master's output stages, and set a target for the 16-channel chain.
+- **Settled by /system 2026-12-19 (decision 232):** system noise budget and targets in `docs/ARCHITECTURE.md`, Noise (`simulation/noise-budget/`). For this board: at bring-up measure the SSI2162's output noise at full attenuation, and judge the hiss the compressor's makeup lifts when nothing plays (about 64 dB SNR at +22 dB with four ladder channels).
 
 - **Settled by /system 2026-12-10 (decision 224): the power ribbon is 10-way (2×5), three conductors per rail.** Pins 1-3 V−, 4-7 PGND, 8-10 V+ (`docs/CHAIN.md`); header Würth 61201021621 (SX-CONN-031, stock footprint `Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical`; check its holes and pin 1 against the Würth drawing), socket 61201023021 (SX-CONN-032), cable 63911015521CAB (SX-WIRE-007). Print "±20 V, NOT EURORACK" in the silkscreen beside the header. For this board: its own power ribbon takes the same connector (one socket and cable type in the unit; its current is only about 0.20 A per conductor at worst case): redrawn on the Power sheet 2026-12-12 (J901, SX-CONN-008 → SX-CONN-031); the silkscreen text follows at layout. The redraw item in `ARCHITECTURE.md` was closed by /system 2026-12-19; the user documentation warning stays open.
 
