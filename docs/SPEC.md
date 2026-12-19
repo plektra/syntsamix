@@ -150,7 +150,7 @@ Notes on mono/stereo (L/MONO convention everywhere):
 With the filter bypassed:
 - Frequency response 20 Hz to 20 kHz within +-0.5 dB
 - THD+N below 0.05% at +4 dBu (relaxed from 0.01% for the SSI2162 VCA)
-- Dynamic range above 100 dB
+- Dynamic range above 100 dB (one channel; main output with 16 channels: next targets below, decision 232)
 - Crosstalk below -80 dB
 - Main output, 16 channels, SNR at +4 dBu A-weighted (decision 232): every fader down at least 90 dB, every channel open at 0 dB at least 85 dB
 
