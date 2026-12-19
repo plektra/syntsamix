@@ -33,7 +33,8 @@ Signal flow per channel: input receiver and trim (with soft clip) → low-cut (s
 | Block | Spec | Status |
 |---|---|---|
 | Input | Balanced inputs | confirmed |
-| Mono sources | L/MONO input: with only the L jack plugged in, the signal feeds both sides through the R jack's switch contacts. No panel switch, no balance/pan control | confirmed |
+| Mono sources | L/MONO input: with only the L jack plugged in, the signal feeds both sides through the R jack's switch contacts. No panel switch | confirmed |
+| Balance | BALANCE knob (decision 227, replacing 22): cut only, the far side fades to off, both sides at fader level at centre; one linear pot offsets the two control pins of the channel VCA, no audio in the pot; acts with the fader (post-fader AUX and the buses follow, PFL, meter and SC send do not) | confirmed; circuit and values **[proposed]** |
 | Input module | Jacks sit on a separate passive input module on a 12-pin IDC header (`INPUT-MODULE.md`, decision 181); the prototype module is 6.3 mm, with 3.5 mm and D-SUB bundle modules later | confirmed |
 | Input connectors | 2x 6.3 mm TRS (L/MONO and R), balanced; an unbalanced TS plug works with ring and sleeve shorted, so Eurorack gear connects with a 3.5 mm TS to 6.3 mm TS cable. The R jack needs switch contacts on tip and ring for L/MONO normalling (part to be chosen from datasheets). All jacks on the mixer are 6.3 mm | confirmed |
 | Input level range | From -10 dBV consumer line up to Eurorack hot signals of ±12 V peak (24 Vpp), with no clipping at minimum trim | confirmed |
@@ -68,7 +69,7 @@ Signal flow per channel: input receiver and trim (with soft clip) → low-cut (s
 | HPF | 12 dB/oct high-pass beside the ladder, sharing CUTOFF, RESONANCE, CV IN and CV OUT, chosen by a lit latching HPF button beside BYPASS (decision 217, replacing 8). The fixed switchable 100 Hz low-cut stays | confirmed; drawn 2026-12-10 on its own sheet; panel row settled by decision 222 (HPF in front of BYPASS in the left column, RESONANCE on the right); circuit values **[proposed]** until breadboard test 15 |
 
 Panel layout, top to bottom, following the signal flow (post-fader AUX knobs sit above the fader, as on any console) **[confirmed]**:
-TRIM beside [LOW-CUT], CV IN + CV OUT jacks, CV AMT beside [+KNOB], CUTOFF, [HPF] in front of [FILTER BYPASS] in the left column beside RESONANCE on the right (decision 222), AUX 1 and AUX 2 (staggered), [SC SEND] [DUCK] [COMP BUS], [PFL] beside [MUTE], then the 8-LED meter beside the 60 mm fader at the bottom edge (decisions 195, 197, 222; rows and distances in `MECHANICAL.md`).
+TRIM beside [LOW-CUT], CV IN + CV OUT jacks, CV AMT beside [+KNOB], CUTOFF, [HPF] in front of [FILTER BYPASS] in the left column beside RESONANCE on the right (decision 222), AUX 1 and AUX 2 (staggered), [SC SEND] [DUCK] [COMP BUS], [PFL] behind [MUTE] beside BALANCE, then the 8-LED meter beside the 60 mm fader at the bottom edge (decisions 195, 197, 222, 228; rows and distances in `MECHANICAL.md`).
 Channel input jacks (L/MONO and R, on the input module) on the rear panel; the cutoff CV IN and CV OUT jacks sit side by side on the top panel behind the CV AMT / +KNOB row, mounted on the channel card (decisions 166, 197); strip pitch 35 mm (decision 106, `MECHANICAL.md`) **[confirmed]**
 
 Notes on the filter (SSI2144 datasheet Rev 3.0, January 2018, verified):

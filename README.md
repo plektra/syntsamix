@@ -23,6 +23,7 @@ A modular, analog stereo mixer for live electronic music: synthesizers, drum mac
 - **24 dB/octave ladder low-pass filter** (Sound Semiconductor SSI2144) with cutoff (20 Hz to 20 kHz), resonance and bypass. Driven "hot" for character, with resonance up to self-oscillation (a jumper limits it; breadboard pending) and the bass loss half compensated
 - Cutoff CV input at about 1 V/octave for modulation from modular gear
 - 60 mm fader driving a VCA (SSI2162) with a console-style law: +10 dB at the top, 0 dB at 75 % of travel, fully off at the bottom; click-free mute
+- Balance knob working through the same VCA (no audio in the pot): centred, both sides at fader level; turned, the far side fades to off (decided, not yet drawn)
 - Two stereo AUX sends (post-fader, jumper for pre-fader)
 - Main or compressor bus assign
 - **PFL** (pre-fader listen): headphones switch to the cue bus automatically while any PFL is on
