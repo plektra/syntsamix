@@ -166,7 +166,7 @@ def strip(x0, style, title):
         elif kind == "button":
             c = pr.master.CAP
             o.append(f'<rect x="{x - c / 2}" y="{y - c / 2}" width="{c}" height="{c}" rx="1.4" fill="{pr.LED[arg]}" class="capbtn"/>')
-            o.append(f'<text x="{x}" y="{y + pr.master.button_dy(pr.ROW[row], pr.POT_ROWS)}" class="lega" text-anchor="middle">{name}</text>')
+            o.append(f'<text x="{x}" y="{y + pr.master.button_dy()}" class="lega" text-anchor="middle">{name}</text>')
         else:
             o.append(f'<circle cx="{x}" cy="{y}" r="4" class="nut"/><circle cx="{x}" cy="{y}" r="1.8" class="hole"/>')
             o.append(f'<text x="{x}" y="{y + 7.5}" class="lega" text-anchor="middle">{name}</text>')
@@ -211,7 +211,6 @@ def master_strip(x0, style, title=""):
     for d, name in M_STAGES:
         o.append(header(x0, d, name, style, M.PW))
     ctrl = M.controls(aux_hi, aux_lo)
-    pot_rows = {c[2] for c in ctrl if c[3] == "pot"}
     for name, cx, d, kind, arg in ctrl:
         x, y = x0 + cx, Y(d)
         if kind == "pot":
@@ -219,7 +218,7 @@ def master_strip(x0, style, title=""):
         elif kind == "button":
             c = M.CAP
             o.append(f'<rect x="{x - c / 2}" y="{y - c / 2}" width="{c}" height="{c}" rx="1.4" fill="{M.LED[arg]}" class="capbtn"/>')
-            o.append(f'<text x="{x}" y="{y + M.button_dy(d, pot_rows)}" class="lega" text-anchor="middle">{name}</text>')
+            o.append(f'<text x="{x}" y="{y + M.button_dy()}" class="lega" text-anchor="middle">{name}</text>')
         elif kind == "jack63":
             o.append(f'<circle cx="{x}" cy="{y}" r="6.5" class="nut"/><circle cx="{x}" cy="{y}" r="3.2" class="hole"/>')
             o.append(f'<text x="{x}" y="{y + 10}" class="lega" text-anchor="middle">{name}</text>')

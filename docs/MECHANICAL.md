@@ -1,6 +1,6 @@
 # Mechanical interface
 
-Status: **[confirmed]** where a decision is named; sections marked *open* are still to settle in a `/system mechanical` session. Decisions behind this file: `decisions/mechanical.md` items 55, 59, 75, 86, 106 to 109, 119 to 121, 160, 162, 176, 188, 201, 203 and 205 to 208; `decisions/power.md` items 168 (power LED), 182 (brick jack), 185 and 186 (power board size and form); `decisions/system.md` item 175 (multi-drop chain cables); `decisions/channel-card.md` item 197 (panel option C); `decisions/system-rules.md` item 118 (jack sizes).
+Status: **[confirmed]** where a decision is named; sections marked *open* are still to settle in a `/system mechanical` session. Decisions behind this file: `decisions/mechanical.md` items 55, 59, 75, 86, 106 to 109, 119 to 121, 160, 162, 176, 188, 201, 203, 205 to 208, 222, 225, 228 and 232; `decisions/power.md` items 168 (power LED), 182 (brick jack), 185 and 186 (power board size and form); `decisions/system.md` item 175 (multi-drop chain cables); `decisions/channel-card.md` item 197 (panel option C); `decisions/system-rules.md` item 118 (jack sizes).
 
 The mechanical contract between the boards, the panels and the frame: what every board layout must fit. Changed only by a confirmed decision (invariant 5 in `ARCHITECTURE.md`).
 
@@ -22,7 +22,7 @@ Desktop unit. One PCB per channel strip under its own top panel strip; channel i
 
 Sixteen strips are 560 mm wide before the master section. Unit width: 35 mm × (channels + 5) plus the cheeks (master 4 strips, power bay 1; decision 162): about 315 mm for the prototype, 735 mm for 16 channels.
 
-## Channel strip panel layout (decisions 55, 106, 195, 197, 205, 222, 228)
+## Channel strip panel layout (decisions 55, 106, 195, 197, 205, 222, 228, 232)
 
 Rows from top (rear) to bottom (front), following the signal flow; within a row, left to right. Positions confirmed by decisions 205, 222 and 228; knobs by decision 208, panel art by decision 207; legend wording **[proposed]**:
 
@@ -34,15 +34,15 @@ Rows from top (rear) to bottom (front), following the signal flow; within a row,
 6. AUX 1 and AUX 2, staggered left and right (decision 195)
 7. [SC SEND] [DUCK] [COMP BUS] in one row (caps at most about 10 mm on an 11 mm pitch; 8 mm caps, decision 195)
 8. [PFL] behind [MUTE] in the left column | BALANCE (12 mm knob) on the right, above the fader (decisions 227, 228)
-9. 8-LED meter beside the 60 mm fader, at the front edge: printed bezel flush in one panel slot, 6.0 mm pitch, CLIP level with the fader's top travel end (decision 119)
+9. 8-LED meter beside the 60 mm fader, at the front edge: printed bezel flush in one panel slot, 6.0 mm pitch, the column centred on the fader's travel (decisions 119, 232)
 
-Positions (decision 205): d = distance from the card's front edge, u = from its left edge seen from above; the card's front edge is 1 mm behind the front rail's inner face and 21 mm behind the panel's front end. Source of truth: `ROW` in `hardware/channel-card/scripts/floorplan.py` and `panel_render.py` (the rows of decisions 222 and 228 enter both scripts with the channel card's re-placement; until then this table leads).
+Positions (decision 205): d = distance from the card's front edge, u = from its left edge seen from above; the card's front edge is 1 mm behind the front rail's inner face and 21 mm behind the panel's front end. Source of truth: `ROW` in `hardware/channel-card/scripts/floorplan.py` and `panel_render.py` (the rows of decisions 222 and 228 and the meter position of 232 enter both scripts with the channel card's re-placement; until then this table leads).
 
 | Item | d (mm) | u (mm) |
 |---|---|---|
 | Fader (travel centre; body d 19 to 95) | 57 | 25.5 (9 mm right of the centreline) |
 | Tape strip | 25 mm of blank panel in front of the fader | |
-| Meter column (CLIP / −30) | 87 / 45 | 4.0 |
+| Meter column (CLIP / −30; bezel d 32.5 to 81.5; decision 232, 87 / 45 before) | 78 / 36 | 4.0 |
 | MUTE | 99 | 8.5 |
 | BALANCE (pins in front of the shaft; legend at d 91.5, on MUTE's baseline, **[proposed]**) | 107 | 24.5 |
 | PFL | 110.75 | 8.5 |
@@ -58,7 +58,7 @@ Positions (decision 205): d = distance from the card's front edge, u = from its 
 | TRIM, LOW CUT | 303 | 8.5, 24.5 |
 | Section lines | 116.6 (decision 228; 115.6 before), 134.3, 188.6, 288.0 | full width |
 
-Button LEDs sit 5.9 mm behind each plunger. Knobs (decision 208): Thonk T18 push-on, Davies 1900h clone (12 mm at the base, 16 mm tall) on every pot, Mini MXR (19 mm wide, 15.5 mm tall) on CUTOFF; colour by section: CUTOFF dark red, AUX dark blue, the rest black (master: compressor mustard, sidechain forest, AUX sends and returns dark blue). Fader cap **[proposed]**: Sifam Sleek (Thonk), grey on the channels, white on the master. Panel art (decision 207): white stage bars with knocked-out names and flow arrows on the section lines, a scale arc at every pot (RESONANCE 0, 5, 10), condensed legends, all in the legend print. Legend wording as drawn by `panel_render.py` **[proposed]** (the user may adjust it).
+Button LEDs sit 5.9 mm behind each plunger. Knobs (decision 208): Thonk T18 push-on, Davies 1900h clone (12 mm at the base, 16 mm tall) on every pot, Mini MXR (19 mm wide, 15.5 mm tall) on CUTOFF; colour by section: CUTOFF dark red, AUX dark blue, the rest black (master: compressor mustard, sidechain forest, AUX sends and returns dark blue). Fader cap **[proposed]**: Sifam Sleek (Thonk), grey on the channels, white on the master. Panel art (decision 207): white stage bars with knocked-out names and flow arrows on the section lines, a scale arc at every pot (RESONANCE 0, 5, 10), condensed legends, all in the legend print. Legend places (decision 232): every button legend hangs from its own cap, baseline 7.5 mm in front of the button's centre (3.5 mm in front of the cap edge), on the channels and the master alike; PFL and BYPASS, with another cap right in front, carry it in the gap between the two caps (6.8 mm); pot legends stay 11 mm in front of the shaft (CUTOFF 14.7, BALANCE 15.5). Legend wording as drawn by `panel_render.py` **[proposed]** (the user may adjust it).
 
 ## Panel stack (decision 107)
 

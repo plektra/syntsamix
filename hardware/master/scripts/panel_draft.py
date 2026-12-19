@@ -19,7 +19,7 @@ import math
 PW, PL = 104.8, 360.0
 OFF_D = 21.0
 LED = {"red": "#e0483f", "yellow": "#e6bd3a", "green": "#46b46a", "white": "#ecebe6"}
-ROW_DY = 11.0     # legend baseline below a row that holds a 12 mm pot: one baseline for every legend of the row
+ROW_DY = 11.0     # legend baseline below a 12 mm pot
 CAP = 8.0         # visible button cap, square (the user, 2026-11-24: smaller than 10 mm, room between neighbours)
 JACK_D = 92.0     # headphone jack: decision 162 keeps it about 90 mm behind the front edge (its depth under the panel)
 ENDS = lambda a, b: [(0.0, a), (1.0, b)]
@@ -59,10 +59,9 @@ def knob(x, y, dia, name, marks, dy=None, ticks=None):
     return "".join(o)
 
 
-def button_dy(d, rows):
-    """Legend baseline below a button at row d: on the pots' baseline when the row holds a pot (rows = the d of every
-    pot), otherwise close under the cap."""
-    return ROW_DY if d in rows else CAP / 2 + 3.5
+def button_dy():
+    """Legend baseline below a button: from its own cap, whatever else the row holds (decision 232)."""
+    return CAP / 2 + 3.5
 
 
 # (legend, x, d, kind, knob diameter or LED colour); AUX rows are set by the caller
@@ -120,14 +119,13 @@ def svg(x0, aux_band, title="master section, third draft"):
         o.append(f'<path d="M{x0 + 2} {Y(d)}h{PW - 4}" class="sect"/>')
         o.append(f'<text x="{x0 + PW - 3}" y="{Y(d) + 3.6}" class="sm" text-anchor="end">{name}</text>')
     ctrl = controls(aux_hi, aux_lo)
-    pot_rows = {c[2] for c in ctrl if c[3] == "pot"}
     for name, cx, d, kind, arg in ctrl:
         x, y = x0 + cx, Y(d)
         if kind == "pot":
             o.append(knob(x, y, arg, name, SCALES[name], LABEL_DY.get(name)))
         elif kind == "button":
             o.append(f'<rect x="{x - CAP / 2}" y="{y - CAP / 2}" width="{CAP}" height="{CAP}" rx="1.4" fill="{LED[arg]}" class="capbtn"/>')
-            o.append(f'<text x="{x}" y="{y + button_dy(d, pot_rows)}" class="leg" text-anchor="middle">{name}</text>')
+            o.append(f'<text x="{x}" y="{y + button_dy()}" class="leg" text-anchor="middle">{name}</text>')
         elif kind == "jack63":
             o.append(f'<circle cx="{x}" cy="{y}" r="6.5" class="nut"/><circle cx="{x}" cy="{y}" r="3.2" class="hole"/>')
             o.append(f'<text x="{x}" y="{y + 10}" class="leg" text-anchor="middle">{name}</text>')
