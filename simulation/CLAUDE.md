@@ -9,6 +9,7 @@ ngspice models and results. Each folder has a `run.py` (or netlists), a `results
 - `level/`: channel fader law and ducking in the control summer (decisions 72, 97, 102); `balance.py` and `balance-results.txt`: the BALANCE control split (decision 227).
 - `cutoff/`: channel cutoff summer with the zener clamp (decision 165).
 - `bus-noise/`: noise of the master's bus summers at 4, 8 and 16 channels (calculated, no ngspice).
+- `noise-budget/`: system noise from line input to main output (calculated, no ngspice).
 - `BENCH.md`: test equipment, leads and clips, how to drive and measure, the bench test plan, soldering and cleaning.
 
 Working knowledge:

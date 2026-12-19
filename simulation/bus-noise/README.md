@@ -41,7 +41,7 @@ Makers usually quote unweighted noise (20 Hz to 20 kHz or 22 kHz); for white noi
 | Pioneer DJM-900NXS2 (digital DJ mixer) | line S/N | 105 dB (conditions not stated) |
 | This design, ladders engaged at unity | 4 / 16 channels at about −89 dBu A each | about −81 / −75 dBu |
 
-- The bus with every fader down is quieter than these analog mixers, by about 4 dB at 16 channels against the 12-channel Mackie.
+- The bus alone with every fader down is quieter than these analog mixers, by about 4 dB at 16 channels against the 12-channel Mackie. **Corrected 2026-12-19:** with the master's VCA and output driver counted (`../noise-budget/`), 16 channels with the faders down give about −85 to −89 dBu unweighted, about level with the Mackie, not quieter.
 - With the ladders engaged at unity the mixer sits at Mackie and Xone level for a few channels and a few dB above them at 16: the SSI2144's dynamic range (92 dB A) sets the floor. Decision 135 keeps the ladder on every channel; a bypassed channel is far quieter.
 - No analog mixer of VCAs and filters reaches a digital mixer's 105 dB, and none of the analog ones listed does.
 - In SPL terms, with a PA set so +4 dBu gives 110 dB SPL: the bus floor (about 96 dB below nominal) lands near 14 dB SPL and 16 engaged ladders (about 79 dB below) near 31 dB SPL, both under any audience or room noise; many Eurorack sources are noisier than either.

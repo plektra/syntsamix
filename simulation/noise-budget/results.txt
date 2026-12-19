@@ -1,0 +1,35 @@
+Stages, each referred to the internal level                          dBu A  SNR at +4 dBu
+receiver and trim, +4 dBu line source (trim +6 dB)                  -100.1    104 dB
+receiver and trim, trim at its maximum (+28 dB)                      -78.1     82 dB
+SSI2162 stage at unity                                              -101.0    105 dB
+inverter                                                            -110.0    114 dB
+one channel, filter bypassed, fader at 0 dB                          -97.3    101 dB
+one channel, ladder engaged, fader at 0 dB                           -88.4     92 dB
+DRV135, referred to its input                                       -106.1    110 dB
+
+Main output, everything included
+ 4 ch, every fader down (VCA silent when off: lower bound)           -93.6     98 dB
+ 4 ch, every fader down (VCA as noisy as at unity: upper bound)      -91.4     95 dB
+ 4 ch open at 0 dB, filters bypassed                                 -89.5     94 dB
+ 4 ch open at 0 dB, every ladder engaged                             -82.1     86 dB
+ 8 ch, every fader down (VCA silent when off: lower bound)           -92.5     96 dB
+ 8 ch, every fader down (VCA as noisy as at unity: upper bound)      -89.4     93 dB
+ 8 ch open at 0 dB, filters bypassed                                 -87.1     91 dB
+ 8 ch open at 0 dB, every ladder engaged                             -79.2     83 dB
+16 ch, every fader down (VCA silent when off: lower bound)           -90.6     95 dB
+16 ch, every fader down (VCA as noisy as at unity: upper bound)      -86.9     91 dB
+16 ch open at 0 dB, filters bypassed                                 -84.4     88 dB
+16 ch open at 0 dB, every ladder engaged                             -76.2     80 dB
+
+Compressor fully wet, silence (no gain reduction), makeup lifts the COMP bus; 4 channels on COMP
+ 4 ch open, ladders engaged, 4 of them on COMP, makeup +0 dB         -82.1     86 dB
+ 4 ch open, ladders engaged, 4 of them on COMP, makeup +10 dB        -72.3     76 dB
+ 4 ch open, ladders engaged, 4 of them on COMP, makeup +22 dB        -60.3     64 dB
+16 ch open, ladders engaged, 4 of them on COMP, makeup +0 dB         -76.3     80 dB
+16 ch open, ladders engaged, 4 of them on COMP, makeup +10 dB        -71.1     75 dB
+16 ch open, ladders engaged, 4 of them on COMP, makeup +22 dB        -60.2     64 dB
+
+dynamic range, one channel, filter bypassed, A: 111 dB to the soft-clip onset (+14 dBu), 117 dB to the internal maximum (+20 dBu)
+main output,  4 channels open, filters bypassed: 104 dB to the soft-clip onset
+main output,  8 channels open, filters bypassed: 101 dB to the soft-clip onset
+main output, 16 channels open, filters bypassed: 98 dB to the soft-clip onset
