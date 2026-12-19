@@ -4,7 +4,8 @@
 
 Typical and worst case per rail for N channel cards plus the master, and the sizing figure
 for the shared parts (power board converters, ribbon pins at the start of a chain): IC quiescent current at
-typical x 1.5, use-dependent loads at their maximum.
+typical x 1.5, use-dependent loads at their maximum. Also the load on the full-size brick, which every new channel
+feature states when it is proposed (decision 231).
 Usage: python3 tools/system_power_budget.py [raw rail, default 20]
 """
 import re, subprocess, sys
@@ -23,6 +24,10 @@ for n in (4,16):
     for k in ("typ","max","sizing"):
         p=n*ch[k][0]+ms[k][0]; m=n*ch[k][1]+ms[k][1]
         print(f"{n:2d} cards + master, {k:6s}: +15 V {p/1000:.2f} A, -15 V {m/1000:.2f} A, {(p+m)*float(RAW)/1000:.0f} W")
+BRICK,ETA=221.0,0.90   # W, full-size brick GSM220B24-R7B (decisions 145, 231); conversion efficiency [estimate]
+for k in ("typ","max","sizing"):
+    w=(16*sum(ch[k])+sum(ms[k]))*float(RAW)/1000/ETA
+    print(f"full-size brick, 16 cards + master, {k}: {w:.0f} W in, {100*w/BRICK:.0f} % of {BRICK:.0f} W [estimate]")
 PINS=3   # conductors per rail on the 10-way power ribbon (decision 224; 2 on the former 8-way ribbon)
 for n in (4,8):
     for k in ("typ","max","sizing"):

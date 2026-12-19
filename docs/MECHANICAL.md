@@ -158,7 +158,7 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 | Exhaust, channel rear strip | four routed slots 2 × 30 mm in the jack zone, two in each band beside the jack nuts (from the left edge 2.5-4.5, 6.5-8.5, 26.3-28.3, 30.3-32.3 mm; 2.5 mm edge margin, 2 mm bars): about 2.4 cm²; legends and the top screw on the 20 mm in front of the rail; jack nut taken as about 15 mm across (*measure the sample*) |
 | Exhaust, master and bay | slots where the jacks, rocker and brick jack leave room (about 3 and 2 cm²) |
 | No openings | cheeks, top panels (spills) |
-| Estimate | rise about 23 K (prototype), 27 K (8 cards), 29 K (16 cards) **[estimate]** with the channel HPF, `tools/heat_budget.py` (rerun 2026-12-10); over the design point, which stays with the vents until the prototype is measured (decision 223) |
+| Estimate | rise about 24 K (prototype), 27 K (8 cards), 30 K (16 cards) **[estimate]** with the channel HPF and BALANCE, `tools/heat_budget.py` (rerun 2026-12-19); over the design point, which stays with the vents until the prototype is measured (decision 223) |
 | Measurement | prototype: probe at the master heatsinks and over the middle channel card, one hour with every LED lit; full-size cooling decided after it |
 | Check | the rear bottom angle (decision 160) must not cover the lower slots or the lower jack's body: under the jack zone or a shorter leg (input module layout) |
 
