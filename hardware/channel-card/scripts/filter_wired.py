@@ -90,7 +90,7 @@ def side(Pn,o,y0,ssi,ota,pre,iv,post,dg_dry,dg_filt):
     s.wire(r9(2),(n2[0],tv(2)[1]),tv(2))
     s.wire(tv(1),up(tv(1),2.54)); s.power("+15V",up(tv(1),2.54))
     s.wire(tv(3),dn(tv(3),2.54)); s.power("-15V",dn(tv(3),2.54))
-    r10=R(rr(110),"100k","SX-R-007",140.97,fq[1]); s.wire(r10(2),n2); s.wire(r10(1),lt(r10(1),5.08)); s.label("FCV",lt(r10(1),5.08),180)
+    r10=R(rr(110),"91k","SX-R-121",140.97,fq[1]); s.wire(r10(2),n2); s.wire(r10(1),lt(r10(1),5.08)); s.label("FLAD",lt(r10(1),5.08),180)
     # Q pin: 13k to ground (Q is set by the external Q VCA)
     qp=u(14); s.wire(qp,(167.64-5.08,qp[1]))
     r7=R(rr(107),"13k","SX-R-011",162.56,qp[1]+3.81,0); gnd(r7(2))
@@ -212,23 +212,25 @@ YZ=FS[1]-17.78
 z1=s.place("Device","D","D184","BZT52C11",88.9,YZ,0,fp="Diode_SMD:D_SOD-123",props=P("SX-D-018",Manufacturer="hongjiacheng",MPN="BZT52C11",Supplier="LCSC",SupplierPN="C19077409"))
 z2=s.place("Device","D","D185","BZT52C11",101.6,YZ,180,fp="Diode_SMD:D_SOD-123",props=P("SX-D-018",Manufacturer="hongjiacheng",MPN="BZT52C11",Supplier="LCSC",SupplierPN="C19077409"))
 s.wire(FS,(FS[0],YZ),z1(1)); s.wire(z1(2),z2(2)); s.wire(z2(1),(fcv[0],YZ),fcv)
-# V/oct feedback: R183 + R187 (E24 pair, 162k) in series with RV182 (decision 140)
+# V/oct feedback: R183 + R187 (E24 pair), fixed 192k (decision 230)
 YR=Y+38.1
-tr=s.place("Device","R_Potentiometer_Trim","RV182","50k V/OCT",fcv[0],Y+30.48,180,fp=TRIM,props=P("SX-TRIM-002",Manufacturer="BOCHEN",MPN="3296W-1-503",Supplier="LCSC",SupplierPN="C118911"))
 s.wire(FS,(FS[0],Y+20.32)); s.wire((FS[0],Y+20.32),(FS[0],YQ)); s.wire((FS[0],YQ),(FS[0],YR))
-r183=R("R183","150k","SX-R-098",78.74+DX,YR); r187=R("R187","12k","SX-R-008",88.9+DX,YR)
-s.wire((FS[0],YR),r183(1)); s.wire(r183(2),r187(1)); s.wire(r187(2),(fcv[0],YR),tr(1))
+r183=R("R183","180k","SX-R-122",78.74+DX,YR); r187=R("R187","12k","SX-R-008",88.9+DX,YR)
+s.wire((FS[0],YR),r183(1)); s.wire(r183(2),r187(1)); s.wire(r187(2),(fcv[0],YR))
 c181=C("C181","22p C0G","SX-C-004",85.09+DX,Y+20.32); s.wire((FS[0],Y+20.32),c181(1)); s.wire(c181(2),(fcv[0],Y+20.32))
-yw=tr(3)[1]-2.54
-s.wire(tr(2),(tr(2)[0],yw),(fcv[0],yw))
-for y1,y2 in ((fcv[1],Y+20.32),(Y+20.32,yw),(yw,tr(3)[1])): s.wire((fcv[0],y1),(fcv[0],y2))
-# CV OUT (decision 165): U107B inverts FCV by 52k/100k back to 1 V/oct of the channel's total cutoff control
+for y1,y2 in ((fcv[1],Y+20.32),(Y+20.32,YR)): s.wire((fcv[0],y1),(fcv[0],y2))
+# V/OCT trimmer (decision 230): rheostat from FCV to both ladders' R110 / R160, so it scales neither CV OUT nor the HPF
+tr=s.place("Device","R_Potentiometer_Trim","RV182","10k V/OCT",93.98+DX,Y-30.48,90,fp=TRIM,props=P("SX-TRIM-003",Manufacturer="BOCHEN",MPN="3296W-1-103",Supplier="LCSC",SupplierPN="C118954",Note="Clockwise raises the V/oct scale (decision 230)"))
+tn=lt(tr(1),3.81); s.wire(tr(1),tn); s.wire(tn,lt(tn,3.81)); s.label("FCV",lt(tn,3.81),180)
+s.wire(tn,(tn[0],tr(2)[1]-1.27),(tr(2)[0],tr(2)[1]-1.27),tr(2))
+s.wire(tr(3),rt(tr(3),5.08)); s.label("FLAD",rt(tr(3),5.08),0)
+# CV OUT (decision 165): U107B inverts FCV by 53k/100k back to 1 V/oct into a 50k input (decision 230) of the channel's total cutoff control
 sp=OA("TL072","U91072",2,86.36+DX,Y+55.88,"SX-IC-007")
 s.wire(sp(5),lt(sp(5)),up(lt(sp(5)))); gnd(up(lt(sp(5))),180)
 r189=R("R189","100k","SX-R-007",78.74,sp(6)[1]); s.wire(r189(1),lt(r189(1),2.54)); s.label("FCV",lt(r189(1),2.54),180)
 nn=(sp(6)[0]-2.54,sp(6)[1]); s.wire(r189(2),nn,sp(6))
 YF=sp(6)[1]+7.62
-r190=R("R190","51k","SX-R-093",nn[0]+6.35,YF); r191=R("R191","1k","SX-R-035",nn[0]+16.51,YF)
+r190=R("R190","51k","SX-R-093",nn[0]+6.35,YF); r191=R("R191","2k","SX-R-003",nn[0]+16.51,YF)
 s.wire(nn,(nn[0],YF),r190(1)); s.wire(r190(2),r191(1))
 no=(sp(7)[0]+5.08,sp(7)[1]); s.wire(sp(7),no); s.wire(r191(2),(no[0],YF),no)
 r192=R("R192","1k","SX-R-035",no[0]+7.62,no[1],Note="CV OUT series resistor: short-proof, isolates cable capacitance (decision 165)"); s.wire(no,r192(1))

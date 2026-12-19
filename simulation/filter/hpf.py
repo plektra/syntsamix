@@ -50,7 +50,7 @@ RS = 10e3        # summer and inverter resistors
 MVDB = 0.033     # SSI2162 control law, V/dB (positive attenuates)
 # cutoff: FCV -> 3k6 -> the four integrator control pins (5k each, 4.5k to 5.5k) with 620R to AGND
 RA, RB, RPIN, NPIN = 3.6e3, 620.0, 5e3, 4
-# cutoff summer (filter_build.py): 100k in, V/oct feedback 192k nominal (182k to 202k with RV182)
+# cutoff summer (filter_build.py): 100k in, V/oct feedback 192k, fixed (decision 230)
 RF_NOM = 192e3
 LADDER_F0 = 1050.0   # Hz at 0 V of cutoff control (third EKB14 chip, BREADBOARD.md)
 POT_CV = 15.1 / 3    # cutoff pot's end positions in CV volts (cutoff/run.py)

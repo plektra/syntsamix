@@ -1,6 +1,6 @@
 {
  "title": "Channel card: filter",
- "date": "2026-10-05",
+ "date": "2026-12-19",
  "rev": "0.2",
  "dnp": [],
  "comments": [
@@ -9,7 +9,7 @@
   "JP101/JP151 open = hot drive; both fitted = medium",
   "JP182 fitted (default) = self-oscillation, open = limited; provisional: R111/161, R120/170, R123/173, R194"
  ],
- "field_at": {"RV184": {"Reference": [10.16, -11.43], "Value": [10.16, -8.89]}, "JP182": {"Reference": [1.27, -3.81], "Value": [2.54, 6.35]}},
+ "field_at": {"RV182": {"Reference": [0, 3.81], "Value": [0, 6.35]}, "RV184": {"Reference": [10.16, -11.43], "Value": [10.16, -8.89]}, "JP182": {"Reference": [1.27, -3.81], "Value": [2.54, 6.35]}},
  "left_fields": [
   "R120",
   "R170",

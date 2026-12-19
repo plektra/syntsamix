@@ -366,7 +366,7 @@ First without the zeners: feed the CV input from a lab supply (or a ±12 V divid
 
 Decide: take C11's figures as midway between the C10 and C12 columns. Keep C11 if its pin voltage stays below the measured recovery level with margin and its pot ends are within about 20 cents; otherwise move one zener step (C10 if the dropout comes earlier than the datasheet says, C12 if the knee bends the ends), using that pair's measured column directly.
 
-**Pin range without the zeners, on the soldered board (planned 2026-12-17, next session; no soldering).** The V/OCT trimmer move (`hardware/channel-card/STATUS.md`, Next 0b **[proposed]**) lets the pin reach about ±134 mV at the clamp instead of ±128 mV, so this chip's real dropout and recovery count. Setup: CH2 (DC) off the CV lead and through a loose 47 kΩ to the 6E wire (pin 15), about 21 mV per volt; CV lead open; meter on 6E; scope DC-coupled on U2 pin 1; CH1 100 Hz at 0.5 Vrms; RV2 at zero, RV1 wiper 0 V (pin about −14 mV).
+**Pin range without the zeners, on the soldered board (planned 2026-12-17, next session; no soldering).** The V/OCT trimmer move (decision 230, drawn 2026-12-19) lets the pin reach about ±135 mV (±140 mV with the trimmer at its end) at the clamp instead of ±128 mV, so this chip's real dropout and recovery count. Setup: CH2 (DC) off the CV lead and through a loose 47 kΩ to the 6E wire (pin 15), about 21 mV per volt; CV lead open; meter on 6E; scope DC-coupled on U2 pin 1; CH1 100 Hz at 0.5 Vrms; RV2 at zero, RV1 wiper 0 V (pin about −14 mV).
 
 | Step | Reading |
 |---|---|

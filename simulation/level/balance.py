@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 """Channel card BALANCE control: the control split after the Level sheet's summer (decision 227).
-Circuit and values for the 100 k pot confirmed (the user, 2026-12-19); not drawn.
+Circuit and values for the 100 k pot confirmed (the user, 2026-12-19); drawn the same day.
 
 The summer's output VC (run.py; -33 mV/dB, a positive VC lowers the gain) no longer feeds both
 SSI2162 control pins. Each side gets VC plus a positive offset when the knob is turned away

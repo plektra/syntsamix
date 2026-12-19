@@ -5,7 +5,8 @@
 Same parts, references and connections as level_build.py, which stays the
 reference netlist: check_netlist.py level.json compares this drawing with it.
 Layout: L and R audio rows across the top (input network, SSI2162, I-V stage,
-polarity inverter), the fader-law control circuit below, then the MUTE and DUCK
+polarity inverter), the fader-law control circuit below, the BALANCE control at the
+right (decision 227), then the MUTE and DUCK
 buttons (their spare pole switches the control voltage, decision 142) and the supply decoupling.
 """
 import json,os
@@ -37,9 +38,9 @@ v=s.place("syntsamix","SSI2162","U201","SSI2162",XV,YV,0,fp="Package_SO:SSOP-10_
 s.wire(v(10),up(v(10),5.08)); s.power("+15V",up(v(10),5.08))
 s.wire(v(6),dn(v(6),5.08)); s.power("-15V",dn(v(6),5.08))
 s.wire(v(5),dn(v(5),5.08),rt(dn(v(5),5.08),5.08)); gnd(rt(dn(v(5),5.08),5.08))
-# control inputs VC1, VC2 joined, labelled VC
-vc=dn(v(3),7.62); s.wire(v(3),vc); s.wire(v(8),dn(v(8),7.62)); s.wire(vc,dn(v(8),7.62))
-s.wire(vc,lt(vc,5.08)); s.label("VC",lt(vc,5.08),180)
+# control inputs VC1 (left) and VC2 (right), apart since BALANCE (decision 227)
+for pin,net,d in ((3,"VC_L",7.62),(8,"VC_R",12.7)):
+    e=dn(v(pin),d); f=(v(3)[0]-5.08,e[1]); s.wire(v(pin),e,f); s.label(net,f,180)
 # mode resistor (DNP = Class AB)
 m=up(v(1),7.62); s.wire(v(1),m,lt(m,7.62))
 r=R("R206","14k3","SX-R-030",m[0]-7.62,m[1]-3.81,0,Note="DNP = Class AB (default); fit for Class A, mode current about 1 mA (datasheet Rev 1.2)")
@@ -149,6 +150,56 @@ rf=R("R215","10k","SX-R-002",254.0,182.88); cf=C("C224","1u","SX-C-010",254.0,17
 s.wire((SUMX,182.88),rf(1)); s.wire((SUMX,172.72),cf(1)); s.wire(rf(2),(so[0],182.88)); s.wire(cf(2),(so[0],172.72))
 s.wire((so[0],172.72),(so[0],182.88)); s.wire((so[0],182.88),so)
 
+# ------------------------------------------------------------- BALANCE (decision 227)
+# DC only: the buffered wiper voltage and its inverse each push one VCA control pin up (cut) through a diode; the
+# diode drop leaves both sides at VC around the centre detent. Values: simulation/level/balance.py
+XP,YP=330.2,152.4
+bp=s.place("Device","R_Potentiometer_MountingPin","RV202","100k lin BALANCE",XP,YP,0,fp="syntsamix:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_MP",
+           props=P("SX-POT-018",Manufacturer="Alpha",Supplier="Thonk",SupplierPN="POT_SPECIAL__T18-SHAFT__CENTRE-DET_B100K",Note="Centre detent; clockwise end (pin 3) cuts the left side. Measure before soldering: wiper at 46 to 54 % at the detent (decision 227)"))
+na=(XP,YP-12.7); nb=(XP,YP+12.7)
+s.wire(bp(1),na); s.wire(bp(3),nb)
+r228=R("R228","22k","SX-R-047",XP,na[1]-7.62,0); s.wire(r228(2),na); s.wire(r228(1),up(r228(1))); s.power("-15V",up(r228(1)),180)
+r226=R("R226","22k","SX-R-047",XP,nb[1]+7.62,0); s.wire(nb,r226(1)); s.wire(r226(2),dn(r226(2),7.62)); s.power("+15V",dn(r226(2),7.62),180)
+for ref,nd in (("R229",na),("R227",nb)):
+    q=R(ref,"13k","SX-R-011",XP+12.7,nd[1]); s.wire(nd,q(1)); s.wire(q(2),rt(q(2)),dn(rt(q(2)))); gnd(dn(rt(q(2))))
+ym=YP+43.18; s.wire(bp("MP"),lt(bp("MP")),(bp("MP")[0]-2.54,ym))
+jb=s.place("Jumper","SolderJumper_2_Bridged","JP202","FRAME",bp("MP")[0]+2.54,ym,0,fp="Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",props=P("none (PCB solder jumper)",Note="Pot frame to AGND (decision 210)"))
+s.wire((bp("MP")[0]-2.54,ym),jb(1)); s.wire(jb(2),rt(jb(2)),dn(rt(jb(2)))); gnd(dn(rt(jb(2))))
+nw=(358.14,YP); s.wire(bp(2),nw)
+r230=R("R230","5k6","SX-R-119",nw[0],YP+7.62,0); s.wire(nw,r230(1)); gnd(r230(2))
+r231=R("R231","47k","SX-R-032",367.03,YP); s.wire(nw,r231(1))
+nt=(375.92,YP); s.wire(r231(2),nt)
+c236=C("C236","220n","SX-C-014",nt[0],YP+7.62,0); s.wire(nt,c236(1)); gnd(c236(2))
+ba=OA("TL072","U206",1,398.78,YP+2.54,"SX-IC-007"); s.wire(nt,ba(3))
+nf=(388.62,YP+17.78); s.wire(ba(2),(nf[0],ba(2)[1]),nf); oa=(411.48,ba(1)[1]); s.wire(ba(1),oa)
+r232=R("R232","36k","SX-R-097",398.78,nf[1]); s.wire(nf,r232(1)); s.wire(r232(2),(oa[0],nf[1]),oa)
+r233=R("R233","10k","SX-R-002",nf[0],nf[1]+7.62,0); s.wire(nf,r233(1)); gnd(r233(2))
+s.wire(oa,rt(oa,7.62)); s.label("BAL_P",rt(oa,7.62),0)
+YI=YP+55.88
+bi=OA("TL072","U92062",2,398.78,YI,"SX-IC-007"); s.wire(bi(5),lt(bi(5)),up(lt(bi(5)))); gnd(up(lt(bi(5))),180)
+ni=(386.08,bi(6)[1]); s.wire(ni,bi(6))
+r234=R("R234","33k","SX-R-006",375.92,ni[1]); s.wire(r234(2),ni); s.wire(r234(1),lt(r234(1),5.08)); s.label("BAL_P",lt(r234(1),5.08),180)
+oi=(411.48,bi(7)[1]); s.wire(bi(7),oi)
+r235=R("R235","33k","SX-R-006",398.78,ni[1]+12.7); s.wire(ni,(ni[0],ni[1]+12.7),r235(1)); s.wire(r235(2),(oi[0],ni[1]+12.7),oi)
+s.wire(oi,rt(oi,7.62)); s.label("BAL_N",rt(oi,7.62),0)
+def balance_side(Pn,src,o,d,opa,unit,pins,tp,y):
+    rr=lambda n:f"R{n+o}"
+    dd=s.place("Device","D",d,"1N4148W",452.12,y,180,fp="Diode_SMD:D_SOD-123",props=P("SX-D-003"))
+    s.wire(dd(2),lt(dd(2),5.08)); s.label(src,lt(dd(2),5.08),180)
+    nk=(462.28,y); s.wire(dd(1),nk)
+    rg=R(rr(236),"3k3","SX-R-123",nk[0],y+7.62,0); s.wire(nk,rg(1)); gnd(rg(2))
+    rk=R(rr(237),"24k","SX-R-031",472.44,y); s.wire(nk,rk(1)); np=(482.6,y); s.wire(rk(2),np)
+    ra=R(rr(238),"10k","SX-R-002",472.44,y-15.24); s.wire(ra(1),lt(ra(1),5.08)); s.label("VC",lt(ra(1),5.08),180); s.wire(ra(2),(np[0],y-15.24),np)
+    a=OA("OPA2171",opa,unit,502.92,y+2.54,"SX-IC-021"); s.wire(np,a(pins[0]))
+    nn=(492.76,y+17.78); s.wire(a(pins[1]),(nn[0],a(pins[1])[1]),nn)
+    out=(515.62,a(pins[2])[1]); s.wire(a(pins[2]),out)
+    rf=R(rr(239),"10k","SX-R-002",502.92,nn[1]); s.wire(nn,rf(1)); s.wire(rf(2),(out[0],nn[1]),out)
+    r1=R(rr(240),"24k","SX-R-031",nn[0],nn[1]+7.62,0); r2=R(rr(241),"3k3","SX-R-123",nn[0],nn[1]+17.78,0)
+    s.wire(nn,r1(1)); s.wire(r1(2),r2(1)); gnd(r2(2))
+    t=rt(out,7.62); s.wire(out,t); s.wire(t,rt(t,7.62)); s.label(f"VC_{Pn}",rt(t,7.62),0); s.tp(tp,f"VC_{Pn}",t,"down")
+balance_side("L","BAL_P",0,"D205","U207",1,(3,2,1),"TP206",YP-2.54)
+balance_side("R","BAL_N",50,"D206","U92072",2,(5,6,7),"TP207",YP+60.96)
+
 # ------------------------------------------------------------- buttons
 # decision 142: pole 1 switches the control voltage (pressed 2-3: source into R216/R217); the summer's 10 ms smoothing ramps it.
 # Pin 1 stays open and a 100k holds the resistor end at AGND when released: no contact sequence can short the source to ground.
@@ -173,15 +224,15 @@ NOCONNECT=[b1(1),b1(4),b2(1),b2(4)]
 
 # ------------------------------------------------------------- supplies and decoupling
 x=210.82
-for t,part in (("U92023","NE5532"),("U92033","NE5532"),("U92043","OPA2171"),("U92053","TL072")):
+for t,part in (("U92023","NE5532"),("U92033","NE5532"),("U92043","OPA2171"),("U92053","TL072"),("U92063","TL072"),("U92073","OPA2171")):
     u=s.place("Amplifier_Operational",SYM.get(part,part),t,part,x,358.14,0,3,SO8,P({"NE5532":"SX-IC-004","TL072":"SX-IC-007","OPA2171":"SX-IC-021"}[part],**{**TI,**MPN.get(part,{})}))
     s.wire(u(8),up(u(8),5.08)); s.power("+15V",up(u(8),5.08))
     s.wire(u(4),dn(u(4),5.08)); s.power("-15V",dn(u(4),5.08))
     x+=15.24
-k=225; x=320.04
-for i in range(5):
-    cp=C(f"C{k}","100n","SX-C-002",x,345.44,0); s.power("+15V",cp(1)); gnd(cp(2)); k+=1
-    cn=C(f"C{k}","100n","SX-C-002",x,373.38,0); s.wire(cn(1),up(cn(1),2.54)); s.power("-15V",up(cn(1),2.54),180); gnd(cn(2)); k+=1
+x=320.04
+for k in (225,227,229,231,233,237,239):   # C235, C236 are used above
+    cp=C(f"C{k}","100n","SX-C-002",x,345.44,0); s.power("+15V",cp(1)); gnd(cp(2))
+    cn=C(f"C{k+1}","100n","SX-C-002",x,373.38,0); s.wire(cn(1),up(cn(1),2.54)); s.power("-15V",up(cn(1),2.54),180); gnd(cn(2))
     x+=12.7
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'

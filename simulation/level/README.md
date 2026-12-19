@@ -13,7 +13,7 @@
 
 These are simulations with generic models: confirm on the breadboard fader test (`simulation/filter/BREADBOARD.md`).
 
-## BALANCE control split (decision 227, circuit confirmed, and values for the 100 kΩ pot confirmed, not drawn)
+## BALANCE control split (decision 227, circuit confirmed, and values for the 100 kΩ pot confirmed, drawn 2026-12-19)
 
 `balance.py` simulates the split of the summer's output VC into VC_L and VC_R and writes `balance-results.txt`. Run it with `python3 simulation/level/balance.py`.
 

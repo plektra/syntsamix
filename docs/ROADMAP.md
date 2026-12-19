@@ -18,6 +18,7 @@
 
 ## Backlog (after the prototype)
 
+- Re-source the panel pots and knobs from the EU if the prototype's import costs (Thonk, Tayda) turn out high (decision 229; leads in its record: Alps RK09L114001E at Mouser for BALANCE, Uraltone and Exploding Shed for the plain T18 pots; the reverse-log and 500 kΩ types are still to be searched).
 - Channel HPF: moved into the prototype by decision 217 (2026-12-09); schematic drawn 2026-12-10 (values proposed until breadboard test 15); next steps in `docs/CONTINUE-FROM-HERE.md`, item 8a
 - Filter temperature compensation (decision 141): put a +3300 ppm/K resistor back in the SSI2144 FREQ leg (R108/R158, now a plain 820 Ω with 180 Ω; Vishay TFPT 820 Ω +4110 ppm/K as in decision 130, in 0805 or with a 0603 footprint) if breadboard test 12 or the prototype shows the cutoff drifting audibly with warm-up. Test 12 (2026-12-17) gives no reason to so far: the scale, which is what this resistor corrects, drifted only about 40 cents over 3 octaves under a hair dryer; the larger drift (about −200 cents) is a common tuning shift inside the chip. The warm prototype decides
 - Compressor detector temperature compensation (decision 149): put a +3300 ppm/K resistor back as R421 (Vishay TFPT 820 Ω + 180 Ω pair as decision 130, or another 1k +3300 ppm/K part) if the prototype's compression drifts audibly as the case warms up (simulated: threshold about 2 dB over 15-45 °C without it)

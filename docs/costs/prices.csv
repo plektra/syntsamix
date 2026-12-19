@@ -128,7 +128,7 @@ SX-CONN-027,2.30,EUR,Mouser 806-KPJX-PM-4S,2026-10-19,hand,"Kycon KPJX-PM-4S pan
 SX-CONN-028,0.103,EUR,Mouser 306-VHR-4N,2026-10-19,hand,"JST VHR-4N housing (decision 182); 0.078 at 100",,
 SX-CONN-029,0.198,EUR,Mouser 306-SVH-21T-P1.1,2026-10-19,hand,"JST SVH-21T-P1.1 contact (decision 182); 0.077 at 10",,
 SX-Q-003,0.0118,USD,LCSC C7420354 (1+),2026-11-24,preferred,MMBT3906 hongjiacheng; 501k in stock,,
-SX-POT-016,1.29,USD,estimate (as SX-POT-003),2026-11-25,hand,Alpha RD901F-40-15K-B100K (decision 197); supplier not chosen
+SX-POT-016,1.69,GBP,Thonk,2026-12-19,hand,Alpha RD901F-40-15K-B100K (decisions 197 and 229)
 SX-CONN-030,0.10,EUR,estimate (as SX-CONN-005),2026-11-25,hand,pin header 1x2 (decision 200)
 SX-D-019,0.0384,USD,LCSC C20615815,2026-12-04,preferred,H24VND3BA (hongjiacheng) bidirectional 24 V TVS SOD-323: channel ESD clamps (decision 210),,
 SX-R-057,0.0028,USD,LCSC C17782,2026-12-10,extended,620R 1% 0805 UNI-ROYAL 0805W8F6200T5E: JLCPCB extended (channel HPF R662)
@@ -141,3 +141,7 @@ SX-CONN-031,0.417,EUR,Mouser 710-61201021621 (1+),2026-12-10,hand,"Wurth 6120102
 SX-CONN-032,0.426,EUR,Mouser 710-61201023021 (1+),2026-12-10,hand,"Wurth 61201023021 2x5 IDC socket, off-board (power chain, decision 224); 0.382 at 50, 0.346 at 96, 0.302 at 576",,50:0.897;96:0.812;576:0.709
 SX-WIRE-007,2.13,EUR,Mouser 710-63911015521CAB,2026-12-10,hand,"Wurth 63911015521CAB 10-way flat cable (decision 224), 1 m cut, price per metre; 1.95 at 5, 1.78 at 10, 1.56 at 30",,5:0.915;10:0.836;30:0.732
 SX-POT-018,1.77,GBP,Thonk,2026-12-19,hand,Alpha 9 mm T18 B100K centre detent (decision 227)
+SX-R-121,0.0026,USD,LCSC C17866,2026-12-19,extended,91k 1% 0805 UNI-ROYAL 0805W8F9102T5E
+SX-R-122,0.0029,USD,LCSC C17501,2026-12-19,preferred,180k 1% 0805 UNI-ROYAL 0805W8F1803T5E: JLCPCB preferred
+SX-R-123,0.0028,USD,LCSC C26010,2026-12-19,basic,3k3 1% 0805 UNI-ROYAL 0805W8F3301T5E: JLCPCB basic
+SX-TRIM-003,0.1826,USD,LCSC C118954 (1+),2026-12-19,hand,BOCHEN 3296W-1-103 (decision 230); 0.1334 at 50+; 87882 in stock 2026-12-19

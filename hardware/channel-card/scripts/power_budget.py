@@ -23,17 +23,18 @@ RDROP=300.0   # R506 + R507 in front of the 78L05 (decision 193)
 # part: (count, typ mA, max mA, rails) -- "pm" = both ±15 V, "p" = +15 V only
 parts={
  "NE5532":(8,6.0,16.0,"pm"),
- "TL072 (incl. U1 receiver, decision 143; U601-U605 of the HPF, decision 217)":(10,2.8,5.0,"pm"),
+ "TL072 (incl. U1 receiver, decision 143; U601-U605 of the HPF, decision 217; U206 BALANCE, decision 227)":(11,2.8,5.0,"pm"),
  "TL062 (U401, U404)":(2,0.4,0.5,"pm"),
- "OPA2171 (U204, fader buffer and control summer)":(1,0.95,1.19,"pm"),
+ "OPA2171 (U204, fader buffer and control summer; U207 BALANCE adders, decision 227)":(2,0.95,1.19,"pm"),
  "SSI2144 (ICC/IEE, worse rail)":(2,5.2,6.4,"pm"),
  "SSI2162 (U201; U611-U613 of the HPF, decision 217)":(4,6.0,8.0,"pm"),
  "LM13700 incl. Q current (both IABC at 482 uA, JP182 fitted, decision 200)":(1,3.6,5.0,"pm"),
  "LM339 (meter)":(2,0.8,2.5,"p"),
 }
 led_btn=(V15-2.0)/12.0                     # 9 button LEDs (HPF added, decision 217), 12k from +15 V
-fixed_p={"LM317 divider 2k4":(6.25,6.25),"CUTOFF and offset pots, refs (+15 V)":(1.8,1.8)}
-fixed_m={"LM337 divider 2k4":(6.25,6.25),"fader and pots (-15 V)":(1.5,1.5),"VEE zener, R505 10k (BZT52C6V2, 5.89 V min)":((V15-6.2)/10.0,(V15-5.89)/10.0)}
+fixed_p={"LM317 divider 2k4":(6.25,6.25),"CUTOFF and offset pots, refs (+15 V)":(1.8,1.8),
+         "BALANCE divider; max: U206 drive at full turn (decision 227, balance.py)":(0.43,3.6)}
+fixed_m={"LM337 divider 2k4":(6.25,6.25),"fader and pots (-15 V)":(1.5,1.5),"BALANCE divider; max: U206 sink at full turn (decision 227)":(0.43,1.0),"VEE zener, R505 10k (BZT52C6V2, 5.89 V min)":((V15-6.2)/10.0,(V15-5.89)/10.0)}
 btn=(4.5*led_btn,9*led_btn)              # typical: about half the buttons lit
 # HPF cutoff divider R661 + R662 (4k22) on FCV: U107 sources or sinks it, so it loads either rail
 fcv=(0.5,2.6)
