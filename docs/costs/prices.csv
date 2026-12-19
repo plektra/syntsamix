@@ -140,3 +140,4 @@ SX-C-030,0.0924,USD,LCSC C97907,2026-12-10,extended,Murata GRM2195C1H153JA01D 15
 SX-CONN-031,0.417,EUR,Mouser 710-61201021621 (1+),2026-12-10,hand,"Wurth 61201021621 2x5 box header (decision 224); 0.382 at 50, 0.342 at 100, 0.304 at 260",,50:0.916;100:0.820;260:0.729
 SX-CONN-032,0.426,EUR,Mouser 710-61201023021 (1+),2026-12-10,hand,"Wurth 61201023021 2x5 IDC socket, off-board (power chain, decision 224); 0.382 at 50, 0.346 at 96, 0.302 at 576",,50:0.897;96:0.812;576:0.709
 SX-WIRE-007,2.13,EUR,Mouser 710-63911015521CAB,2026-12-10,hand,"Wurth 63911015521CAB 10-way flat cable (decision 224), 1 m cut, price per metre; 1.95 at 5, 1.78 at 10, 1.56 at 30",,5:0.915;10:0.836;30:0.732
+SX-POT-018,1.77,GBP,Thonk,2026-12-19,hand,Alpha 9 mm T18 B100K centre detent (decision 227)

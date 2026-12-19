@@ -34,7 +34,7 @@ Signal flow per channel: input receiver and trim (with soft clip) → low-cut (s
 |---|---|---|
 | Input | Balanced inputs | confirmed |
 | Mono sources | L/MONO input: with only the L jack plugged in, the signal feeds both sides through the R jack's switch contacts. No panel switch | confirmed |
-| Balance | BALANCE knob (decision 227, replacing 22): cut only, the far side fades to off, both sides at fader level at centre; one linear pot offsets the two control pins of the channel VCA, no audio in the pot; acts with the fader (post-fader AUX and the buses follow, PFL, meter and SC send do not) | confirmed; circuit and values **[proposed]** |
+| Balance | BALANCE knob (decision 227, replacing 22): cut only, the far side fades to off, both sides at fader level at centre; one linear pot offsets the two control pins of the channel VCA, no audio in the pot; acts with the fader (post-fader AUX and the buses follow, PFL, meter and SC send do not) | confirmed, circuit and values too (2026-12-19); not drawn |
 | Input module | Jacks sit on a separate passive input module on a 12-pin IDC header (`INPUT-MODULE.md`, decision 181); the prototype module is 6.3 mm, with 3.5 mm and D-SUB bundle modules later | confirmed |
 | Input connectors | 2x 6.3 mm TRS (L/MONO and R), balanced; an unbalanced TS plug works with ring and sleeve shorted, so Eurorack gear connects with a 3.5 mm TS to 6.3 mm TS cable. The R jack needs switch contacts on tip and ring for L/MONO normalling (part to be chosen from datasheets). All jacks on the mixer are 6.3 mm | confirmed |
 | Input level range | From -10 dBV consumer line up to Eurorack hot signals of ±12 V peak (24 Vpp), with no clipping at minimum trim | confirmed |

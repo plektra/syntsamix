@@ -3,17 +3,19 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 """Channel card BALANCE control: the control split after the Level sheet's summer (decision 227).
-Everything here is [proposed]: the circuit is not drawn.
+Circuit and values for the 100 k pot confirmed (the user, 2026-12-19); not drawn.
 
 The summer's output VC (run.py; -33 mV/dB, a positive VC lowers the gain) no longer feeds both
 SSI2162 control pins. Each side gets VC plus a positive offset when the knob is turned away
 from it:
 
-  RV   BALANCE pot, linear, +15 V (clockwise end) to -15 V, wiper W
-  RT / RB from W to AGND, tap T: the load bends the pot's law (little near the centre, fast near
-       the stops) and the tap keeps the buffer inside the TL072's input range (about +-9 V)
-  CW   from W to AGND: smooths the wiper
-  A1   follower on T -> BP;  A2 inverter (RI, RI) -> BN = -BP
+  RV   BALANCE pot, 100 k linear with centre detent (Thonk B100K, SX-POT-018), wiper W; each end on
+       a divider RS from its 15 V rail (clockwise end: +15 V) and RP to AGND, about +-5.6 V open:
+       a 100 k track straight across +-15 V with the load this law needs would exceed its rating
+  RL   from W to AGND: the load bends the pot's law (little near the centre, fast near the stops);
+       it also puts the wiper at 0 V (centre) if the wiper lifts
+  RW / CW from W to T: smooths the wiper
+  A1   non-inverting on T, gain 1 + RGF / RGS -> BP;  A2 inverter (RI, RI) -> BN = -BP
   per side (L from BP: clockwise cuts L; R from BN: anticlockwise cuts R):
        B -D- K, RG from K to AGND: K = 0 until B passes the diode's knee, then B minus the diode
        P: RA from VC, RK from K; amplifier non-inverting on P with RF and RS1 + RS2 to AGND
@@ -43,8 +45,9 @@ _level = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_level)
 OPAMP, MODELS, RRO, MV_PER_DB, run = _level.OPAMP, _level.MODELS, _level.RRO, _level.MV_PER_DB, _level.run
 
-# proposed values (E24)
-VALUES = dict(rp=500e3, rt=30e3, rb=47e3, cw=220e-9, ri=33e3, ra=10e3, rk=24e3, rg=3.3e3, rf=10e3, rs1=24e3, rs2=3.3e3)
+# confirmed values (E24)
+VALUES = dict(rp=100e3, rs=22e3, rpd=13e3, rl=5.6e3, rw=47e3, cw=220e-9, rgf=36e3, rgs=10e3, ri=33e3, ra=10e3, rk=24e3, rg=3.3e3,
+              rf=10e3, rs1=24e3, rs2=3.3e3, vcc=15.0, vee=15.0)
 TRACK_W = 0.05      # Alpha RD901F, B taper: rated track power (hardware/CLAUDE.md, decisions 129 and 131)
 
 # fader positions for the cross-checks: VC from results.txt of run.py (gain = -VC / 33 mV)
@@ -57,15 +60,21 @@ def circuit(x, vc=0.0, temp=25.0, extra="", **over):
     xs = min(max(x, 1e-6), 1 - 1e-6)
     return f"""* balance control split
 .options TEMP={temp} TNOM=25
-Vcc vcc 0 15
-Vee vee 0 -15
+Vcc vcc 0 {v['vcc']}
+Vee vee 0 -{v['vee']}
 Vc vc 0 {vc}
-Rup vcc w {v['rp'] * (1 - xs):.6g}
-Rdn w vee {v['rp'] * xs:.6g}
-RT w t {v['rt']:.6g}
-RB t 0 {v['rb']:.6g}
-CW w 0 {v['cw']:.6g}
-X1 t bpo bpo opamp
+RSH vcc hi {v['rs']:.6g}
+RPH hi 0 {v['rpd']:.6g}
+RSN vee lo {v['rs']:.6g}
+RPN lo 0 {v['rpd']:.6g}
+Rup hi w {v['rp'] * (1 - xs):.6g}
+Rdn w lo {v['rp'] * xs:.6g}
+RL w 0 {v['rl']:.6g}
+RW w t {v['rw']:.6g}
+CW t 0 {v['cw']:.6g}
+X1 t mb bpo opamp
+RGF mb bpo {v['rgf']:.6g}
+RGS mb 0 {v['rgs']:.6g}
 Vib bpo bp 0
 RI1 bp ni {v['ri']:.6g}
 RI2 ni bn {v['ri']:.6g}
@@ -94,8 +103,9 @@ OP = """.control
 op
 let vl=v(vcl)
 let vr=v(vcr)
-let vt=v(t)
-let iup=(15-v(w))
+let vt=v(bpo)
+let iup=(v(hi)-v(w))
+let irs=(v(vcc)-v(hi))
 let ibp=-i(vib)
 print vl
 print vr
@@ -138,12 +148,15 @@ def track_stress(**over):
 
 
 def settle():
-    """Knob jumps from centre to 80 % rotation: time for VC_L to reach 90 % of its change. The pot is its
-    Thevenin equivalent at 80 % (9 V open, 80 k), stepped from 0 V, so the first instants are slightly fast."""
+    """Knob jumps from centre to 80 % rotation: time for VC_L to reach 90 % of its change. The pot with its
+    end dividers is its Thevenin equivalent at 80 %, stepped from 0 V, so the first instants are slightly fast."""
     v = VALUES
+    ve, rt = v["vcc"] * v["rpd"] / (v["rs"] + v["rpd"]), v["rs"] * v["rpd"] / (v["rs"] + v["rpd"])
+    up, dn = rt + 0.2 * v["rp"], rt + 0.8 * v["rp"]
     net = circuit(0.5)
-    net = net.replace(f"Rup vcc w {v['rp'] * 0.5:.6g}\nRdn w vee {v['rp'] * 0.5:.6g}\n",
-                      f"Vth th 0 PWL(0 0 1m 0 1.001m 9)\nRth th w {v['rp'] * 0.8 * 0.2:.6g}\n")
+    head, rest = net.split("RSH vcc hi", 1)
+    net = (head + f"Vth th 0 PWL(0 0 1m 0 1.001m {ve * (dn - up) / (dn + up):.6g})\nRth th w {up * dn / (up + dn):.6g}\n"
+           + "RL w 0" + rest.split("RL w 0", 1)[1])
     assert "Vth" in net
     net = net.replace(".end\n", """.tran 20u 120m
 .control
@@ -159,11 +172,11 @@ meas tran vf FIND v(vcl) AT=119m
 
 
 def main():
-    out = ["BALANCE control split [proposed] (decision 227)",
-           "  values: pot {rp:.0f}, RT {rt:.0f}, RB {rb:.0f}, CW {cw:.2g}, RI {ri:.0f}, RA {ra:.0f}, RK {rk:.0f}, RG {rg:.0f}, RF {rf:.0f}, RS {rs1:.0f} + {rs2:.0f}".format(**VALUES),
+    out = ["BALANCE control split (decision 227), 100 k centre-detent pot",
+           "  values: pot {rp:.0f}, RS {rs:.0f}, RP {rpd:.0f}, RL {rl:.0f}, RW {rw:.0f}, RGF {rgf:.0f}, RGS {rgs:.0f}, CW {cw:.2g}, RI {ri:.0f}, RA {ra:.0f}, RK {rk:.0f}, RG {rg:.0f}, RF {rf:.0f}, RS {rs1:.0f} + {rs2:.0f}".format(**VALUES),
            "",
            "Law at fader 0 dB, 25 C (rotation: 0 % = fully anticlockwise, 50 % = centre, 100 % = fully clockwise)",
-           "  rotation   tap (V)   L (dB)    R (dB)"]
+           "  rotation   buf (V)   L (dB)    R (dB)"]
     for x in (0.0, 0.05, 0.10, 0.20, 0.30, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.0):
         l, r, vt, _, _ = point(x)
         out.append(f"  {x*100:5.0f} %   {vt:7.2f}   {l:7.1f}   {r:7.1f}")
@@ -188,7 +201,7 @@ def main():
     out += ["", "Symmetry: cut of R anticlockwise minus cut of L clockwise at the same angle (dB, fader 0 dB)"]
     out.append("  " + "  ".join(f"{int(d*100)} %: {point(0.5 - d)[1] - point(0.5 + d)[0]:+.2f}" for d in (0.1, 0.25, 0.4, 0.5)))
     out += ["", "Tolerances (cut of L at 60 / 75 / 90 % rotation, dB)"]
-    for name, kw in (("nominal", {}), ("pot +20 %", dict(rp=600e3)), ("pot -20 %", dict(rp=400e3)), ("60 C", dict(temp=60.0)), ("5 C", dict(temp=5.0))):
+    for name, kw in (("nominal", {}), ("pot +20 %", dict(rp=120e3)), ("pot -20 %", dict(rp=80e3)), ("60 C", dict(temp=60.0)), ("5 C", dict(temp=5.0))):
         out.append(f"  {name:<10} " + "  ".join(f"{point(x, **kw)[0]:7.1f}" for x in (0.6, 0.75, 0.9)))
     out.append("  pot centre off by 3 % of the turn (wiper at 53 %): L {0:.2f} dB, R {1:.2f} dB".format(*point(0.53)[:2]))
     out.append("  pot centre off by 5 % of the turn (wiper at 55 %): L {0:.2f} dB, R {1:.2f} dB".format(*point(0.55)[:2]))
@@ -196,11 +209,10 @@ def main():
     out += ["", "Pot track",
             f"  worst track current {i*1e3:.3f} mA at {x*100:.1f} % rotation; rated {rated*1e3:.3f} mA "
             f"(50 mW over {VALUES['rp']/1e3:.0f} k): {100*(i/rated)**2:.0f} % of the rated power density",
-            f"  whole track at centre: {1e3 * 30**2 / VALUES['rp']:.1f} mW"]
-    i2, x2, rated2 = track_stress(rp=100e3)
+            f"  divider current from each rail: {(15 - VALUES['vcc'] * VALUES['rpd'] / (VALUES['rs'] + VALUES['rpd'])) / VALUES['rs'] * 1e3:.2f} mA"]
     out.append(f"  buffer A1 output current at full turn: {abs(point(1.0)[4])*1e3:.2f} mA")
-    out.append(f"  the same network on a 100 k pot: {i2*1e3:.3f} mA against {rated2*1e3:.3f} mA rated, {100*(i2/rated2)**2:.0f} %; "
-               "cut of L at 60 / 75 / 90 %: " + " / ".join(f"{point(x, rp=100e3)[0]:.1f}" for x in (0.6, 0.75, 0.9)) + " dB")
+    out += ["", "Rails apart (+15.6 V / -14.4 V, 4 % each way) at centre: L {0:.2f} dB, R {1:.2f} dB".format(*point(0.5, vcc=15.6, vee=14.4)[:2])]
+    out.append("  the same with the pot centre 3 % of the turn off: L {0:.2f} dB, R {1:.2f} dB".format(*point(0.53, vcc=15.6, vee=14.4)[:2]))
     t90, vf = settle()
     out += ["", "Wiper step, centre to 80 % rotation, fader 0 dB",
             f"  VC_L 0 -> {vf:.3f} V ({-vf / MV_PER_DB:.1f} dB); 90 % after {t90:.1f} ms"]

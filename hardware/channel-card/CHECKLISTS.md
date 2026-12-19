@@ -52,6 +52,7 @@ Still to check at layout: the header, socket and cable depth on the Würth drawi
 
 ## Check on first delivery or assembly
 
+- BALANCE pot (SX-POT-018, decision 227): before soldering, set each pot at its detent and measure pin 1 to pin 2 and pin 1 to pin 3 with a meter. Use those where the first is 46 to 54 % of the second (at most 0.1 dB between L and R); Alpha allows 40 to 60 %, which is up to 3.2 dB. Buy a few spares.
 - **Thonk knob and cap samples (decision 208):** Davies 1900h T18 and Mini MXR T18 on an Alpha RD901F T18 shaft (about 13.4 mm above the panel): push-on grip, height, the skirt clear of the M7 nut and washer; measure the Davies skirt diameter (Thonk states only 12 mm at the base) and redraw if it differs; colours against the panel under stage light. Sifam Sleek cap on the Bourns PTA DP lever (4.0 × 0.9 mm, Thonk names 4 × 1.2 mm): it must not wobble or slip off; if it does, find a cap for a 4 × 1 mm lever. Ask Thonk for a RoHS statement for the knobs and caps (decision 116) and record it in `docs/parts.csv`.
 
 - **GPBS850L buttons (Electrokit 41012905):** the MPN was corrected on 2026-10-10 from GPBS850N, which is the momentary twin (Electrokit 41015527). When the second Electrokit order arrives, check that the delivered switches latch and that the pins match the GPBS850L datasheet Rev 2 (pin grid 2.5 mm, rows 5.4 mm, pressed = 2-3 and 5-6); size the printed caps for the 4.0 mm plunger.
