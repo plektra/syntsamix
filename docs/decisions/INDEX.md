@@ -7,7 +7,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | [system.md](system.md) | System scope, signal levels, buses, cross-board functions, chain and grounding |
 | [system-rules.md](system-rules.md) | Project-wide rules: jack sizes (118), RoHS (122), shared jack part (132), cost principle (135), REACH (213) |
 | [channel-card.md](channel-card.md) | Channel card |
-| [channel-card-parts.md](channel-card-parts.md) | Channel card: part and mechanical choices (110-115, 117) |
+| [channel-card-parts.md](channel-card-parts.md) | Channel card: part and mechanical choices (110-115, 117, 161, 229) |
 | [input-module.md](input-module.md) | Input module |
 | [master-card.md](master-card.md) | Master/compressor card: scope and part choices (125: DRV135, 150: hand-soldered ICs) |
 | [master-card-sheets.md](master-card-sheets.md) | Master/compressor card: sheet implementations (87-95, 103, 104, 126-128, 131, 138, 144, 146-149, 163, 172-174, 177, 199, 221, 226) |
@@ -253,7 +253,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 226 | Master card ESD parts: TVS H24VND3BA on the nine J903 jack lines; 1N4148W pairs to ±15 V on the four AUX send tips and at J751 (rings unclamped, mains keep the DRV135's 1N4007); 10k at every DG413 control net from a button, jack switch or PFL_ACT; C914/C915 2.2 nF AGND-PGND; frame jumpers on 13 pots; applies 210 and 212, refines 87, 91, 94 | confirmed (the user 2026-12-12: output clamps); drawn 2026-12-12 | [master-card-sheets](master-card-sheets.md) |
 | 227 | Channel BALANCE control: one single linear pot offsets the SSI2162's two control pins against each other (DC only, no audio in the pot); cut only, the far side fades to off, centre = both sides at fader level; acts with the fader (post-fader AUX and the buses follow, PFL, meter, SC send and pre-fader AUX do not); replaces 22, refines 72 | confirmed (the user 2026-12-19); circuit confirmed the same day (`simulation/level/balance.py`); pot SX-POT-018 (Thonk, B100K centre detent) and the values for it confirmed the same day; drawn 2026-12-19; system budgets: /system | [channel-card](channel-card.md) |
 | 228 | BALANCE panel position: BALANCE at u 24.5 / d 107 above the fader; MUTE at u 8.5 / d 99 and PFL at u 8.5 / d 110.75 stacked in the left column; LEVEL section line at d 116.6; refines 195, 205; follows 227 | confirmed (the user 2026-12-19); legend, scale and the line's exact place **[proposed]**; footprint fit and the PFL LED to check in the re-placement | [mechanical](mechanical.md) |
-| 229 | Panel pots and knobs for the prototype from Thonk and Tayda despite EU import costs; real import costs then decide on re-sourcing from the EU (Alps RK09L114001E first for BALANCE); SX-POT-016 from Thonk | confirmed (the user 2026-12-19) | [process](process.md) |
+| 229 | Panel pots stay Alpha from Thonk and Tayda for the prototype despite EU import costs; every panel pot has a threaded bushing with a nut; real import costs then decide on re-sourcing from the EU (Alps RK09L114001E first for BALANCE); SX-POT-016 from Thonk; keeps 114 | confirmed (the user 2026-12-19) | [channel-card-parts](channel-card-parts.md) |
 | 230 | V/OCT trimmer RV182 moved from the cutoff summer into the ladder branch (10k rheostat, SX-TRIM-003; R110/R160 91k, summer feedback fixed 192k, R191 2k): CV OUT and the HPF no longer follow the trim; refines 165, 140, 184 | confirmed (the user 2026-12-19); simulated and drawn the same day | [channel-card](channel-card.md) |
 
 ## Proposed but not confirmed
