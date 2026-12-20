@@ -62,7 +62,7 @@ P = {
  "R101": (135.5, 128.5, 0),
  "R103": (139.5, 128.5, 0),
  "C102": (137.6, 125.3, 180),
- "C103": (145.35, 119.8, 270),  # VIN_SW bulk, SMD 8x10 upright (decision 235): + pad up, PGND pad in the spine's notch
+ "C103": (145.35, 119.8, 270),  # VIN_SW bulk, SMD 8x10 upright (decision 236): + pad up, PGND pad in the spine's notch
  "C104": (146.0, 132.4, 0),
  "TP101": (147.6, 113.2, 0),
  "U101": (132.0, 105.0, 0),
