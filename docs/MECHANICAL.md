@@ -186,4 +186,5 @@ Settled in this order, each by a decision:
 
 1. *Underside:* the left end segment and the inside-height check at the headers (values settled by decision 205, keep-out by 175), at the channel card layout; the input cable's reach at the input module layout; the chain 1 feed reaches the power header position after crossing under the master section in front of its heatsink zone (less than about 185 mm behind the front rail, decision 188), and the master layout checks the floor height where both power ribbons cross (rear, frame shape, master section and power bay settled by decisions 160 and 162; underside rules and cover by decision 121)
 2. *Heat (full size):* the cooling for 16 cards after the prototype measurement (decision 167): a quiet fan in the power bay (expected) or less dissipation
-3. *Wooden cheeks (decision 234):* the user's confirmation of the rail pockets and screws (fire rules, relief and shield settled by decision 235)
+3. *Bottom cover make:* material and thickness, joining, front fixing against the rail's tilt, finish and bonding (decision 235 sets only metal and holes at most 3 mm; proposal in `docs/CONTINUE-FROM-HERE.md`, Waiting)
+4. *Wooden cheeks (decision 234):* the user's confirmation of the rail pockets and screws (fire rules, relief and shield settled by decision 235)
