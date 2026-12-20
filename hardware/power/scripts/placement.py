@@ -35,6 +35,8 @@ REF_AT = {"J103": (110.8, 103.0, 90)}
 # the ribbon headers show their function on the silkscreen (what matters when plugging), not J401/J402
 # (x, y, rotation): in the strip between each header and its fuses (the 2x5 headers of decision 224 leave no room beside them)
 VALUE_SILK = {"J401": (244.2, 120.0, 0), "J402": (265.9, 117.6, 0)}
+# ribbon headers: Wuerth asks for 1.1 mm holes (KiCad's footprint draws 1.0), as on the channel card
+HEADER_DRILL = {"J401": 1.1, "J402": 1.1}
 # free silkscreen texts (text, x, y, rotation, height mm), rebuilt on each run: the power ribbon warning of decision 224
 # above each header's fuses
 SILK_TEXT = [("\u00b120 V, NOT EURORACK", 247.6, 113.4, 0, 1.0), ("\u00b120 V, NOT EURORACK", 266.9, 111.6, 0, 1.0)]
@@ -279,6 +281,8 @@ def apply():
                 p.SetNet(net(padnet[(r, p.GetNumber())]))
             elif p.GetNumber() in nets:   # unnumbered pads (exposed pads drawn without a number) keep theirs
                 p.SetNet(nets[p.GetNumber()])
+            if r in HEADER_DRILL and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                p.SetDrillSize(pcbnew.VECTOR2I(mm(HEADER_DRILL[r]), mm(HEADER_DRILL[r])))
         x, y, a = P[r]
         new.SetPosition(pt(x, y)); new.SetOrientationDegrees(a)
         new.Reference().SetVisible(r in SILK_REFS)

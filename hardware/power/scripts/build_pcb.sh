@@ -19,8 +19,12 @@ while [ "$n" -le "$max" ]; do
   cp "$HERE"/placement.py "$HERE"/route_power.py "$HERE"/autoroute.py "$HERE"/fixed_routes.json "$R/scripts/"
   (cd "$R/scripts" && "$KPY" placement.py --apply && "$KPY" route_power.py "$R" && "$KPY" autoroute.py "$R") >"$R/build.log" 2>&1 || { echo "run $n: script failed, see $R/build.log"; exit 1; }
   "$KCLI" pcb drc --severity-error --severity-warning --schematic-parity -o "$R/drc.rpt" "$R/power.kicad_pcb" >/dev/null 2>&1 || true
-  bad=$(grep -E '^\[' "$R/drc.rpt" | grep -v -E '^\[silk_' | wc -l | tr -d ' ')
-  echo "run $n: $bad problems other than silkscreen"
+  # not counted: silkscreen, and the library mismatch of J401/J402 (1.1 mm drills by intent, placement.py HEADER_DRILL)
+  bad=$(awk '/^\[/ {if (h) c++; h = ($0 !~ /^\[silk_/); m = ($0 ~ /^\[lib_footprint_mismatch\]/)}
+             m && /: Footprint J40[12]$/ {h = 0}
+             /^\*\*/ {if (h) c++; h = 0; m = 0}
+             END {if (h) c++; print c + 0}' "$R/drc.rpt")
+  echo "run $n: $bad problems other than silkscreen and the J401/J402 drills"
   if [ "$bad" = 0 ]; then
     cp "$R/power.kicad_pcb" "$R/power.kicad_pro" "$PROJ"/
     echo "board written from run $n ($R)"; exit 0
