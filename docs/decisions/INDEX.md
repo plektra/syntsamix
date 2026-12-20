@@ -182,7 +182,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 155 | Channel SSI2144 ×2 and SSI2162 hand-soldered by the user on the prototype (cost lever 11); bipolar caps replaced by 161; production machine-placed (190) | confirmed, refined | [channel-card](channel-card.md) |
 | 156 | Power board dividers on fee-free E24 values: UVLO 680k / 39k (start 21.3 V, stop 19.0 V), RT 240k, buck compensation 16k; refines 100 | confirmed | [power](power.md) |
 | 157 | Power switch: snap-in rear-panel rocker (Legion SS11-BBIWG-R20-R) wired to a JST XH header J102 instead of a board-mounted switch; refines 100 | confirmed, refined | [power](power.md) |
-| 158 | Power board C103 Nichicon UHE 100 µF 50 V radial (hand-soldered); sync capacitors 10 pF C0G 50 V 0603 basic instead of 100 V 0805; refines 100 | confirmed | [power](power.md) |
+| 158 | Power board C103 Nichicon UHE 100 µF 50 V radial (hand-soldered; SMD since 235); sync capacitors 10 pF C0G 50 V 0603 basic instead of 100 V 0805; refines 100 | confirmed, refined | [power](power.md) |
 | 159 | Power board buck catch diode D201 SS54 in SMA (C22452, basic) on a D_SMA footprint, fixing the SMC footprint mismatch; refines 100 | confirmed | [power](power.md) |
 | 160 | Rear and frame: input module on edge with NYS216 jacks stacked L above R, one FR4 rear strip per channel between the rear rail and a bottom angle, sloped frame (wedge cheeks), input cable 100 mm provisional; refines 59, 62, 99, 108, 121 | confirmed, refined | [mechanical](mechanical.md) |
 | 161 | Channel audio coupling: each 10 µF bipolar becomes two ROQANG 10 µF (SX-C-024) back to back, placed by JLCPCB, no new fee type; X5R option dropped, test 11 checks the pair; master to follow; refines 111 | confirmed | [channel-card-parts](channel-card-parts.md) |
@@ -259,6 +259,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 232 | System noise targets at the main output, 16 channels, SNR at +4 dBu A-weighted: faders down ≥ 90 dB, all open bypassed ≥ 85 dB, all ladders engaged ≥ 78 dB; compressor makeup recorded without a limit; refines 46 | confirmed (the user 2026-12-19); calculated, to verify on the bench | [system](system.md) |
 | 233 | Channel meter 9 mm forward (CLIP / −30 at d 78 / 36), centred on the fader's travel, clear of MUTE's legend; every button legend hangs from its own cap, channel and master, not on the pots' baseline; refines 119, 205, 228 | confirmed (the user 2026-12-19); bezel peg holes at d 57 / 39 **[proposed]**; fit checked by the re-placement | [mechanical](mechanical.md) |
 | 234 | Side cheeks in oak or similar hardwood, CNC-routed by the user; rails, bottom angle and cover joined by bonding wires instead of metal cheeks; refines 59, 160, 188 | confirmed (the user 2026-12-19); construction (rail pockets, M5 screws) and the shield beside the power board **[proposed]** | [mechanical](mechanical.md) |
+| 235 | Power board parts from the pre-ordering check: TPS54560B converters, C103/C212/C312 one SMD 100 µF 50 V (Panasonic EEEFP1H101AP, machine-placed, one fee), ramp capacitors 47 nF X7R; refines 100, 133 (this board), 158 | confirmed (the user 2026-12-20) | [power](power.md) |
 
 ## Proposed but not confirmed
 

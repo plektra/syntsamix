@@ -10,6 +10,11 @@ Read for layout, ordering, assembly, cost and value work; the session state is i
 - Logo on the bay's top strip (decision 207; placement **[proposed]**): the SYNTSAMIX logo with trails, 120 mm long, reading from the front, starting about 30 mm from the strip's front end and ending before the H2 bracket screw (about 164 mm); legend print only. Footprint `Logo_Syntsamix_120mm` from `hardware/channel-card/scripts/logo_a.py` (smallest size 70 mm).
 - Panel marking (decision 206) on the bay's two panels: underside legend only, in the 20 mm under the rear rail, at least 5 mm either side of the centreline: revision block `POWER TOP` / `r1 2026-12` (rear strip `POWER REAR`) and `JLCJLCJLCJLC` for JLCPCB's order number; text at least 1.0 mm, 0.15 mm stroke; same revision in the panel board's title block.
 - RoHS audit of this board's parts; LCSC stock (`tools/lcsc_check.py` not run yet for these parts; recheck the EEHZK1V331P hybrid capacitors).
+- **Run of 2026-12-20** (LCSC/JLCPCB live and daily data; makers' datasheets):
+  - Stock: every part in stock, all placeable in Economic PCBA. EEHZK1V331P (4 per board) is down to 298 from 5,666 on 2026-10-10: recheck first.
+  - Fixed by decision 235: C212/C312 (SMD part on a radial footprint), the 47 nF C0G JLCPCB does not stock in 0805, the TPS54560 (not for new designs). Then, at the user's wish to hand-solder no capacitor beyond the prototype, C103/C212/C312 became the SMD Panasonic EEEFP1H101AP (821 at LCSC on 2026-12-20, 3 per board: recheck before ordering).
+  - `L_Bourns_SRP1265A`: matches Bourns' recommended layout (14.2 mm overall, 8.0 mm gap, 5.0 mm pads; datasheet read again).
+  - RoHS: a source in `docs/parts.csv` for every part on this board. REACH: only the Wurth header so far.
 - Rebuild with `scripts/build_pcb.sh` after any schematic change and check DRC with schematic parity.
 
 ## Bench, first boards (EMI, decisions 187, 189)
@@ -41,10 +46,10 @@ Relative measurements at home to find and fix problems before the paid lab sessi
 - Voltage drop through the per-header fuse (resistance not found) and the 2.2 µH filter against the 19 V raw minimum.
 - Brick polarity: Mean Well R7B pins 1 and 4 = +24 V; the panel jack (KPJX-PM-4S, decision 182) is wired pin n to J101 pin n by Kycon's numbering. Work the pin mapping through the key position on Mean Well's drawing, and check with a meter on the first brick.
 - Brick jack lead (decision 182), on assembly: four 18 AWG wires crimped with SVH-21T-P1.1 contacts into a VHR-4N housing, soldered to the KPJX-PM-4S tails with heat-shrink, pin n to pin n; long enough to take the rear strip off. Screws: two M2.5 self-tapping, 6.6 mm plus the strip's 1.6 mm (about 8 mm), from the front.
-- Parts: all chosen. Power switch: Legion SS11-BBIWG-R20-R rocker on the rear panel, wired to J102 (JST XH 2-pin; decision 157). C103: Nichicon UHE1H101MPD radial, hand-soldered; C207/C307: Samsung CL10C100JB8NNNC 10 pF C0G 50 V 0603 (decision 158). Power LED: Kingbright WP710A10LGD in a Bivar CR-104 clip on the top strip, wired to J103 (decision 168).
+- Parts: all chosen. Power switch: Legion SS11-BBIWG-R20-R rocker on the rear panel, wired to J102 (JST XH 2-pin; decision 157). C103, C212, C312: Panasonic EEEFP1H101AP SMD 8 x 10.2 mm (decision 235; the UHE radial before); C207/C307: Samsung CL10C100JB8NNNC 10 pF C0G 50 V 0603 (decision 158). Power LED: Kingbright WP710A10LGD in a Bivar CR-104 clip on the top strip, wired to J103 (decision 168).
 - Power rocker (decision 157), on delivery: the cheap rockers state no DC rating, minimum load or contact material; check that it switches the gate (about 0.12 mA, 24.7 V open) reliably over many operations. Make up the two leads (pre-crimped XH leads, soldered or crimped to the 4.8 mm tabs), long enough to take the rear panel off.
 - Power LED (decision 168), on assembly: solder the pre-crimped XH leads to the LED with one heat-shrink sleeve per lead (Kingbright precautions), pin 1 to the anode (long lead); leave enough length to lift the top strip off. Check the brightness at about 2.2 mA under stage light; if it is too dim, R104 can drop to 4k7 (about 4.7 mA, IF max 25 mA).
-- Unverified facts: L78M05 DPAK pinout (from KiCad's LM78M05_TO252: 1 IN, 2 GND tab, 3 OUT; ST DS0425 Figure 2 not read as text); Würth header 3 A per contact (PDF text, not the rendered page); KNSCHA 100 µF size (radial footprint assumed).
+- Unverified facts: L78M05 DPAK pinout (from KiCad's LM78M05_TO252: 1 IN, 2 GND tab, 3 OUT; ST DS0425 Figure 2 not read as text); Würth header 3 A per contact (PDF text, not the rendered page).
 - The level of the AC-coupled sync clock at RT/CLK (10 pF into 243 kΩ, TI's recommended network) should cross 1.7 V cleanly: check on the bench.
 - The SMBJ24A's 24 V standoff is below the brick's 24.7 V maximum; leakage at 24.7 V is not specified (breakdown 26.7 V minimum).
 

@@ -29,7 +29,7 @@ KEEPOUT_R = 5.0
 DX, DY = -40.0, 0.0
 # reference designators kept on the silkscreen: parts soldered or plugged by hand and the test points; the
 # JLCPCB-placed SMD parts keep theirs on the fabrication layer only (dense parts, silkscreen over pads)
-SILK_REFS = {"J101", "J102", "J103", "C212", "C312", "TP102", "TP103", "TP201", "TP301", "TP302"}
+SILK_REFS = {"J101", "J102", "J103", "TP102", "TP103", "TP201", "TP301", "TP302"}
 # texts placed by hand (x, y, rotation): where the footprint's default spot overlaps pads or the edge
 REF_AT = {"J103": (110.8, 103.0, 90)}
 # the ribbon headers show their function on the silkscreen (what matters when plugging), not J401/J402
@@ -62,9 +62,9 @@ P = {
  "R101": (135.5, 128.5, 0),
  "R103": (139.5, 128.5, 0),
  "C102": (137.6, 125.3, 180),
- "C103": (143.5, 120.0, 0),     # VIN_SW bulk, radial, hand-soldered
+ "C103": (145.35, 119.8, 270),  # VIN_SW bulk, SMD 8x10 upright (decision 235): + pad up, PGND pad in the spine's notch
  "C104": (146.0, 132.4, 0),
- "TP101": (147.6, 114.0, 0),
+ "TP101": (147.6, 113.2, 0),
  "U101": (132.0, 105.0, 0),
  "C105": (123.6, 106.5, 0),
  "C106": (123.6, 109.0, 0),
@@ -89,7 +89,7 @@ P = {
  "C209": (192.8, 106.6, 0), "C210": (192.8, 114.6, 0),
  "L202": (204.6, 106.6, 0),
  "C211": (218.0, 106.6, 0),
- "C212": (228.2, 105.0, 270), "C213": (229.6, 113.6, 90),
+ "C212": (229.1, 105.9, 270), "C213": (229.6, 113.6, 90),
  "TP201": (234.0, 113.0, 0),
  # --- -20 V inverter (bottom row) ---------------------------------------------------------------
  "C301": (153.6, 122.0, 180), "C302": (153.6, 125.6, 180),
@@ -108,7 +108,7 @@ P = {
  "C309": (202.0, 126.8, 0), "C310": (175.6, 128.6, 270),   # C310 at the diode anode: ceramic in the switching loop
  "L302": (213.8, 126.8, 0),
  "C311": (226.4, 126.8, 0),   # 0.8 mm to the rear for the 2x5 headers (decision 224)
- "C312": (243.0, 108.0, 0), "C313": (252.0, 109.0, 0),
+ "C312": (244.3, 108.0, 0), "C313": (252.0, 109.0, 0),
  "TP301": (257.0, 109.0, 0), "TP302": (211.0, 120.5, 0),
  # --- outputs (front): headers lying along the bottom edge (ribbon folds flat to the floor), pin 1 (stripe, -20 V)
  # toward the front as on the cards; each header's fuses above it, +20 V over pins 8-10, -20 V over pins 1-3
@@ -175,7 +175,8 @@ def courtyards():
             if kind == "fp_circle":   # center and a point on the circle
                 (cx, cy), (ex, ey) = xy; r = math.hypot(ex - cx, ey - cy); xy = [(cx - r, cy - r), (cx + r, cy + r)]
             pts += xy
-        out[ref] = (min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts))
+        out[ref] = (min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts),
+                    f.split('"', 2)[1])   # with the board's footprint lib id
     return out
 
 def placed_box(box, x, y, rot):
@@ -190,11 +191,14 @@ def check():
     missing = sorted(set(sch) - set(P)); extra = sorted(set(P) - set(sch))
     if missing or extra: print("missing:", missing, "unknown:", extra); bad += 1
     new = sorted(set(sch) - set(cy))
-    for r in new:   # parts new in the schematic: courtyard from the library
+    changed = sorted(r for r in set(sch) & set(cy) if cy[r][4] != sch[r][0])
+    for r in new + changed:   # parts new in the schematic or with a new footprint: courtyard from the library
         cy[r] = lib_courtyard(sch[r][0])
+    cy = {r: b[:4] for r, b in cy.items()}
     for r, (x, y, a) in P.items():
         if r in cy: boxes[r] = placed_box(cy[r], x, y, a)
     if new: print("new in the schematic (--apply adds them):", new)
+    if changed: print("new footprint in the schematic (--apply replaces them):", changed)
     for r, (x0, x1, y0, y1) in boxes.items():
         if x0 < 100.3 or x1 > OUTLINE[1][0] - 0.3 or y0 < 99.3 or y1 > min(outline_bottom(x0), outline_bottom(x1)) - 0.3:
             print(f"outside: {r} x {x0:.2f}..{x1:.2f} y {y0:.2f}..{y1:.2f}"); bad += 1
@@ -261,8 +265,10 @@ def apply():
             continue
         fpid = pcbnew.LIB_ID(*sch[r][0].split(":"))   # the schematic's footprint (a changed one replaces the board's)
         new = load(fpid); new.SetFPID(fpid)
+        o_id = old.GetFPID(); swapped = f"{o_id.GetLibNickname()}:{o_id.GetLibItemName()}" != sch[r][0]   # a new footprint keeps its library's fields
         for k, v in dict(old.GetFieldsText()).items():
-            new.SetField(k, v)
+            if not swapped or k == "Reference":
+                new.SetField(k, v)
         for k, v in sch[r][2].items():   # the schematic's part fields (ProjectPN, MPN, supplier ...), hidden
             if k in ("Reference", "Value", "Footprint", "Datasheet", "Description"):
                 continue
@@ -270,8 +276,10 @@ def apply():
             f = new.GetField(k)
             if f is not None:
                 f.SetVisible(False)
+        new.SetValue(comps[r].findtext("value"))   # a changed value follows the schematic too
         new.SetPath(pcbnew.KIID_PATH(sch[r][1])); new.SetSheetname(old.GetSheetname()); new.SetSheetfile(old.GetSheetfile())
-        new.SetAttributes(old.GetAttributes())
+        if not swapped:   # a new footprint keeps its library's attributes (SMD or through-hole)
+            new.SetAttributes(old.GetAttributes())
         props = {p.get("name") for p in comps[r].iter("property")}   # DNP and BOM flags follow the symbol
         for flag, attr in (("dnp", pcbnew.FP_DNP), ("exclude_from_bom", pcbnew.FP_EXCLUDE_FROM_BOM)):
             new.SetAttributes(new.GetAttributes() | attr if flag in props else new.GetAttributes() & ~attr)
