@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Lari Mahlio -->
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<html lang="en"><head><meta charset="utf-8">
+<title>Syntsamix 3D model</title>
+<meta name="claude:search" content="Interactive 3D model of Syntsamix, an 8-channel analog audio mixer with sloping black panels between oak side cheeks. Rotate, pan and zoom it, read every printed panel label, jump to set views, and lift off the panels to see the frame inside. Also called a product viewer or 3D concept render.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#cfcfcb,#242424);--ink:light-dark(#161616,#f1f1ee);--soft:light-dark(#3f3f3c,#c2c2bd);--key:light-dark(#161616,#f1f1ee);--keyink:light-dark(#f4f4f4,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+canvas:active{cursor:grabbing}
+header{position:fixed;top:14px;left:18px;right:18px;pointer-events:none}
+h1{margin:0;font-size:32px;font-weight:600;line-height:1.05}
+p{margin:4px 0 0;max-width:46ch;color:var(--soft)}
+nav{position:fixed;left:0;right:0;bottom:0;padding:10px 14px 14px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:none}
+button{pointer-events:auto;font:inherit;min-height:44px;padding:0 14px;border:0;border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent)}
+button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+button[aria-pressed=true]{background:var(--key);color:var(--keyink)}
+:focus-visible{outline:3px solid #b48a2a;outline-offset:2px}
+.gap{width:10px}
+@media(max-width:600px){h1{font-size:26px}p{font-size:14px}button{padding:0 10px;font-size:15px}.gap{display:none}}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="3D model of the mixer. Drag to rotate, right-drag to pan, scroll to zoom. Arrow keys pan."></canvas>
+<header>
+<h1>Syntsamix, 8 channels</h1>
+<p id="msg" role="status">Loading the model…</p>
+</header>
+<nav id="bar" aria-label="Views">
+<button data-view="overview">Overview</button><button data-view="top">Panel</button><button data-view="front">Front</button><button data-view="cheek">Cheek</button><button data-view="rear">Rear</button><button data-view="jacks">Jacks</button><button data-view="inside">Inside</button>
+<span class="gap"></span>
+<button id="panels" aria-pressed="true">Panels</button><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+</nav>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// The frame's meshes, the control list and the oak images come from ../cheeks.py, the panel print from ../labels.py.
+// Model space is that script's: millimetres, x across, y front to back, z up; `unit` turns it upright for three.js.
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
+
+const $ = id => document.getElementById(id), msg = $('msg'), canvas = $('view');
+const HINT = matchMedia('(pointer:coarse)').matches
+  ? 'Drag to rotate, two fingers to pan, pinch to zoom.'
+  : 'Drag to rotate, right-drag to pan, scroll to zoom.';
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+async function get(url, tries = 3) {     // one dropped request should not lose the model
+  try { const r = await fetch(url); if (!r.ok) throw new Error(url + ': ' + r.status); return r; }
+  catch (e) { if (tries <= 1) throw e; await new Promise(ok => setTimeout(ok, 400)); return get(url, tries - 1); }
+}
+
+async function main() {
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.5;
+  const camera = new THREE.PerspectiveCamera(32, 1, 5, 8000);
+
+  const recs = await (await get('scene.json')).json();
+  const U = recs[0], W = U.inside, mesh = Object.fromEntries(recs.slice(1).map(r => [r.name, r]));
+  const aniso = renderer.capabilities.getMaxAnisotropy();
+  const image = async url => {     // through fetch, so WebGL may read it in the viewer's sandboxed frame
+    const b = await (await get(url)).blob();
+    const t = new THREE.Texture(await createImageBitmap(b, {imageOrientation: 'flipY'}));
+    t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; t.needsUpdate = true;
+    return t;
+  };
+  const names = ['label-channel.png', 'label-master.png', 'label-bay.png'];
+  for (const s of ['left', 'right']) for (const k of ['side', 'top', 'end']) names.push(`oak-${s}-${k}.jpg`);
+  const tex = Object.fromEntries(await Promise.all(names.map(async n => [n, await image(n)])));
+
+  const mat = (color, roughness = .45, metalness = 0, more = {}) => new THREE.MeshStandardMaterial({color, roughness, metalness, ...more});
+  const M = {
+    frame: mat('#c4c6c9', .38, 1), shield: mat('#d9dadc', .3, 1), cover: mat('#a4a6a9', .55, 1),
+    rear_strips: mat('#131313', .45), rear_nuts: mat('#bcbcc0', .25, 1), rear_jacks: mat('#232325', .5), rear_boards: mat('#0f5a30', .45), feet: mat('#141414', .85),
+    cheek_screws: mat('#c6c6ca', .28, 1), screw: mat('#b9b9bd', .3, 1), nut: mat('#c0c0c4', .25, 1),
+    dark: mat('#030303', .9), white: mat('#f2f2f2', .5), bezel: mat('#070707', .5), edge: mat('#131313', .5)
+  };
+  const KNOB = {black: '#262626', red: '#7d1d1d', blue: '#22386e', mustard: '#b48a2a', forest: '#2d5236'};
+  const LED = {red: '#e0483f', yellow: '#e6bd3a', green: '#46b46a', white: '#ecebe6'};
+  const FADER = {grey: '#8a8d8f', white: '#e9e9e6'};
+
+  const unit = new THREE.Group(); unit.rotation.x = -Math.PI / 2; scene.add(unit);
+  const top = new THREE.Group(); top.rotation.x = U.slope; top.position.z = U.z0; unit.add(top);   // tilted: x, u, v
+  const add = (parent, geo, m) => { const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = true; parent.add(o); return o; };
+
+  // frame parts and cheeks
+  const parts = {};
+  for (const [name, r] of Object.entries(mesh)) {
+    let g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(r.v, 3));
+    g.setIndex(r.i);
+    g = toCreasedNormals(g, .6);
+    let m = M[name];
+    if (name.startsWith('cheek_') && name !== 'cheek_screws') {
+      const side = name.slice(6); m = ['side', 'top', 'end'].map(k => new THREE.MeshPhysicalMaterial({map: tex[`oak-${side}-${k}.jpg`], roughness: .55, clearcoat: .2, clearcoatRoughness: .45}));
+      grain(g, side);
+    }
+    parts[name] = add(unit, g, m);
+  }
+  function grain(g, side) {        // each triangle takes the oak image of the plane it faces
+    g.computeBoundingBox();
+    const b = g.boundingBox, p = g.attributes.position, n = p.count, uv = new Float32Array(n * 2), lists = [[], [], []];
+    const inner = side === 'left' ? b.max.x : b.min.x, f = (v, a, c) => (v - a) / (c - a), T = [0, 1, 2].map(() => new THREE.Vector3());
+    for (let i = 0; i < n; i += 3) {
+      T.forEach((v, k) => v.fromBufferAttribute(p, i + k));
+      const q = T[1].clone().sub(T[0]).cross(T[2].clone().sub(T[0])), a = [q.x, q.z, q.y].map(Math.abs), k = a.indexOf(Math.max(...a));
+      T.forEach((v, j) => {
+        const across = Math.abs(v.x - inner) / U.cheek, y = f(v.y, b.min.y, b.max.y), z = f(v.z, b.min.z, b.max.z);
+        uv.set(k === 0 ? [y, z] : k === 1 ? [y, 1 - across] : [across, z], (i + j) * 2);
+      });
+      lists[k].push(i);
+    }
+    // reorder so that each image is one draw group
+    const order = lists.flat(), pick = (src, size) => { const o = new Float32Array(src.length); order.forEach((i, t) => o.set(src.subarray(i * size, (i + 3) * size), t * 3 * size)); return o; };
+    const pos = pick(p.array, 3), nor = pick(g.attributes.normal.array, 3), map = pick(uv, 2);
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(map, 2));
+    let at = 0; lists.forEach((l, k) => { g.addGroup(at, l.length * 3, k); at += l.length * 3; });
+  }
+
+  // top panels with their print
+  for (const [x0, w, kind] of U.panels) {
+    const g = new THREE.BoxGeometry(w, U.length, U.thick), face = mat('#ffffff', .48, 0, {map: tex[`label-${kind}.png`]});
+    add(top, g, [M.edge, M.edge, M.edge, M.edge, face, M.edge]).position.set(x0 + w / 2, U.u0 + U.length / 2, U.thick / 2);
+  }
+
+  // controls: one instanced mesh per part and colour
+  const lots = new Map(), place = (key, geo, m, x, u, v) => { if (!lots.has(key)) lots.set(key, {geo, m, at: []}); lots.get(key).at.push([x, u, v]); };
+  const memo = {}, once = (k, f) => memo[k] ??= f();
+  const upright = g => g.rotateX(Math.PI / 2);
+  const box = (x, y, z, r = 0) => {
+    if (!r) return new THREE.BoxGeometry(x, y, z).translate(0, 0, z / 2);
+    const s = new THREE.Shape(), a = x / 2 - r, b = y / 2 - r, e = .35;
+    s.absarc(a, b, r - e, 0, Math.PI / 2); s.absarc(-a, b, r - e, Math.PI / 2, Math.PI); s.absarc(-a, -b, r - e, Math.PI, 1.5 * Math.PI); s.absarc(a, -b, r - e, 1.5 * Math.PI, 2 * Math.PI);
+    return new THREE.ExtrudeGeometry(s, {depth: z - 2 * e, bevelSize: e, bevelThickness: e, bevelSegments: 2, curveSegments: 5}).translate(0, 0, e);
+  };
+  const turned = (pts, seg = 40) => upright(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), seg));
+  const grip = (r0, r1, h, n, depth) => {      // fluted knob body, flat top
+    const s = new THREE.Shape(), N = n * 4;
+    for (let i = 0; i <= N; i++) { const t = i / N * 2 * Math.PI, r = r0 - (i % 4 < 2 ? 0 : depth); s[i ? 'lineTo' : 'moveTo'](r * Math.cos(t), r * Math.sin(t)); }
+    const g = new THREE.ExtrudeGeometry(s, {depth: h, bevelEnabled: false}), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const k = 1 - (1 - r1 / r0) * p.getZ(i) / h; p.setX(i, p.getX(i) * k); p.setY(i, p.getY(i) * k); }
+    g.computeVertexNormals(); return g;
+  };
+  const T = U.thick;
+  for (const [kind, x, u, col] of U.controls) {
+    if (kind === 'pot' || kind === 'big') {
+      const b = kind === 'big', R = b ? 9.5 : 6, r = b ? 8 : 4.8, r1 = b ? 6.6 : 4, h = b ? 12.5 : 13;
+      const m = once('k' + col, () => mat(KNOB[col], .42));
+      place(kind + 's' + col, once(kind + 's', () => turned([[0, 0], [R, 0], [R, 2], [r + .3, 3], [0, 3]])), m, x, u, T + 1);
+      place(kind + 'g' + col, once(kind + 'g', () => grip(r, r1, h, b ? 18 : 30, b ? .45 : .22)), m, x, u, T + 4);
+      const wd = b ? .75 : .6;
+      place(kind + 'p', once(kind + 'p', () => box(wd, r1 - .8, .12).translate(0, r1 / 2 + .2, 0)), M.white, x, u, T + 4 + h);
+      place(kind + 'q', once(kind + 'q', () => box(wd, R - r - .3, .12).translate(0, (R + r) / 2, 0)), M.white, x, u, T + 3.2);
+    } else if (kind === 'button') place('b' + col, once('b', () => box(8, 8, 2.5, 1.4)), once('mb' + col, () => mat(LED[col], .35, 0, {emissive: LED[col], emissiveIntensity: .04})), x, u, T);
+    else if (kind === 'jack35' || kind === 'jack63') {
+      const r = kind === 'jack35' ? 4 : 6.5, i = kind === 'jack35' ? 1.8 : 3.2, h = kind === 'jack35' ? 2 : 2.4;
+      place(kind, once(kind, () => turned([[i, 0], [r, 0], [r, h - .3], [r - .3, h], [i, h], [i, 0]])), M.nut, x, u, T);
+      place(kind + 'h', once(kind + 'h', () => new THREE.CircleGeometry(i, 24)), M.dark, x, u, T + .3);
+    } else if (kind === 'fader') {
+      place('slot', once('slot', () => box(4.5, 65, .05)), M.dark, x, u, T);
+      place('lever', once('lever', () => box(4, .9, 6)), M.nut, x, u + 15, T);
+      place('f' + col, once('f', () => box(7.9, 10.1, 12.15, 1.6)), once('mf' + col, () => mat(FADER[col], .5)), x, u + 15, T + 1);
+      place('fl', once('fl', () => box(6.1, .45, .1)), M.dark, x, u + 15, T + 13.15);
+    } else if (kind === 'led') {
+      place('bz', once('bz', () => box(5, 6, .06)), M.bezel, x, u, T);
+      place('l' + col, once('l', () => box(4, 4.5, .12)), once('ml' + col, () => mat(LED[col], .4, 0, {emissive: LED[col], emissiveIntensity: .25})), x, u, T);
+    } else if (kind === 'power') {
+      place('pr', once('pr', () => turned([[1.5, 0], [3.05, 0], [3.05, .8], [1.5, .8]])), M.nut, x, u, T);
+      place('pl', once('pl', () => new THREE.SphereGeometry(1.5, 20, 12)), once('mlgreen', () => mat(LED.green, .4, 0, {emissive: LED.green, emissiveIntensity: .25})), x, u, T + .6);
+    } else if (kind === 'screw') {
+      place('sc', once('sc', () => turned([[0, .4], [1, .4], [1, 1.65], [1.7, 1.6], [2.5, 1.1], [2.85, 0]])), M.screw, x, u, T);
+    }
+  }
+  const mm = new THREE.Matrix4();
+  for (const {geo, m, at} of lots.values()) {
+    const o = new THREE.InstancedMesh(geo, m, at.length);
+    at.forEach((p, i) => o.setMatrixAt(i, mm.makeTranslation(...p)));
+    m.side = THREE.DoubleSide; o.castShadow = o.receiveShadow = true; top.add(o);
+  }
+
+  // floor and light
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({opacity: .3}));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = U.floor; floor.receiveShadow = true; scene.add(floor);
+  const C = new THREE.Vector3(W / 2, 25, -172);
+  const sun = new THREE.DirectionalLight('#fffaf4', 2.0);
+  sun.position.set(C.x - 420, 900, C.z + 260); sun.target.position.copy(C); sun.castShadow = true;
+  Object.assign(sun.shadow.camera, {left: -480, right: 480, top: 480, bottom: -480, near: 200, far: 1800});
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .4; sun.shadow.radius = 5;
+  scene.add(sun, sun.target);
+
+  // looking around: drawn only when something changes
+  const ctl = new OrbitControls(camera, canvas);
+  ctl.enableDamping = !calm; ctl.dampingFactor = .12; ctl.zoomToCursor = true; ctl.minDistance = 60; ctl.maxDistance = 2600;
+  ctl.maxPolarAngle = Math.PI * .497; ctl.listenToKeyEvents(canvas);
+  let queued = false, move = null;
+  const draw = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  function frame(now) {
+    queued = false;
+    if (move) {
+      const k = Math.min(1, (now - move.t0) / move.ms), e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+      ctl.target.lerpVectors(move.t, move.target, e);
+      const s = new THREE.Spherical(THREE.MathUtils.lerp(move.a.radius, move.b.radius, e), THREE.MathUtils.lerp(move.a.phi, move.b.phi, e), THREE.MathUtils.lerp(move.a.theta, move.b.theta, e));
+      camera.position.setFromSpherical(s).add(ctl.target);
+      if (k === 1) move = null;
+      draw();
+    }
+    ctl.update();
+    renderer.render(scene, camera);
+  }
+  ctl.addEventListener('change', draw);
+  ctl.addEventListener('start', () => { move = null; mark(null); });
+
+  // views: direction from the unit and what they look at; the distance follows from the unit's corners
+  const VIEW = {
+    overview: {dir: [-.55, .72, 1], at: [W / 2, 22, -165]},
+    top: {dir: [0, 1, .18], at: [W / 2, 40, -172]},
+    front: {dir: [0, .2, 1], at: [W / 2, 25, -100]},
+    cheek: {dir: [-1, .16, .12], at: [-20, 28, -165]},
+    rear: {dir: [.45, .4, -1], at: [W / 2, 25, -200]},
+    inside: {dir: [-.75, .8, .7], at: [W / 2, 15, -165], open: true},
+    jacks: {dir: [.4, .3, -1], at: [W / 2, 35, -200], bare: true}
+  };
+  const mark = v => document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  const panels = on => { top.visible = on; $('panels').setAttribute('aria-pressed', on); draw(); };
+  function go(name, jump) {
+    const v = VIEW[name], ty = Math.tan(camera.fov * Math.PI / 360), tx = ty * camera.aspect, h = canvas.clientHeight;
+    const target = new THREE.Vector3(...v.at), back = new THREE.Vector3(...v.dir).normalize();
+    const right = new THREE.Vector3(0, 1, 0).cross(back).normalize(), up = back.clone().cross(right);
+    const low = 1 - 2 * ($('bar').offsetHeight + 8) / h, high = 1 - 2 * 84 / h;      // clear of the buttons and the title
+    let dist = 0;
+    for (const x of [-U.cheek, W + U.cheek]) for (const [y, z] of [[U.floor, 26], [35, 26], [U.floor, -367], [98, -340]]) {
+      const c = new THREE.Vector3(x, y, z).sub(target), cy = c.dot(up);
+      dist = Math.max(dist, c.dot(back) + Math.max(Math.abs(c.dot(right)) / tx / .94, cy > 0 ? cy / ty / high : -cy / ty / low));
+    }
+    const pos = back.multiplyScalar(dist), b = new THREE.Spherical().setFromVector3(pos);
+    ctl.maxDistance = Math.max(2600, dist * 1.5);
+    const a = new THREE.Spherical().setFromVector3(camera.position.clone().sub(ctl.target));
+    b.theta = a.theta + Math.atan2(Math.sin(b.theta - a.theta), Math.cos(b.theta - a.theta));
+    panels(!v.open); parts.rear_strips.visible = parts.rear_nuts.visible = !v.bare; mark(name);
+    if (jump || calm) { move = null; ctl.target.copy(target); camera.position.copy(target).add(pos); }
+    else move = {t0: performance.now(), ms: 700, t: ctl.target.clone(), target, a, b};
+    draw();
+  }
+  const zoom = f => { move = null; const d = camera.position.clone().sub(ctl.target); d.setLength(THREE.MathUtils.clamp(d.length() * f, ctl.minDistance, ctl.maxDistance)); camera.position.copy(ctl.target).add(d); mark(null); draw(); };
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+  $('panels').addEventListener('click', () => panels(!top.visible));
+  $('in').addEventListener('click', () => zoom(.75)); $('out').addEventListener('click', () => zoom(1 / .75));
+  let first = true;
+  const size = new ResizeObserver(() => {
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    if (first) { first = false; go(VIEW[location.hash.slice(1)] ? location.hash.slice(1) : 'overview', true); }
+    draw();
+  });
+  size.observe(canvas);
+  msg.textContent = HINT;
+}
+main().catch(e => { msg.textContent = 'The 3D model could not load (' + e.message + '). Reload the page to try again; it needs a browser with WebGL.'; });
+</script></body></html>

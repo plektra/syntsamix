@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Lari Mahlio
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+"""Point the cheeks' oak texture at oak-left.png / oak-right.png beside the open cheeks.FCStd.
+
+FreeCAD stores a texture by its absolute path, so after cloning or moving the repository the wood may not show.
+Open cheeks.FCStd, then Macro > Macros... > this file > Execute, and save.
+"""
+import os
+
+import FreeCAD as App
+
+doc = App.ActiveDocument
+here = os.path.dirname(doc.FileName)
+for side in ("left", "right"):
+    o = doc.getObject(f"Cheek_{side}")
+    if o is not None and hasattr(o.ViewObject, "TextureImage"):
+        o.ViewObject.TextureImage = os.path.join(here, f"oak-{side}.png")
+App.Console.PrintMessage("Oak texture set from " + here + "\n")

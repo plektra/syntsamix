@@ -1,0 +1,54 @@
+# Oak side cheeks (concept model)
+
+The two wedge oak cheeks (decisions 160, 162, 234, 235) on an 8-channel unit, 495 mm wide (`CHANNELS` in `cheeks.py`; the prototype has 4, with the same cheeks), with the rails, rear angle, bottom cover, shield, panels and controls as reference solids, and an oak texture to show the look. **A concept to look at, not a drawing to cut from**: the outline waits for the rear inside height (input module layout) and the construction of decision 234 is still **[proposed]**.
+
+![Overview](renders/hero.png)
+
+Rebuild (FreeCAD 1.x GUI; it opens, builds, saves and closes by itself). `labels.py` is needed only when the panel art changes; it needs Chrome, a network connection for the font, and `logo_a.py` run first:
+
+```
+/Applications/FreeCAD.app/Contents/MacOS/FreeCAD cheeks.py
+/Applications/FreeCAD.app/Contents/Resources/bin/python labels.py
+/Applications/Blender.app/Contents/MacOS/Blender -b -P render_blender.py
+```
+
+The command-line build (`.../Resources/bin/freecadcmd cheeks.py`) gives the same geometry and exports, but an FCStd without colours or texture. `render_blender.py` takes `-- --samples N --views hero,top,side,rear,jacks,frame --percent 50` for quick tests.
+
+Every dimension is a parameter at the top of `cheeks.py`, marked FACT (project document), ASSUMED (not settled), PROPOSED (on record, not confirmed) or DESIGN (chosen for the visual).
+
+## Files
+
+| File | What |
+|---|---|
+| `cheeks.FCStd` | the assembly; the cheeks carry the oak texture (`oak-left.png`, `oak-right.png`) |
+| `cheek-left.step`, `cheek-right.step` | the two cheeks alone, in assembly position |
+| `assembly.step` | everything |
+| `checks.txt` | slope, size and the wood thickness checks of decision 235 |
+| `freecad-view.png`, `freecad-inside.png` | FreeCAD views: overview, inside of the right cheek (relief, lip, pockets, shield) |
+| `renders/hero.png`, `top.png`, `side.png`, `rear.png`, `jacks.png`, `frame.png` | Blender (Cycles) renders: overview, the panels from above, left cheek from outside, the rear, the rear without its strips (jack bodies between the rails), the frame without panels or left cheek (right relief, lip, shield, pockets) |
+| `web/` | the 3D page (rotate, pan, zoom): `index.html` with `scene.json` and the oak images from `cheeks.py` and the print from `labels.py`; three.js comes from a CDN. Look at it with `python3 -m http.server` in that folder |
+| `labels.py` | the panels' legend print (`web/label-*.png`) from the panel art scripts, with the channel's current rows |
+| `oak.py` | the oak recipe: growth rings around a pith axis along y (grain front to back), earlywood pore bands, pores; paints the FreeCAD texture; `render_blender.py` builds the same recipe as shader nodes |
+| `oak_texture.FCMacro` | points the texture at the PNGs beside the open FCStd (see below) |
+
+`build/` holds the meshes for Blender and is not committed.
+
+## What is modelled
+
+- Wedge outline: the front rail's lower front corner on the cover, inside height 20 mm at the front and 84 mm at the rear panel, so the panels slope 10.3°. The cheek reaches past the frame on every side, so no rail end shows (the user, 2026-12-21: about 5 mm each way): 6.5 mm in front of the front rail, 5 mm above the panels, 5 mm behind the rear strips, 5.5 mm below the cover. Front and bottom are a little over 5 mm to keep 6 mm of oak around the rail pockets. 2 mm round-over on the outside edges.
+- Rear (the user, 2026-12-21; **differs from decision 160**, which has 60 mm inside and an aluminium angle, and is not changed yet): a third 2020 rail at the bottom rear, straight below the upper one, and the rear panel at 90° to the top panels, flat on both rails and screwed into their back slots. 41.7 mm is clear between the rails: the channel's two stacked NYS216 need 38.5 mm over their solder pads, the master's two rows about 38.8 mm. At decision 160's 60 mm neither fits, and the angle's upright leg covers the lower jacks.
+- Decision 234 (PROPOSED): 20 mm blank, a 20.2 mm square pocket 4 mm deep per rail end, tilted with the rails; M5 clearance hole with an 11 mm washer counterbore 6 mm deep from outside; stainless socket heads shown in them. The third rail has the same pocket and screw as the other two.
+- Decision 235: a 5 mm relief in both cheeks between the rails' inner faces, from 1.4 mm under the panel underside (8 mm of oak above it) down to the cover; 0.5 mm aluminium shield on the floor of the right relief. Oak left: 15 mm behind the relief, 16 mm behind a pocket, 10 mm between pocket and counterbore (at least 6 mm needed).
+- Reference only: simplified 2020 profiles 8 mm longer than the inside width, a plain 0.8 mm cover (the perforation is not drawn), black FR4 top panels and rear strips (exhaust slots, jacks), the rear jacks as plain blocks (NYS216 footprint; the 15.5 mm height is an unlabelled distributor figure, measure a sample), their boards, the power jack and the rocker (outlines estimated), Ø20 × 5 mm feet under the cheeks, and the controls at the channel strip positions of `docs/MECHANICAL.md` and the master's third panel draft (`hardware/master/scripts/panel_draft.py`, centred on the 139.8 mm panel; a draft, not checked against the master PCB). The legends are in the renders and the 3D page only, not in the FreeCAD file; the master's come from the same draft.
+
+## Choices made here (not decisions)
+
+- The relief stops at the cover's top face, so the cheek keeps its full thickness beside the cover edge and leaves no bottom opening wider than the cover's clearance (decision 235's 3 mm rule).
+- The bottom rear rail is tilted with the panels, so its underside rises to 3.6 mm above the flat cover at the back; how the cover fixes to it is open, as at the front rail.
+- The cheek's front end follows the front rail's face, 10.3° off vertical, 6.5 mm in front of it.
+
+## Texture in FreeCAD
+
+FreeCAD's Part objects do not draw image textures, so the cheeks are `Part::FeaturePython` objects with Draft's view provider, which applies its `TextureImage` through Coin and restores it when the file opens (the Draft workbench must be installed, as it is by default). Coin stretches the image over the shape's bounding box, so `oak.py` paints exactly the cheek's side plane; the top and end faces get streaks of the same image, which is enough for a view, and the Blender renders show the true 3D grain.
+
+FreeCAD stores the texture by its absolute path. The committed file points at this folder in the checkout it was built for (a build in a `.claude/worktrees/` folder points at the main checkout). In any other checkout, open `cheeks.FCStd`, run `oak_texture.FCMacro` (Macro > Macros… > Execute) and save, or rebuild.

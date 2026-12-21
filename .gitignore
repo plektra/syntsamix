@@ -18,3 +18,4 @@ hardware/*/scripts/build/
 docs/rohs/
 # Realized project costs: private, not published with the repo (decision 136)
 docs/costs/ledger.csv
+hardware/mechanical/*/build/
