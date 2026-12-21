@@ -10,7 +10,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | [channel-card-parts.md](channel-card-parts.md) | Channel card: part and mechanical choices (110-115, 117, 161, 229) |
 | [input-module.md](input-module.md) | Input module |
 | [master-card.md](master-card.md) | Master/compressor card: scope and part choices (125: DRV135, 150: hand-soldered ICs) |
-| [master-card-sheets.md](master-card-sheets.md) | Master/compressor card: sheet implementations (87-95, 103, 104, 126-128, 131, 138, 144, 146-149, 163, 172-174, 177, 199, 221, 226) |
+| [master-card-sheets.md](master-card-sheets.md) | Master/compressor card: sheet implementations (87-95, 103, 104, 126-128, 131, 138, 144, 146-149, 163, 172-174, 177, 199, 221, 226, 237) |
 | [power.md](power.md) | Power board |
 | [mechanical.md](mechanical.md) | Frame, panels, strip layout, front-panel parts |
 | [process.md](process.md) | Tools, part numbering, licensing, test points, assembly, workflow (availability notes in the record) |
@@ -171,7 +171,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 144 | Master fader laws (AUX returns, master level) on the channel's E24 values and pairs; 30k1 kept | confirmed | [master-card-sheets](master-card-sheets.md) |
 | 145 | Full-size brick: Mean Well GSM220B24-R7B (221 W, Class II, same R7B plug) instead of the GSM160B24-R7B; prototype keeps the GSM120B24-R7B | confirmed | [power](power.md) |
 | 146 | Master meter ladder (16k … 120, about 0.45 mA) and R732 22k + 560R on fee-free E24 values; thresholds within 0.14 dB | confirmed | [master-card-sheets](master-card-sheets.md) |
-| 147 | Compressor (R420 510k + 51k, R426 120k + 20k, GR ladder 470k/4k3) and SC LPF C503 2 × 47n C0G (Q 0.707) on fee-free parts; master TL072 symbols ST TL072CDT | confirmed | [master-card-sheets](master-card-sheets.md) |
+| 147 | Compressor (R420 510k + 51k, R426 120k + 20k, GR ladder 470k/4k3) and SC LPF C503 2 × 47n (Q 0.707; X7R: 237) on fee-free parts; master TL072 symbols ST TL072CDT | confirmed | [master-card-sheets](master-card-sheets.md) |
 | 148 | AUX return receivers: TL072 difference amplifier G = ½ with 10k 0.1 % resistors instead of the AD8273 (as 143); AD8273 no longer used | confirmed | [master-card-sheets](master-card-sheets.md) |
 | 149 | Compressor R421 a plain 1k on the prototype (end-of-life tempco part dropped); detector temperature compensation to the backlog | confirmed | [master-card-sheets](master-card-sheets.md) |
 | 150 | Master DG413, SSI2162, DRV135UA and AS3046D hand-soldered on the prototype (Assembly field, refines 133); production machine-placed (190) | confirmed, refined | [master-card](master-card.md) |
@@ -261,6 +261,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 234 | Side cheeks in oak or similar hardwood, CNC-routed by the user; rails, bottom angle and cover joined by bonding wires instead of metal cheeks; refines 59, 160, 188 | confirmed (the user 2026-12-19); construction (rail pockets, M5 screws) **[proposed]**; relief and shield: 235 | [mechanical](mechanical.md) |
 | 235 | Fire safety of the case (IEC 62368-1): oak at least 6 mm everywhere, 5 mm relief in both cheeks, bare aluminium shield in the right one, cover holes at most 3 mm, round holes in the power bay's rear strip, V-0 filament for brackets and bezels; refines 119, 167, 188, 234 | confirmed as a task (the user 2026-12-20), details chosen by Claude; 4th edition (EN IEC 62368-1:2024) changes checked, Annex S and side openings to read before a sale | [mechanical](mechanical.md) |
 | 236 | Power board parts from the pre-ordering check: TPS54560B converters, C103/C212/C312 one SMD 100 µF 50 V (Panasonic EEEFP1H101AP, machine-placed, one fee), ramp capacitors 47 nF X7R; refines 100, 133 (this board), 158 | confirmed (the user 2026-12-20) | [power](power.md) |
+| 237 | Sidechain LPF C502, C503, C521: 47 nF X7R 0805 (SX-C-031, JLCPCB basic) instead of C0G, not stocked in 0805; sidechain only, never the main path; refines 90, 147 | confirmed (the user 2026-12-21); drawn 2026-12-21 | [master-card-sheets](master-card-sheets.md) |
 
 ## Proposed but not confirmed
 

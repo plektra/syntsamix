@@ -29,7 +29,8 @@ def series(nd,ref,net,what):
     rs=R(ref,"10k","SX-R-002",nd[0]+8.89,nd[1],Note=f"ESD series resistor at {what}, place at the pins (decision 210)")
     s.wire(nd,rs(1)); s.wire(rs(2),rt(rs(2),5.08)); lab(rt(rs(2),5.08),net,0)
     return rs
-def C(ref,val,pn,x,y,rot=90,fp=C0805): return s.place("Device","C",ref,val,x,y,rot,fp=fp,props=P(pn))
+X47N=dict(Manufacturer="Samsung Electro-Mechanics",MPN="CL21B473KBCNNNC",Supplier="LCSC",SupplierPN="C53134")   # SX-C-031, X7R, JLCPCB basic (decision 237)
+def C(ref,val,pn,x,y,rot=90,fp=C0805): return s.place("Device","C",ref,val,x,y,rot,fp=fp,props=P(pn,**(X47N if pn=="SX-C-031" else {})))
 def TL(ref,unit,x,y): return s.place("Amplifier_Operational","TL072",ref,"TL072",x,y,0,unit,SO8,P("SX-IC-007",**ST072))
 def DG(ref,unit,x,y): return s.place("Analog_Switch","DG413xY",ref,"DG413DY",x,y,0,unit,SO16,P("SX-IC-005",**VI,Assembly="hand (decision 150)",))
 gnd=lambda at,rot=0: s.power("GNDA",at,rot)
@@ -84,11 +85,11 @@ r=R("R509","10k","SX-R-002",sel2[0]+12.7,YF); s.wire(sel2,r(1)); s.wire(r(2),dn(
 la=(sel2[0]+27.94,YF); s.wire((la[0]-5.08,YF),la); lab((la[0]-5.08,YF),"LPF_A",180)
 r=R("R510","10k","SX-R-002",la[0]+10.16,YF); s.wire(la,r(1)); s.wire(r(2),dn(r(2),7.62)); lab(dn(r(2),7.62),"LPF_P2",270)
 lb=(la[0]+33.02,YF); s.wire((lb[0]-5.08,YF),lb); lab((lb[0]-5.08,YF),"LPF_B",180)
-# 22n as two 47n C0G in series, 23.5 nF (decision 147): Q 0.707, sweep about 3 % lower
-c=C("C503","47n C0G","SX-C-016",lb[0],YF+10.16,0); s.wire(lb,c(1))
-c2=C("C521","47n C0G","SX-C-016",lb[0],YF+20.32,0); s.wire(c(2),c2(1)); gnd(c2(2))
+# 22n as two 47n X7R in series, 23.5 nF (decisions 147, 237): Q 0.707, sweep about 3 % lower
+c=C("C503","47n","SX-C-031",lb[0],YF+10.16,0); s.wire(lb,c(1))
+c2=C("C521","47n","SX-C-031",lb[0],YF+20.32,0); s.wire(c(2),c2(1)); gnd(c2(2))
 a=TL("U95022",2,lb[0]+17.78,YF+2.54); s.wire(lb,a(5)); lo=follower(a,6,7)
-c=C("C502","47n C0G","SX-C-016",(la[0]+lo[0])/2,YF-12.7); s.wire(la,(la[0],YF-12.7),c(1)); s.wire(c(2),(lo[0],YF-12.7),lo)
+c=C("C502","47n","SX-C-031",(la[0]+lo[0])/2,YF-12.7); s.wire(la,(la[0],YF-12.7),c(1)); s.wire(c(2),(lo[0],YF-12.7),lo)
 # dual pot as a labelled block: segment wiper-pin 3 per gang (pin 1 tied to the wiper)
 pt=s.place("Device","R_Potentiometer_Dual_MountingPin","RV501","SC LPF B100K dual",sel2[0]+40.64,YF+30.48,0,
            fp="syntsamix:Potentiometer_Alpha_RD902F-40-00D_Dual_Vertical_MP",
