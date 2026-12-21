@@ -56,7 +56,7 @@ A modular, analog stereo mixer for live electronic music: synthesizers, drum mac
 | Channel card | done (7 sheets, ERC clean; mechanical parts chosen) | routed on 6 layers; layout checks open, not ordered |
 | Master card | done (10 sheets, ERC clean) | not started |
 | Input module (6.3 mm) | done | not started |
-| Power board | done (4 sheets, ERC clean) | not started |
+| Power board | done (4 sheets, ERC clean) | done, not ordered |
 
 Also done: ngspice simulations of the filter gain structure, the compressor detector, the sidechain/ducking circuits and the fader level control (`simulation/`); the mechanical contract for strips, panels and frame ([`docs/MECHANICAL.md`](docs/MECHANICAL.md)); a RoHS audit of the parts register. Next: the SSI2144 breadboard, then PCB layout, starting with the channel card. The prototype has 4 channels.
 
