@@ -2,7 +2,7 @@
 
 A modular, analog stereo mixer for live electronic music: synthesizers, drum machines and Eurorack modular gear on one desk, with a resonant ladder filter on every channel and a compressor built for bass pumping.
 
-> **Status: in design.** The specification is complete and the schematics for all four prototype boards are done. Nothing has been built yet: no PCB is laid out and the filter breadboard is still waiting for parts. Figures below are design targets, not measurements.
+> **Status: in design.** The specification is complete and the schematics for all four prototype boards are done. No PCB has been built yet: the power board and the channel card are laid out, and the filter is being tested on a breadboard. Figures below are design targets, not measurements.
 
 ## Goals
 
@@ -53,7 +53,7 @@ A modular, analog stereo mixer for live electronic music: synthesizers, drum mac
 
 | Part | Schematic | PCB |
 |---|---|---|
-| Channel card | done (6 sheets, ERC clean; mechanical parts chosen) | waits for the filter breadboard |
+| Channel card | done (7 sheets, ERC clean; mechanical parts chosen) | routed on 6 layers; layout checks open, not ordered |
 | Master card | done (10 sheets, ERC clean) | not started |
 | Input module (6.3 mm) | done | not started |
 | Power board | done (4 sheets, ERC clean) | not started |
