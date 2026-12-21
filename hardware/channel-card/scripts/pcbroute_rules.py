@@ -3,7 +3,7 @@
 """Channel card routing: the rules and the fixed copper, as data (no pcbnew here).
 
 The routing is a build, as on the ESP32-PDM pdm-4ch board: the board's copper is the output of these scripts
-(pf_export.py -> pf_route.py + pf_core.c -> pcbroute_build.py), never drawn on the board alone.
+(pf_export.py -> fr_route.py (Freerouting) -> pcbroute_build.py; pf_route.py + pf_core.c for the critical nets), never drawn on the board alone.
 
 Coordinates everywhere: the design coordinates of floorplan.py, d = mm from the card's front edge, u = mm from its
 left edge seen from above; on the KiCad sheet x = X0 + d, y = Y0 + u.
@@ -18,21 +18,26 @@ L, W = 318.0, 33.0              # board, mm
 
 # Board rules (project file): track and clearance. 0.15 mm since the re-placement with the HPF and BALANCE
 # (2026-12-20): at 0.2 mm one track passes between the pads of an 0805 part and the 557-part card stood still in
-# the router; at 0.15 mm two pass. JLCPCB's standard capability for 4 layers is 0.09 mm, so no price changes.
+# the router; at 0.15 mm two pass. Confirmed by decision 238.
 TRACK, CLEARANCE = 0.15, 0.15
 ZONE_CLEARANCE = 0.2            # planes and pours keep 0.2 mm to foreign copper
 VIA, VIA_DRILL = 0.6, 0.3
 EDGE = 0.5                      # copper to the board edge
 
+# Copper layers (decision 238): KiCad's F.Cu, In1 to In4, B.Cu are L1 to L6. First choice: three signal layers, each
+# beside an AGND plane. PCB_STACK=4 selects the fallback, four signal layers with the comb on L5, for a trial.
+STACK = int(os.environ.get('PCB_STACK', '3'))
+SIGNAL = {3: ('F.Cu', 'In2.Cu', 'B.Cu'), 4: ('F.Cu', 'In2.Cu', 'In3.Cu', 'B.Cu')}[STACK]
+AGND_LAYERS = {3: ('In1.Cu', 'In4.Cu'), 4: ('In1.Cu',)}[STACK]
+COMB_LAYER = {3: 'In3.Cu', 4: 'In4.Cu'}[STACK]
+
 # Plane nets: every pad gets a short stub and a via into its plane (a "tie"); through-hole pads inside their plane
-# connect in the plane itself. AGND is the solid L2 (In1) plane; +15V and -15V are the L3 (In2) comb below.
+# connect in the plane itself. AGND is solid on AGND_LAYERS; +15V and -15V are the comb on COMB_LAYER.
 AGND = "AGND"
 RAILS = ("+15V", "-15V")
 TIE_WIDTH = 0.3
 
-# Track widths of the nets routed on the outer layers, by net name [proposed]; every other net is TRACK wide.
-# PGND, +5V and VEE are routed as tracks for now (decision 204 puts PGND, +5V and VEE on L3 as pours: open point,
-# see STATUS.md).
+# Track widths by net name; every other net is TRACK wide. PGND, +5V and VEE are tracks (decision 215).
 WIDTH = {
     "PGND": 0.4,
     "+5V": 0.3,
@@ -51,7 +56,7 @@ THERMAL_GAP, THERMAL_SPOKE = 0.25, 0.4   # thermal relief of through-hole pads i
 STITCH, STITCH_INSET = 2.5, 1.0   # stitching via grid over each tab area and its distance from the area's edge
 STITCH_TOP_KEEP = 1.5             # a stitching via stays this far from the pads of the top side (and of pins)
 
-# L3 (In2) [proposed]: a comb. The -15V spine runs along the left edge (u 0.5-2.5) with fingers toward the right,
+# The supply layer (decision 215): a comb. The -15V spine runs along the left edge (u 0.5-2.5) with fingers toward the right,
 # the +15V spine along the right edge (u 30.5-32.5) with fingers toward the left; fingers alternate along the card,
 # so every pad has its rail's finger within about 4.5 mm. Under the regulators the fingers give way to a -20V_RAW
 # island (U502's tab, heat) and a +15V block (U501's tab, which is the +15V rail).
@@ -62,7 +67,7 @@ P15_BLOCK = (61.5, 81.5, 16.7)  # d0, d1, and the u it reaches up to from the +1
 
 
 def comb():
-    """-> {net: outline [(d, u), ...]} of the two L3 rail areas."""
+    """-> {net: outline [(d, u), ...]} of the two rail areas."""
     lo, hi = EDGE, L - EDGE
     u_m, u_p = EDGE, W - EDGE                         # outer edges of the -15V and +15V spines
     tip_m, tip_p = u_p - SPINE - GAP, u_m + SPINE + GAP   # where the fingers of each rail end
@@ -98,7 +103,7 @@ def comb():
 
 
 def guards():
-    """-> [(net, d0, d1, u0, u1)]: L3 copper only its own net may put a via into. The two spines: each is its rail's
+    """-> [(net, d0, d1, u0, u1)]: comb copper only its own net may put a via into. The two spines: each is its rail's
     only link along the card, and the clearance hole of one foreign via beside a pin cut the 2 mm +15V spine in two."""
     return [("-15V", EDGE, L - EDGE, EDGE, EDGE + SPINE), ("+15V", EDGE, L - EDGE, W - EDGE - SPINE, W - EDGE)]
 
@@ -107,8 +112,26 @@ def width(net):
     return WIDTH.get(net, TRACK)
 
 
+def netclasses(pro):
+    """Write the widths above into a KiCad project (dict) as net classes: the Specctra export takes them from there."""
+    ns = pro['net_settings']
+    default = next(c for c in ns['classes'] if c['name'] == 'Default')
+    default.update(track_width=TRACK, clearance=CLEARANCE, via_diameter=VIA, via_drill=VIA_DRILL)
+    by = {}
+    for n in (AGND,) + RAILS:
+        by.setdefault(TIE_WIDTH, []).append(n)
+    for n, w in WIDTH.items():
+        by.setdefault(w, []).append(n)
+    ns['classes'], ns['netclass_patterns'] = [default], []
+    for i, w in enumerate(sorted(by, reverse=True)):
+        name = 'W%.1f' % w
+        ns['classes'].append(dict(default, name=name, priority=i, track_width=w))
+        ns['netclass_patterns'] += [{'netclass': name, 'pattern': n} for n in by[w]]
+    return pro
+
+
 def tie_kind(net):
-    """0 routed pad to pad, 1 tied to its L3 rail area, 2 tied to the AGND plane."""
+    """0 routed pad to pad, 1 tied to its rail's comb area, 2 tied to the AGND plane."""
     return 2 if net == AGND else 1 if net in RAILS else 0
 
 

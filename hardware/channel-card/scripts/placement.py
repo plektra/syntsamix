@@ -176,9 +176,7 @@ def apply(pl):
     comps = {c.get("ref"): c for c in F.ROOT.iter("comp")}
     old_fp = [f for f in board.Footprints()]
     old_edge = [d for d in board.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts]
-    # 4 copper layers (decision 204): L2 (In1) the AGND plane, L3 (In2) the power pours with PGND
-    board.SetCopperLayerCount(4)
-    board.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER); board.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_MIXED)
+    board.SetCopperLayerCount(6)   # decision 238; pf_export.py sets each layer's role from pcbroute_rules.py
     tb = board.GetTitleBlock(); tb.SetTitle("SYNTSAMIX channel card"); tb.SetComment(0, "placement: scripts/placement.py")
 
     def net(name):

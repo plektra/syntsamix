@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Lari Mahlio
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-"""Channel card routing, step 2: the one-pass router (driver of pf_core.c). Python 3 with numpy and pillow, and a C
+"""Channel card routing: the project's own router (driver of pf_core.c), used for the critical nets (--critical) and
+for the repair pass since the six-layer board of decision 238; fr_route.py routes the rest. Python 3 with numpy and pillow, and a C
 compiler:
   pf_route.py <work dir> [--iters N] [--seed N] [--nets a,b] [--skip a,b] [--walk N] [--png] [--verbose]
 Reads <work>/geo.json (pf_export.py), rasterizes the board at 0.05 mm into the router's maps and routes every net
@@ -8,9 +9,9 @@ with negotiated congestion: all nets may overlap at a rising price until none do
 (nets without a conflict as routed, the rest one by one against the committed copper, then rip-up and a random
 walk). Writes <work>/routes.json ({'tracks': [{net, layer, width, pts}], 'vias': [{net, at}], 'open': {net: n}})
 and, with --png, a picture per outer layer.
-Rules (pcbroute_rules.py): tracks on F.Cu and B.Cu only, 0.2 mm track and clearance, 0.6/0.3 mm vias, 0.5 mm to the
+Rules (pcbroute_rules.py): tracks on F.Cu and B.Cu only, 0.15 mm track and clearance, 0.6/0.3 mm vias, 0.5 mm to the
 edge, 0.25 mm to holes, no via on an SMD pad. A plane net (AGND, +15V, -15V) gets a stub and a via per pad: AGND
-anywhere (solid L2), a rail only inside its own L3 area, 0.5 mm from its outline. A pour on an outer layer (the
+anywhere (solid planes), a rail only inside its own comb area, 0.5 mm from its outline. A pour on an outer layer (the
 regulator tab copper) is closed to other nets except within 0.6 mm of a pad they must reach.
 Taken from the author's ESP32-PDM project (hardware/pdm-4ch/scripts/pf_route.py) and changed for this board."""
 import argparse, ctypes, json, math, os, subprocess, sys, time
@@ -153,7 +154,7 @@ class Maps:
                     P1[self.erode(self.plane[z['net']], PLANE_INSET)] = self.nid[z['net']]
         # a plane zone of higher priority cut into the comb (the -20V_RAW island): no rail via lands there
         for z in geo['zones']:
-            if z['kind'] == 'plane' and z['layers'] == ['In2.Cu'] and geo.get('tie', {}).get(z['net']) != 1:
+            if z['kind'] == 'plane' and z['layers'] == [rr.COMB_LAYER] and geo.get('tie', {}).get(z['net']) != 1:
                 P1[self.mask([z['poly']], PLANE_INSET)] = -1
         self.P[1] = np.ascontiguousarray(P1.astype(np.int16))
         self.O[1] = np.zeros((self.H, self.W), np.int16)

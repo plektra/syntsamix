@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Channel card routing, step 3: put the router's result on the base board and check it. KiCad's Python:
   pcbroute_build.py <work dir> [--land]
-Adds <work>/routes.json (pf_route.py) to <work>/base.kicad_pcb (pf_export.py) as locked tracks and vias, fills the
+Adds <work>/routes.json (fr_route.py) to <work>/base.kicad_pcb (pf_export.py) as locked tracks and vias, fills the
 zones, saves <work>/proj/channel-card.kicad_pcb beside a copy of the project and runs KiCad's DRC with schematic
 parity on it. Prints the counts by type and writes <work>/drc.json. With --land the checked board replaces
 ../channel-card.kicad_pcb, but only when it has 0 DRC errors apart from ACCEPTED, parity 0 and 0 unconnected items
@@ -19,7 +19,7 @@ PROJ = os.path.dirname(HERE)
 NAME = 'channel-card'
 CLI = '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
 M = pcbnew.FromMM
-LAYER = {'F.Cu': pcbnew.F_Cu, 'B.Cu': pcbnew.B_Cu}
+LAYER = {'F.Cu': pcbnew.F_Cu, 'In2.Cu': pcbnew.In2_Cu, 'In3.Cu': pcbnew.In3_Cu, 'B.Cu': pcbnew.B_Cu}
 # DRC error types that do not stop a landing, each with its reason (STATUS.md, 2026-12-05)
 ACCEPTED = {
     'lib_footprint_mismatch': 'J501/J503 drills 1.1 mm by intent (Wuerth)',

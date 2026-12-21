@@ -5,7 +5,7 @@
 1 removes every track, via and zone from a copy of the board (the copper is rebuilt from the scripts each time);
   with --keep the board is a routed one from pcbroute_build.py and all its copper stays, locked: the repair pass,
   in which pf_route.py only ties again the pads whose via the filled plane left on an island,
-2 adds the zones of pcbroute_rules.py (L2 AGND plane, the L3 +15V/-15V comb and -20V_RAW island, the regulator tab
+2 adds the zones of pcbroute_rules.py (the AGND planes, the +15V/-15V comb and -20V_RAW island, the regulator tab
   copper underneath) and its fixed tracks and vias, locked,
 3 writes <work>/base.kicad_pcb (zones unfilled) and <work>/geo.json: every pad, fixed track and via as polygons at
   the inflations the router needs, the holes, the zone outlines, and the nets to route with their clusters.
@@ -18,7 +18,9 @@ sys.path.insert(0, HERE)
 import pcbroute_rules as rr
 
 M, MM = pcbnew.FromMM, pcbnew.ToMM
-LAY = {'F.Cu': pcbnew.F_Cu, 'B.Cu': pcbnew.B_Cu}      # the layers tracks run on
+LID = {'F.Cu': pcbnew.F_Cu, 'In1.Cu': pcbnew.In1_Cu, 'In2.Cu': pcbnew.In2_Cu, 'In3.Cu': pcbnew.In3_Cu,
+       'In4.Cu': pcbnew.In4_Cu, 'B.Cu': pcbnew.B_Cu}
+LAY = {n: LID[n] for n in rr.SIGNAL}      # the layers tracks run on
 MARGIN = 0.045         # raster margin: at 0.04 a track came 0.003 mm short to a QSOP pad corner, at 0.05 the board did not close
 HALF = rr.TRACK / 2
 VIA_R = rr.VIA / 2
@@ -57,14 +59,26 @@ def rect(d0, d1, u0, u1):
     return [(d0, u0), (d1, u0), (d1, u1), (d0, u1)]
 
 
+def set_layers(b):
+    b.SetCopperLayerCount(6)
+    ls = b.GetEnabledLayers()
+    for n in LID:
+        ls.AddLayer(LID[n])
+    b.SetEnabledLayers(ls)
+    for n, l in LID.items():
+        b.SetLayerType(l, pcbnew.LT_SIGNAL if n in rr.SIGNAL else pcbnew.LT_POWER)
+
+
 def add_zones(b):
     e = rr.EDGE
     assert b.FindNet(rr.AGND), 'no AGND net on the board'
-    zone(b, 'AGND-L2', rr.AGND, pcbnew.In1_Cu, rect(e, rr.L - e, e, rr.W - e))
+    for ln in rr.AGND_LAYERS:
+        zone(b, 'AGND-' + ln, rr.AGND, LID[ln], rect(e, rr.L - e, e, rr.W - e))
+    comb = LID[rr.COMB_LAYER]
     for net, pts in rr.comb().items():
-        zone(b, net + '-L3', net, pcbnew.In2_Cu, pts)
+        zone(b, net + '-comb', net, comb, pts)
     n, d0, d1, u0, u1 = rr.RAW_ISLAND
-    zone(b, 'RAW-L3', n, pcbnew.In2_Cu, rect(d0, d1, u0, u1), prio=1)
+    zone(b, 'RAW-comb', n, comb, rect(d0, d1, u0, u1), prio=1)
     for n, d0, d1, u0, u1 in rr.REG_COPPER:
         z = zone(b, 'TAB ' + n.split('/')[-1], n, pcbnew.B_Cu, rect(d0, d1, u0, u1))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)   # the tab sits solid in its copper (heat)
@@ -83,7 +97,7 @@ def add_fixed(b):
 
 
 def add_stitch(b, add=True):
-    """Stitching vias of the regulator tab copper into L3 (heat, decision 110): a grid over each area, off every
+    """Stitching vias of the regulator tab copper into the comb layer (heat, decision 110): a grid over each area, off every
     pad of both sides (no via on an SMD pad) and off the holes. -> [(x, y) internal units]"""
     pads = [p for fp in b.GetFootprints() for p in fp.Pads()]
     keep = M(rr.VIA / 2 + rr.CLEARANCE + 0.1)
@@ -102,7 +116,7 @@ def add_stitch(b, add=True):
                 u = u0 + rr.STITCH_INSET + (u1 - u0 - 2 * rr.STITCH_INSET) * j / nu
                 pt = P(d, u)
                 if net == rr.RAW_ISLAND[0] and not (rr.RAW_ISLAND[3] + 0.6 <= u <= rr.RAW_ISLAND[4] - 0.6):
-                    continue   # outside the L3 island (the -15V spine passes there)
+                    continue   # outside the island (the -15V spine passes there)
                 if any(bb.Contains(pt) for bb in boxes):
                     continue
                 out.append((pt.x, pt.y))
@@ -126,7 +140,7 @@ def main():
         stitch = set(add_stitch(b, add=False))
     else:
         old = list(b.GetTracks()) + list(b.Zones())
-        add_zones(b); add_fixed(b)
+        set_layers(b); add_zones(b); add_fixed(b)
         stitch = set(add_stitch(b))
         for t in old:
             b.Remove(t)
@@ -198,7 +212,7 @@ def main():
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     for z in b.Zones():
         lays = [b.GetLayerName(l) for l in z.GetLayerSet().Seq()]
-        kind = 'rule' if z.GetIsRuleArea() else 'plane' if lays[0] in ('In1.Cu', 'In2.Cu') else 'pour'
+        kind = 'rule' if z.GetIsRuleArea() else 'plane' if lays[0].startswith('In') else 'pour'
         e = {'name': z.GetZoneName(), 'net': z.GetNetname(), 'layers': lays, 'kind': kind,
              'poly': polys(z.Outline()), 'zc': MM(z.GetLocalClearance() or M(c))}
         if kind == 'plane':
