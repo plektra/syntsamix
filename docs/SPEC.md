@@ -137,7 +137,7 @@ Notes on mono/stereo (L/MONO convention everywhere):
 
 ## 4b. Mechanical format **[confirmed]**
 
-- Desktop unit, not rack. Left to right: channel strips, master section (4 strips), power bay (1 strip); 35 mm × (channels + 5) plus the cheeks: about 315 mm for the prototype, 735 mm for 16 channels (decision 162). Sloped: the panels tilt about 6° toward the player (decisions 160, 162)
+- Desktop unit, not rack. Left to right: channel strips, master section (4 strips), power bay (1 strip); 35 mm × (channels + 5) plus the cheeks: about 315 mm for the prototype, 735 mm for 16 channels (decision 162). Sloped: the panels tilt about 10° toward the player (decisions 160, 162, 240)
 - One module per channel strip: a horizontal PCB carrying the pots, fader and buttons, with its own top panel strip (35 mm pitch, 34.8 mm wide, control area at most 320 mm deep between the rails; decisions 106, 108, `MECHANICAL.md`); the PCB sits 10 mm below the panel, the pots hold the panel and the fader is screwed to it (decision 107)
 - Top and rear panel strips are black FR4 with white printed legends, made by the PCB maker (aluminium panels can come with a product version)
 - Channel input jacks are on the passive input module behind a small FR4 rear panel strip, cabled to the channel card (decisions 62, 99; on edge with the jacks stacked, decision 160); the headphone jack is on the master section's top panel (decision 162)

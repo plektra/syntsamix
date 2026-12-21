@@ -46,6 +46,6 @@ Both the channel card and the module carry the 2x6 box header. They are linked b
 | On delivery | press one test cable first (the FCS drawing names no cable pitch or gauge) and check it 1:1 with a meter; dry-fit a 2x5 power socket in the shroud once to confirm it sits half a pitch off and cannot mate (decision 224) |
 | Former parts | the ready-made Molex 217796-1101 (decision 179) and the hand-crimped KK cable (decision 99) are no longer used |
 
-Module position (decision 160, `MECHANICAL.md`): the 6.3 mm module stands on edge below the rear rail, jacks stacked L/MONO above R, fixed only by the jack nuts on its rear strip.
+Module position (decision 160, `MECHANICAL.md`): the 6.3 mm module stands on edge between the two rear rails (41.7 mm clear, decision 240), jacks stacked L/MONO above R, fixed only by the jack nuts on its rear strip.
 
 Part numbers and dimensions come from the Adam Tech and Würth drawings (checked 2026-10-18). A module with a socket that plugs straight onto the card is not allowed: it would fix the module position and rule out cabled modules such as the D-SUB bundle.

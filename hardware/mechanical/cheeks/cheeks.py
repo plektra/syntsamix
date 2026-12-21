@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Oak side cheeks (decisions 160, 162, 234, 235) on an 8-channel unit: a concept model to look at.
 
-The rear differs from decision 160 (the user, 2026-12-21; not yet recorded there): a third 2020 rail at the bottom
-rear instead of the angle, 84 mm inside at the rear, and the rear panel square to the top panels.
+The rear follows decision 240 (the user, 2026-12-21; replaces decision 160's angle): a third 2020 rail at the bottom
+rear, 84 mm inside at the rear, and the rear panel square to the top panels.
 
 Run with FreeCAD's GUI so the oak texture is stored in the document (FreeCAD 1.x):
 

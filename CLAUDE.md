@@ -61,11 +61,11 @@ hardware/        CLAUDE.md: shared schematic workflow; each board has CLAUDE.md 
   input-module-6p3/  KiCad project (6.3 mm input module)
   libs/          shared symbols (syntsamix.kicad_sym) and footprints
   master/        KiCad project (compressor, master, outputs)
-  mechanical/    printed parts as FreeCAD scripts with their outputs (button cap example)
+  mechanical/    FreeCAD scripts with their outputs: printed parts (button cap), the oak cheeks concept model with renders and a 3D page
   power/         KiCad project (24 V brick input, non-isolated converters to ±20 V; decisions 81, 100)
 simulation/      ngspice model, filter results, breadboard plan, BOM and order files
 ```
 
 ## Current status
 
-Spec v0.7 complete (decisions 1-239; RoHS is invariant 9, REACH invariant 11). Schematics done for the input module, channel card, master card and power board (ERC 0/0); the power board PCB is done (2026-10-20, built by scripts, decision 186) and rebuilt 2026-12-12 with its two power headers as 2×5 (10-way power ribbon, decision 224; reviewed 2026-12-20, header holes 1.1 mm; the master's header drawn 2026-12-12 with its ESD parts, decision 226); the channel card PCB was re-placed on 2026-12-19 to 21 with the HPF, BALANCE and a light-shroud keep-out (557 parts) and routed on 2026-12-21 as a 6-layer ENIG board (decisions 238 and 239; layout checks next, `hardware/channel-card/STATUS.md` Next 3c) as one board with SMD parts on both sides (decision 194; contract texts decisions 201-203; panel and header values decision 205, J1 decision 214); the other PCBs follow. Per-board detail is in each `STATUS.md`; the order of work is in `docs/CONTINUE-FROM-HERE.md`.
+Spec v0.7 complete (decisions 1-240; RoHS is invariant 9, REACH invariant 11). Schematics done for the input module, channel card, master card and power board (ERC 0/0); the power board PCB is done (2026-10-20, built by scripts, decision 186) and rebuilt 2026-12-12 with its two power headers as 2×5 (10-way power ribbon, decision 224; reviewed 2026-12-20, header holes 1.1 mm; the master's header drawn 2026-12-12 with its ESD parts, decision 226); the channel card PCB was re-placed on 2026-12-19 to 21 with the HPF, BALANCE and a light-shroud keep-out (557 parts) and routed on 2026-12-21 as a 6-layer ENIG board (decisions 238 and 239; layout checks next, `hardware/channel-card/STATUS.md` Next 3c) as one board with SMD parts on both sides (decision 194; contract texts decisions 201-203; panel and header values decision 205, J1 decision 214); the other PCBs follow. Per-board detail is in each `STATUS.md`; the order of work is in `docs/CONTINUE-FROM-HERE.md`.
