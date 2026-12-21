@@ -30,12 +30,16 @@ EPS = 1e-3
 JOINT = 0.4                     # kept free around a through-hole joint on the other side (as floorplan.py)
 HEADER_DRILL = {"J501": 1.1, "J503": 1.1}   # Wuerth: 1.1 +- 0.15 mm for the 0.64 mm square pins (KiCad draws 1.0)
 # parts whose position is given by the panel or the frame: checked against floorplan.py's FIX
-LED_AT = dict({led: (F.FIX[sw][0] + 5.9, F.FIX[sw][1]) for sw, led in F.BUTTON_LED.items()},
-              **{led: (F.FADER_D + 30 - 6.0 * i, F.METER_U) for i, led in enumerate(F.METER_LEDS)})
+LED_AT = dict({led: (F.FIX[sw][0] + F.LED_BEHIND, F.FIX[sw][1]) for sw, led in F.BUTTON_LED.items()},
+              **{led: (F.METER_TOP - 6.0 * i, F.METER_U) for i, led in enumerate(F.METER_LEDS)})
 
 
 # findings the check reports but does not count, each with its reason
-ACCEPTED = {}   # "<message as printed>": "<reason>"; empty since J1 moved to u 16.5 (decision 214)
+_PAIR = "stacked buttons 11.75 mm apart (decisions 222, 228): the two shrouds are one printed part with a shared wall"
+ACCEPTED = {   # "<message as printed>": "<reason>"
+    "in a shroud: D661 / SW181": _PAIR, "in a shroud: SW181 / SW601": _PAIR,
+    "in a shroud: SW301 / SW201": _PAIR, "in a shroud: D203 / SW301": _PAIR,
+}
 
 
 def report(msg):
@@ -62,8 +66,21 @@ def write(pl):
             w.writerow([ref, f"{d:.3f}", f"{u:.3f}", int(rot) % 360, side])
 
 
+# Parts the trial placement packs so that a supply pad has no room for its via (the router reports the pad as
+# sealed): set by hand after seeding. R208's +15V pad over a +15V finger with room behind it; R171 turned, its AGND
+# pad toward the free strip in front of it.
+ADJUST = {"R208": (102.75, 1.5, 180, "B"), "R171": (203.0, 1.5, 180, "B")}
+
+
 def seed():
     pl = json.load(open(SEED))["placed"]
+    for r, v in ADJUST.items():   # only where the spot is free in this trial placement
+        trial = dict(pl); trial[r] = list(v)
+        bx = boxes({k: tuple(x) for k, x in trial.items()})
+        if any(k != r and bx[k][1] == bx[r][1] and hit(bx[k][0], bx[r][0]) for k in bx):
+            print(f"adjustment not applied, the spot is taken: {r}")
+        else:
+            pl[r] = list(v)
     write({r: tuple(v) for r, v in pl.items()})
     print(f"placement.csv written from the trial placement: {len(pl)} parts")
 
@@ -117,6 +134,10 @@ def check(pl):
             own = ref in ("J181", "J182") and h in ("H181", "H182")   # the hole sits under its jack's barrel
             if hit(hb, b) and not own:
                 bad += report(f"on a hole: {ref} / {h}")
+    for sw, bs in F.shrouds().items():   # the light shroud around each button and its LED (top side)
+        for ref, (b, side, tht) in bx.items():
+            if side == "F" and ref not in (sw, F.BUTTON_LED[sw]) and any(hit(s, b) for s in bs):
+                bad += report(f"in a shroud: {ref} / {sw}")
     for ref, (d, u, rot, side, what) in F.FIX.items():   # the panel and header positions (MECHANICAL.md)
         ax, ay = F.anchor_point(F.FPID[ref], rot, side, what)
         got = pl.get(ref)

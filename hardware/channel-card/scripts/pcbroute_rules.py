@@ -16,7 +16,11 @@ import os
 X0, Y0 = 50.0, 100.0            # as floorplan.py
 L, W = 318.0, 33.0              # board, mm
 
-TRACK, CLEARANCE = 0.2, 0.2     # board rules (project file): track and clearance
+# Board rules (project file): track and clearance. 0.15 mm since the re-placement with the HPF and BALANCE
+# (2026-12-20): at 0.2 mm one track passes between the pads of an 0805 part and the 557-part card stood still in
+# the router; at 0.15 mm two pass. JLCPCB's standard capability for 4 layers is 0.09 mm, so no price changes.
+TRACK, CLEARANCE = 0.15, 0.15
+ZONE_CLEARANCE = 0.2            # planes and pours keep 0.2 mm to foreign copper
 VIA, VIA_DRILL = 0.6, 0.3
 EDGE = 0.5                      # copper to the board edge
 
@@ -114,15 +118,23 @@ def tie_kind(net):
 # that every later run routes around. A path changed by hand is changed in that file.
 #   receiver (decision 143): J1's four legs past their TVS to R1-R4, on to the TL072's summing nodes
 #   ESD (decisions 210, 211): the CV jack tips at their clamps
-#   FREQ legs (decisions 130, 141): the SSI2144 control nodes
-#   buses: the virtual-earth lines between the bus switches and the chain header J501
+#   FREQ legs (decisions 130, 141): the SSI2144 control nodes, and the V/OCT trimmer's net FLAD (decision 230)
+#   HPF (decision 217): the current inputs of the integrator-2 and damping cells
+# The bus lines between the bus switches and the chain header J501 were in this list until the HPF came
+# (2026-12-19): routed first, their 15 tracks boxed in the SC send switch U304 (five pads sealed) and walled off
+# the stretch d 140 to 200 that the HPF block shares with them; the full routing then stood still at about 67 000
+# conflict cells. They are routed with all the other nets now (BUSES is kept for the layout report).
+BUSES = ['/%s_%s' % (b, c) for b in ('MAIN', 'COMP', 'AUX1', 'AUX2', 'CUE', 'FLT1', 'FLT2') for c in 'LR'] + ['/SC']
+# Supply pads routed with the critical nets: left for later, the locked FREQ tracks closed the pad's way out
+# (U101.16, 2026-12-20)
+CRITICAL_TIES = ['U101.16', 'U102.16']
 CRITICAL = (
     ['/Input/IN_L+', '/Input/IN_L-', '/Input/IN_R+', '/Input/IN_R-']
     + ['Net-(C%d-Pad1)' % i for i in (1, 2, 3, 4)]
     + ['Net-(U1A--)', 'Net-(U1A-+)', 'Net-(U1B--)', 'Net-(U1B-+)']
     + ['Net-(D187-A1)', 'Net-(D188-A)']
-    + ['Net-(U101-FREQ_CTRL)', 'Net-(U102-FREQ_CTRL)', 'Net-(R108-Pad2)', 'Net-(R158-Pad2)']
-    + ['/%s_%s' % (b, c) for b in ('MAIN', 'COMP', 'AUX1', 'AUX2', 'CUE', 'FLT1', 'FLT2') for c in 'LR'] + ['/SC'])
+    + ['Net-(U101-FREQ_CTRL)', 'Net-(U102-FREQ_CTRL)', 'Net-(R108-Pad2)', 'Net-(R158-Pad2)', '/Filter/FLAD']
+    + ['Net-(U61%d-IIN%d)' % (c, i) for c in (2, 3) for i in (1, 2)])
 
 # Fixed copper: tracks {net, layer, width, pts} and vias {net, at}, added locked before the router runs.
 TRACKS = []

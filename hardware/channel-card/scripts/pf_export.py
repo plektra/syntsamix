@@ -44,7 +44,7 @@ def zone(b, name, net, layer, pts, prio=0):
     o = z.Outline(); o.NewOutline()
     for d, u in pts:
         o.Append(M(rr.X0 + d), M(rr.Y0 + u))
-    z.SetMinThickness(M(0.2)); z.SetLocalClearance(M(rr.CLEARANCE))
+    z.SetMinThickness(M(0.2)); z.SetLocalClearance(M(rr.ZONE_CLEARANCE))
     # thermal relief: a 0.25 mm gap, so the web between two header pins 2.54 mm apart survives (at KiCad's 0.5 mm an
     # AGND pin in the middle of J1 was left on an island of its own)
     z.SetThermalReliefGap(M(rr.THERMAL_GAP)); z.SetThermalReliefSpokeWidth(M(rr.THERMAL_SPOKE))

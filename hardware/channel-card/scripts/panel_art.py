@@ -174,7 +174,7 @@ def strip(x0, style, title):
     yj = Y(pr.ROW["JACKS"])
     o.append(f'<path d="M{X(pr.CEN - 2.6):.2f} {yj}H{X(pr.CEN + 2.0):.2f}" class="artline"/>'
              f'<path d="M{X(pr.CEN + 1.6):.2f} {yj - 0.6:.2f}l1.0 0.6l-1.0 0.6z" fill="#f4f4f4"/>')
-    top = pr.FADER_D + 30
+    top = pr.METER_TOP
     mx = X(pr.METER_U)
     o.append(f'<rect x="{mx - 2.5}" y="{Y(top) - 3.5}" width="5" height="49" rx="0.6" class="bezel"/>')
     for i, (lab, col) in enumerate(pr.METER):
