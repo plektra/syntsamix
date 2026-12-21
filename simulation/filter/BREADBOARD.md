@@ -21,7 +21,7 @@ Reference: SSI2144 datasheet Rev 3.0 (January 2018), Figures 1 and 3. Where this
 | 6 | 100 nF ceramic | X7R ceramic MLCC: supply decoupling across the rails at each IC. Electrokit 41016717 |
 | 4 | 10 µF electrolytic, 25 V or more | Polarised electrolytic, ø4×5 mm, stripe = −: supply rail bulk decoupling (C14, C15 at the supply entry) and test 11. Electrokit 41019084 |
 | 2 | 10 µF bipolar electrolytic (100 V, ø8 mm) | Bipolar (non-polarised) electrolytic, ø8×12 mm: input and output coupling (both ends sit near 0 V); test 11 also uses two of the 10 µF electrolytics above, back to back. Electrokit 41018168 |
-| 3 | 10 kΩ linear pot (PC16SH, PCB pins: solder leads) | Cutoff, resonance (Figure 3; linear instead of reverse-audio), spare. Probably Electrokit 41037776 (not confirmed: no longer listed) |
+| 3 | 10 kΩ linear pot (PC16SH, PCB pins: solder leads) | Cutoff, resonance (Figure 3; linear instead of reverse-audio), spare. Electrokit 41037776 (Piher PC16SH, 6 mm shaft; confirmed on the product page 2026-12-21, listed and in stock) |
 | 3 | 50 kΩ multiturn trimmers (in-line pins) | Output gain (RV3), V/octave (RV5), cutoff offset (RV4). Bourns 3296W, Electrokit 40900268. Soldered on the EKB14 board |
 | 3 | 6.3 mm mono jacks with switch (PCB pins: solder leads to tip and sleeve) | Input, output, CV. Electrokit 41002006 |
 | 1 | Solderless breadboard (840 holes) and jumper wire | Check that the rails run the full length. Electrokit 10160840 (840 holes), jumper kit 41002700. Since 2026-11-14 the circuit is soldered on an EKB14 (section 2); the breadboard stays for tests 9 and 10 |
@@ -416,7 +416,7 @@ The HPF exists only as a simulation (`hpf.py`, README "High-pass study"). This t
 
 The kit is E12: 6k2 as 5k6 + 560 Ω, 3k6 as 3k3 + 330 Ω, 620 Ω as 560 + 56 Ω, 2k4 as 2k2 + 220 Ω, 110 Ω as 100 Ω (the network is tolerant), 13 kΩ as 12 kΩ; measure each before fitting. The unused cell of SSI2162 A: input and output to ground, control pin open or to ground (datasheet p4, "Unused Channels").
 
-**Parts.** Two SSI2162 on SSOP-10 adapters and three TL072 in DIP-8 sockets; two 1N4148 (second order); socket strips for the capacitors (third order); a 10 kΩ pot (spare in hand) or the generator's CH2; a solderless breadboard or a free EKB14. TL072: seven bought on three orders, one used (the user, 2026-12-10). Fourth Electrokit order (`electrokit-order-4.csv`, drafted 2026-12-10, not placed; article numbers and stock read from the product pages that day):
+**Parts.** Two SSI2162 on SSOP-10 adapters and three TL072 in DIP-8 sockets; two 1N4148 (second order); socket strips for the capacitors (third order); the generator's CH2 (DC) for the cutoff control, or a 10 kΩ pot (none good in hand: the spare went into RV2 on 2026-12-17, and the loose one is the old RV2, whose wiper stops at 13.6 V of 15 V; a new one is on the fourth order); a solderless breadboard or a free EKB14. TL072: seven bought on three orders, one used (the user, 2026-12-10). Fourth Electrokit order (`electrokit-order-4.csv`, drafted 2026-12-10, not placed; article numbers and stock read from the product pages that day):
 
 | Qty | Electrokit | Part | Use |
 |---|---|---|---|
@@ -426,6 +426,7 @@ The kit is E12: 6k2 as 5k6 + 560 Ω, 3k6 as 3k3 + 330 Ω, 620 Ω as 560 + 56 Ω,
 | 4 | 41015663 | R82 film 2.2 nF 100 V 10 %, 5 mm | Cell input networks (three) and a spare |
 | 4 | 40512210 | FKP2 polypropylene 1000 pF 100 V 2.5 %, 5 mm | Integrator capacitors' third value **[proposed]** (two) and two spares |
 | 2 | 40900263 | Trimmer 3296W 1 kΩ, 25 turns | Damping control VQ, and a spare |
+| 1 | 41037776 | 10 kΩ linear pot, Piher PC16SH, 6 mm shaft | A good spare again (added 2026-12-21, the user): cutoff control here if CH2 is not used, and the ladder board's spare. The same pot as the first order's three; in stock on the product page 2026-12-21 |
 
 **Readings**, each first with 15 nF, then with 3.3 nF (unity cell gain at 1.06 kHz and 4.8 kHz); with 1 nF (15.9 kHz) at least readings 2, 3, 5, 6 and 10. For 1 nF the pins must reach about +1.8 V for 33 Hz: fit 1k5 in place of the 3k6 so the source's ±10 V covers it, and take the cutoff from the pins' voltage as before. Levels in Vrms at the input; the pins' voltage and VQ on the meter.
 
