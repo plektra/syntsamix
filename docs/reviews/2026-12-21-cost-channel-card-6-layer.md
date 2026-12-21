@@ -1,5 +1,7 @@
 # Cost review: channel card 4 to 6 layers, 2026-12-21
 
+**Superseded the same day by prices from JLCPCB's quote form: decision 238** (`docs/decisions/record/channel-card.md`). The bracket below was too high for larger orders.
+
 Read-only question from the channel-card PCB session. Public JLCPCB pages only, read 2026-12-21. No quote form, no login.
 
 ## How the model prices the bare PCB

@@ -325,7 +325,9 @@ def estimate_lines(channels, o, per_design=False, sets=1):
     total += fees
     if moq_extra:
         lines.append(("Parts bought up to JLCPCB minimum order quantities", moq_extra)); total += moq_extra
-    pcb = (max(o["pcb_min_eur_per_design"], o["pcb_channel_eur"] * built["channel-card"])
+    # channel card: JLCPCB's quote is a fixed part plus a price per board, sold in fives (decision 238)
+    ch_boards = 5 * -(-built["channel-card"] // 5)
+    pcb = (to_eur(o["pcb_channel_fixed_usd"] + o["pcb_channel_usd"] * ch_boards, "USD", o)
            + max(o["pcb_min_eur_per_design"], o["pcb_input_eur"] * count["input-module-6p3"])
            + max(o["pcb_min_eur_per_design"], o["pcb_master_eur"] * built["master"])
            + max(o["pcb_min_eur_per_design"], o["pcb_power_eur"] * built["power"])
