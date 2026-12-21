@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Lari Mahlio
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-"""Channel card routing, step 2: the one-pass router (driver of pf_core.c). Python 3 with numpy and pillow, and a C
+"""Channel card routing: the project's own router (driver of pf_core.c), used for the critical nets (--critical) and
+for the repair pass since the six-layer board of decision 238; fr_route.py routes the rest. Python 3 with numpy and pillow, and a C
 compiler:
   pf_route.py <work dir> [--iters N] [--seed N] [--nets a,b] [--skip a,b] [--walk N] [--png] [--verbose]
 Reads <work>/geo.json (pf_export.py), rasterizes the board at 0.05 mm into the router's maps and routes every net
@@ -8,9 +9,9 @@ with negotiated congestion: all nets may overlap at a rising price until none do
 (nets without a conflict as routed, the rest one by one against the committed copper, then rip-up and a random
 walk). Writes <work>/routes.json ({'tracks': [{net, layer, width, pts}], 'vias': [{net, at}], 'open': {net: n}})
 and, with --png, a picture per outer layer.
-Rules (pcbroute_rules.py): tracks on F.Cu and B.Cu only, 0.2 mm track and clearance, 0.6/0.3 mm vias, 0.5 mm to the
+Rules (pcbroute_rules.py): tracks on F.Cu and B.Cu only, 0.15 mm track and clearance, 0.6/0.3 mm vias, 0.5 mm to the
 edge, 0.25 mm to holes, no via on an SMD pad. A plane net (AGND, +15V, -15V) gets a stub and a via per pad: AGND
-anywhere (solid L2), a rail only inside its own L3 area, 0.5 mm from its outline. A pour on an outer layer (the
+anywhere (solid planes), a rail only inside its own comb area, 0.5 mm from its outline. A pour on an outer layer (the
 regulator tab copper) is closed to other nets except within 0.6 mm of a pad they must reach.
 Taken from the author's ESP32-PDM project (hardware/pdm-4ch/scripts/pf_route.py) and changed for this board."""
 import argparse, ctypes, json, math, os, subprocess, sys, time
@@ -23,7 +24,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VIA_COST = 60.0          # a via = 3 mm of track
 PLANE_INSET = 0.5        # a rail via's centre stays this far inside its L3 area
 EDGE = 0.5
-CLR = 0.2
+sys.path.insert(0, HERE)
+import pcbroute_rules as rr   # noqa: E402
+CLR = rr.CLEARANCE
+HALF = rr.TRACK / 2            # half of the base track
+VIA_R = rr.VIA / 2
 # Plane copper narrower than WEB is a web (between the pins of a header that crosses a comb finger, or beside
 # them); only the plane's own net may put a via within WEB_GUARD of it. Without the guard a foreign via's clearance
 # hole cut a web in every run and left a tie or a whole finger on an island; at 2.0 mm the board no longer closed in
@@ -111,16 +116,16 @@ class Maps:
             F = self.owner(full)
             Pm = F.copy()
             Om = self.owner(own)
-            rb_ = self.edge(EDGE + 0.1 + m)
+            rb_ = self.edge(EDGE + HALF + m)
             escm = self.mask(esc)
             for z in geo['zones']:
                 if l not in z['layers']:
                     continue
                 if z['kind'] == 'rule':
-                    rb_ |= self.mask([z['poly']], 0.1 + m)
+                    rb_ |= self.mask([z['poly']], HALF + m)
                 elif z['kind'] == 'pour':   # closed to other nets (outline + zone clearance), own copper for its net
                     pid = self.nid[z['net']]
-                    ring = self.mask([z['poly']], z['zc'] + 0.1 + m) & ~escm
+                    ring = self.mask([z['poly']], z['zc'] + HALF + m) & ~escm
                     # own copper only clear of the escapes: a track of the pour's net beside an escape is ordinary
                     # copper that other nets must see (it came 0.15 mm from a track inside an escape)
                     inside = self.mask([z['poly']]) & ~self.dilate(escm, 0.5)
@@ -130,7 +135,7 @@ class Maps:
                         self.stitched[li][self.mask([z['poly']])] = pid
             Pm = np.where(rb_, -1, Pm)
             # own copper eroded by half a track: a track centre there keeps the track inside the copper
-            Oe = np.where(self.erode(Om > 0, 0.1), Om, 0)
+            Oe = np.where(self.erode(Om > 0, 0.1), Om, 0)   # 0.1: two cells, also for a 0.15 mm track
             self.P[li] = np.ascontiguousarray(Pm.astype(np.int16))
             self.O[li] = np.ascontiguousarray(Oe.astype(np.int16))
             self.Oraw[li] = Om
@@ -149,7 +154,7 @@ class Maps:
                     P1[self.erode(self.plane[z['net']], PLANE_INSET)] = self.nid[z['net']]
         # a plane zone of higher priority cut into the comb (the -20V_RAW island): no rail via lands there
         for z in geo['zones']:
-            if z['kind'] == 'plane' and z['layers'] == ['In2.Cu'] and geo.get('tie', {}).get(z['net']) != 1:
+            if z['kind'] == 'plane' and z['layers'] == [rr.COMB_LAYER] and geo.get('tie', {}).get(z['net']) != 1:
                 P1[self.mask([z['poly']], PLANE_INSET)] = -1
         self.P[1] = np.ascontiguousarray(P1.astype(np.int16))
         self.O[1] = np.zeros((self.H, self.W), np.int16)
@@ -163,10 +168,10 @@ class Maps:
             if 'hole_v' in it:   # hole to hole: closed to every via, its own net's too
                 vblock.append(it['hole_v'])
         V = self.owner(vd)
-        vb = self.mask(vblock) | self.edge(EDGE + 0.3 + m) | self.mask([islands], 0.3)   # no via into a plane island
+        vb = self.mask(vblock) | self.edge(EDGE + VIA_R + m) | self.mask([islands], VIA_R)   # no via into a plane island
         for z in geo['zones']:
             if z['kind'] == 'rule':
-                vb |= self.mask([z['poly']], 0.3 + m)
+                vb |= self.mask([z['poly']], VIA_R + m)
         VMm = np.where(vb, -1, V)
         # webs: where a plane is narrower than WEB (between the pins of a header that crosses a comb finger), a
         # foreign via's clearance hole would cut it and leave the copper behind it an island. Only the plane's own
@@ -177,7 +182,7 @@ class Maps:
             pid = self.nid[net]
             VMm = np.where(guard & (VMm == 0), pid, np.where(guard & (VMm > 0) & (VMm != pid), -1, VMm))
         for gd in geo.get('guards', []):   # L3 copper kept for its own net's vias (the comb's spines)
-            guard = self.mask([gd['poly']], 0.3 + CLR)
+            guard = self.mask([gd['poly']], VIA_R + rr.ZONE_CLEARANCE)
             pid = self.nid[gd['net']]
             VMm = np.where(guard & (VMm == 0), pid, np.where(guard & (VMm > 0) & (VMm != pid), -1, VMm))
         self.VM = np.ascontiguousarray(VMm.astype(np.int16))
@@ -287,24 +292,41 @@ def main():
     mp = Maps(geo)
     print('maps %.0f s, grid %d x %d' % (time.time() - t0, mp.W, mp.H), flush=True)
     core = load_core()
+    if a.critical:
+        # the critical tracks are locked afterwards: keep them out of the way of the pads the later nets must leave
+        # (a locked track along a chip's pin ends sealed U304's and U302's supply pins): four times the cost within
+        # 1 mm of a pad of any other net
+        crit = set(geo['critical'])
+        for li in (0, 2):
+            near = mp.mask([it['raw'][L[li]] for it in geo['items']
+                            if it['kind'] == 'pad' and L[li] in it['layers'] and it['net'] not in crit], 1.0)
+            mp.CM[li][near] = 64
     p16 = ctypes.POINTER(ctypes.c_int16); p8 = ctypes.POINTER(ctypes.c_uint8); i32 = ctypes.POINTER(ctypes.c_int32)
     cl = {}
     for it in geo['items']:
         if it['cl']:
             cl.setdefault(it['net'], {}).setdefault(it['cl'], []).append(it)
     cells = {n: {k: np.unique(np.concatenate([mp.cells(it) for it in its])) for k, its in d.items()} for n, d in cl.items()}
+    # centre distances that are forbidden, in cells (the core forbids d <= D): track-track, track-via, via-via
+    core.pf_set_rules(int(math.ceil((rr.TRACK + CLR) / G - 1e-9)), int(math.ceil((HALF + VIA_R + CLR) / G - 1e-9)),
+                      int(math.ceil((rr.VIA + CLR) / G - 1e-9)))
     core.pf_init(mp.W, mp.H, *[x.ctypes.data_as(p16) for x in mp.P], *[x.ctypes.data_as(p16) for x in mp.O],
                  mp.VM.ctypes.data_as(p16), *[x.ctypes.data_as(p8) for x in mp.CM])
     want = set(geo['critical']) if a.critical else set(a.nets.split(',')) - {''}; skip = set(a.skip.split(',')) - {''}
     nets = []
     for n in sorted(cl):
         t = tie.get(n, 0)
-        if (len(cl[n]) < 2 and not t) or (want and n not in want) or n in skip:
+        keys = sorted(cells[n])
+        if a.critical and t:   # of a plane net only the supply pads named in the rules
+            keys = [k for k in keys if any(x['ref'] in rr.CRITICAL_TIES for x in cl[n][k])]
+            if not keys:
+                continue
+        elif (len(cl[n]) < 2 and not t) or (want and n not in want) or n in skip:
             continue
         w = geo['width'][n]
-        # a net wider than 0.4 mm gets one cell more: its diagonal runs came 0.01-0.02 mm short to vias on the grid
-        ni = core.pf_add_net(mp.nid[n], int(round((w - 0.2) / 2 / G)) + (1 if w > 0.4 else 0), t)
-        keys = sorted(cells[n])
+        # extra half width in cells, rounded up; a net wider than 0.4 mm gets one cell more: its diagonal runs
+        # came 0.01-0.02 mm short to vias on the grid
+        ni = core.pf_add_net(mp.nid[n], int(math.ceil((w - rr.TRACK) / 2 / G - 1e-9)) + (1 if w > 0.4 else 0), t)
         for k in keys:
             arr = np.ascontiguousarray(cells[n][k])
             core.pf_add_cluster(ni, len(arr), arr.ctypes.data_as(i32))

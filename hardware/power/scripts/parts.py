@@ -16,11 +16,10 @@ P={
  "680k":("SX-R-036",R0805,lcsc("SX-R-036","UNI-ROYAL","0805W8F6803T5E","C17797")), "39k":("SX-R-104",R0805,lcsc("SX-R-104","UNI-ROYAL","0805W8F3902T5E","C25826")),
  # capacitors
  "100n":("SX-C-002",C0805,{}), "100n 100V":("SX-C-013",C0805,{}), "1u":("SX-C-010",C0805,{}), "220n":("SX-C-014",C0805,{}),
- "560p":("SX-C-007",C0805,{}), "100p":("SX-C-008",C0805,{}), "47n":("SX-C-016",C0805,{}), "10p":("SX-C-029","Capacitor_SMD:C_0603_1608Metric",lcsc("SX-C-029","Samsung Electro-Mechanics","CL10C100JB8NNNC","C1634")),
+ "560p":("SX-C-007",C0805,{}), "100p":("SX-C-008",C0805,{}), "47n":("SX-C-031",C0805,lcsc("SX-C-031","Samsung Electro-Mechanics","CL21B473KBCNNNC","C53134")), "10p":("SX-C-029","Capacitor_SMD:C_0603_1608Metric",lcsc("SX-C-029","Samsung Electro-Mechanics","CL10C100JB8NNNC","C1634")),
  "4u7 100V":("SX-C-018",C1210,lcsc("SX-C-018","Taiyo Yuden","HMK325C7475KMHPE","C385986")),
  "330u 35V":("SX-C-019","Capacitor_SMD:CP_Elec_10x10.5",lcsc("SX-C-019","Panasonic","EEHZK1V331P","C278516")),
- "100u 35V":("SX-C-020","Capacitor_THT:CP_Radial_D6.3mm_P2.50mm",lcsc("SX-C-020","KNSCHA","KNM2100UF35V149EC0055","C2982822")),
- "100u 50V":("SX-C-028","Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",lcsc("SX-C-028","Nichicon","UHE1H101MPD","C116229")),
+ "100u 50V":("SX-C-021","Capacitor_SMD:CP_Elec_8x10",lcsc("SX-C-021","Panasonic","EEEFP1H101AP","C401753")),
  # switch-node snubbers (decision 189): footprints only, fitted by hand with values from the bench measurement
  "4R7 snub":("none (DNP snubber, value from the bench, decision 189)",R0805,{}),
  "470p snub":("none (DNP snubber, value from the bench, decision 189)",C0805,{}),
@@ -31,7 +30,7 @@ P={
  "PTC 4A":("SX-F-001","Fuse:Fuse_2920_7451Metric",lcsc("SX-F-001","LUTE","2920L400/30GR","C19078761")),
  "PTC 2A":("SX-F-002","Fuse:Fuse_1812_4532Metric",lcsc("SX-F-002","BHFUSE","BSMD1812-200-33V","C7433877")),
  # semiconductors
- "TPS54560":("SX-IC-018","Package_SO:Texas_R-PDSO-G8_EP2.95x4.9mm_Mask2.4x3.1mm",lcsc("SX-IC-018","Texas Instruments","TPS54560DDAR","C31966")),
+ "TPS54560":("SX-IC-027","Package_SO:Texas_R-PDSO-G8_EP2.95x4.9mm_Mask2.4x3.1mm",lcsc("SX-IC-027","Texas Instruments","TPS54560BDDAR","C1850354")),
  "74HC14":("SX-IC-019","Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",lcsc("SX-IC-019","Nexperia","74HC14D,653","C5605")),
  "L78M05":("SX-IC-020","Package_TO_SOT_SMD:TO-252-2",lcsc("SX-IC-020","STMicroelectronics","L78M05ABDT-TR","C58069")),
  "SQJ457EP":("SX-Q-002","Package_SO:PowerPAK_SO-8L_Single",lcsc("SX-Q-002","Vishay","SQJ457EP-T1_GE3","C511548")),

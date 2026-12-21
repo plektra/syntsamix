@@ -75,11 +75,16 @@ int pf_init(int w, int h, int16_t *p0, int16_t *p1, int16_t *p2, int16_t *o0, in
     return 0;
 }
 
+/* forbidden centre distances in cells for a net of the base track width: track-track, track-via, via-via
+ * (pf_route.py sets them from the track, clearance and via sizes of pcbroute_rules.py) */
+static int D_TT = 8, D_TV = 12, D_VV = 16;
+void pf_set_rules(int dtt, int dtv, int dvv) { D_TT = dtt; D_TV = dtv; D_VV = dvv; }
+
 int pf_add_net(int id, int grow, int tie) {
     if (nnets == capnets) { capnets = capnets ? capnets * 2 : 256; nets = realloc(nets, capnets * sizeof(Net)); }
     Net *n = &nets[nnets]; memset(n, 0, sizeof(Net));
     n->id = id; n->grow = grow; n->tie = tie;
-    n->dtt = 8 + grow; n->dtv = 12 + grow; n->dvt = 12; n->dvv = 16;
+    n->dtt = D_TT + grow; n->dtv = D_TV + grow; n->dvt = D_TV; n->dvv = D_VV;
     return nnets++;
 }
 

@@ -20,19 +20,22 @@ import panel_draft as master     # the master section's draft, drawn on the same
 PW, PL = 34.8, 360.0          # panel
 OFF_U, OFF_D = 0.9, 21.0      # card (u, d) -> panel (x, distance from the panel's front end)
 CEN = 16.5
-ROW = dict(MUTE=108, PFL=108, ROW3=127, AUX2=151, AUX1=173, RES=211, BYPASS=211, CUTOFF=236, CVAMT=261,
-           JACKS=281, LOWCUT=303, TRIM=303)   # rear rows: panel option C (decision 197)
-LINES = [115.6, 134.3, 188.6, 288.0]     # between fader/PFL/MUTE, the bus buttons, the AUX sends, the filter, the input
+# as floorplan.py's ROW: MUTE, BALANCE and PFL decision 228; HPF, RESONANCE and BYPASS decision 222; rear rows option C (197)
+ROW = dict(MUTE=99, BAL=107, PFL=110.75, ROW3=127, AUX2=151, AUX1=173, HPF=205.125, RES=211, BYPASS=216.875,
+           CUTOFF=236, CVAMT=261, JACKS=281, LOWCUT=303, TRIM=303)
+LINES = [116.6, 134.3, 188.6, 288.0]     # between fader/PFL/MUTE, the bus buttons, the AUX sends, the filter, the input
 FADER_D = 57.0                # travel centre; travel 60 mm
 FADER_U = 25.5                # 9 mm right of the card's centreline (the user, 2026-11-24)
 METER_U = 4.0
+METER_TOP = FADER_D + 21.0    # CLIP at d 78, -30 at d 36: centred on the fader's travel (decision 233)
+POWER_HDR_D, AUDIO_HDR_D = 141.88, 180.0   # chain header centres (J503 a 2x5 since decision 224, pin 1 at d 136.8)
 TAPE = (14.0, 39.0)           # tape strip, from the panel's front end: behind the screw head, in front of the fader
-LABEL_DY = {"CUTOFF": 14.7}   # pot legends off master.ROW_DY: the larger knob
+LABEL_DY = {"CUTOFF": 14.7, "BALANCE": 15.5}   # pot legends off master.ROW_DY: the larger knob; BALANCE's on MUTE's baseline, below its L and R marks (decision 228, [proposed])
 # scale marks (fraction of the rotation, text): TRIM decision 26; CUTOFF decision 52, one octave per tick on a linear
 # pot; AUX sends decision 74 (audio taper, so only the ends carry a value); RESONANCE has no unit: 0, 5 and 10 (no room for 1-3 left of the knob)
 SCALES = {"TRIM": [(0.0, "\u221214"), (1.0, "+28")],
           "CUTOFF": [(0.0, "20"), (0.2, "80"), (0.4, "320"), (0.6, "1.2k"), (0.8, "5k"), (1.0, "20k")],
-          "RESONANCE": [(0.0, "0"), (0.5, "5"), (1.0, "10")],
+          "RESONANCE": [(0.0, "0"), (0.5, "5"), (1.0, "10")], "BALANCE": [(0.0, "L"), (1.0, "R")],
           "AUX 1": [(0.0, "\u2212\u221e"), (1.0, "0")], "AUX 2": [(0.0, "\u2212\u221e"), (1.0, "0")]}
 
 
@@ -52,12 +55,13 @@ CONTROLS = [
     ("TRIM", "TRIM", CEN - 8, "pot", 12), ("LOW CUT", "LOWCUT", CEN + 8, "button", "white"),
     ("CV IN", "JACKS", CEN - 8, "jack", None), ("CV OUT", "JACKS", CEN + 8, "jack", None),
     ("CV AMT", "CVAMT", CEN - 8, "pot", 12), ("+KNOB", "CVAMT", CEN + 8, "button", "white"),
-    ("CUTOFF", "CUTOFF", CEN, "pot", 19), ("RESONANCE", "RES", CEN - 8, "pot", 12),
-    ("BYPASS", "BYPASS", CEN + 8, "button", "white"),
+    ("CUTOFF", "CUTOFF", CEN, "pot", 19), ("RESONANCE", "RES", CEN + 8, "pot", 12),
+    ("BYPASS", "BYPASS", CEN - 8, "button", "white"), ("HPF", "HPF", CEN - 8, "button", "white"),
     ("AUX 1", "AUX1", CEN - 6.5, "pot", 12), ("AUX 2", "AUX2", CEN + 6.5, "pot", 12),   # staggered, 6.5 mm each side: room for the scale
     ("SC", "ROW3", 5.0, "button", "green"), ("DUCK", "ROW3", 16.5, "button", "green"),
     ("COMP", "ROW3", 28.0, "button", "green"),   # 11.5 mm apart, the widest the card allows
-    ("PFL", "PFL", CEN - 7, "button", "yellow"), ("MUTE", "MUTE", CEN + 7, "button", "red"),
+    ("PFL", "PFL", CEN - 8, "button", "yellow"), ("MUTE", "MUTE", CEN - 8, "button", "red"),
+    ("BALANCE", "BAL", CEN + 8, "pot", 12),
 ]
 METER = [("CLIP", "red"), ("+6", "yellow"), ("+3", "yellow"), ("0", "green"), ("−5", "green"),
          ("−10", "green"), ("−20", "green"), ("−30", "green")]
@@ -92,8 +96,8 @@ def strip(x0, title):
         else:
             o.append(f'<circle cx="{x}" cy="{y}" r="4" class="nut"/><circle cx="{x}" cy="{y}" r="1.8" class="hole"/>')
             o.append(f'<text x="{x}" y="{y + 7.5}" class="leg" text-anchor="middle">{name}</text>')
-    # meter: bezel 5 x 49 mm, 8 windows at 6.0 mm pitch, CLIP level with the fader's top travel end (old; decision 233: d 78 / 36)
-    top = FADER_D + 30
+    # meter: bezel 5 x 49 mm, 8 windows at 6.0 mm pitch, centred on the fader's travel (decision 233)
+    top = METER_TOP
     mx = X(METER_U)
     o.append(f'<rect x="{mx - 2.5}" y="{Y(top) - 3.5}" width="5" height="49" rx="0.6" class="bezel"/>')
     for i, (lab, col) in enumerate(METER):
@@ -147,7 +151,7 @@ def logo(cx, y_front):
 
 
 # ---- underside view: what hangs below the cards, seen from above through the panels (same left and right) ----------
-PWR_HDR = (131.1, 150.1, 0.0, 10.0)      # channel power header body (d0, d1, u0, u1), from floorplan.py
+PWR_HDR = (131.2, 152.6, 0.0, 10.0)      # channel power header body (d0, d1, u0, u1), from floorplan.py
 AUD_HDR = (154.0, 206.0, 23.0, 33.0)     # channel audio header body
 IN_HDR = (267.0, 291.0, 11.5, 21.5)      # input header J1, along the card between the CV jacks (decision 214)
 BAND = (116.1, 221.0)                    # no hand-set parts: the cables run here (decision 175)
@@ -190,7 +194,7 @@ def underside():
         o.append(f'<circle cx="{xm + cx}" cy="{Y(d)}" r="1.6" class="ghost"/>')
     o.append(f'<rect x="{xm + master.FADER_X - 5}" y="{Y(master.FADER_D + 38)}" width="10" height="76" class="ghostbox"/>')
     # cables first, the headers on top of them
-    y_p, y_a = Y(140.6), Y(180.0)
+    y_p, y_a = Y(POWER_HDR_D), Y(AUDIO_HDR_D)
     o.append(f'<path d="M{22 + OFF_U + 5} {y_p}H{xm + master.PW - 8}L{xb - 9} {Y(PB_HDR["chain"])}" class="cabp"/>')
     o.append(f'<path d="M{22 + OFF_U + 28} {y_a}H{xm + OFF_U + 5}" class="caba"/>')
     o.append(f'<path d="M{xm + OFF_U + 98} {Y(163.5)}H{xb - 9}" class="cabp"/>')
@@ -234,7 +238,7 @@ def dims(x):
     """Distance of each row from the panel's front end, as a ruler left of the first strip."""
     o = []
     rows = [("fader, bottom of travel", FADER_D - 30), ("fader, top of travel", FADER_D + 30)] + \
-           [(k, v) for k, v in ROW.items() if k not in ("PFL", "BYPASS", "LOWCUT")]
+           [(k, v) for k, v in ROW.items() if k not in ("LOWCUT",)]
     for name, d in rows:
         y = PL - (d + OFF_D) + 8
         o.append(f'<path d="M{x - 1} {y}h-5" class="dim"/><text x="{x - 7}" y="{y + 1.1}" class="dimt" text-anchor="end">{d + OFF_D:.0f}</text>')
@@ -247,10 +251,14 @@ def table():
             ("CV IN / CV OUT", "JACKS", "3.5 mm jacks", "8 mm left and right"),
             ("CV AMT / +KNOB", "CVAMT", "pot with a 12 mm knob; button, white", "8 mm left; 8 mm right"),
             ("CUTOFF", "CUTOFF", "pot, 19 mm knob", "centreline"),
-            ("RESONANCE / BYPASS", "RES", "pot with a 12 mm knob; button, white", "8 mm left; 8 mm right"),
+            ("BYPASS", "BYPASS", "button, white", "8 mm left"),
+            ("RESONANCE", "RES", "pot with a 12 mm knob", "8 mm right"),
+            ("HPF", "HPF", "button, white", "8 mm left"),
             ("AUX 1", "AUX1", "pot, 12 mm knob", "6.5 mm left"), ("AUX 2", "AUX2", "pot, 12 mm knob", "6.5 mm right"),
             ("SC / DUCK / COMP", "ROW3", "three buttons, green", "11.5 mm apart"),
-            ("PFL / MUTE", "MUTE", "two buttons, yellow and red", "7 mm left and right")]
+            ("PFL", "PFL", "button, yellow", "8 mm left"),
+            ("BALANCE", "BAL", "pot with a 12 mm knob, centre detent", "8 mm right"),
+            ("MUTE", "MUTE", "button, red", "8 mm left")]
     out = []
     for i, (name, row, what, across) in enumerate(rows):
         nxt = ROW[rows[i + 1][1]] if i + 1 < len(rows) else FADER_D + 30

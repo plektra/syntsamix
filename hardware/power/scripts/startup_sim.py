@@ -8,7 +8,7 @@ both converters charge about 1.1 mF per rail. Averaged model, no switching:
   their 21.31 V UVLO start at about 5.89 ms (680k / 39k, decision 156).
 - Each TPS54560 follows its soft-start reference (0 to 20 V in 1024 cycles = 2.56 ms at 400 kHz,
   SLVSBN0C 7.3.8; or a slower external ramp), limited by the switch current limit
-  (6.3 / 7.5 / 8.8 A min / typ / max, SLVSBN0C 6.5) minus half the inductor ripple; the inverter's
+  (6.3 / 7.9 / 9.5 A min / typ / max, TPS54560B, SLVSF00 6.5) minus half the inductor ripple; the inverter's
   output current is the inductor current times (1 - D).
 - Losses: catch diode 0.5 V, switch 0.1 ohm, inductor DCR, 0.3 W fixed per converter.
 - Card load: decision 96 sizing current (1.35 / 1.11 A prototype), scaled with rail voltage up to
@@ -82,6 +82,7 @@ CASES = [
     ("both together, 2.6 ms soft-start", 0.0, 2.56e-3, 1e-9),
     ("inverter 10 ms after the buck", 10e-3, 2.56e-3, 1e-9),
     ("both together, linear 20 ms ramp", 0.0, 20e-3, 1e-9),
+    ("FB ramp, Css 28 nF (X7R worst case, tau 6.7 ms)", 0.0, 2.56e-3, 240e3 * 28e-9),
     ("FB ramp, Css 33 nF (tau 7.9 ms)", 0.0, 2.56e-3, 240e3 * 33e-9),
     ("FB ramp, Css 47 nF (tau 11.3 ms)", 0.0, 2.56e-3, 240e3 * 47e-9),
 ]
@@ -90,7 +91,7 @@ if __name__ == "__main__":
     print(f"rail capacitance {C_RAIL*1e3:.2f} mF each, load 1.35 / 1.11 A, UVLO start {T_EN*1e3:.2f} ms")
     print(f"{'case':36s} {'Ilim':>5s} {'Pmax W':>7s} {'>126 W ms':>9s} {'>232 W ms':>9s} {'+19 V ms':>8s} {'-19 V ms':>8s}")
     for name, dly, tss, tau in CASES:
-        for ilim in (6.3, 7.5, 8.8):
+        for ilim in (6.3, 7.9, 9.5):
             r = run(ilim, dly, tss, tau)
             print(f"{name:36s} {ilim:5.1f} {r['pmax']:7.1f} {r['t1']*1e3:9.2f} {r['t2']*1e3:9.2f}"
                   f" {r.get('tp', float('nan'))*1e3:8.2f} {r.get('tn', float('nan'))*1e3:8.2f}")

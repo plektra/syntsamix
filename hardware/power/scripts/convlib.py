@@ -27,7 +27,7 @@ class Conv:
         """n: reference number base (200 / 300). gnd(at, side): IC ground. caps: [(value key, value text, ground fn)] on VIN.
         clk: CLK_A / CLK_B. Returns the TPS54560 pin function."""
         s=c.s
-        u=c.pl("Regulator_Switching","TPS54560BDDA",f"U{n+1}","TPS54560","TPS54560",XU,YU,0)
+        u=c.pl("Regulator_Switching","TPS54560BDDA",f"U{n+1}","TPS54560B","TPS54560",XU,YU,0)
         s.label("VIN_SW",(25.4,YV),180,"hierarchical","input")
         xs=[25.4]; k=1
         for i,(key,val,g) in enumerate(caps):

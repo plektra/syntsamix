@@ -51,7 +51,7 @@ s.wire(r(2),j(1)); s.wire(j(2),(162.56,j(2)[1]),(162.56,YG+7.62)); pgnd((162.56,
 YM=Y-12.7
 s.wire(q2(4),(q2(4)[0],YM)); s.wire((q2(4)[0],YM),(q2(4)[0]-5.08,YM)); s.label("GATE",(q2(4)[0]-5.08,YM),180)
 r=R("R103","1k","1k",149.86,YM,90); s.wire((q2(4)[0],YM),r(1))
-c=C("C102","47n C0G","47n",162.56,YM,90); s.wire(r(2),c(1)); s.wire(c(2),(c(2)[0],Y))
+c=C("C102","47n X7R","47n",162.56,YM,90); s.wire(r(2),c(1)); s.wire(c(2),(c(2)[0],Y))
 # input EMI filter (decision 187): C108 on the brick side, L101 in series, C103 and the converter ceramics after it
 cf=C("C108","4u7 100V","4u7 100V",167.64,Y+7.62); pgnd(cf(2))
 lf=pl("Device","L","L101","2u2","2u2",175.26,Y,90,Note="Input EMI filter (decision 187): with C108 a pi filter against the brick lead; C103 damps it")
