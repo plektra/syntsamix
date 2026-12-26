@@ -358,7 +358,7 @@ First without the zeners: feed the CV input from a lab supply (or a ±12 V divid
 
 | Measurement | Without clamp | C10 pair | C12 pair |
 |---|---|---|---|
-| Pin voltage at dropout / recovery (mV) | | — | — |
+| Pin voltage at dropout / recovery (mV) | About +190 / about +183, the recovery slow (2026-12-26, pin driven directly, see below) | — | — |
 | Summer output at the CV extremes (V) | | | |
 | Pin voltage at the CV extremes (mV) | | | |
 | Octave error at the pot's ends (cents; knee of the clamp) | — | | |
@@ -370,13 +370,35 @@ Decide: take C11's figures as midway between the C10 and C12 columns. Keep C11 i
 
 | Step | Reading |
 |---|---|
-| DC at U2 pin 1 with the pin at +100 / +135 / +150 / +165 / +175 / +185 mV (never above +190 mV) | |
-| Pin voltage at dropout (a jump or shift of that DC level; not seen yet, so describe it) | |
-| Pin voltage at recovery, coming down slowly | |
-| From +185 mV straight to CH2 0 V: does the sine return at once, is there a thump? | |
-| CH2 about −5.8 V, pin −134 mV: 100 Hz clean at about 0.5 V? | |
+| Baseline 2026-12-26, CH2 0 V through 46.0 kΩ (measured) to 6E: pin 15, 100 Hz output, DC at U2 pin 1 | −14.1 mV, 492 mV steady, −128 mV |
+| Pin +100 mV (CH2 5.48 V, 20.8 mV per volt) | U2 pin 1 −147.2 mV; the 100 Hz sine gone into low-level noise (cutoff far below it), no jump on the way up |
+| Pin +135 mV | U2 pin 1 −141.8 mV, moved smoothly on the way up, no jump |
+| Pin +150 mV | U2 pin 1 −133 mV |
+| Pin +165 mV | U2 pin 1 −24.4 mV: a shift of about 109 mV between +150 and +165 mV |
+| Back down to +150 mV | U2 pin 1 stays at −25.5 mV: latched, the recovery point is below +150 mV |
+| Recovery, coming down slowly | A steep edge at CH2 7.65 V: pin about +145 mV (calculated from 20.8 mV per volt, not read on 6E) |
+| Up again slowly from the recovered state to CH2 10.0 V (pin about +194 mV, calculated; above the plan's +190 mV limit) | U2 pin 1 rose to about −26 mV "very linearly", no snap seen going up; does not fit the first pass (−133 mV at +150, −24.4 mV at +165), to be repeated with readings in between |
+| From CH2 10.0 V (pin about +194 mV) straight to 0 V | The 100 Hz sine returns at once, 488 mV |
+| Second upward pass from 0 V, no overshoot, CH2 7.2 / 7.6 / 7.9 / 8.2 / 8.6 V: 6E and U2 pin 1 (pin 1 wanders by a few mV) | +135.5 / −142; +143.9 / −137.8; +150.0 / −132.6; +156.3 / −125.7; +164.7 / −113.7 mV: smooth, no dropout yet at +164.7 mV (the first pass's −24.4 mV at +165 mV not repeated: overshoot or the edge is just above) |
+| Held a minute at CH2 8.6 V | U2 pin 1 holds, no creep |
+| On up, CH2 8.8 / 9.0 / 9.2 / 9.4 V: 6E and U2 pin 1 | +168.8 / −111; +173.0 / −99.5; +177.2 / −91.5; +181.2 / −79.6 mV: still a smooth slide, no snap up to +181 mV |
+| Down from CH2 9.4 V, 9.0 / 8.6 / 8.2 / 7.9 / 7.6 / 7.2 V: 6E and U2 pin 1 | +173.0 / −98.5; +164.7 / −114.5; +156.3 / −124.2; +150.0 / −130.7; +143.8 / −134.3; +135.4 / −139.2 mV: the same curve as going up within the wander, so no hysteresis after +181 mV; the latch sets between +181 and about +194 mV |
+| Dropout edge, up from CH2 9.4 V in 0.1 V steps | Snap at CH2 9.8 V: pin about +190 mV (calculated, 20.8 mV per volt) |
+| Recovery edge, coming down slowly after that | CH2 6.6 V: pin about +123 mV (calculated); the first pass recovered at 7.65 V (about +145 mV), so to be repeated |
+| Recovery repeated, down from the latched state in 0.01 V steps | Snap at CH2 9.48 V, 6E +182.9 mV: three passes gave about +145, +123 and +183 mV, the slowest pass the highest, so the recovery may be a matter of time, not of level |
+| Timed recovery: latched at CH2 9.9 V, then straight to 8.6 V (pin about +165 mV) | U2 pin 1 snaps back after about 1 min 25 s: the recovery is slow, not a lower threshold |
+| Timed recovery at the card's limit: latched at CH2 9.9 V, then straight to 7.4 V (pin about +140 mV) | Snaps back after about 13 to 14 s |
+| DC at U2 pin 1 with the pin at +100 / +135 / +150 / +165 / +175 / +185 mV (never above +190 mV) | See the rows above: −147 (first pass) / −142 / −133 / −114 / about −95 / about −70 mV (the last two read off the 173 to 181 mV readings), a smooth slide |
+| Pin voltage at dropout (a jump or shift of that DC level; not seen yet, so describe it) | About +190 mV: U2 pin 1 snaps from the slide to about −25 mV and stays there |
+| Pin voltage at recovery, coming down slowly | About +183 mV in 0.01 V steps; faster passes show the edge lower (+145, +123 mV) because the recovery takes time: 85 s at +165 mV, 13 to 14 s at +140 mV |
+| From +185 mV straight to CH2 0 V: does the sine return at once, is there a thump? | From about +194 mV: at once, 488 mV; no thump reported |
+| CH2 about −5.8 V, pin −134 mV: 100 Hz clean at about 0.5 V? | CH2 −5.75 V: clean, 503 mV; U2 pin 1 −103.5 mV |
 
 The 100 Hz sine fades well before the dropout, as the cutoff falls below it. The proposal is safe on this chip if nothing happens up to +135 mV and the filter recovers by itself; a dropout near +135 mV means the C10 zener pair.
+
+**Result (2026-12-26, fourth EKB14 chip).** Nothing happens up to +181 mV but a smooth, reversible shift of the output's DC level (−142 mV at +135 mV, −80 mV at +181 mV; the same going up and coming down). The chip drops out at about +190 mV (datasheet: above about +175 mV) and then holds about −25 mV at U2 pin 1. It recovers by itself once the pin is below about +183 mV, but slowly while the pin stays high: about 85 s at +165 mV, 13 to 14 s at +140 mV, at once at −14 mV. The datasheet's "recovers at about +135 mV" fits a sweep that does not wait. At the open end (−134 mV) the filter passes 100 Hz clean at 503 mV. So the pin range of decision 230 (±135 mV, ±140 mV with the trimmer at its end) is safe on this chip with about 50 mV of margin to the dropout, and a dropout from a transient clears itself within about a quarter of a minute with the knob at its low end. One chip only; the clamp rows of the table above (C10 and C12 pairs) are still to do.
+
+**Stop point (2026-12-26).** The pin range check is complete. On the board as on 2026-12-17; CH2 hangs on the 6E wire through a loose 46.0 kΩ and the CV lead is open: move CH2 back to the CV lead for the next test. Next: test 10 on the solderless breadboard, stage 1 (buffer and summer alone). The only loose 10 kΩ pot is the old RV2, whose wiper stops 1.4 V short at one end: put that end at −15 V, where only the 0 % row is lost.
 
 ### Test 14: Smaller ladder capacitors (cutoff range; the user, 2026-12-09)
 Every chip tops out at 10 to 12 kHz with the datasheet's 3 × 6.8 nF + 560 pF: the tracking sags above about 5 kHz and follows the control current (test 1). Halved capacitors give twice the frequency for the same current, so the top should land near 20 to 24 kHz. The datasheet (Rev 3.0) neither recommends nor rules this out, so it is tried on a new chip from the third order (not the reference chip): 3.3 nF at pins 6-7, 10-11 and 12-13 and 270 pF at pins 4-5, soldered across the adapter pins as before. The parts were taken off the fourth order on 2026-12-17, see below.
