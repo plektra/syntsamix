@@ -17,7 +17,7 @@ ROOT=Path(__file__).resolve().parent.parent
 RAW=sys.argv[1] if len(sys.argv)>1 else "20"
 ETA=0.88            # power board conversion efficiency [estimate]; TPS54560 buck and inverter
 DEPTH=0.36          # m, top panel length (decision 108)
-H_FRONT,H_REAR=0.020,0.084   # m inside (decisions 162, 240)
+H_FRONT,H_REAR=0.020,0.104   # m inside (decisions 162, 240, 242)
 H_TOP,H_BOTTOM,H_SIDE=6.0,3.0,5.0   # W/m2K, convection plus radiation [estimate]
 H_CHEEK=1/(1/H_SIDE+0.020/0.17)     # W/m2K, 20 mm oak cheeks, 0.17 W/mK across the grain (decision 234) [estimate]
 DESIGN=22.0         # K, design rise of the inside air above room temperature (decision 167)
@@ -26,7 +26,7 @@ AMBIENT=35.0        # C, warm stage
 STACK=0.05          # m, height from intake to exhaust
 CD=0.6              # discharge coefficient of a slotted opening
 SINK,JC=12.67,6.0   # C/W master heatsink (Wakefield 637-10ABPE, decision 174) and junction-to-sink: change together with hardware/master/scripts/power_budget.py
-SLOTS_STRIP,SLOTS_FIXED=2.4,4.2   # cm2 exhaust: 4 slots 2 x 30 mm per channel rear strip; master (3) and bay (1.2, round holes, decision 235) rear pieces [estimate]
+SLOTS_STRIP,SLOTS_FIXED=2.7,3.9   # cm2 exhaust: 9 slots 2 x 15 mm in the top row of each channel rear strip (decision 242); master (2.7, nine slots in its top row, decision 243, proposed) and bay (1.2, round holes, decision 235) rear pieces [estimate]
 def rise(total,ha,area):
     """Inside air rise (K) with `area` m2 of exhaust: panels plus stack flow, solved by bisection."""
     lo,hi=0.0,100.0
@@ -47,7 +47,7 @@ regt=[float(x) for x in re.search(r"^typ:.*LM317 ([\d.]+) W, LM337 ([\d.]+) W",m
 print(f"channel card {ch:.1f} W, master {ms:.1f} W typical at {RAW} V raw")
 for n in (4,8,16):
     cards=n*ch+ms; loss=cards*(1/ETA-1); total=cards+loss
-    w=0.035*(n+5)
+    w=0.040*n+0.175   # 40 mm strips, master 140 mm, bay 35 mm (decisions 162, 242)
     ha=H_TOP*w*DEPTH+H_BOTTOM*w*DEPTH+H_SIDE*w*(H_FRONT+H_REAR)+H_CHEEK*DEPTH*(H_FRONT+H_REAR)
     v=CD*math.sqrt(2*9.81*STACK*REF/(AMBIENT+273.15))
     area=max(0.0,total-ha*REF)/(1.2*1005*v*REF)

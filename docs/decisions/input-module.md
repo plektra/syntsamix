@@ -7,9 +7,9 @@ Current rulings (decision 154): each entry says what holds now, with later refin
 ## Decisions
 
 21. Mono input by L/MONO jack normalling (L alone feeds both sides); no panel mono switch
-62. Input jacks live on a separate passive input module cabled to a header on the channel card (`INPUT-MODULE.md`); mono normalling happens on the module. The prototype builds the 6.3 mm module; 3.5 mm and D-SUB modules come later. Receiver, protection, AC coupling and trim stay on the channel card. The 6.3 mm module stands on edge under the rear rail, jacks stacked L above R (160)
+62. Input jacks live on a separate passive input module cabled to a header on the channel card (`INPUT-MODULE.md`); mono normalling happens on the module. The prototype builds the 6.3 mm module; 3.5 mm and D-SUB modules come later. Receiver, protection, AC coupling and trim stay on the channel card. The 6.3 mm module is two flat row boards, inputs above direct outputs, jacks two by two (242; on edge with stacked jacks before, 160)
 67. The cutoff CV jack is on the channel card's filter section, not the input module
-68. Input header: since 181 a 2x6 shrouded box header (12 pins); DO_L and DO_R reserved for a stereo pre-fader direct output (backlog)
+68. Input header: since 181 a 2x6 shrouded box header (12 pins); DO_L and DO_R reserved for a stereo pre-fader direct output (in the prototype scope since 241)
 99. Both boards carry male headers linked by a 1:1 cable; since 181 a self-made IDC flat cable
 105. Header signals: two balanced pairs (L±, R±) with AGND between and around them, DO_L and DO_R reserved; pin numbers since 181
 179. Ready-made Molex 217796-1101 input cable: replaced by the IDC flat cable (180, 181)

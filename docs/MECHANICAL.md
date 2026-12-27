@@ -1,6 +1,6 @@
 # Mechanical interface
 
-Status: **[confirmed]** where a decision is named; sections marked *open* are still to settle in a `/system mechanical` session. Decisions behind this file: `decisions/mechanical.md` items 55, 59, 75, 86, 106 to 109, 119 to 121, 160, 162, 176, 188, 201, 203, 205 to 208, 222, 225, 228 and 233; `decisions/power.md` items 168 (power LED), 182 (brick jack), 185 and 186 (power board size and form); `decisions/system.md` item 175 (multi-drop chain cables); `decisions/channel-card.md` item 197 (panel option C); `decisions/system-rules.md` item 118 (jack sizes).
+Status: **[confirmed]** where a decision is named; sections marked *open* are still to settle in a `/system mechanical` session. Decisions behind this file: `decisions/mechanical.md` items 55, 59, 75, 86, 106 to 109, 119 to 121, 160, 162, 176, 188, 201, 203, 205 to 208, 222, 225, 228, 233, 240 and 242; `decisions/power.md` items 168 (power LED), 182 (brick jack), 185 and 186 (power board size and form); `decisions/system.md` item 175 (multi-drop chain cables); `decisions/channel-card.md` item 197 (panel option C); `decisions/system-rules.md` item 118 (jack sizes).
 
 The mechanical contract between the boards, the panels and the frame: what every board layout must fit. Changed only by a confirmed decision (invariant 5 in `ARCHITECTURE.md`).
 
@@ -8,19 +8,19 @@ The mechanical contract between the boards, the panels and the frame: what every
 
 Desktop unit. One PCB per channel strip under its own top panel strip; channel input jacks on the passive input module behind the rear panel (decision 62, position: decision 160); front and back aluminium rails cut to length with wedge side cheeks (oak, decision 234), so the top panels slope toward the player (decisions 160, 162); left to right: the channel strips, the master section, the power bay (decision 162); chain ribbons run under the strips between neighbours. Top and rear panels are black FR4 with white legends from the PCB maker.
 
-## Strip envelope (decision 106)
+## Strip envelope (decisions 106, 242)
 
 | Item | Value |
 |---|---|
-| Strip pitch | 35.0 mm |
-| Top panel strip width | 34.8 mm (0.2 mm gap to the neighbour) |
+| Strip pitch | 40.0 mm (decision 242; 35.0 before) |
+| Top panel strip width | 39.8 mm (0.2 mm gap to the neighbour) |
 | Panel material | FR4, 1.6 mm |
-| Channel card PCB width | at most 33.0 mm, centred on the strip |
+| Channel card PCB width | at most 33.0 mm, centred on the strip (its left edge 3.4 mm from the panel's left edge) |
 | Control area (between the rails' inner faces) | at most 320 mm deep (decisions 106, 108) |
 | Top panel length | control area + 2 × 20 mm on the rails, at most 360 mm (decision 108) |
 | Channel card PCB depth | fits between the rails: at most 318 mm (1 mm clearance to each rail; decision 108) |
 
-Sixteen strips are 560 mm wide before the master section. Unit width: 35 mm × (channels + 5) plus the cheeks (master 4 strips, power bay 1; decision 162): about 315 mm for the prototype, 735 mm for 16 channels.
+Sixteen strips are 640 mm wide before the master section. Unit width: 40 mm × channels + 175 mm plus the cheeks (master 140 mm, power bay 35 mm; decisions 162, 242): about 335 mm for the prototype, 815 mm for 16 channels.
 
 ## Channel strip panel layout (decisions 55, 106, 195, 197, 205, 222, 228, 233)
 
@@ -85,44 +85,46 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 ## Chain headers (decisions 109, 175, 224)
 
 - Left to right: the channel strips, the master section (4 strips), the power bay (1 strip) (decision 162).
-- Every channel card: one audio header (2×17) and one power header (2×5, decision 224) on the underside, long axis front to back, **pin 1 toward the front**, key on the same side on every card (decision 175). Every card is the same, so the sockets sit at the 35 mm strip pitch.
+- Every channel card: one audio header (2×17) and one power header (2×5, decision 224) on the underside, long axis front to back, **pin 1 toward the front**, key on the same side on every card (decision 175). Every card is the same, so the sockets sit at the 40 mm strip pitch (decision 242).
 - Header positions (decision 203): behind the fader zone, each header along one card edge where no control pins stand above its body, placed the same on every card; the audio and power headers need not share a line or a depth. The power header stays in front of the master's heatsink zone (less than about 185 mm behind the front rail's inner face, decision 188). Values (decision 205; u from the card's left edge, d from its front edge): power header J503 at the left edge, u 5.0, pin 1 at d 136.8 as before, body d 131.1 to 152.5 (centre d 141.8; one pin pair longer toward the rear than decision 205's 2×4 header, decision 224); audio header J501 at the right edge, u 28.0, centre d 180 (body d 154.0 to 206.0, pin 1 at d 159.7); header band d 116 to 221.
-- Master audio header (decision 203): at the same u (from the master card's left edge) and d as the channel card's audio header, same orientation, so it falls one strip pitch right of the last channel's header and its socket sits at the standard 37 mm spacing; on the first section it takes the place of the right end socket, crimped like a card socket.
-- Audio cable: multi-drop sections of 34-way flat cable. A standard section has 8 card sockets about 37 mm apart on the cable (35 mm pitch plus about 2 mm so it bows instead of pulling; marked on a crimping guide) and an end socket at each end. The first section's right end plugs into the master; a second section (cards 9-16) joins the first's left end through the coupler board; a free end socket stays unplugged. End-segment lengths: *set at the channel and master layouts*.
+- Master audio header (decision 203): at the same u (from the master card's left edge) and d as the channel card's audio header, same orientation, so its socket follows the last channel's at 37.6 mm (the channel header sits 8.6 mm from its strip's right edge, the master's 29.0 mm from the master's left edge: the master card sits 1 mm inside its panel, a channel card 3.4 mm, decision 242); the cable's last segment keeps the standard 42 mm and bows about 4 mm more, or is crimped shorter (set with the end-segment lengths); on the first section it takes the place of the right end socket, crimped like a card socket.
+- Audio cable: multi-drop sections of 34-way flat cable. A standard section has 8 card sockets about 42 mm apart on the cable (the 40 mm pitch plus about 2 mm, so that it bows instead of pulling, decision 242; it was 37 mm at the 35 mm pitch; marked on a crimping guide) and an end socket at each end. The first section's right end plugs into the master; a second section (cards 9-16) joins the first's left end through the coupler board; a free end socket stays unplugged. End-segment lengths: *set at the channel and master layouts*.
 - Coupler board (only for more than 8 cards): a small passive PCB with two shrouded 2×17 headers as on the cards, same orientation, pin n to pin n; held in the cable run under the strips by a cable tie or a printed clip, never on the bottom cover.
 - Power cable: one multi-drop section per group of 8 cards (decisions 80, 175), 10-way Würth WR-CAB flat cable (decisions 178, 224), a feed socket at the power board and 8 card sockets. Chain 1 feeds the group next to the master (the prototype's cards), chain 2 the far group (full-size module only, decision 185). Chain 1's feed runs under the master section; chain 2's (about 0.5 m) along the rear floor in front of the input modules on printed clips on the bottom rear rail (decision 240), then forward to the power header position (no cross band under the cards). The master card has its own two-socket power ribbon.
 - Unused card sockets may stay free: the prototype has one audio and one chain 1 power section with 4 of the 8 card sockets in use. Any card can be unplugged without breaking the chain.
 - Crimping (by hand, IDC press or smooth-jawed vise): every socket of a section on the same cable face, stripe along the front edge. At card sockets the cable passes straight through; end sockets may take the strain relief (check the Würth drawing).
 
-## Rear panel and input module (decisions 160, 240)
+## Rear panel and input module (decisions 160, 240, 241, 242)
 
 | Item | Value |
 |---|---|
-| Rear panel | one black FR4 strip per channel, 34.8 mm wide (as the top panels), 1.6 mm, at 90° to the top panels, flat on the back faces of both rear rails (decision 240); the master section and the power bay have their own rear pieces (decision 162) |
+| Rear panel | one black FR4 strip per channel, 39.8 mm wide (as the top panels), 1.6 mm, at 90° to the top panels, flat on the back faces of both rear rails (decision 240); the master section and the power bay have their own rear pieces (decision 162) |
 | Rear strip fixing | one M3 screw into a T-nut in the back slot of each rear 2020 rail, the upper and the bottom one (decision 240) |
-| Input module (6.3 mm) | PCB on edge in the front-to-back plane, between the two rear rails (41.7 mm clear; the jack pair needs 38.5 mm over its solder pads), square to the rear strip, centred on its strip; NYS216 jacks stacked, L/MONO above R, about 19 mm between centres; module about 40 mm tall; fixed only by the jack nuts on the rear strip; 2x6 box header facing forward (decision 181) |
-| Why stacked | NYS216 is 17.7 mm wide across its pin rows (footprint from Rean's drawing): two side by side need 35.4 mm, more than the 35.0 mm pitch |
-| Rear inside height | 84 mm at the rear panel: two 20 mm rails and 41.7 mm between them (decision 240); *confirm with the module layout and a measured NYS216* |
-| Input cable (decisions 99, 180, 181) | self-made 12-way IDC flat cable, 150 mm, between the 2x6 box headers; channel card header J1 underneath, long axis along the card between the CV jacks, centre d 279.0, u 16.5 (drawn body d 267 to 291, pin 1 at d 272.7; decision 214, refining 205: pin field centred between the jack courtyards, body in front of the TRIM pot's pin); reach about 40-60 mm to the module's forward-facing header with a quarter twist **[estimate until the input module layout places J3]** |
+| Rows (decision 242) | three rows between the rear rails, 19.7 mm apart (NYS216 on flat row boards: 15.5 mm above the board *assumed, measure a sample*, 3.6 mm under it, 0.6 mm between); 58.5 mm of the 62.2 mm clear |
+| Channel rear strip (decisions 241, 242) | top row: exhaust (Ventilation); middle row: IN L/MONO and IN R; bottom row: OUT L and OUT R (direct output); each pair side by side, centres 10 mm either side of the strip's centreline |
+| Input module (6.3 mm) | two flat passive row boards, one per jack row, each at most about 39.5 mm wide and fixed only by its jack nuts on the rear strip: the input board with the 2x6 box header facing forward (decision 181), the output board with the two direct output jacks; the link between them is set at the module's schematic and layout. Two NYS216 span 39.5 mm over their solder pads, 0.3 mm inside the strip: *measure a sample; the pitch goes to 41 or 42 mm if it does not fit* |
+| Why side by side | four jacks stacked on 35 mm strips need 122 mm inside at the rear (slope 16.6°, 142 mm tall) and leave the vents no place (decision 242) |
+| Rear inside height | 104 mm at the rear panel: two 20 mm rails and 62.2 mm between them (decision 242; 84 and 41.7 mm by decision 240); *confirm with the module layout and a measured NYS216* |
+| Input cable (decisions 99, 180, 181) | self-made 12-way IDC flat cable, 150 mm, between the 2x6 box headers; channel card header J1 underneath, long axis along the card between the CV jacks, centre d 279.0, u 16.5 (drawn body d 267 to 291, pin 1 at d 272.7; decision 214, refining 205: pin field centred between the jack courtyards, body in front of the TRIM pot's pin); reach to the input row board's forward-facing header in the middle row **[estimate: within the 150 mm cable; the input module layout places J3 and reports it]** |
 
-## Frame shape (decisions 160, 240)
+## Frame shape (decisions 160, 240, 242)
 
-- Sloped: wedge side cheeks, flat bottom cover; the rear 84 mm inside between two 2020 rails, the front a single 2020 rail, 20 mm inside (decisions 162, 240), so the top panels tilt about 10.3° toward the player. Unit about 385 mm deep and 103 mm tall at the rear on its feet. Concept model: `hardware/mechanical/cheeks/`.
+- Sloped: wedge side cheeks, flat bottom cover; the rear 104 mm inside between two 2020 rails, the front a single 2020 rail, 20 mm inside (decisions 162, 240, 242), so the top panels tilt about 13.6° toward the player. Unit about 391 mm deep and 124 mm tall at the rear on its feet. Concept model: `hardware/mechanical/cheeks/`.
 - Front: no member below the front rail; the bottom cover screws into the rail's bottom slot. Every underside part leaves 3 mm to the cover at its distance (decision 201): near the front only the fader and control pins and SMD parts up to 5.5 mm fit; a 10.5 mm hand-set part needs about 21 mm behind the card's front edge.
 - The cards hang from their panels (decision 107): the tilt changes nothing on a board. The cheeks are the same for every channel count.
 - Cheeks (decision 234): oak or a similar hardwood, CNC-routed by the user. They do not conduct: bonding wires link the three rails and the bottom cover (`CHAIN.md`, Grounding). Construction **[proposed]**: 18-20 mm thick, grain front to back; one 4 mm deep pocket per rail end, tilted to the panel slope; rails 8 mm longer than the inside width; one stainless M5 × 25 per rail end into the tapped bore (*check the bore of the profile bought*).
 - Cheek relief and thickness (decision 235, fire): both cheeks are milled 5 mm deep between the rails, from the panel down to the cover, with a lip of about 3 mm along the top edge; no wood, lip included, within 5 mm of a part on 24 V or the raw rails (so no raw-rail part on a channel card's top side within 4 mm of its side edges); wood at least 6 mm thick everywhere. A bare 0.5 mm aluminium sheet, bonded to the frame, on the floor of the right relief.
-- *At the frame drawing:* the cheek outline from the final rear inside height; how the flat cover meets the tilted front and bottom rear rails (their undersides rise about 3.6 mm toward the inside at the front rail's back and the bottom rail's back) **[proposed]**.
+- *At the frame drawing:* the cheek outline from the final rear inside height; how the flat cover meets the tilted front and bottom rear rails (their undersides rise toward the inside at the front rail's back and the bottom rail's back: about 3.6 mm at decision 240's slope, about 4.7 mm at 13.6° **[estimate]**) **[proposed]**.
 
 ## Master section (decision 162)
 
 | Item | Value |
 |---|---|
-| Width | 4 strips (140 mm), right of the channels; one top panel 139.8 mm wide, at most 360 mm long |
-| Master card | at most 138 mm wide and 318 mm deep, hung 10 mm under its panel like a channel card (decision 107); audio header at the channel card's audio header position (same u from its left edge, same d, same orientation), one strip pitch right of the last channel's (decisions 109, 175, 203) |
+| Width | 140 mm (four strips of the former 35 mm pitch; kept by decisions 242 and 243: the rear needs it), right of the channels; one top panel 139.8 mm wide, at most 360 mm long |
+| Master card | at most 138 mm wide and 318 mm deep, hung 10 mm under its panel like a channel card (decision 107); audio header at the channel card's audio header position (same u from its left edge, same d, same orientation), 37.6 mm right of the last channel's (decisions 109, 175, 203, 242) |
 | Controls | 13 pots, 10 buttons, stereo meter, 5 gain-reduction LEDs, headphone jack; three columns (compressor and sidechain, AUX, master/phones/meter) set at layout |
 | Meters | 0805 LEDs under printed bezels as decision 119: 2 × 12 at 6.0 mm pitch, CLIP level with the fader's top travel end, so 9 mm further back than the channels' since decision 233 (deliberate), plus the 5 gain-reduction LEDs (yellow); the PFL-active LED is an 0805 under a bezel window too (decision 170) |
-| Rear jacks | one rear piece 139.8 mm; 12 positions in 2 rows × 6 at about 23 mm: 11 jacks and the ground-lift switch, on two flat passive row boards fixed only by the jack nuts: output board (main L/R, AUX send 1 L/R, AUX send 2 L/R) and input board (AUX return 1 L/R, AUX return 2 L/R, SC EXT, ground lift), each cabled to the master card by one 26-pin ribbon (J603 outputs, J903 inputs and ground lift; decision 163). Needs the NYS216 at most about 17 mm tall above its board: *measure a sample*; if taller, on-edge 2-jack boards as the input module |
+| Rear connectors (decision 243) | one rear piece 139.8 mm, three rows at 19.7 mm (decision 242), the connectors of the grid 20 mm apart. **[proposed]** layout, as drawn in the cheeks model: at the left the two main output XLRs (male, preliminary part Neutrik NC3MD-LX, front-mounted: flange 26 × 31 × 2 mm, cutout at least 23.6 mm, two 3.1 mm holes 19 × 24 mm apart on a diagonal, 20.3 mm behind the flange, from the maker's drawing), 28 mm apart across the lower two rows, the booth output's two 6.3 mm jacks above them; at the right four columns 20 mm apart: top row SC IN, the ground-lift switch and the exhaust slots; middle row AUX send 1 L/R and 2 L/R; bottom row AUX return 1 L/R and 2 L/R. Seen from the rear L stands on the left. How the row boards of decisions 162 and 163 are divided, and whether the XLRs screw to the rear piece with wires or sit on a board, is open (master rear session). Before decision 243: 12 positions in 2 rows × 6, 11 jacks and the ground-lift switch, on two flat passive row boards fixed only by the jack nuts: output board (main L/R, AUX send 1 L/R, AUX send 2 L/R) and input board (AUX return 1 L/R, AUX return 2 L/R, SC EXT, ground lift), each cabled to the master card by one 26-pin ribbon (J603 outputs, J903 inputs and ground lift; decision 163). Needs the NYS216 at most about 17 mm tall above its board: *measure a sample*; if taller, on-edge 2-jack boards as the input module |
 | Headphones | panel-mounted 6.3 mm stereo jack, nut on the master top panel, body through a cutout in the master card; Rean NYS230 cabled by a ready-made 150 mm Molex 217797-1031 lead to the KK 1x3 header J751 on the card (decision 169); at least about 90 mm behind the front edge (about 30 mm of depth, to measure on a sample) |
 | Regulators | U901, U902 TO-220 on Wakefield 637-10ABPE heatsinks (12.67 °C/W, 25.4 mm below the PCB; LM317 TJ about 111 °C worst case at decision 167's 57 °C air, within the 125 °C rating, decision 174); U903 without a heatsink. On the card's underside, hand-soldered, at least about 190 mm behind the front rail's inner face, where the sloped floor leaves 40 mm below the panel underside (heatsink bottom 37 mm plus 3 mm to the cover; decision 176; figures from before decision 240, which clears them from about d 105-110, zone kept until the master layout; master-only exception to decision 121); ≥ 3 mm from each other, the frame and the cover (live tabs); heatsinks and tabs at least 10 mm inside the card's right edge, preferably near the card's middle, so about 20 mm of air separates them from the power board's parts (decision 188) |
 | Power cables | the master's power ribbon and the chain 1 feed cross under the master section in front of the heatsink zone (less than about 185 mm behind the front rail's inner face); no chain cable passes under a heatsink; the master's power header is placed so its ribbon needs no other route (decision 188) |
@@ -131,7 +133,7 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 
 | Item | Value |
 |---|---|
-| Width | 1 strip (35 mm) at the right end, with its own top strip (34.8 mm: power LED, logo, no controls) |
+| Width | 35 mm at the right end (kept by decision 242), with its own top strip (34.8 mm: power LED, logo, no controls) |
 | Power LED | on the bay's top strip: 3 mm LED in a Bivar CR-104 clip, Ø4.47 mm (+0.10 / −0.05) hole in the 1.6 mm FR4 (flange 5.3 mm, ring 6.1 mm behind the panel), wired to J103 (decision 168); hole on the strip's centreline about 290 mm behind the front rail's inner face, clear of the rear bracket (decision 188) |
 | Power board | small module (decision 185): on edge in the front-to-back plane, 177 × 35 mm, about 138 to 315 mm behind the front rail's inner face, top edge about 5 mm under the panel, bottom edge 3 mm above the cover, rising over the front 47 mm (decision 186); parts side toward the master, parts up to about 17 mm; ribbon headers along the bottom edge, pin 1 toward the front |
 | Position across the bay | back face (bracket side) 6 mm from the bay's right edge at the cheek, so the parts end about 10 mm from the master section's edge; back-face copper at least 5 mm from the cheek; nothing touches the cheek (decision 188); the edge is the cheek's outer inside face: the 5 mm relief behind it holds the shield (decision 235) |
@@ -145,25 +147,25 @@ Assembly order: screw the fader to the panel first, then solder it to the PCB, s
 | Item | Value |
 |---|---|
 | Underside parts | the chain headers (decision 175); hand-set parts (trimmers, jumper headers; decision 112), at most 10.5 mm below the PCB's bottom face; on a board whose assembly tier places both sides (today the channel card, decision 194) machine-placed SMD parts up to 5.5 mm tall anywhere, under the fader too, clear of through-hole pins (decision 201) |
-| Gap to the cover | every underside part leaves at least 3 mm to the bottom cover at its distance d (decision 201); the gap below a card's bottom face is about 9.7 mm + 0.18 × d (d from the card's front edge: about 22 mm at d 70, 35 mm at d 140, 60 mm at d 279; decision 240) **[estimate until the frame drawing]** |
+| Gap to the cover | every underside part leaves at least 3 mm to the bottom cover at its distance d (decision 201); the gap below a card's bottom face is about 10.8 mm + 0.24 × d (d from the card's front edge: about 27 mm at d 70, 44 mm at d 140, 78 mm at d 279; decision 242, scaled from decision 240's 9.7 mm + 0.18 × d) **[estimate until the frame drawing]** |
 | Channel card items (decision 201) | input header J1 underneath, u 16.5 / d 279.0 (decision 214, see Rear panel and input module); regulators U501/U502 underneath under the fader, d about 62 to 79, facing the cover **[proposed until the layout rechecks copper and heat, decisions 110, 204]** |
 | Header band | across the whole card width over each header's length plus 15 mm front and back (decision 175): only the headers and SMD parts up to 5.5 mm, at least 2 mm from each header's shroud; no hand-set parts (decision 201); the cable runs below at the sockets' depth |
 | Bottom cover | metal, perforated as the air intake (decision 167) with round holes of at most 3 mm, preferably Ø2 at 3.5 mm pitch (decision 235); detachable, a few captive or quarter-turn screws: at the rear into the bottom rear rail (decision 240), at the front into the front rail's bottom slot (decision 162); off without touching side cheeks, cards or feet |
 | Feet | on the side cheeks or the rails, not on the cover |
-| Inside height | 20 mm at the front rail, 84 mm at the rear panel (decisions 162, 240); the channel card layout checks header, socket and cable depth against the inside height at the header distance (decision 175) |
+| Inside height | 20 mm at the front rail, 104 mm at the rear panel (decisions 162, 240, 242); the channel card layout checks header, socket and cable depth against the inside height at the header distance (decision 175) |
 
-## Ventilation (decisions 167, 223)
+## Ventilation (decisions 167, 223, 242)
 
 | Item | Value |
 |---|---|
 | Principle | passive, no fan on the prototype; design point: inside air 22 K above room temperature (57 °C on a 35 °C stage), up to 8 cards; parts and heatsinks checked at 57 °C air |
 | Intake | perforated bottom cover, holes at most 3 mm (decision 235) |
-| Exhaust, channel rear strip | four routed slots 2 × 30 mm in the jack zone, two in each band beside the jack nuts (from the left edge 2.5-4.5, 6.5-8.5, 26.3-28.3, 30.3-32.3 mm; 2.5 mm edge margin, 2 mm bars): about 2.4 cm²; legends and the top screw on the 20 mm in front of the rail; jack nut taken as about 15 mm across (*measure the sample*) |
-| Exhaust, master and bay | master: slots where the jacks leave room (about 3 cm²); bay: round holes of at most 3 mm around the rocker and brick jack (about 1.2 cm² **[estimate]**); slots only at least 15 mm in plan from any part on 24 V or the raw rails (decision 235) |
+| Exhaust, channel rear strip | the top row (decision 242): nine routed slots 2 × 15 mm at 4 mm pitch, the first 2.9 mm from the strip's left edge, 2 mm bars, running along the span between the rails: about 2.7 cm² (four 2 × 30 mm slots beside the jack nuts, 2.4 cm², before); *press on a real strip at delivery* (strength estimate in the record of decision 242) |
+| Exhaust, master and bay | master: nine slots 2 × 15 mm in the top row at the right, about 2.7 cm² **[proposed]** (decision 243; about 3 cm² assumed before); bay: round holes of at most 3 mm around the rocker and brick jack (about 1.2 cm² **[estimate]**); slots only at least 15 mm in plan from any part on 24 V or the raw rails (decision 235) |
 | No openings | cheeks, top panels (spills) |
-| Estimate | rise about 24 K (prototype), 27 K (8 cards), 30 K (16 cards) **[estimate]** with the channel HPF, BALANCE, wooden cheeks (decision 234), the bay's smaller vent (decision 235) and the 84 mm rear (decision 240), `tools/heat_budget.py` (rerun 2026-12-22); over the design point, which stays with the vents until the prototype is measured (decision 223) |
+| Estimate | rise about 22 K (prototype), 24 K (8 cards), 27 K (16 cards) **[estimate]** with the channel HPF, BALANCE, wooden cheeks (decision 234), the bay's smaller vent (decision 235) and the 40 mm strips and 104 mm rear of decision 242, `tools/heat_budget.py` (rerun 2026-12-27; 24 / 27 / 30 K before); at the design point for the prototype, over it from 8 cards, and the design point stays with the vents until the prototype is measured (decision 223) |
 | Measurement | prototype: probe at the master heatsinks and over the middle channel card, one hour with every LED lit; full-size cooling decided after it |
-| Check | the module PCB and jack bodies must not cover the four slots: the slot at 26.3-28.3 mm lines up with the module PCB's edge in the model; recheck at the input module layout |
+| Check | the row boards and jack bodies must not cover the slots: in the model the top row is clear of both; recheck at the input module layout |
 
 ## Panel marking (decision 206)
 
@@ -187,4 +189,7 @@ Settled in this order, each by a decision:
 1. *Underside:* the left end segment and the inside-height check at the headers (values settled by decision 205, keep-out by 175), at the channel card layout; the input cable's reach at the input module layout; the chain 1 feed reaches the power header position after crossing under the master section in front of its heatsink zone (less than about 185 mm behind the front rail, decision 188), and the master layout checks the floor height where both power ribbons cross (rear, frame shape, master section and power bay settled by decisions 160 and 162; underside rules and cover by decision 121)
 2. *Heat (full size):* the cooling for 16 cards after the prototype measurement (decision 167): a quiet fan in the power bay (expected) or less dissipation
 3. *Bottom cover make:* material and thickness, joining, front fixing against the rail's tilt, finish and bonding (decision 235 sets only metal and holes at most 3 mm; proposal in `docs/CONTINUE-FROM-HERE.md`, Waiting)
-4. *Wooden cheeks (decision 234):* the user's confirmation of the rail pockets and screws (fire rules, relief and shield settled by decision 235)
+4. *Strip pitch against a measured NYS216 (decision 242):* 40 mm if two jacks side by side fit the 39.8 mm strip (39.5 mm over the pads on paper), otherwise 41 or 42 mm; the same sample gives the jack's height, which sets the row pitch and the 104 mm
+4a. *Master rear (decision 243):* how the XLRs are wired or mounted on a board, where each XLR's shell contact and metal flange connect (the FR4 rear piece does not bond them: pin 1 and AGND, or the frame; with invariant 10 and `CHAIN.md`, Grounding), the division of the row boards, and the rear legends' wording (preliminary in the cheeks model)
+4b. *Booth output (decision 243):* decided as a TRS pair on the master rear; its source, level control and panel place, driver and supply current are open for a `/system` talk
+5. *Wooden cheeks (decision 234):* the user's confirmation of the rail pockets and screws (fire rules, relief and shield settled by decision 235)

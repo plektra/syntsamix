@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Oak side cheeks (decisions 160, 162, 234, 235) on an 8-channel unit: a concept model to look at.
 
-The rear follows decision 240 (the user, 2026-12-21; replaces decision 160's angle): a third 2020 rail at the bottom
-rear, 84 mm inside at the rear, and the rear panel square to the top panels.
+The rear follows decisions 240 and 242: a third 2020 rail at the bottom rear, the rear panel square to the top
+panels, and (242, the user 2026-12-27) 40 mm strips with 104 mm inside at the rear for three rows: on a channel
+a row of vents above the two inputs above the two direct outputs of decision 241.
 
 Run with FreeCAD's GUI so the oak texture is stored in the document (FreeCAD 1.x):
 
@@ -37,35 +38,45 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, OUT)
 import oak  # noqa: E402
 
-# --- FACT: docs/MECHANICAL.md (decisions 106, 108, 160, 162, 205, 235) ---
-STRIP = 35.0            # strip pitch
+# --- FACT: docs/MECHANICAL.md (decisions 106, 108, 160, 162, 205, 235, 242) ---
+STRIP = 40.0            # strip pitch (decision 242; 35 before)
 CHANNELS = 8            # shown with 8 channels (the user, 2026-12-21); the prototype has 4, the cheeks are the same
-STRIPS = CHANNELS + 5   # master 4 strips, power bay 1 (decision 162)
-INSIDE_W = STRIP * STRIPS
-PANEL_W = 34.8          # strip panel width (0.2 gap)
-MASTER_W = 139.8
+MASTER_SPAN, BAY_SPAN = 140.0, 35.0     # master and power bay keep their widths (decisions 162, 242)
+INSIDE_W = STRIP * CHANNELS + MASTER_SPAN + BAY_SPAN
+PANEL_W = STRIP - 0.2    # strip panel width (0.2 gap)
+MASTER_W = MASTER_SPAN - 0.2
+BAY_W = BAY_SPAN - 0.2
+PRINT_W = {"channel": 34.8, "master": 139.8, "bay": 34.8}   # widths the legend images (labels.py) are drawn for
 PANEL_T = 1.6
 RAIL = 20.0             # 2020 profile
 CONTROL = 320.0         # between the rails' inner faces
 FRONT_H = 20.0          # inside height at the front: the front rail on the cover
 CARD_GAP = 1.0          # card front edge behind the front rail's inner face
-CARD_U0 = 0.9           # card's left edge from the panel's left edge (34.8 panel, 33 card)
+CARD_U0 = 3.4           # card's left edge from the panel's left edge (39.8 panel, 33 card, centred)
 RELIEF = 5.0            # cheek relief, both cheeks, between the rails (decision 235)
 LIP_BELOW = 1.4         # relief's top edge below the panel underside: the lip of about 3 mm with the panel
 WOOD_MIN = 6.0          # oak at least 6 mm thick everywhere (Annex S, decision 235)
 SHIELD_T = 0.5          # bare aluminium on the floor of the right relief (decision 235)
 COVER_T = 0.8           # bottom cover (the Kantoflex sheet of the open proposal; make not settled)
 
-# --- the user, 2026-12-21: third rail at the bottom rear; waits for the input module layout ---
-REAR_H = 84.0           # inside height at the rear panel
+# --- decisions 240, 242: third rail at the bottom rear; three rows of jacks or vents between the rear rails ---
+REAR_H = 104.0          # inside height at the rear panel (84 before decision 242)
 
 # --- rear connectors: Rean NYS216 from its footprint; its height is ASSUMED (0.61 in on a distributor listing) ---
 JACK_W, JACK_L, JACK_H = 17.7, 24.5, 15.5   # across the pin rows, behind the panel, above the board
 JACK_NOSE = 8.5         # bushing from the housing's front face
 JACK_PADS = 19.5        # across the solder pads
-JACK_PITCH = 19.0       # channel: L above R (decision 160)
+JACK_SIDE = 20.0        # channel: L and R side by side on a flat row board (decision 242)
 ROW_UNDER = 3.6         # master row boards: PCB and solder tails under the jacks (estimate)
 ROW_PITCH = JACK_H + ROW_UNDER + 0.6
+# --- main output XLR (decision 243): preliminary part Neutrik NC3MD-LX, front-mounted; FACT from Neutrik's drawing
+# ST-NC3MD-LX (19.06.06) except the body diameter, which is scaled off it ---
+XLR_W, XLR_H, XLR_T = 26.0, 31.0, 2.0   # flange across, up, thickness in front of the panel
+XLR_HOLE = 23.6         # panel cutout, at least; fixing holes 19 x 24 mm on one diagonal
+XLR_BODY = 23.5         # over the body's three bumps and the front ring (scaled, not dimensioned)
+XLR_BACK = 20.3         # behind the flange's rear face to the solder cup ends
+XLR_RING = 2.7          # front ring proud of the flange
+XLR_PITCH = 28.0        # between the two connectors
 
 # --- PROPOSED: decision 234 construction, not yet confirmed ---
 CHEEK_T = 20.0          # 18-20 mm blank
@@ -138,6 +149,30 @@ Y_COVER = G(U_REAR, -(U_REAR * S + Z0) / C)[0]    # rear strips' inner face at t
 U_FRONT = -RAIL - EXT_FRONT           # cheek's front end, parallel to the front rail's face
 V_TOP = PANEL_T + EXT_TOP             # cheek's top edge, parallel to the panels
 RAILS = ((-RAIL, 0.0), (CONTROL, 0.0), (CONTROL, V_BOT + RAIL))   # each rail's front face u and top face v
+ROWS = [V_MID + r * ROW_PITCH + ROW_UNDER / 2 for r in (1, 0, -1)]   # three rear rows, top to bottom (decision 242)
+SLOT_H = 15.0           # exhaust slots 2 x 15 mm at 4 mm pitch (decision 242)
+
+
+def rear_layout(kind, w):
+    """Rear connectors and legends of one strip: (legend, x from the strip's left edge, v, type). PROPOSED legends
+    and master arrangement (decisions 241-243). Seen from the rear the larger x is on the left, so L stands there."""
+    if kind == "channel":
+        return [("IN L/MONO", w / 2 + JACK_SIDE / 2, ROWS[1], "jack"), ("IN R", w / 2 - JACK_SIDE / 2, ROWS[1], "jack"),
+                ("DIRECT L", w / 2 + JACK_SIDE / 2, ROWS[2], "jack"), ("DIRECT R", w / 2 - JACK_SIDE / 2, ROWS[2], "jack"),
+                ("", 2.9, ROWS[0], "vent9")]
+    if kind == "master":
+        xl, xr = 3.5 + XLR_W / 2 + XLR_PITCH, 3.5 + XLR_W / 2
+        col = [w - 9.9 - JACK_SIDE * k for k in range(4)]       # four columns at the right, 20 mm apart
+        out = [("MAIN L", xl, (ROWS[1] + ROWS[2]) / 2, "xlr"), ("MAIN R", xr, (ROWS[1] + ROWS[2]) / 2, "xlr"),
+               ("BOOTH L", xl, ROWS[0], "jack"), ("BOOTH R", xr, ROWS[0], "jack"),
+               ("SC IN", col[3], ROWS[0], "jack"), ("GND LIFT", col[2], ROWS[0], "switch"),
+               ("", w - 36.9, ROWS[0], "vent9")]
+        for k, name in enumerate(("SEND 1 L", "SEND 1 R", "SEND 2 L", "SEND 2 R")):
+            out.append((name, col[k], ROWS[1], "jack"))
+        for k, name in enumerate(("RETURN 1 L", "RETURN 1 R", "RETURN 2 L", "RETURN 2 R")):
+            out.append((name, col[k], ROWS[2], "jack"))
+        return out
+    return [("24 V DC", w / 2 - 8.2, V_MID, "power"), ("POWER", w / 2 + 8.2, V_MID, "rocker")]
 
 
 # ---------------------------------------------------------------- cheeks
@@ -226,7 +261,7 @@ def panel_spans():
     """(x0, width, kind) of every top panel, left to right."""
     out = [(i * STRIP + 0.1, PANEL_W, "channel") for i in range(CHANNELS)]
     out.append((CHANNELS * STRIP + 0.1, MASTER_W, "master"))
-    out.append(((CHANNELS + 4) * STRIP + 0.1, PANEL_W, "bay"))
+    out.append((CHANNELS * STRIP + MASTER_SPAN + 0.1, BAY_W, "bay"))
     return out
 
 
@@ -367,25 +402,36 @@ def rear_parts():
         for xs in ((xc,) if kind != "master" else (x0 + 17.4, x0 + w - 17.4)):    # M3 into both rails' back slots
             for v in (-RAIL / 2, V_BOT + RAIL / 2):
                 nuts.append(ucyl(xs, v, 2.85, uo, uo + 1.65).cut(ucyl(xs, v, 1.0, uo + 0.6, uo + 3)))
-        if kind == "channel":                   # on-edge module, L above R; exhaust slots (decision 167)
-            for v in (V_MID + JACK_PITCH / 2, V_MID - JACK_PITCH / 2):
-                p = jack(p, xc, v, JACK_H, JACK_W)
-            for a, b in ((2.5, 4.5), (6.5, 8.5), (26.3, 28.3), (30.3, 32.3)):
-                p = p.cut(lbox(x0 + a, x0 + b, ui - 1, uo + 1, V_MID - 15, V_MID + 15))
-            boards.append(lbox(xc + JACK_H / 2, xc + JACK_H / 2 + 1.6, ui - 48, ui - 0.5, V_MID - 20, V_MID + 20))
-        elif kind == "master":                  # two flat row boards of 6 positions (decision 162)
-            for row in (1, -1):
-                v = V_MID + row * ROW_PITCH / 2 + (ROW_UNDER) / 2
-                for k in range(6):
-                    x = xc + (k - 2.5) * 23.0
-                    if row < 0 and k == 5:      # ground-lift switch
-                        p = p.cut(ucyl(x, v, 3.1, ui - 1, uo + 1))
-                        nuts.append(ucyl(x, v, 4.5, uo, uo + 2).fuse(ucyl(x, v, 1.3, uo, uo + 11)))
-                        bodies.append(lbox(x - 6.5, x + 6.5, ui - 12, ui, v - JACK_H / 2, v + JACK_H / 2))
-                    else:
-                        p = jack(p, x, v, JACK_W, JACK_H)
-                boards.append(lbox(x0 + 2, x0 + w - 2, ui - 45, ui - 0.5, v - JACK_H / 2 - 1.6, v - JACK_H / 2))
-        else:                                   # power jack KPJX-PM-4S and rocker, upright (decisions 157, 182)
+        for name, dx, v, typ in rear_layout(kind, w):
+            x = x0 + dx
+            if typ == "jack":
+                p = jack(p, x, v, JACK_W, JACK_H)
+            elif typ == "vent9":                # nine slots, dx = the first slot's left edge
+                for k in range(9):
+                    p = p.cut(lbox(x + 4 * k, x + 2 + 4 * k, ui - 1, uo + 1, v - SLOT_H / 2, v + SLOT_H / 2))
+            elif typ == "xlr":                  # D-size flange in front of the strip, body behind it
+                p = p.cut(ucyl(x, v, XLR_HOLE / 2, ui - 1, uo + 1))
+                f = lbox(x - XLR_W / 2, x + XLR_W / 2, uo, uo + XLR_T, v - XLR_H / 2, v + XLR_H / 2)
+                nuts.append(f.cut(ucyl(x, v, XLR_BODY / 2, uo - 1, uo + XLR_T + 1)))
+                for sx, sv in ((-9.5, 12.0), (9.5, -12.0)):
+                    nuts.append(ucyl(x + sx, v + sv, 2.6, uo + XLR_T, uo + XLR_T + 1.2))
+                shell = ucyl(x, v, XLR_BODY / 2, uo - XLR_BACK, uo + XLR_T + XLR_RING).cut(ucyl(x, v, 8.6, uo - 12, uo + XLR_T + XLR_RING + 1))
+                bodies.append(shell)
+                for a in (90, 210, 330):        # three pins
+                    px, pv = x + 4.6 * math.cos(math.radians(a)), v + 4.6 * math.sin(math.radians(a))
+                    nuts.append(ucyl(px, pv, 1.2, uo - 12, uo + 1))
+            elif typ == "switch":               # ground-lift toggle
+                p = p.cut(ucyl(x, v, 3.1, ui - 1, uo + 1))
+                nuts.append(ucyl(x, v, 4.5, uo, uo + 2).fuse(ucyl(x, v, 1.3, uo, uo + 11)))
+                bodies.append(lbox(x - 6.5, x + 6.5, ui - 12, ui, v - JACK_H / 2, v + JACK_H / 2))
+        if kind == "channel":                   # two flat row boards: inputs above direct outputs (decisions 241, 242)
+            for v in ROWS[1:]:
+                boards.append(lbox(x0 + 0.15, x0 + w - 0.15, ui - 45, ui - 0.5, v - JACK_H / 2 - 1.6, v - JACK_H / 2))
+        elif kind == "master":                  # row boards: booth pair, SC IN, and two rows of four (decision 243)
+            for xa, xb, v in ((3.5, 57.5, ROWS[0]), (w - 80.0, w - 40.0, ROWS[0]), (w - 80.0, w - 0.15, ROWS[1]),
+                              (w - 80.0, w - 0.15, ROWS[2])):
+                boards.append(lbox(x0 + xa, x0 + xb, ui - 45, ui - 0.5, v - JACK_H / 2 - 1.6, v - JACK_H / 2))
+        if kind == "bay":                       # power jack KPJX-PM-4S and rocker, upright (decisions 157, 182)
             x = xc - 8.2
             p = p.cut(ucyl(x, V_MID, 6.5, ui - 1, uo + 1))
             f = lbox(x - 7.1, x + 7.1, uo, uo + 2, V_MID - 12.6, V_MID + 12.6)
@@ -436,9 +482,11 @@ def checks(cl, cr, parts):
     lines.append(f"Relief's top edge {LIP_BELOW} mm under the panel underside: oak above it {LIP_BELOW + V_TOP:.1f} mm")
     lines.append(f"Shield {SHIELD_T} mm aluminium on the right relief floor, {INSIDE_W + RELIEF - SHIELD_T:.1f} mm from the left inside face")
     lines.append(f"Clear between the two rear rails: {REAR_GAP:.1f} mm; rear panel 90 deg to the top panels")
-    for name, need in (("channel, two stacked jacks over their solder pads", JACK_PITCH + JACK_PADS),
-                       ("master, two row boards (jack height assumed)", ROW_PITCH + JACK_H + ROW_UNDER)):
-        lines.append(f"  {name}: {need:.1f} mm, {REAR_GAP - need:.1f} mm spare {'ok' if need <= REAR_GAP else 'DOES NOT FIT'}")
+    need = 2 * ROW_PITCH + JACK_H + ROW_UNDER
+    lines.append(f"  three rows (jack height assumed): {need:.1f} mm, {REAR_GAP - need:.1f} mm spare {'ok' if need <= REAR_GAP else 'DOES NOT FIT'}")
+    need = JACK_SIDE + JACK_PADS
+    lines.append(f"Channel rear strip {PANEL_W:.1f} mm: two jacks side by side over their solder pads {need:.1f} mm, "
+                 f"{PANEL_W - need:.1f} mm spare {'ok' if need <= PANEL_W else 'DOES NOT FIT'}")
     for a in ("rear_jacks", "rear_boards"):
         for b in ("frame", "cover"):
             lines.append(f"  overlap of {a} and {b}: {parts[a].common(parts[b]).Volume:.2f} mm3")
@@ -526,8 +574,12 @@ def web(every):
     from PIL import Image
     out = os.path.join(OUT, "web")
     os.makedirs(out, exist_ok=True)
-    recs = [{"name": "unit", "slope": A, "z0": Z0, "u0": -RAIL, "length": L, "thick": PANEL_T, "inside": INSIDE_W,
-             "cheek": CHEEK_T, "floor": Z_BOT - FOOT_H, "panels": panel_spans(), "controls": SCENE}]
+    bb = every["cheek_left"].BoundBox
+    recs = [{"name": "unit", "deep": round(bb.YMax, 1), "high": round(bb.ZMax, 1), "slope": A, "z0": Z0, "u0": -RAIL, "length": L, "thick": PANEL_T, "inside": INSIDE_W,
+             "cheek": CHEEK_T, "floor": Z_BOT - FOOT_H, "panels": panel_spans(), "print": PRINT_W,
+             "rear": {"u": U_REAR + PANEL_T, "v0": V_BOT, "v1": 0.0, "slot": SLOT_H,
+                      "layout": {k: rear_layout(k, w) for _, w, k in panel_spans()}},
+             "controls": SCENE}]
     for name in ("cheek_left", "cheek_right", "frame", "shield", "cover", "rear_strips", "rear_nuts", "rear_jacks",
                  "rear_boards", "feet", "cheek_screws"):
         mesh = MeshPart.meshFromShape(Shape=every[name], LinearDeflection=0.05, AngularDeflection=0.2, Relative=False)

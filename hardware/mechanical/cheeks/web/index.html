@@ -75,7 +75,7 @@ async function main() {
     t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; t.needsUpdate = true;
     return t;
   };
-  const names = ['label-channel.png', 'label-master.png', 'label-bay.png'];
+  const names = ['label-channel.png', 'label-master.png', 'label-bay.png', 'label-rear-channel.png', 'label-rear-master.png', 'label-rear-bay.png'];
   for (const s of ['left', 'right']) for (const k of ['side', 'top', 'end']) names.push(`oak-${s}-${k}.jpg`);
   const tex = Object.fromEntries(await Promise.all(names.map(async n => [n, await image(n)])));
 
@@ -130,8 +130,18 @@ async function main() {
 
   // top panels with their print
   for (const [x0, w, kind] of U.panels) {
-    const g = new THREE.BoxGeometry(w, U.length, U.thick), face = mat('#ffffff', .48, 0, {map: tex[`label-${kind}.png`]});
+    let map = tex[`label-${kind}.png`]; const k = w / (U.print?.[kind] ?? w);      // the print keeps its drawn width, centred
+    if (Math.abs(k - 1) > .001) { map = map.clone(); map.repeat.x = k; map.offset.x = (1 - k) / 2; map.needsUpdate = true; }
+    const g = new THREE.BoxGeometry(w, U.length, U.thick), face = mat('#ffffff', .48, 0, {map});
     add(top, g, [M.edge, M.edge, M.edge, M.edge, face, M.edge]).position.set(x0 + w / 2, U.u0 + U.length / 2, U.thick / 2);
+  }
+
+  // rear strips' print: one plane on each strip's outer face, upright and readable from behind
+  const rear = new THREE.Group(); rear.rotation.x = U.slope; rear.position.z = U.z0; unit.add(rear);
+  for (const [x0, w, kind] of U.panels) {
+    const R = U.rear, h = R.v1 - R.v0, g = new THREE.PlaneGeometry(w, h).rotateX(-Math.PI / 2).rotateY(Math.PI);
+    const o = new THREE.Mesh(g, mat('#ffffff', .5, 0, {map: tex[`label-rear-${kind}.png`], alphaTest: .35, transparent: true}));
+    o.position.set(x0 + w / 2, R.u + .04, (R.v0 + R.v1) / 2); rear.add(o);
   }
 
   // controls: one instanced mesh per part and colour
@@ -239,7 +249,7 @@ async function main() {
     const right = new THREE.Vector3(0, 1, 0).cross(back).normalize(), up = back.clone().cross(right);
     const low = 1 - 2 * ($('bar').offsetHeight + 8) / h, high = 1 - 2 * 84 / h;      // clear of the buttons and the title
     let dist = 0;
-    for (const x of [-U.cheek, W + U.cheek]) for (const [y, z] of [[U.floor, 26], [35, 26], [U.floor, -367], [98, -340]]) {
+    for (const x of [-U.cheek, W + U.cheek]) for (const [y, z] of [[U.floor, 26], [35, 26], [U.floor, -U.deep - 9], [U.high + 6, -U.deep + 18]]) {
       const c = new THREE.Vector3(x, y, z).sub(target), cy = c.dot(up);
       dist = Math.max(dist, c.dot(back) + Math.max(Math.abs(c.dot(right)) / tx / .94, cy > 0 ? cy / ty / high : -cy / ty / low));
     }
@@ -247,7 +257,7 @@ async function main() {
     ctl.maxDistance = Math.max(2600, dist * 1.5);
     const a = new THREE.Spherical().setFromVector3(camera.position.clone().sub(ctl.target));
     b.theta = a.theta + Math.atan2(Math.sin(b.theta - a.theta), Math.cos(b.theta - a.theta));
-    panels(!v.open); parts.rear_strips.visible = parts.rear_nuts.visible = !v.bare; mark(name);
+    panels(!v.open); parts.rear_strips.visible = parts.rear_nuts.visible = rear.visible = !v.bare; mark(name);
     if (jump || calm) { move = null; ctl.target.copy(target); camera.position.copy(target).add(pos); }
     else move = {t0: performance.now(), ms: 700, t: ctl.target.clone(), target, a, b};
     draw();

@@ -18,6 +18,7 @@ A modular, analog stereo mixer for live electronic music: synthesizers, drum mac
 ### Channel strip (stereo, every element an L/R pair)
 
 - Balanced 6.3 mm TRS inputs (L/MONO and R) on a separate, swappable passive input module; a mono source in L/MONO feeds both sides
+- Balanced direct output per channel (pre-fader, post-filter) for multitrack recording
 - One wide input trim (about -20 to +20 dB) with **soft clipping**, so overloads saturate gently
 - Switchable 100 Hz low-cut
 - **24 dB/octave ladder low-pass filter** (Sound Semiconductor SSI2144) with cutoff (20 Hz to 20 kHz), resonance and bypass. Driven "hot" for character, with resonance up to self-oscillation (a jumper limits it; breadboard pending) and the bass loss half compensated
@@ -38,13 +39,13 @@ A modular, analog stereo mixer for live electronic music: synthesizers, drum mac
 - **Sidechain ducking**: an envelope follower (threshold, depth, decay) ducks any channel with DUCK on, independently of the compressor
 - Two stereo AUX returns (level, mute, main or compressor bus; jumper for pro or pedal levels) and two AUX send masters
 - Master level through a VCA, soft clipping on the master bus
-- Balanced main outputs (TI DRV135, +24 dBu) and a headphone amplifier (TPA6120A2, 32 to 600 Ω)
+- Balanced main outputs on XLR (TI DRV135, +24 dBu), a booth output, and a headphone amplifier (TPA6120A2, 32 to 600 Ω)
 - Stereo 12-segment master meter
 - Output protection relays: silent power-up and power-down on the main and headphone outputs
 
 ### Construction
 
-- Desktop unit: one PCB and a 35 mm FR4 top panel per channel strip, on an aluminium rail frame cut to length (about 650 to 700 mm wide at 16 strips)
+- Desktop unit: one PCB and a 40 mm FR4 top panel per channel strip, on an aluminium rail frame cut to length (about 815 mm wide inside at 16 channels)
 - Powered by an off-the-shelf DC brick through a separate power board (24 V brick, non-isolated converters to ±20 V); every card regulates its own supply
 - Separate audio and power ribbons, with audio and power grounds joined at a single star point
 - RoHS compliant: every part needs a maker or supplier RoHS statement before it is chosen, and the boards are built lead-free
@@ -60,7 +61,7 @@ A modular, analog stereo mixer for live electronic music: synthesizers, drum mac
 
 Also done: ngspice simulations of the filter gain structure, the compressor detector, the sidechain/ducking circuits and the fader level control (`simulation/`); the mechanical contract for strips, panels and frame ([`docs/MECHANICAL.md`](docs/MECHANICAL.md)); a RoHS audit of the parts register. Next: the SSI2144 breadboard, then PCB layout, starting with the channel card. The prototype has 4 channels.
 
-The full roadmap and backlog (more input modules, direct outputs, 32 channels, and more) are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+The full roadmap and backlog (more input modules, insert points, 32 channels, and more) are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Repository
 

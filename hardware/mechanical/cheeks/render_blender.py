@@ -242,6 +242,8 @@ def labels():
     v = UNIT["thick"] + 0.01
     objs = {}
     for n, (x0, w, kind) in enumerate(UNIT["panels"]):
+        pw = UNIT.get("print", {}).get(kind, w)         # the print keeps its drawn width, centred on the panel
+        x0, w = x0 + (w - pw) / 2, pw
         pts = []
         for x, u in ((x0, UNIT["u0"]), (x0 + w, UNIT["u0"]), (x0 + w, UNIT["u0"] + UNIT["length"]), (x0, UNIT["u0"] + UNIT["length"])):
             pts.append(tuple(c * MM for c in (x, u * math.cos(a) - v * math.sin(a), u * math.sin(a) + v * math.cos(a) + z0)))
@@ -261,6 +263,30 @@ def labels():
             m.node_tree.links.new(t.outputs["Color"], m.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
         me.materials.append(m)
         objs[f"label_{n}"] = o
+    r = UNIT.get("rear")                                # the rear strips' print (rear_labels.py), read from behind
+    for n, (x0, w, kind) in enumerate(UNIT["panels"] if r else ()):
+        u = r["u"] + 0.03
+        pts = [tuple(c * MM for c in (x, u * math.cos(a) - vv * math.sin(a), u * math.sin(a) + vv * math.cos(a) + z0))
+               for x, vv in ((x0 + w, r["v0"]), (x0, r["v0"]), (x0, r["v1"]), (x0 + w, r["v1"]))]
+        me = bpy.data.meshes.new(f"rear_print_{n}")
+        me.from_pydata(pts, [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new()
+        for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+            uv.data[i].uv = c
+        o = bpy.data.objects.new(f"rear_print_{n}", me)
+        bpy.context.scene.collection.objects.link(o)
+        m = bpy.data.materials.get("rear_print_" + kind)
+        if m is None:
+            m = principled("rear_print_" + kind, (0, 0, 0), 0.42)
+            t = m.node_tree.nodes.new("ShaderNodeTexImage")
+            t.image = bpy.data.images.load(os.path.join(HERE, "web", f"label-rear-{kind}.png"))
+            t.interpolation = "Cubic"
+            b = m.node_tree.nodes["Principled BSDF"]
+            m.node_tree.links.new(t.outputs["Color"], b.inputs["Base Color"])
+            m.node_tree.links.new(t.outputs["Alpha"], b.inputs["Alpha"])
+        me.materials.append(m)
+        o.visible_shadow = False
+        objs[f"rear_print_{n}"] = o
     return objs
 
 
@@ -297,8 +323,8 @@ VIEW = {   # camera position and target, mm in cheeks.py axes; objects hidden
     "top": ((W / 2, 40, 1050), (W / 2, 164, 25), 53, ()),
     "side": ((-560, 40, 95), (-10, 175, 25), 45, ()),
     "rear": ((W + 230, 900, 330), (W / 2 + 50, 300, 30), 40, ()),
-    "jacks": ((W + 160, 800, 230), (W / 2 + 70, 330, 40), 36, ("rear_strips", "rear_nuts")),
-    "frame": ((-300, 0, 175), (W - 130, 180, 22), 22, ("panels", "rear_strips", "rear_nuts", "rear_jacks", "rear_boards", "cheek_left", "cheek_screws", "feet") + CONTROLS),
+    "jacks": ((W + 160, 800, 230), (W / 2 + 70, 330, 40), 36, ("rear_strips", "rear_nuts", "rear_print_")),
+    "frame": ((-300, 0, 175), (W - 130, 180, 22), 22, ("panels", "rear_print_", "rear_strips", "rear_nuts", "rear_jacks", "rear_boards", "cheek_left", "cheek_screws", "feet") + CONTROLS),
 }
 
 

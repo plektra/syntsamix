@@ -70,7 +70,7 @@ Signal flow per channel: input receiver and trim (with soft clip) → low-cut (s
 
 Panel layout, top to bottom, following the signal flow (post-fader AUX knobs sit above the fader, as on any console) **[confirmed]**:
 TRIM beside [LOW-CUT], CV IN + CV OUT jacks, CV AMT beside [+KNOB], CUTOFF, [HPF] in front of [FILTER BYPASS] in the left column beside RESONANCE on the right (decision 222), AUX 1 and AUX 2 (staggered), [SC SEND] [DUCK] [COMP BUS], [PFL] behind [MUTE] beside BALANCE, then the 8-LED meter beside the 60 mm fader at the bottom edge (decisions 195, 197, 222, 228; rows and distances in `MECHANICAL.md`).
-Channel input jacks (L/MONO and R, on the input module) on the rear panel; the cutoff CV IN and CV OUT jacks sit side by side on the top panel behind the CV AMT / +KNOB row, mounted on the channel card (decisions 166, 197); strip pitch 35 mm (decision 106, `MECHANICAL.md`) **[confirmed]**
+Channel input jacks (L/MONO and R, on the input module) on the rear panel; the cutoff CV IN and CV OUT jacks sit side by side on the top panel behind the CV AMT / +KNOB row, mounted on the channel card (decisions 166, 197); strip pitch 40 mm (decision 242, 35 mm before; `MECHANICAL.md`) **[confirmed]**; the channel's balanced direct output jacks (L and R, pre-fader, post-filter, decision 241) sit below the input jacks on the rear panel, their circuit **[proposed]**
 
 Notes on the filter (SSI2144 datasheet Rev 3.0, January 2018, verified):
 - Supply ±4 V to ±16 V, absolute maximum ±18 V; datasheet specs are measured at ±12 V.
@@ -130,17 +130,18 @@ Notes on mono/stereo (L/MONO convention everywhere):
 - PFL-active LED **[confirmed]**
 - Beat LED (tuning aid, decision 216): with PFL on a reference channel and on the channel being tuned, an LED blinks at the beat rate of the cue sum (about 0.25 Hz per cent at A440; steady at unison); relative tuning only; lit only while PFL is active **[confirmed]**; legend TUNE (decision 221); LED position and colour **[proposed]**
 - Stereo LED level meter on the master bus after the master level control (no cue switching): 12 segments per side, -30, -20, -15, -10, -6, -3, 0, +3, +6, +9, +12, clip; 0 = +4 dBu; clip about +17 dBu internal (+23 dBu at the balanced outputs); peak-reading with a 1 to 2 s fall **[confirmed]**
-- Balanced stereo outputs on 6.3 mm TRS **[confirmed]**
+- Balanced stereo main outputs on two male XLR connectors (decision 243; 6.3 mm TRS before) **[confirmed]**
+- Booth output on a 6.3 mm TRS pair (decision 243); source, level control and driver **[open]**
 - No solo-in-place **[confirmed]**
 - Ground-lift switch for the frame bond at the master card (see `CHAIN.md`, Grounding) **[confirmed]**
 - Output protection: relays in series with the main outputs and the headphone output; open (outputs grounded through a resistor) when unpowered, closing about 2 s after the rails are stable, opening at once when a comparator sees the incoming chain voltage start to drop. AUX send outputs are not relay-protected **[confirmed]**
 
 ## 4b. Mechanical format **[confirmed]**
 
-- Desktop unit, not rack. Left to right: channel strips, master section (4 strips), power bay (1 strip); 35 mm × (channels + 5) plus the cheeks: about 315 mm for the prototype, 735 mm for 16 channels (decision 162). Sloped: the panels tilt about 10° toward the player (decisions 160, 162, 240)
-- One module per channel strip: a horizontal PCB carrying the pots, fader and buttons, with its own top panel strip (35 mm pitch, 34.8 mm wide, control area at most 320 mm deep between the rails; decisions 106, 108, `MECHANICAL.md`); the PCB sits 10 mm below the panel, the pots hold the panel and the fader is screwed to it (decision 107)
+- Desktop unit, not rack. Left to right: channel strips, master section (140 mm), power bay (35 mm); 40 mm × channels + 175 mm plus the cheeks: about 335 mm for the prototype, 815 mm for 16 channels (decisions 162, 242). Sloped: the panels tilt about 13.6° toward the player (decisions 160, 162, 240, 242)
+- One module per channel strip: a horizontal PCB carrying the pots, fader and buttons, with its own top panel strip (40 mm pitch, 39.8 mm wide, control area at most 320 mm deep between the rails; decisions 106, 108, 242, `MECHANICAL.md`); the PCB sits 10 mm below the panel, the pots hold the panel and the fader is screwed to it (decision 107)
 - Top and rear panel strips are black FR4 with white printed legends, made by the PCB maker (aluminium panels can come with a product version)
-- Channel input jacks are on the passive input module behind a small FR4 rear panel strip, cabled to the channel card (decisions 62, 99; on edge with the jacks stacked, decision 160); the headphone jack is on the master section's top panel (decision 162)
+- Channel input jacks are on the passive input module behind a small FR4 rear panel strip, cabled to the channel card (decisions 62, 99; two flat row boards, inputs above direct outputs, jacks two by two, decision 242); the headphone jack is on the master section's top panel (decision 162)
 - Frame: front and back aluminium rails (2020 extrusion, cut to length) that the strips screw onto (one centred M3 button-head screw per panel end into a T-nut, plus a printed locating key; decisions 108, 120), with wedge side cheeks in oak or a similar hardwood (sloped, decisions 160, 162, 234); longer rails for more strips
 - One multi-drop chain cable per 8-card section runs under the strips (decision 175)
 - Knobs: Thonk Davies 1900h clone on every pot, Mini MXR on CUTOFF, coloured by section (decision 208); fader caps Sifam Sleek **[proposed]** (208)

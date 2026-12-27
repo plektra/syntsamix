@@ -1,6 +1,6 @@
 # Oak side cheeks (concept model)
 
-The two wedge oak cheeks (decisions 160, 162, 234, 235) on an 8-channel unit, 495 mm wide (`CHANNELS` in `cheeks.py`; the prototype has 4, with the same cheeks), with the three rails, bottom cover, shield, panels and controls as reference solids, and an oak texture to show the look. **A concept to look at, not a drawing to cut from**: the outline waits for the rear inside height (input module layout) and the construction of decision 234 is still **[proposed]**.
+The two wedge oak cheeks (decisions 160, 162, 234, 235) on an 8-channel unit, 535 mm wide (`CHANNELS` in `cheeks.py`; the prototype has 4, with the same cheeks), with the three rails, bottom cover, shield, panels and controls as reference solids, and an oak texture to show the look. **A concept to look at, not a drawing to cut from**: the outline waits for a measured NYS216 (decision 242: strip pitch and row pitch) and the construction of decision 234 is still **[proposed]**.
 
 ![Overview](renders/hero.png)
 
@@ -9,6 +9,7 @@ Rebuild (FreeCAD 1.x GUI; it opens, builds, saves and closes by itself). `labels
 ```
 /Applications/FreeCAD.app/Contents/MacOS/FreeCAD cheeks.py
 /Applications/FreeCAD.app/Contents/Resources/bin/python labels.py
+/Applications/FreeCAD.app/Contents/Resources/bin/python rear_labels.py
 /Applications/Blender.app/Contents/MacOS/Blender -b -P render_blender.py
 ```
 
@@ -28,6 +29,7 @@ Every dimension is a parameter at the top of `cheeks.py`, marked FACT (project d
 | `renders/hero.png`, `top.png`, `side.png`, `rear.png`, `jacks.png`, `frame.png` | Blender (Cycles) renders: overview, the panels from above, left cheek from outside, the rear, the rear without its strips (jack bodies between the rails), the frame without panels or left cheek (right relief, lip, shield, pockets) |
 | `web/` | the 3D page (rotate, pan, zoom): `index.html` with `scene.json` and the oak images from `cheeks.py` and the print from `labels.py`; three.js comes from a CDN. Look at it with `python3 -m http.server` in that folder |
 | `labels.py` | the panels' legend print (`web/label-*.png`) from the panel art scripts, with the channel's current rows |
+| `rear_labels.py` | the rear strips' preliminary legends (`web/label-rear-*.png`), from `rear_layout()` in `cheeks.py` through `web/scene.json`; run it after `cheeks.py` |
 | `oak.py` | the oak recipe: growth rings around a pith axis along y (grain front to back), earlywood pore bands, pores; paints the FreeCAD texture; `render_blender.py` builds the same recipe as shader nodes |
 | `oak_texture.FCMacro` | points the texture at the PNGs beside the open FCStd (see below) |
 
@@ -35,17 +37,17 @@ Every dimension is a parameter at the top of `cheeks.py`, marked FACT (project d
 
 ## What is modelled
 
-- Wedge outline: the front rail's lower front corner on the cover, inside height 20 mm at the front and 84 mm at the rear panel, so the panels slope 10.3°. The cheek reaches past the frame on every side, so no rail end shows (the user, 2026-12-21: about 5 mm each way): 6.5 mm in front of the front rail, 5 mm above the panels, 5 mm behind the rear strips, 5.5 mm below the cover. Front and bottom are a little over 5 mm to keep 6 mm of oak around the rail pockets. 2 mm round-over on the outside edges.
-- Rear (decision 240, the user 2026-12-21, replacing decision 160's 60 mm and aluminium angle): a third 2020 rail at the bottom rear, straight below the upper one, and the rear panel at 90° to the top panels, flat on both rails and screwed into their back slots. 41.7 mm is clear between the rails: the channel's two stacked NYS216 need 38.5 mm over their solder pads, the master's two rows about 38.8 mm. At decision 160's 60 mm neither fits, and the angle's upright leg covers the lower jacks.
+- Wedge outline: the front rail's lower front corner on the cover, inside height 20 mm at the front and 104 mm at the rear panel (decision 242), so the panels slope 13.6°. Strips 40 mm wide; master 140 mm and power bay 35 mm. The cheek reaches past the frame on every side, so no rail end shows (the user, 2026-12-21: about 5 mm each way): 6.5 mm in front of the front rail, 5 mm above the panels, 5 mm behind the rear strips, 5.5 mm below the cover. Front and bottom are a little over 5 mm to keep 6 mm of oak around the rail pockets. 2 mm round-over on the outside edges.
+- Rear (decision 240, the user 2026-12-21, replacing decision 160's 60 mm and aluminium angle): a third 2020 rail at the bottom rear, straight below the upper one, and the rear panel at 90° to the top panels, flat on both rails and screwed into their back slots. 62.2 mm is clear between the rails for three rows at 19.7 mm (decision 242): on a channel a row of nine exhaust slots above IN L/R above OUT L/R (the direct outputs of decision 241), each pair side by side on a flat row board; on the master (decision 243, arrangement PROPOSED) the two main output XLRs (preliminary part Neutrik NC3MD-LX, from its drawing) with the booth jacks above them, and four columns of jacks with SC IN, the ground-lift switch and exhaust slots in the top row. Preliminary legends stand above every rear connector.
 - Decision 234 (PROPOSED): 20 mm blank, a 20.2 mm square pocket 4 mm deep per rail end, tilted with the rails; M5 clearance hole with an 11 mm washer counterbore 6 mm deep from outside; stainless socket heads shown in them. The third rail has the same pocket and screw as the other two.
 - Decision 235: a 5 mm relief in both cheeks between the rails' inner faces, from 1.4 mm under the panel underside (8 mm of oak above it) down to the cover; 0.5 mm aluminium shield on the floor of the right relief. Oak left: 15 mm behind the relief, 16 mm behind a pocket, 10 mm between pocket and counterbore (at least 6 mm needed).
-- Reference only: simplified 2020 profiles 8 mm longer than the inside width, a plain 0.8 mm cover (the perforation is not drawn), black FR4 top panels and rear strips (exhaust slots, jacks), the rear jacks as plain blocks (NYS216 footprint; the 15.5 mm height is an unlabelled distributor figure, measure a sample), their boards, the power jack and the rocker (outlines estimated), Ø20 × 5 mm feet under the cheeks, and the controls at the channel strip positions of `docs/MECHANICAL.md` and the master's third panel draft (`hardware/master/scripts/panel_draft.py`, centred on the 139.8 mm panel; a draft, not checked against the master PCB). The legends are in the renders and the 3D page only, not in the FreeCAD file; the master's come from the same draft.
+- Reference only: simplified 2020 profiles 8 mm longer than the inside width, a plain 0.8 mm cover (the perforation is not drawn), black FR4 top panels and rear strips (exhaust slots, jacks), the rear jacks as plain blocks (NYS216 footprint; the 15.5 mm height is an unlabelled distributor figure, measure a sample), their boards, the power jack and the rocker (outlines estimated), Ø20 × 5 mm feet under the cheeks, and the controls at the channel strip positions of `docs/MECHANICAL.md` and the master's third panel draft (`hardware/master/scripts/panel_draft.py`, centred on the 139.8 mm panel; a draft, not checked against the master PCB). The legends are in the renders and the 3D page only, not in the FreeCAD file; the master's come from the same draft. The legend images are still drawn for 34.8 mm channel strips and are shown centred on the 39.8 mm panels until the panel art follows decision 242.
 
 ## Choices made here (not decisions)
 
 - The relief stops at the cover's top face, so the cheek keeps its full thickness beside the cover edge and leaves no bottom opening wider than the cover's clearance (decision 235's 3 mm rule).
-- The bottom rear rail is tilted with the panels, so its underside rises to 3.6 mm above the flat cover at the back; how the cover fixes to it is open, as at the front rail.
-- The cheek's front end follows the front rail's face, 10.3° off vertical, 6.5 mm in front of it.
+- The bottom rear rail is tilted with the panels, so its underside rises to about 4.7 mm above the flat cover at the back; how the cover fixes to it is open, as at the front rail.
+- The cheek's front end follows the front rail's face, 13.6° off vertical, 6.5 mm in front of it.
 
 ## Texture in FreeCAD
 

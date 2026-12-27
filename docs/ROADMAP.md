@@ -27,10 +27,10 @@
 - Digital output per channel for recording: ADAT or similar
 - More input modules (the interface exists from the prototype, `INPUT-MODULE.md`): 3.5 mm, D-SUB bundle, XLR
 - More CV control options
-- Pre-fader direct output per channel for multitrack recording (input header pins 1 and 12, DO_L and DO_R, already reserved, decision 181; jacks on the input module)
+- Pre-fader direct output per channel for multitrack recording: moved into the prototype by decision 241 (2026-12-27; balanced, two 6.3 mm jacks per channel on the input module, header pins 1 and 12); still to draw; frame by decision 242 (`docs/CONTINUE-FROM-HERE.md`, item 8c)
 - Momentary buttons with flip-flop logic and LEDs instead of latching switches, enabling CV/MIDI control and mute groups over chain lines (none spare since decision 192 reserved them as filter buses; another path is needed). Must keep button states through a power cycle (for example after a power cut during a gig), so the states need non-volatile storage (FRAM or microcontroller EEPROM) restored at power-up
 - Two master filters on the reserved buses FLT1/FLT2 (decision 192), for a cheaper variant without channel filters: saves an estimated €80 at 8 and €213 at 16 channels, about nothing at 4; still to design: master filters and summing amps, assign button, a filter bypass link on the channel card
-- Insert points on the channel strips
+- Insert points on the channel strips (left out of the prototype by decision 241; its record lists what one costs: a return receiver and a DG413 per channel, a larger input header, about 5 mA per rail per card)
 - Power modules in two sizes for the power bay (decision 162): one for up to 8 channel cards (the prototype design) and one for larger builds, so small units do not pay for the full-size supply
 - Microphone channel strip: mic preamp input (XLR) for vocals or acoustic sources
 - Expansion to 32 channels: a power section for each further group of 8 cards (decision 80), mixing amps sized for 32 inputs (about 3 dB more bus noise), two frames of 16 strips linked by a coupler board and a longer audio section (decision 175). Channel cards and pinouts stay unchanged

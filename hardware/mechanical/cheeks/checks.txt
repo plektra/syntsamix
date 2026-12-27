@@ -1,5 +1,5 @@
-Panel slope 10.29 deg; panel underside 19.7 mm above the cover at the front end, 84.0 mm at the rear end (REAR_H 84.0)
-Unit 495 mm wide (455 inside), 384.9 mm deep, 103.3 mm tall at the rear on its feet
+Panel slope 13.58 deg; panel underside 19.4 mm above the cover at the front end, 104.0 mm at the rear end (REAR_H 104.0)
+Unit 535 mm wide (495 inside), 391.2 mm deep, 123.7 mm tall at the rear on its feet
 Oak left (each at least 6 mm, decision 235):
   behind the relief: 15.0 mm ok
   behind a rail pocket: 16.0 mm ok
@@ -9,14 +9,14 @@ Oak left (each at least 6 mm, decision 235):
   below the front rail pocket: 6.2 mm ok
   below the bottom rear rail pocket: 6.2 mm ok
   behind the rear rail pockets: 6.5 mm ok
-First card edge to wood: 6.0 mm (5 mm needed)
-Cheek left: volume 400 cm3, valid True, blank 20 x 385 x 98 mm
-Cheek right: volume 400 cm3, valid True, blank 20 x 385 x 98 mm
+First card edge to wood: 8.5 mm (5 mm needed)
+Cheek left: volume 464 cm3, valid True, blank 20 x 391 x 119 mm
+Cheek right: volume 464 cm3, valid True, blank 20 x 391 x 119 mm
 Relief's top edge 1.4 mm under the panel underside: oak above it 8.0 mm
-Shield 0.5 mm aluminium on the right relief floor, 459.5 mm from the left inside face
-Clear between the two rear rails: 41.7 mm; rear panel 90 deg to the top panels
-  channel, two stacked jacks over their solder pads: 38.5 mm, 3.2 mm spare ok
-  master, two row boards (jack height assumed): 38.8 mm, 2.9 mm spare ok
+Shield 0.5 mm aluminium on the right relief floor, 499.5 mm from the left inside face
+Clear between the two rear rails: 62.2 mm; rear panel 90 deg to the top panels
+  three rows (jack height assumed): 58.5 mm, 3.7 mm spare ok
+Channel rear strip 39.8 mm: two jacks side by side over their solder pads 39.5 mm, 0.3 mm spare ok
   overlap of rear_jacks and frame: 0.00 mm3
   overlap of rear_jacks and cover: 0.00 mm3
   overlap of rear_boards and frame: 0.00 mm3
