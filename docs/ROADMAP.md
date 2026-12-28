@@ -4,7 +4,7 @@
 
 1. **Specification** *(done: spec v0.7, decisions 1-69, chain pinouts in CHAIN.md, input module interface in INPUT-MODULE.md)*. Supply rating for 16 cards settled by decision 96 (system decisions 96-99 settle the 2026-10-06 system validation)
 2. **Simulation and breadboard**: filter simulated in ngspice *(done, `simulation/filter/`)*; channel fader law and ducking *(done, `simulation/level/`)*; SSI2144 breadboard *(parts ordered; plan, schematic, layout and BOM in `simulation/filter/`)*. compressor side chain and sidechain/ducker simulated in ngspice *(done, `simulation/compressor/`, `simulation/sidechain/`)*. Later: VCA and compressor detector on the breadboard, sidechain LPF
-3. **Input module** (`hardware/input-module-6p3`): schematic *(done, ERC clean)*, then PCB
+3. **Input module** (`hardware/input-module-6p3`, two row boards: input board and output board, decision 246): schematics *(done, ERC clean)*, then the PCBs
 4. **Channel card** (`hardware/channel-card`): schematic *(done)*, mechanical parts *(chosen 2026-10-09, decisions 110-122; pots RoHS-cleared by Alpha's declaration, decision 124; meter LEDs drawn)*, then PCB *(re-placed with the HPF and BALANCE and routed on six layers 2026-12-21, decisions 238, 239; next the direct output parts of decision 241, drawn 2026-12-28, then the layout checks)*
    - Input: header, TL072 difference receiver (decision 143), trim with soft clip, 100 Hz low-cut, DG413 switching *(done, ERC clean apart from sheet links)*
    - Filter: 2x SSI2144, LM13700 Q VCA (resonance compensation), cutoff summer and CV, drive and compensation jumpers, DG413 bypass *(done, ERC clean apart from sheet links; output scale and Q limit provisional until the breadboard)*
@@ -27,7 +27,7 @@
 - Digital output per channel for recording: ADAT or similar
 - More input modules (the interface exists from the prototype, `INPUT-MODULE.md`): 3.5 mm, D-SUB bundle, XLR
 - More CV control options
-- Pre-fader direct output per channel for multitrack recording: moved into the prototype by decision 241 (2026-12-27; balanced, two 6.3 mm jacks per channel on the input module, header pins 1 and 12); drawn on the channel card 2026-12-28, the input module still to draw; frame by decision 242 (`docs/CONTINUE-FROM-HERE.md`, item 8c)
+- Pre-fader direct output per channel for multitrack recording: moved into the prototype by decision 241 (2026-12-27; balanced, two 6.3 mm jacks per channel on the input module, header pins 1 and 12); drawn on the channel card and on the input module's output board 2026-12-28 (decision 246); frame by decision 242 (`docs/CONTINUE-FROM-HERE.md`, item 8c)
 - Momentary buttons with flip-flop logic and LEDs instead of latching switches, enabling CV/MIDI control and mute groups over chain lines (none spare since decision 192 reserved them as filter buses; another path is needed). Must keep button states through a power cycle (for example after a power cut during a gig), so the states need non-volatile storage (FRAM or microcontroller EEPROM) restored at power-up
 - Two master filters on the reserved buses FLT1/FLT2 (decision 192), for a cheaper variant without channel filters: saves an estimated €80 at 8 and €213 at 16 channels, about nothing at 4; still to design: master filters and summing amps, assign button, a filter bypass link on the channel card
 - Insert points on the channel strips (left out of the prototype by decision 241; its record lists what one costs: a return receiver and a DG413 per channel, a larger input header, about 5 mA per rail per card)

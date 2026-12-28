@@ -10,9 +10,12 @@ Read for layout, assembly, cost and value work; the session state is in `STATUS.
 - **Jack pin roles (decision 132):** the footprint `syntsamix:Jack_6.35mm_Rean_NYS216_Horizontal` (rows 16.50 mm apart, cut-out 11.4 mm) has inferred pin roles; check them with a meter on the first delivered jack before ordering this PCB.
 - **Cable header J3 (decision 181):** Adam Tech BHR-12-VUA 2x6 (SX-CONN-024) on KiCad `Connector_IDC:IDC-Header_2x06_P2.54mm_Vertical`, the same footprint as the channel card's J1 (checked 2026-10-19 against drawing BHR-XX-VUA: drill 1.0 mm against 1.02 mm, fab body 8.90 × 22.90 mm against 22.86 × 8.80 mm, key slot on the odd-pin side and centred; the fab slot is drawn 4.1 mm against 4.50 mm, drawing only). Place it facing forward (the cable leaves towards the channel card), pin 1 marked on the silkscreen.
 
+- **Output board (decision 246):** header J6 on the same footprint and part as J3, placed so the cable's end socket reaches it from the input board's header one row above (19.7 mm); report the cable's length (about 200 mm assumed) to /system with the reach to the channel card. Ring resistors R1/R2 (SX-R-124, Yageo MFR-25FBF52-100R **[proposed]**) on `R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal`: check the body and lead size on the Yageo MFR drawing first. The four NYS216 share one footprint: the pin-role check above covers both boards.
+- **Two designs:** each board is its own PCB design; `tools/costs.py` counts a €15 minimum order per design **[estimate]**. If JLCPCB's real quote makes that matter, both outlines can still go in one board file at the PCB stage.
+
 ## Check on delivery
 
-- Press one test input cable (Würth 12-way SX-WIRE-006 into two FCS-12-SG, SX-CONN-025; the FCS drawing names no cable pitch or gauge) and check it 1:1 with a meter.
+- Press one test input cable (Würth 12-way SX-WIRE-006 into three FCS-12-SG, SX-CONN-025, the middle one mid-cable, decision 246; the FCS drawing names no cable pitch or gauge and does not say it may sit mid-cable) and check all three sockets 1:1 with a meter.
 - Dry-fit a 2x5 power socket in the BHR-12-VUA shroud once: it should sit half a pitch off the pins and not mate (decision 224; the 2x4 socket of decision 181's misplug rule is no longer used).
 
 ## Cost-cut levers
@@ -24,7 +27,7 @@ Read for layout, assembly, cost and value work; the session state is in `STATUS.
 
 ## Component values (decision 134)
 
-This board has no resistors or capacitors; the rule in `CLAUDE.md` applies if any are added.
+The input board has no resistors or capacitors. The output board has R1 and R2, 100 Ω (E24), matching the channel card's 100 Ω build-out on DO_L and DO_R (decision 241); nothing is off-series.
 
 ## RoHS
 

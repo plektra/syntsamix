@@ -122,7 +122,7 @@ SX-D-013,0.0966,USD,LCSC C19229 (50+),2026-10-13,extended,MDD SS510C SMC (no row
 SX-F-002,0.1387,USD,LCSC C7433877 (50+),2026-10-13,extended,BHFUSE BSMD1812-200-33V (no row before; cost review 2026-10-13)
 SX-CONN-024,0.445,EUR,Mouser 737-BHR-12-VUA (10+),2026-10-18,hand,"Adam Tech BHR-12-VUA 2x6 box header, input header (decision 181); 0.354 at 100",,100:0.796
 SX-CONN-025,0.323,EUR,Mouser 737-FCS-12-SG (10+),2026-10-18,hand,"Adam Tech FCS-12-SG 2x6 IDC socket, off-board (input cable, decision 181); 0.266 at 100",,100:0.824
-SX-WIRE-006,0.39,EUR,Mouser 710-63911215521CAB,2026-10-18,hand,"Wurth 63911215521CAB 12-way flat cable, price per 150 mm input cable: a 1 m cut (2.34 at 1, 2.14 at 5, 1.94 at 10, 1.71 at 30) makes six (decision 181)",,
+SX-WIRE-006,0.47,EUR,Mouser 710-63911215521CAB,2026-10-18,hand,"Wurth 63911215521CAB 12-way flat cable, price per input cable of about 200 mm with its third socket (length an estimate until the layout, decision 246; 150 mm and 0.39 before): a 1 m cut (2.34 at 1, 2.14 at 5, 1.94 at 10, 1.71 at 30) makes five (decision 181)",,
 SX-CONN-026,0.1223,USD,LCSC C160317,2026-10-19,hand,JST B4P-VH(LF)(SN) brick jack lead header J101 (decision 182),,
 SX-CONN-027,2.30,EUR,Mouser 806-KPJX-PM-4S,2026-10-19,hand,"Kycon KPJX-PM-4S panel brick jack (decision 182); 2.01 at 10, 1.74 at 100",,
 SX-CONN-028,0.103,EUR,Mouser 306-VHR-4N,2026-10-19,hand,"JST VHR-4N housing (decision 182); 0.078 at 100",,
@@ -145,6 +145,7 @@ SX-POT-018,1.77,GBP,Thonk,2026-12-19,hand,Alpha 9 mm T18 B100K centre detent (de
 SX-R-121,0.0026,USD,LCSC C17866,2026-12-19,extended,91k 1% 0805 UNI-ROYAL 0805W8F9102T5E
 SX-R-122,0.0029,USD,LCSC C17501,2026-12-19,preferred,180k 1% 0805 UNI-ROYAL 0805W8F1803T5E: JLCPCB preferred
 SX-R-123,0.0028,USD,LCSC C26010,2026-12-19,basic,3k3 1% 0805 UNI-ROYAL 0805W8F3301T5E: JLCPCB basic
+SX-R-124,0.037,EUR,Mouser 603-MFR-25FBF52-100R (10+),2026-12-28,hand,"100R 1% 0.25 W axial metal film YAGEO MFR-25FBF52-100R, output board ring resistors (decision 246, proposed); 0.089 at 1, 0.028 at 25, 0.024 at 100",,100:0.65
 SX-TRIM-003,0.1826,USD,LCSC C118954 (1+),2026-12-19,hand,BOCHEN 3296W-1-103 (decision 230); 0.1334 at 50+; 87882 in stock 2026-12-19
 SX-IC-027,0.7245,USD,LCSC C1850354 (10+),2026-12-20,extended,TPS54560BDDAR (decision 236)
 SX-C-031,0.0357,USD,LCSC C53134,2026-12-20,basic,Samsung CL21B473KBCNNNC 47 nF X7R 50 V 0805 (decision 236)

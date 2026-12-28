@@ -41,9 +41,11 @@ BOARDS = {
     "master": "hardware/master/master.kicad_sch",
     "power": "hardware/power/power.kicad_sch",
     "master-xlr": "hardware/master-xlr/master-xlr.kicad_sch",
+    # the input module's second board, in the same folder: the direct output jacks (decisions 241, 242, 246)
+    "output-board-6p3": "hardware/input-module-6p3/output-board-6p3.kicad_sch",
 }
-PER_CHANNEL = ("channel-card", "input-module-6p3")
-NOT_ASSEMBLED = ("input-module-6p3", "master-xlr")  # no SMD parts: hand-soldered, no JLCPCB assembly
+PER_CHANNEL = ("channel-card", "input-module-6p3", "output-board-6p3")
+NOT_ASSEMBLED = ("input-module-6p3", "output-board-6p3", "master-xlr")  # no SMD parts: hand-soldered, no JLCPCB assembly
 THT_HINTS = ("Potentiometer", "Jack", "PinHeader", "IDC-Header", "Molex", "TO-220", "Relay",
              "SW_Latching", "CP_Radial", "Fuse_2920", "LED_D3.0mm", "heatsink", "KPJX")
 NO_FEE = ("basic", "preferred")  # JLCPCB library classes without the extended-part fee in Economic PCBA (decision 137)
@@ -271,7 +273,8 @@ def sets_compare(channels, set_counts, o, md):
 def estimate_lines(channels, o, per_design=False, sets=1):
     """(lines, total, unpriced) of one order of `sets` identical mixers with `channels` channel cards each."""
     boms = all_boms(o)
-    count = {"channel-card": channels * sets, "input-module-6p3": channels * sets, "master": sets, "power": sets, "master-xlr": sets}
+    count = {"channel-card": channels * sets, "input-module-6p3": channels * sets, "master": sets, "power": sets, "master-xlr": sets,
+             "output-board-6p3": channels * sets}
     # JLCPCB assembles at least jlc_min_assembled boards of a design (the input module and the XLR board have no SMD parts)
     built = {b: n if b in NOT_ASSEMBLED else max(n, int(o["jlc_min_assembled"])) for b, n in count.items()}
     # order quantity per part type across all boards, for volume price breaks
@@ -331,6 +334,8 @@ def estimate_lines(channels, o, per_design=False, sets=1):
     ch_boards = 5 * -(-built["channel-card"] // 5)
     pcb = (to_eur(o["pcb_channel_fixed_usd"] + o["pcb_channel_usd"] * ch_boards, "USD", o)
            + max(o["pcb_min_eur_per_design"], o["pcb_input_eur"] * count["input-module-6p3"])
+           # the input module's output board: its own design, the same size as the input board
+           + max(o["pcb_min_eur_per_design"], o["pcb_input_eur"] * count["output-board-6p3"])
            + max(o["pcb_min_eur_per_design"], o["pcb_master_eur"] * built["master"])
            + max(o["pcb_min_eur_per_design"], o["pcb_power_eur"] * built["power"])
            # the master's rear boards: two row boards (decision 162) and the XLR board (decision 244), three designs without assembly

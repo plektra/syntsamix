@@ -5,12 +5,12 @@
 	(uuid "9bf19dd2-1aa7-40da-96f9-518ef293fa1d")
 	(paper "A4")
 	(title_block
-		(title "Input module, 6.3 mm")
-		(date "2026-10-19")
+		(title "Input module, 6.3 mm: input board")
+		(date "2026-12-28")
 		(rev "0.1")
 		(company "Syntsamix")
 		(comment 1 "Passive module: header pinout in docs/INPUT-MODULE.md")
-		(comment 2 "R normals to L when unplugged. Pins 1 and 12 reserved for direct out (DO_L, DO_R)")
+		(comment 2 "R normals to L when unplugged. Pins 1 and 12 (DO_L, DO_R) pass on the cable to the output board")
 	)
 	(lib_symbols
 	(symbol "Connector_Generic:Conn_02x06_Odd_Even"

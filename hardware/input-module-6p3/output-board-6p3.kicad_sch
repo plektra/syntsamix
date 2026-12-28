@@ -1,0 +1,1420 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "28fd56f9-8f1d-54ea-b1c2-4a451dd6a3de")
+	(paper "A4")
+	(title_block
+		(title "Input module, 6.3 mm: output board (direct outputs)")
+		(date "2026-12-28")
+		(rev "0.1")
+		(company "Syntsamix")
+		(comment 1 "Passive board: header pinout in docs/INPUT-MODULE.md; third socket of the input cable")
+		(comment 2 "Impedance-balanced direct outputs: ring through 100 R to AGND (decision 241)")
+	)
+	(lib_symbols
+	(symbol "Connector_Generic:Conn_02x06_Odd_Even"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 1.27 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x06_Odd_Even"
+			(at 1.27 -10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x06, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_2x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_02x06_Odd_Even_1_1"
+			(rectangle
+				(start -1.27 6.35)
+				(end 3.81 -8.89)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -7.493)
+				(end 0 -7.747)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 3.81 5.207)
+				(end 2.54 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 3.81 2.667)
+				(end 2.54 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 3.81 0.127)
+				(end 2.54 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 3.81 -2.413)
+				(end 2.54 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 3.81 -4.953)
+				(end 2.54 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 3.81 -7.493)
+				(end 2.54 -7.747)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 5.08 180)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 2.54 180)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 0 180)
+				(length 3.81)
+				(name "Pin_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -2.54 180)
+				(length 3.81)
+				(name "Pin_8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -5.08 180)
+				(length 3.81)
+				(name "Pin_10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -7.62 0)
+				(length 3.81)
+				(name "Pin_11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -7.62 180)
+				(length 3.81)
+				(name "Pin_12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Connector_Audio:AudioJack3_Switch"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "AudioJack3_Switch"
+				(at 0 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Audio Jack, 3 Poles (Stereo / TRS), Switched Poles (Normalling)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "audio jack receptacle stereo headphones connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jack*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AudioJack3_Switch_0_1"
+				(rectangle
+					(start -5.08 -5.08)
+					(end -6.35 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -5.08) (xy -1.27 -5.715) (xy -0.635 -5.08) (xy -0.635 0) (xy 2.54 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 4.826) (xy -1.016 4.318)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy 0.635 -5.715) (xy 1.27 -5.08) (xy 2.54 -5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 -0.254) (xy 0.762 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.778 -5.334) (xy 2.032 -5.842)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.54 6.35)
+					(end -5.08 -8.89)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 5.08) (xy -2.54 5.08) (xy -2.54 -5.08) (xy -3.175 -5.715) (xy -3.81 -5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy -1.27 2.54) (xy -1.27 4.826) (xy -1.524 4.318)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 0.508 -2.54) (xy 0.508 -0.254) (xy 0.254 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -7.62) (xy 1.778 -7.62) (xy 1.778 -5.334) (xy 1.524 -5.842)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "AudioJack3_Switch_1_1"
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "R"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "RN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 5.08 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "SN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -5.08 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "T"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -7.62 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "TN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Direct outputs, pre-fader and post-filter (decision 241). Tip: signal through 100 R on the channel card."
+		(exclude_from_sim no)
+		(at 35.56 40.64 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "0010ac9b-f46c-5946-ba76-0ae128b59bde")
+	)
+	(text "Ring: 100 R to AGND here, so both legs show the same impedance (impedance-balanced, like the AUX sends)."
+		(exclude_from_sim no)
+		(at 35.56 43.18 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "2880c4b0-f49d-5951-8a98-d78ad4c2517d")
+	)
+	(text "Pins 3, 4, 9, 10 (L+, L-, R+, R-) are not used on this board."
+		(exclude_from_sim no)
+		(at 132.08 60.96 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "985bf8f7-892f-5878-aa44-baecdb837dfe")
+	)
+	(symbol
+		(lib_id "Connector_Audio:AudioJack3_Switch")
+		(at 50.8 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "714a2da4-6d26-53d3-83d5-42e99cfefb07")
+		(property "Reference" "J4"
+			(at 40.64 49.53 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "OUT L"
+			(at 40.64 52.07 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "syntsamix:Jack_6.35mm_Rean_NYS216_Horizontal"
+			(at 50.8 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "~"
+			(at 50.8 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "ProjectPN" "SX-CONN-015"
+			(at 50.8 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Manufacturer" "Rean"
+			(at 50.8 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "MPN" "NYS216"
+			(at 50.8 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Supplier" "Mouser"
+			(at 50.8 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "SupplierPN" "568-NYS216"
+			(at 50.8 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "R" (uuid "d7695c42-cd4b-5761-9eb8-dbaf7fd873ce"))
+		(pin "RN" (uuid "30b03a09-088a-503f-8131-4960026850b7"))
+		(pin "S" (uuid "7d2e5fe2-f657-5f03-8ae1-3eb8e6350755"))
+		(pin "SN" (uuid "d7f36f8b-72c3-5bfc-af69-5f19b00011d2"))
+		(pin "T" (uuid "88eee288-4849-5a46-8540-4ba2b4804e97"))
+		(pin "TN" (uuid "9bc43678-5031-5c15-bac4-fcfcb8395fb0"))
+		(instances
+			(project "output-board-6p3"
+				(path "/28fd56f9-8f1d-54ea-b1c2-4a451dd6a3de"
+					(reference "J4") (unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 55.88 55.88) (xy 60.96 55.88))
+		(stroke (width 0) (type solid))
+		(uuid "3e258d20-9f25-59d8-a870-9b548ae4a029")
+	)
+	(global_label "AGND"
+		(shape bidirectional)
+		(at 60.96 55.88 0)
+		(effects (font (size 1.524 1.524)) (justify left))
+		(uuid "f6883056-14a7-5e5c-be23-f7fffeacbbdf")
+	)
+	(no_connect (at 55.88 58.42) (uuid "f29f75ce-862b-5352-9b95-6a481dffecc8"))
+	(no_connect (at 55.88 63.5) (uuid "788a981c-6ebe-5911-a386-3dfe122c509a"))
+	(no_connect (at 55.88 68.58) (uuid "5db12bc1-989c-5484-80e7-8b9b2101a2aa"))
+	(wire
+		(pts (xy 55.88 60.96) (xy 67.31 60.96))
+		(stroke (width 0) (type solid))
+		(uuid "17c80d76-366f-53ad-aa43-4f963d05e451")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 71.12 60.96 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e7e98307-4a74-5211-a009-6a814955a2b0")
+		(property "Reference" "R1"
+			(at 71.12 58.42 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "100"
+			(at 71.12 63.5 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 71.12 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "~"
+			(at 71.12 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "ProjectPN" "SX-R-124"
+			(at 71.12 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 71.12 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "MPN" "MFR-25FBF52-100R"
+			(at 71.12 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Supplier" "Mouser"
+			(at 71.12 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "SupplierPN" "603-MFR-25FBF52-100R"
+			(at 71.12 60.96 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "57e029bd-4f11-5763-9cd5-34d6bacb16d8"))
+		(pin "2" (uuid "a988ad90-7be8-5067-bfc7-fded7fd3f934"))
+		(instances
+			(project "output-board-6p3"
+				(path "/28fd56f9-8f1d-54ea-b1c2-4a451dd6a3de"
+					(reference "R1") (unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 74.93 60.96) (xy 81.28 60.96))
+		(stroke (width 0) (type solid))
+		(uuid "421a6eab-ed6b-54a8-957e-48ccdccc7260")
+	)
+	(global_label "AGND"
+		(shape bidirectional)
+		(at 81.28 60.96 0)
+		(effects (font (size 1.524 1.524)) (justify left))
+		(uuid "aeef7679-05cc-525c-85a1-6eed020f76e7")
+	)
+	(wire
+		(pts (xy 55.88 66.04) (xy 60.96 66.04))
+		(stroke (width 0) (type solid))
+		(uuid "1e8aa47c-1c70-5af9-b10f-6027be8e784c")
+	)
+	(global_label "DO_L"
+		(shape bidirectional)
+		(at 60.96 66.04 0)
+		(effects (font (size 1.524 1.524)) (justify left))
+		(uuid "f75d65e8-a41d-5cb0-b277-966b9bca38b7")
+	)
+	(symbol
+		(lib_id "Connector_Audio:AudioJack3_Switch")
+		(at 50.8 96.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "73d7679c-3c53-5331-bf32-e54576c4e618")
+		(property "Reference" "J5"
+			(at 40.64 85.09 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "OUT R"
+			(at 40.64 87.63 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "syntsamix:Jack_6.35mm_Rean_NYS216_Horizontal"
+			(at 50.8 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "~"
+			(at 50.8 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "ProjectPN" "SX-CONN-015"
+			(at 50.8 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Manufacturer" "Rean"
+			(at 50.8 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "MPN" "NYS216"
+			(at 50.8 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Supplier" "Mouser"
+			(at 50.8 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "SupplierPN" "568-NYS216"
+			(at 50.8 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "R" (uuid "6ec2e57b-04a1-5321-8ae9-3e0b82dc1d74"))
+		(pin "RN" (uuid "5a7b2450-c68c-5f1b-9792-2f10d2185948"))
+		(pin "S" (uuid "55fd409f-a432-53b0-8afb-1a16140dc654"))
+		(pin "SN" (uuid "fc10fb48-c3b4-515f-9f5d-06456d5bb73e"))
+		(pin "T" (uuid "50d24367-ebb8-506d-a374-d0003c5b1aab"))
+		(pin "TN" (uuid "baa921e8-ea78-5602-a919-11bd79611eef"))
+		(instances
+			(project "output-board-6p3"
+				(path "/28fd56f9-8f1d-54ea-b1c2-4a451dd6a3de"
+					(reference "J5") (unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 55.88 91.44) (xy 60.96 91.44))
+		(stroke (width 0) (type solid))
+		(uuid "94330668-8d57-515f-8ea5-72827f32d2cd")
+	)
+	(global_label "AGND"
+		(shape bidirectional)
+		(at 60.96 91.44 0)
+		(effects (font (size 1.524 1.524)) (justify left))
+		(uuid "9d3d2a6f-4444-5471-964c-1b8ad304f002")
+	)
+	(no_connect (at 55.88 93.97999999999999) (uuid "2496f5ff-4182-59ab-98d0-f470be62d5b5"))
+	(no_connect (at 55.88 99.06) (uuid "2e60d13e-9d35-5bda-93f8-4d302f5bf25f"))
+	(no_connect (at 55.88 104.14) (uuid "2f8f2fb9-b25d-5115-93ba-f1edb9b07e7a"))
+	(wire
+		(pts (xy 55.88 96.52) (xy 67.31 96.52))
+		(stroke (width 0) (type solid))
+		(uuid "50e81ebf-1fbb-5185-afb6-1d80ec663246")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 71.12 96.52 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2e790812-6358-5047-b5bd-e2114371c693")
+		(property "Reference" "R2"
+			(at 71.12 93.97999999999999 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "100"
+			(at 71.12 99.06 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 71.12 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "~"
+			(at 71.12 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "ProjectPN" "SX-R-124"
+			(at 71.12 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 71.12 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "MPN" "MFR-25FBF52-100R"
+			(at 71.12 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Supplier" "Mouser"
+			(at 71.12 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "SupplierPN" "603-MFR-25FBF52-100R"
+			(at 71.12 96.52 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "779a9410-2129-5ed0-94db-a3ac3ee46c05"))
+		(pin "2" (uuid "87127938-10e2-5e51-bb87-571185fdd3c9"))
+		(instances
+			(project "output-board-6p3"
+				(path "/28fd56f9-8f1d-54ea-b1c2-4a451dd6a3de"
+					(reference "R2") (unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 74.93 96.52) (xy 81.28 96.52))
+		(stroke (width 0) (type solid))
+		(uuid "357460e4-947e-5b11-b8b3-ddb02d5c102a")
+	)
+	(global_label "AGND"
+		(shape bidirectional)
+		(at 81.28 96.52 0)
+		(effects (font (size 1.524 1.524)) (justify left))
+		(uuid "c3ebc4fe-69f8-5d54-86d9-343f2bb89750")
+	)
+	(wire
+		(pts (xy 55.88 101.6) (xy 60.96 101.6))
+		(stroke (width 0) (type solid))
+		(uuid "b597e5b9-008a-5071-8ec8-cf6ce555cf34")
+	)
+	(global_label "DO_R"
+		(shape bidirectional)
+		(at 60.96 101.6 0)
+		(effects (font (size 1.524 1.524)) (justify left))
+		(uuid "d183d1b6-332a-5ddc-b6f2-b5d14a6317a9")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_02x06_Odd_Even")
+		(at 152.4 78.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c0929a3c-d2e8-5fe0-9f6f-49a66ae490c7")
+		(property "Reference" "J6"
+			(at 153.67 68.58 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "INPUT CABLE, 3RD SOCKET"
+			(at 153.67 91.44 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "Connector_IDC:IDC-Header_2x06_P2.54mm_Vertical"
+			(at 152.4 78.74 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "~"
+			(at 152.4 78.74 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "ProjectPN" "SX-CONN-024"
+			(at 152.4 78.74 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Manufacturer" "Adam Tech"
+			(at 152.4 78.74 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "MPN" "BHR-12-VUA"
+			(at 152.4 78.74 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Supplier" "Mouser"
+			(at 152.4 78.74 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "SupplierPN" "737-BHR-12-VUA"
+			(at 152.4 78.74 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "8fe55b5e-cc54-54c0-a028-13ce6f4848ca"))
+		(pin "2" (uuid "2f8e6f17-40a4-52d0-88b9-9ad225e57dc8"))
+		(pin "3" (uuid "edbebc2e-f139-508d-9636-4ea766d0b6bd"))
+		(pin "4" (uuid "f47cf92f-6f53-5f31-a34a-a41a618bff81"))
+		(pin "5" (uuid "0a9d2590-8c68-5683-8083-38f16b9b22a5"))
+		(pin "6" (uuid "254f778f-193d-5abd-901b-34c18cfa6a7b"))
+		(pin "7" (uuid "9bec6e5d-0275-568b-887a-4774b6a550c6"))
+		(pin "8" (uuid "3e26fe8e-35d1-5bd0-9b20-14fce0d20564"))
+		(pin "9" (uuid "b35867a1-a542-5f5c-a803-5b2fe90a385c"))
+		(pin "10" (uuid "344a0026-ea72-5e4a-b0bd-30fa89a371f0"))
+		(pin "11" (uuid "13e58440-2492-5cef-a95d-9b47df171325"))
+		(pin "12" (uuid "9af01655-226b-5e92-a54b-3877dd8ceb48"))
+		(instances
+			(project "output-board-6p3"
+				(path "/28fd56f9-8f1d-54ea-b1c2-4a451dd6a3de"
+					(reference "J6") (unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 142.24 73.66) (xy 147.32 73.66))
+		(stroke (width 0) (type solid))
+		(uuid "173f8003-716a-512c-8cf5-cdc3163d2a26")
+	)
+	(global_label "DO_L"
+		(shape bidirectional)
+		(at 142.24 73.66 180)
+		(effects (font (size 1.524 1.524)) (justify right))
+		(uuid "e6e2e709-a78f-5e9c-8aac-2d321e8c6c17")
+	)
+	(wire
+		(pts (xy 160.02 73.66) (xy 165.1 73.66))
+		(stroke (width 0) (type solid))
+		(uuid "284e4401-88f1-58ac-bfd2-aa032fce5ebf")
+	)
+	(global_label "AGND"
+		(shape bidirectional)
+		(at 165.1 73.66 0)
+		(effects (font (size 1.524 1.524)) (justify left))
+		(uuid "33f88650-40d1-5d18-891c-5a80174bf017")
+	)
+	(no_connect (at 147.32 76.2) (uuid "b8e8dec2-299a-533a-b21f-f648f28b78b8"))
+	(no_connect (at 160.02 76.2) (uuid "b4fbd26a-39b0-5ea4-b99a-253b4dab95d3"))
+	(wire
+		(pts (xy 142.24 78.74) (xy 147.32 78.74))
+		(stroke (width 0) (type solid))
+		(uuid "2cb3c5ba-9619-5421-8331-0a3be0320a76")
+	)
+	(global_label "AGND"
+		(shape bidirectional)
+		(at 142.24 78.74 180)
+		(effects (font (size 1.524 1.524)) (justify right))
+		(uuid "d67140ac-8543-5ecd-b53f-ce07b98e8fe9")
+	)
+	(wire
+		(pts (xy 160.02 78.74) (xy 165.1 78.74))
+		(stroke (width 0) (type solid))
+		(uuid "1d514a6f-e14b-591b-895c-05a3c16dadec")
+	)
+	(global_label "AGND"
+		(shape bidirectional)
+		(at 165.1 78.74 0)
+		(effects (font (size 1.524 1.524)) (justify left))
+		(uuid "00c3c187-08c5-5eeb-8b9c-d5b0a99b332b")
+	)
+	(wire
+		(pts (xy 142.24 81.28) (xy 147.32 81.28))
+		(stroke (width 0) (type solid))
+		(uuid "cc95f8ad-a638-5752-a854-1b213ffab5a6")
+	)
+	(global_label "AGND"
+		(shape bidirectional)
+		(at 142.24 81.28 180)
+		(effects (font (size 1.524 1.524)) (justify right))
+		(uuid "83a7f2cc-e8d1-581b-b937-5eca12e7b8fd")
+	)
+	(wire
+		(pts (xy 160.02 81.28) (xy 165.1 81.28))
+		(stroke (width 0) (type solid))
+		(uuid "33209733-6a31-5d17-9814-88489f24ea63")
+	)
+	(global_label "AGND"
+		(shape bidirectional)
+		(at 165.1 81.28 0)
+		(effects (font (size 1.524 1.524)) (justify left))
+		(uuid "c7d6a98b-fcdb-57c5-953f-eb869aa7acfb")
+	)
+	(no_connect (at 147.32 83.82) (uuid "1ca4a7b5-e6b7-57b7-9bff-0d3352866a57"))
+	(no_connect (at 160.02 83.82) (uuid "542225a4-c7e4-50e3-a150-c5a6312b4a08"))
+	(wire
+		(pts (xy 142.24 86.36) (xy 147.32 86.36))
+		(stroke (width 0) (type solid))
+		(uuid "46ee470f-47d6-5843-8544-d77c1de5ca1b")
+	)
+	(global_label "AGND"
+		(shape bidirectional)
+		(at 142.24 86.36 180)
+		(effects (font (size 1.524 1.524)) (justify right))
+		(uuid "275e0647-3fbb-560f-b762-417e96e57771")
+	)
+	(wire
+		(pts (xy 160.02 86.36) (xy 165.1 86.36))
+		(stroke (width 0) (type solid))
+		(uuid "ddbfd8a2-2888-5462-ad58-56ec289c80eb")
+	)
+	(global_label "DO_R"
+		(shape bidirectional)
+		(at 165.1 86.36 0)
+		(effects (font (size 1.524 1.524)) (justify left))
+		(uuid "d54402cd-c6b5-5e82-9afd-3207250121c7")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

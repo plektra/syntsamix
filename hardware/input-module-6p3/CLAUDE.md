@@ -1,8 +1,8 @@
 # Input module (6.3 mm)
 
-KiCad project `input-module-6p3.kicad_pro`: the passive input module with the channel's 6.3 mm jacks. Decisions: `docs/decisions/input-module.md`. Interface (12-pin IDC header, a contract with the channel card): `docs/INPUT-MODULE.md`. Shared workflow: `hardware/CLAUDE.md`. Status: `STATUS.md`; checks, cost levers and values: `CHECKLISTS.md`.
+Two KiCad projects, one per row board of the passive 6.3 mm input module (decisions 242, 246): `input-module-6p3.kicad_pro`, the input board (J1 L/MONO IN, J2 R IN, header J3), and `output-board-6p3.kicad_pro`, the output board with the direct output jacks (J4 OUT L, J5 OUT R, ring resistors R1/R2, header J6). References run on across the two boards. One input cable with three sockets joins the channel card, the input board and the output board. Decisions: `docs/decisions/input-module.md`. Interface (12-pin IDC header, a contract with the channel card): `docs/INPUT-MODULE.md`. Shared workflow: `hardware/CLAUDE.md`. Status: `STATUS.md`; checks, cost levers and values: `CHECKLISTS.md`.
 
-This schematic was drawn before the script workflow; it has no generator scripts. Edit it through the KiCad MCP server and run ERC.
+The input board's schematic was drawn before the script workflow; it has no generator script: edit it through the KiCad MCP server. The output board's schematic is written by `scripts/output_board_draw.py` (rebuilding replaces the whole file; edits made by hand in KiCad are lost). After any change to either: `python3 scripts/check_netlists.py` (independent reference netlists of both boards, written from `docs/INPUT-MODULE.md`, compared pin by pin; when the circuit changes, change the reference first) and ERC on both projects. Both boards are hand-soldered through-hole boards with no JLCPCB assembly (`tools/costs.py`, `NOT_ASSEMBLED`): keep SMD parts off them.
 
 ## Component values and parts (decisions 134, 137)
 
