@@ -12,6 +12,8 @@ Measured from the XLR axis: top edge 16 mm (the booth row board's solder side ab
 
 ## Next
 
+0. **Decision 248 (2026-12-28):** the rear jacks are now the vertical HOOYA PJ-612G, whose board sits about 24.2 mm behind the rear piece, the NC3MAV's 24.0 mm. **[proposed]**: the two XLRs move onto one upright rear board with the jacks and this board is not ordered. Do not order it until the user has decided (`hardware/master/STATUS.md`).
+
 1. Recheck the 18 mm above the axis when the booth row board is drawn (an NYS216 taller than 15.5 mm moves it).
 2. Order with the other boards: lead-free finish, 1.6 mm.
 3. At the BOM freeze: choose the two cable ties (at most 2.5 mm wide) and give them and the screws their REACH entries (invariant 11).

@@ -15,6 +15,8 @@ Read for layout, assembly, cost and value work; the session state is in `STATUS.
 
 ## Check on delivery
 
+- **PJ-612G samples (decision 248):** order about ten HOOYA PJ-612G (LCSC C48982471, about USD 4) and check, before any footprint is drawn: (1) collar and seating, panel inner face to the rear seating plane (24.2 mm expected, 24.0 mm is the NC3MAV's); (2) the five lugs' positions seen from the jack's side against the drawing's layout, the side of the top lug's 0.5 mm offset, lug width and thickness (4.2 × 0.4 mm expected); (3) pin roles with a meter and a plug: sleeve 4, which of 3 and 7 is the tip, switches 5 and 6; (4) thread 3/8"-32, the hole that stops on the collar (about 9.7 mm) and whether the sleeve lug is joined to the metal bushing. The NYS216 checks in this file no longer apply.
+
 - Press one test input cable (Würth 12-way SX-WIRE-006 into three FCS-12-SG, SX-CONN-025, the middle one mid-cable, decision 246; the FCS drawing names no cable pitch or gauge and does not say it may sit mid-cable) and check all three sockets 1:1 with a meter.
 - Dry-fit a 2x5 power socket in the BHR-12-VUA shroud once: it should sit half a pitch off the pins and not mate (decision 224; the 2x4 socket of decision 181's misplug rule is no longer used).
 

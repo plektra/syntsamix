@@ -1,7 +1,7 @@
 board,ProjectPN,qty,notes
 master,SX-CONN-019,1,PHONES panel jack Rean NYS230 (decision 162)
 master,SX-CONN-021,3,Molex 217797-1031 leads: PHONES jack to J751 and main L/R XLR board to J701/J702 (decision 244)
-master,SX-CONN-015,11,Rear jacks NYS216 on the row boards: 4 sends; 4 returns; SC EXT; 2 booth (decisions 162-163 and 243); move to the row-board projects when they exist
+master,SX-CONN-034,11,Rear jacks HOOYA PJ-612G (decision 248; NYS216 before) on the rear board: 4 sends; 4 returns; SC EXT; 2 booth (decisions 162-163 and 243); move to the row-board projects when they exist
 master,SX-SW-002,1,Ground-lift switch on the rear input row board (part not chosen); move with the row boards
 master,SX-CONN-017,3,26-pin headers on the rear row boards: sends; booth; inputs (decisions 163 and 245; one fewer if the booth and send jacks share a board); move with the row boards
 master,SX-CONN-018,5,26-pin IDC sockets: two rear ribbons with a socket at each end; plus the booth board on the J603 ribbon (decisions 163 and 245)

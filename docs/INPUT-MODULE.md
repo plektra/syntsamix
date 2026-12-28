@@ -46,6 +46,8 @@ Both the channel card and the module carry the 2x6 box header. They are linked b
 | On delivery | press one test cable first (the FCS drawing names no cable pitch or gauge) and check it 1:1 with a meter; dry-fit a 2x5 power socket in the shroud once to confirm it sits half a pitch off and cannot mate (decision 224) |
 | Former parts | the ready-made Molex 217796-1101 (decision 179) and the hand-crimped KK cable (decision 99) are no longer used |
 
+Jack change (decision 248, 2026-12-28): the jacks are the vertical HOOYA PJ-612G, so the module's board stands upright behind the rear strip; one board in place of the two row boards is **[proposed]**, and until it is confirmed the text below still describes the row boards of decision 242.
+
 Module position (decision 242, `MECHANICAL.md`; replaces the on-edge module of decision 160): the 6.3 mm module is two flat row boards between the two rear rails (62.2 mm clear), the input board (IN L/MONO, IN R, the 2x6 header) in the middle row and the output board (OUT L, OUT R) in the bottom row, the jacks of a row side by side 20 mm apart, each board fixed only by its jack nuts on the rear strip; the top row is the strip's exhaust. The link that carries DO_L, DO_R and AGND from the input board to the output board is set at the module's schematic.
 
 Part numbers and dimensions come from the Adam Tech and Würth drawings (checked 2026-10-18). A module with a socket that plugs straight onto the card is not allowed: it would fix the module position and rule out cabled modules such as the D-SUB bundle.
