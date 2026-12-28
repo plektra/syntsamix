@@ -131,10 +131,10 @@ Notes on mono/stereo (L/MONO convention everywhere):
 - Beat LED (tuning aid, decision 216): with PFL on a reference channel and on the channel being tuned, an LED blinks at the beat rate of the cue sum (about 0.25 Hz per cent at A440; steady at unison); relative tuning only; lit only while PFL is active **[confirmed]**; legend TUNE (decision 221); LED position and colour **[proposed]**
 - Stereo LED level meter on the master bus after the master level control (no cue switching): 12 segments per side, -30, -20, -15, -10, -6, -3, 0, +3, +6, +9, +12, clip; 0 = +4 dBu; clip about +17 dBu internal (+23 dBu at the balanced outputs); peak-reading with a 1 to 2 s fall **[confirmed]**
 - Balanced stereo main outputs on two male XLR connectors (decision 243; 6.3 mm TRS before) **[confirmed]**
-- Booth output on a 6.3 mm TRS pair (decision 243); source, level control and driver **[open]**
+- Booth output on a 6.3 mm TRS pair (decisions 243, 245): the main mix before the MASTER fader, own BOOTH knob (−∞ to 0 dB), impedance-balanced as the AUX sends **[confirmed]**
 - No solo-in-place **[confirmed]**
 - Ground-lift switch for the frame bond at the master card (see `CHAIN.md`, Grounding) **[confirmed]**
-- Output protection: relays in series with the main outputs and the headphone output; open (outputs grounded through a resistor) when unpowered, closing about 2 s after the rails are stable, opening at once when a comparator sees the incoming chain voltage start to drop. AUX send outputs are not relay-protected **[confirmed]**
+- Output protection: relays in series with the main outputs, the booth output (decision 245) and the headphone output; open (outputs grounded through a resistor) when unpowered, closing about 2 s after the rails are stable, opening at once when a comparator sees the incoming chain voltage start to drop. AUX send outputs are not relay-protected **[confirmed]**
 
 ## 4b. Mechanical format **[confirmed]**
 
