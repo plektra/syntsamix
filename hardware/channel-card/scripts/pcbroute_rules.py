@@ -159,6 +159,23 @@ CRITICAL = (
     + ['Net-(U101-FREQ_CTRL)', 'Net-(U102-FREQ_CTRL)', 'Net-(R108-Pad2)', 'Net-(R158-Pad2)', '/Filter/FLAD']
     + ['Net-(U61%d-IIN%d)' % (c, i) for c in (2, 3) for i in (1, 2)])
 
+# Nets kept apart (decision 241): the direct output carries the channel's own signal back to the input header, at up
+# to +28 dB over the input with TRIM at maximum, so its copper and parts, and the pre-fader nets that feed it, keep
+# APART_MM on a layer from the input nets ahead of the trim gain: the receiver legs and nodes, the receiver outputs
+# and the trim stage's summing nodes (an AGND plane lies between the signal layers). On J1 itself pin 1 (DO_L) stands 2.54 mm
+# from pin 3 (IN_L+): the header's pinout, INPUT-MODULE.md. placement.py --add places by it, pf_export.py --keep
+# gives the router keep-out areas for it (APART_PAD is left open round the direct output's own pads, so a track can
+# leave J1's pins), and layout_report.py reports the least distances.
+DIRECT_OUT = ['/DO_L', '/DO_R', '/L_PRE', '/R_PRE']
+INPUT_NODES = CRITICAL[:12] + ['Net-(C5-Pad1)', 'Net-(C6-Pad1)', 'Net-(D2-K)', 'Net-(D4-K)', '/Input/L_RV', '/Input/R_RV']
+APART = [(DIRECT_OUT, INPUT_NODES)]
+APART_MM = 1.0
+APART_PAD = 0.5
+
+# Nets that never give way to a new net on the routed board (pf_one.py --breach), besides the critical, supply, plane
+# and input nets: the SSI2144s' own nodes (ladder capacitors, Q and offset pins, the output current into the I-V amplifier) and the bus lines to J501.
+NO_RIP = ('Net-(U101-', 'Net-(U102-', 'Net-(R109-', 'Net-(R159-', '/Filter/L_IV', '/Filter/R_IV') + tuple(BUSES)
+
 # Fixed copper: tracks {net, layer, width, pts} and vias {net, at}, added locked before the router runs.
 TRACKS = []
 VIAS = []

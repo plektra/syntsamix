@@ -1,10 +1,15 @@
 # SPDX-FileCopyrightText: 2026 Lari Mahlio
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Channel card routing, step 1: the base board and its geometry for the router. KiCad's Python, KiCad closed:
-  pf_export.py <board> <work dir> [--keep] [--nofixed]
+  pf_export.py <board> <work dir> [--keep [--rip=net,net | --rip=from:<d>] [--noapart]] [--nofixed]
 1 removes every track, via and zone from a copy of the board (the copper is rebuilt from the scripts each time);
   with --keep the board is a routed one from pcbroute_build.py and all its copper stays, locked: the repair pass,
-  in which pf_route.py only ties again the pads whose via the filled plane left on an island,
+  in which pf_route.py only ties again the pads whose via the filled plane left on an island; the same export
+  serves new parts on a routed board (pf_one.py, fr_route.py --add) and then also holds keep-out areas for the
+  nets of pcbroute_rules.py's APART (not with --noapart: the keep-outs close their ground to every net, so they
+  serve only while the APART nets themselves are routed); --rip takes the named nets' tracks and vias off again
+  (the nets that pf_one.py --breach found in a new net's way), --rip=from:<d> those of every plain signal net with
+  a pad at d or behind it (not the supply, plane, critical and APART nets), to be routed anew,
 2 adds the zones of pcbroute_rules.py (the AGND planes, the +15V/-15V comb and -20V_RAW island, the regulator tab
   copper underneath) and its fixed tracks and vias, locked,
 3 writes <work>/base.kicad_pcb (zones unfilled) and <work>/geo.json: every pad, fixed track and via as polygons at
@@ -96,6 +101,36 @@ def add_fixed(b):
         v.SetNet(b.FindNet(r['net'])); v.SetLocked(True); b.Add(v)
 
 
+def add_apart(b):
+    """Keep-out areas for the router (rule areas, in the work copy only): on each signal layer the copper of the second
+    group of every pair in pcbroute_rules.py's APART, grown by APART_MM, less APART_PAD round the first group's pads.
+    Used with --keep, where the first group's nets are the ones still to route."""
+    items = [p for fp in b.GetFootprints() for p in fp.Pads()] + list(b.GetTracks())
+    for ln, lid in LAY.items():
+        quiet, loud = pcbnew.SHAPE_POLY_SET(), pcbnew.SHAPE_POLY_SET()
+        for A, B in rr.APART:
+            for it in items:
+                if not it.IsOnLayer(lid):
+                    continue
+                if it.GetNetname() in B:
+                    it.TransformShapeToPolygon(quiet, lid, M(rr.APART_MM), M(0.01), pcbnew.ERROR_OUTSIDE)
+                elif it.GetNetname() in A:
+                    it.TransformShapeToPolygon(loud, lid, M(rr.APART_PAD), M(0.01), pcbnew.ERROR_OUTSIDE)
+        quiet.Simplify(); loud.Simplify(); quiet.BooleanSubtract(loud); quiet.Fracture()
+        if quiet.OutlineCount() == 0:
+            continue
+        for i in range(quiet.OutlineCount()):   # one rule area per outline: a zone keeps only one in the file
+            z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetLayer(lid); z.SetZoneName('apart-%s-%d' % (ln, i))
+            z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowPads(False)
+            z.SetDoNotAllowFootprints(False); z.SetDoNotAllowZoneFills(False)
+            o = z.Outline(); o.NewOutline()
+            c = quiet.COutline(i)
+            for j in range(c.PointCount()):
+                o.Append(c.CPoint(j).x, c.CPoint(j).y)
+            b.Add(z)
+        print('keep-out', ln, quiet.OutlineCount(), 'areas, %.0f mm2' % (quiet.Area() / 1e12))
+
+
 def add_stitch(b, add=True):
     """Stitching vias of the regulator tab copper into the comb layer (heat, decision 110): a grid over each area, off every
     pad of both sides (no via on an SMD pad) and off the holes. -> [(x, y) internal units]"""
@@ -138,6 +173,22 @@ def main():
         rr.TRACKS, rr.VIAS = [], []
     if keep:
         stitch = set(add_stitch(b, add=False))
+        if '--noapart' not in sys.argv:
+            add_apart(b)
+        rip = set(next((a[6:].split(',') for a in sys.argv if a.startswith('--rip=')), []))
+        if len(rip) == 1 and list(rip)[0].startswith('from:'):
+            d_from = float(list(rip)[0][5:])
+            hold = set(rr.CRITICAL) | set(rr.WIDTH) | {n for A, B in rr.APART for n in A + B}
+            rip = {p.GetNetname() for fp in b.GetFootprints() for p in fp.Pads()
+                   if MM(p.GetPosition().x) - rr.X0 >= d_from and p.GetNetname() and not rr.tie_kind(p.GetNetname())
+                   and p.GetNetname() not in hold}
+            rip &= {t.GetNetname() for t in b.GetTracks()}
+        gone = [t for t in b.GetTracks() if t.GetNetname() in rip]
+        assert not rip or {t.GetNetname() for t in gone} == rip, 'a net to rip has no copper: check the names'
+        for t in gone:
+            b.Remove(t)
+        if rip:
+            print('ripped: %d tracks and vias of %d nets' % (len(gone), len(rip)))
     else:
         old = list(b.GetTracks()) + list(b.Zones())
         set_layers(b); add_zones(b); add_fixed(b)

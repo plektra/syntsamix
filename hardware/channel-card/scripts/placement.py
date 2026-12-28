@@ -13,12 +13,16 @@ Usage (KiCad's Python, it needs pcbnew; KiCad closed for --apply and --pull):
                                          the other side's through-hole joints, the holes, the panel positions
   <KiCad python> placement.py --seed     write placement.csv from build/floorplan-twosided.json (run
                                          floorplan.py --twosided first); this drops positions moved by hand
-  <KiCad python> placement.py --apply    write the outline, 4 copper layers, the holes and every footprint into
+  <KiCad python> placement.py --apply    write the outline, 6 copper layers, the holes and every footprint into
                                          channel-card.kicad_pcb (tracks and zones already there are kept)
   <KiCad python> placement.py --pull     read the positions back from the board into placement.csv, after parts
                                          were moved in KiCad
+  <KiCad python> placement.py --add      a routed board gets new parts: every part of the schematic that is not in
+                                         placement.csv and has a rule in floorplan.py's NEAR goes to the free spot
+                                         nearest its anchor pad, clear of the parts and of the copper on the board;
+                                         nothing else moves (then --apply, and the routing build with the old routes)
 """
-import csv, json, math, os, re, sys
+import collections, csv, json, math, os, re, sys
 import pcbnew
 import floorplan as F
 
@@ -152,6 +156,144 @@ def check(pl):
     return bad
 
 
+ADD_CLEAR = 0.2     # a new part's pads to the copper already on the board (the rule is 0.15 mm)
+ADD_REACH = 15.0    # how far from its anchor pad a new part may go
+
+
+def add(pl):
+    """Incremental placement on a routed board (the direct output, decision 241, was the first): -> pl with the new
+    parts. A spot is free when the courtyard clears every part on its side, the other side's through-hole joints, the
+    holes, the shrouds, the bezel, the regulator copper and the underside rules, when the pads clear the tracks of
+    other nets on their layer and every via (no via in a pad), and when the pads of a net in pcbroute_rules.py's
+    APART keep its distance from the other group's pads and copper. No track gives way: the old routes stay."""
+    import pcbroute_rules as rr
+    rules = collections.OrderedDict(list(F.NEAR_FIRST.items()) + list(F.NEAR.items()))
+    new = [r for r in rules if r in F.FPID and r not in pl]
+    left = sorted(set(F.FPID) - set(pl) - set(new), key=key)
+    if left:
+        print("no rule in floorplan.py's NEAR, not placed:", left)
+    board = pcbnew.LoadBoard(PCB)
+    segs, vias = {"F": [], "B": []}, []
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_VIA":
+            p = t.GetPosition()
+            vias.append((pcbnew.ToMM(p.x) - F.X0, pcbnew.ToMM(p.y) - F.Y0, pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu)) / 2, t.GetNetname()))
+            continue
+        a, e = t.GetStart(), t.GetEnd()
+        if t.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu):
+            segs["F" if t.GetLayer() == pcbnew.F_Cu else "B"].append(
+                (pcbnew.ToMM(a.x) - F.X0, pcbnew.ToMM(a.y) - F.Y0, pcbnew.ToMM(e.x) - F.X0, pcbnew.ToMM(e.y) - F.Y0,
+                 pcbnew.ToMM(t.GetWidth()) / 2, t.GetNetname()))
+    allseg = []      # every layer, for the nets kept apart
+    for t in board.GetTracks():
+        if t.GetClass() != "PCB_VIA":
+            a, e = t.GetStart(), t.GetEnd()
+            allseg.append((pcbnew.ToMM(a.x) - F.X0, pcbnew.ToMM(a.y) - F.Y0, pcbnew.ToMM(e.x) - F.X0, pcbnew.ToMM(e.y) - F.Y0,
+                           pcbnew.ToMM(t.GetWidth()) / 2, t.GetNetname()))
+
+    def apart(net):   # the nets this one keeps rr.APART_MM from
+        return {n for a, b in rr.APART for x, y in ((a, b), (b, a)) if net in x for n in y}
+    print(f"copper on the board: {len(segs['F'])} top and {len(segs['B'])} underside segments, {len(vias)} vias")
+
+    def crosses(s, b):   # segment s through box b (Liang-Barsky)
+        t0, t1 = 0.0, 1.0
+        dx, dy = s[2] - s[0], s[3] - s[1]
+        for p_, q_ in ((-dx, s[0] - b[0]), (dx, b[1] - s[0]), (-dy, s[1] - b[2]), (dy, b[3] - s[1])):
+            if abs(p_) < 1e-12:
+                if q_ < 0:
+                    return False
+            else:
+                r = q_ / p_
+                if p_ < 0:
+                    t0 = max(t0, r)
+                else:
+                    t1 = min(t1, r)
+                if t0 > t1:
+                    return False
+        return True
+
+    hd = [boxes({r: pl[r]})[r][0] for r in ("J501", "J503")]
+    n = int(ADD_REACH / F.G)
+    offs = [(i * F.G, j * F.G) for i in range(-n, n + 1) for j in range(-n, n + 1) if math.hypot(i, j) <= n]
+    for ref in new:
+        a = rules[ref]
+        point = isinstance(a[0], float)
+        if not point and a[0] not in pl:
+            print(f"not placed: {ref}, its anchor {a[0]} is not placed"); continue
+        if point:
+            t = a; anet = None
+        else:
+            ad, au, arot, aside = pl[a[0]]; ap = F.geom(F.FPID[a[0]], arot, aside)[1][a[1]][0]
+            t = (ad + ap[0], au + ap[1]); anet = F.PIN_NET[a[0]].get(a[1])
+        pad = next(p for p, n_ in F.PIN_NET[ref].items() if point or n_ == anet)
+        R = ADD_REACH + 6
+        bx = {r: v for r, v in boxes(pl).items() if v[0][0] < t[0] + R + 30 and v[0][1] > t[0] - R - 30}
+        sg = {sd: [s for s in segs[sd] if min(s[0], s[2]) < t[0] + R and max(s[0], s[2]) > t[0] - R] for sd in segs}
+        vs = [v for v in vias if abs(v[0] - t[0]) < R]
+        asg = [s for s in allseg if min(s[0], s[2]) < t[0] + R and max(s[0], s[2]) > t[0] - R]
+        qpads = []       # pads of the placed parts near here, with their nets
+        for r, (od_, ou_, orot, oside) in pl.items():
+            if abs(od_ - t[0]) < R + 30:
+                for num, plist in F.geom(F.FPID[r], orot, oside)[1].items():
+                    qpads += [((od_ + pb[0], od_ + pb[1], ou_ + pb[2], ou_ + pb[3]), F.PIN_NET[r].get(num)) for (x, y, pb, th) in plist]
+        best = None
+        for side in ("F", "B"):
+            for rot in (0, 90, 180, 270):
+                cy, pads = F.geom(F.FPID[ref], rot, side)
+                px, py = pads[pad][0][0], pads[pad][0][1]
+                for od, ou in offs:
+                    gap = math.hypot(od, ou)
+                    if best and gap >= best[0]:
+                        continue
+                    d, u = round((t[0] + od) / F.G) * F.G - px, round((t[1] + ou) / F.G) * F.G - py
+                    B = (d + cy[0], d + cy[1], u + cy[2], u + cy[3])
+                    if B[0] < F.EDGE or B[1] > F.L - F.EDGE or B[2] < F.EDGE or B[3] > F.W - F.EDGE:
+                        continue
+                    if side == "B" and (B[0] < F.UNDER_FRONT or any(hit(B, r) for r in F.REG_COPPER)
+                                        or any(hit(B, h, F.SHROUD_GAP) for h in hd)):
+                        continue
+                    if side == "F" and (hit(B, F.BEZEL) or any(hit(B, s) for bs in F.shrouds().values() for s in bs)):
+                        continue
+                    if any(hit(B, (hd_ - dia / 2 - 0.5, hd_ + dia / 2 + 0.5, hu - dia / 2 - 0.5, hu + dia / 2 + 0.5))
+                           for hd_, hu, dia in F.HOLES.values()):
+                        continue
+                    if any((hit(B, ob) if os_ == side else any(hit(p, B, JOINT) for p in ot)) for ob, os_, ot in bx.values()):
+                        continue
+                    far = True
+                    for num, plist in pads.items():
+                        foes = apart(F.PIN_NET[ref].get(num))
+                        if not foes:
+                            continue
+                        m = rr.APART_MM
+                        for (x, y, pb, tht) in plist:
+                            P = (d + pb[0] - m, d + pb[1] + m, u + pb[2] - m, u + pb[3] + m)
+                            if any(v[3] in foes and P[0] < v[0] < P[1] and P[2] < v[1] < P[3] for v in vs) or \
+                                    any(s[5] in foes and crosses(s, P) for s in asg) or \
+                                    any(n_ in foes and hit(P, q) for q, n_ in qpads):
+                                far = False
+                    if not far:
+                        continue
+                    clear = True
+                    for num, plist in pads.items():
+                        net = F.PIN_NET[ref].get(num)
+                        for (x, y, pb, tht) in plist:
+                            P = (d + pb[0] - ADD_CLEAR, d + pb[1] + ADD_CLEAR, u + pb[2] - ADD_CLEAR, u + pb[3] + ADD_CLEAR)
+                            if any(P[0] - v[2] < v[0] < P[1] + v[2] and P[2] - v[2] < v[1] < P[3] + v[2] for v in vs) or \
+                                    any(s[5] != net and crosses(s, (P[0] - s[4], P[1] + s[4], P[2] - s[4], P[3] + s[4]))
+                                        for s in sg[side]):
+                                clear = False
+                    if clear:
+                        best = (gap, d, u, rot, side)
+        if best is None:
+            print(f"not placed: {ref}, no free spot within {ADD_REACH:.0f} mm of {a}"); continue
+        gap, d, u, rot, side = best
+        pl[ref] = (round(d, 3), round(u, 3), rot, side)
+        where = "the point" if point else f"{a[0]}.{a[1]}"
+        print(f"added: {ref} at d {d:.2f} u {u:.2f} rot {rot} {'top' if side == 'F' else 'underside'}, pad {pad} {gap:.2f} mm from {where}")
+    write(pl)
+    return pl
+
+
 def pt(d, u):
     return pcbnew.VECTOR2I(pcbnew.FromMM(F.X0 + d), pcbnew.FromMM(F.Y0 + u))
 
@@ -229,7 +371,7 @@ def apply(pl):
     pcbnew.SaveBoard(PCB, board)
     s = open(PCB).read()   # the 318 mm card does not fit an A4 sheet (pcbnew's page settings are not scriptable)
     open(PCB, "w").write(s.replace('(paper "A4")', '(paper "A3")', 1))
-    print(f"board written: {len(add)} footprints, outline {F.L:.0f} x {F.W:.0f} mm, 4 copper layers")
+    print(f"board written: {len(add)} footprints, outline {F.L:.0f} x {F.W:.0f} mm, 6 copper layers")
 
 
 def pull():
@@ -253,6 +395,8 @@ if __name__ == "__main__":
     if "--seed" in sys.argv:
         seed()
     pl = pull() if "--pull" in sys.argv else read()
+    if "--add" in sys.argv:
+        pl = add(pl)
     bad = check(pl)
     if "--apply" in sys.argv:
         if bad:
