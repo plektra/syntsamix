@@ -3,7 +3,7 @@
 Updated 2026-12-28 (`/board master`: project drawn, decision 244).
 
 - Schematic done: 5 nets match the reference, ERC 0/0.
-- PCB done: 54 x 31 mm, 2 layers, AGND pour on both sides, tracks 1.0 mm (hot, cold) and 1.5 mm (AGND). DRC: 0 errors, 0 unconnected, 0 parity issues, 10 silkscreen warnings (the XLR outline over holes on the front). Waiting for the user's review.
+- PCB done: 54 x 31 mm, 2 layers, AGND pour on both sides, tracks 1.0 mm (hot, cold) and 1.5 mm (AGND). DRC: 0 errors, 0 unconnected, 0 parity issues, 10 silkscreen warnings (the XLR outline over holes on the front). Reviewed by the user 2026-12-28.
 - No assembly: the user solders the leads, then the XLRs. No sample order (the user, 2026-12-28).
 
 ## Fit, from the cheeks model (NYS216 height still assumed)

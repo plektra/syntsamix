@@ -81,6 +81,8 @@ Applies to every board under `hardware/`. Each board folder has its own `CLAUDE.
 - pcbnew (KiCad 10): the stackup descriptor and the page settings come back as untyped SWIG objects, so the physical stackup is set in KiCad's board setup and the paper size by a text replace after `SaveBoard`. `kicad-cli pcb drc` also reports `lib_footprint_mismatch` (a changed drill counts).
 - pcbnew: `Footprint.Flip` crashes on a footprint that is on no board; add it to `pcbnew.CreateEmptyBoard()` first.
 - `qlmanage -t` gives a square thumbnail: to look at a long board or page, write crops of the SVG by `viewBox` and render each.
+- A small board can be built whole from its schematic netlist in one script (`hardware/master-xlr/scripts/pcb_build.py`): `pcbnew.NewBoard`, place, track, then save and `LoadBoard` again before filling the zones, or the pour ignores the project's hole clearance. A single-sheet project has its symbols on the root sheet: the builder writes a new root uuid and an empty project name on every redraw (`root_fix.py` there repairs both).
+- Look in KiCad's own libraries (`Connector_Audio` has most Neutrik parts, `Connector_Wire` solder pads for leads) before planning a new footprint, and check its holes against the maker's drawing.
 
 ## Printed parts (learned on the button cap example, 2026-12-06)
 
