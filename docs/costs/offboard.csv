@@ -10,3 +10,4 @@ input-module-6p3,SX-WIRE-006,1,Input cable Wurth 12-way flat cable 150 mm (decis
 power,SX-CONN-027,1,brick jack Kycon KPJX-PM-4S on the bay's rear strip (decision 182)
 power,SX-CONN-028,1,J101 lead housing JST VHR-4N
 power,SX-CONN-029,4,J101 lead contacts JST SVH-21T-P1.1
+master-xlr,SX-MECH-007,4,"XLR fixing screws Neutrik A-SCREW-1-8, 2 per XLR (decision 244)"

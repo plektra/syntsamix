@@ -14,4 +14,5 @@ Measured from the XLR axis: top edge 16 mm (the booth row board's solder side ab
 
 1. Recheck the 18 mm above the axis when the booth row board is drawn (an NYS216 taller than 15.5 mm moves it).
 2. Order with the other boards: lead-free finish, 1.6 mm.
-3. Checks when the parts arrive: `hardware/master/CHECKLISTS.md`, Main output headers.
+3. At the BOM freeze: choose the two cable ties (at most 2.5 mm wide) and give them and the screws their REACH entries (invariant 11).
+4. Checks when the parts arrive: `hardware/master/CHECKLISTS.md`, Main output headers.

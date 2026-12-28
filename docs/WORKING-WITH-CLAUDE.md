@@ -19,7 +19,7 @@ How to run development sessions so the conversation stays small and nothing gets
 | Validator reports | `docs/reviews/` |
 | Commands and sub-agents | `.claude/commands/`, `.claude/agents/` |
 
-Boards: `channel-card`, `master`, `input-module-6p3`, `power`.
+Boards: `channel-card`, `master`, `input-module-6p3`, `power`; `master-xlr` (the main output XLR board) is worked on under `/board master`.
 
 ## Roles
 
