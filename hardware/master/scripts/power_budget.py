@@ -18,7 +18,7 @@ RAW=float(sys.argv[1]) if len(sys.argv)>1 else 20.0
 V15,V5=15.1,5.0
 # part: (count, typ mA, max mA, rails) -- rails "pm" = both ±15 V, "p" = +15 V only
 parts={
- "NE5532 (bus 5, sends 2, master out 1; decision 173)":(8,6.0,16.0,"pm"),
+ "NE5532 (bus 5, sends 2, booth 1, master out 1; decisions 173, 245)":(9,6.0,16.0,"pm"),
  "TL072 (bus U106; returns 10 incl. the receivers U201/U301 of decision 148; compressor 6; sidechain 5, master out 1, meter 2; headphones U753, the beat LED of decision 216; decision 173)":(26,2.8,5.0,"pm"),
  "TL062 (compressor U409, U410; meter U802, U804; decision 126)":(4,0.4,0.5,"pm"),
  "OPA2171 (U206, U306, U705: fader-law buffer and control summer)":(3,0.95,1.19,"pm"),
@@ -28,15 +28,15 @@ parts={
  "LM339 (compressor 2, master out 1, meter 6)":(9,0.8,2.5,"p"),
 }
 coil=(15.0-0.2)/(1315+330)*1000
-fixed_p={"relay coils (3)":(3*coil,3*coil),"button LEDs from +15 V via 12k (10)":(11.0,11.0),
+fixed_p={"relay coils (4, with the booth relay K661 of decision 245)":(4*coil,4*coil),"button LEDs from +15 V via 12k (10)":(11.0,11.0),
          "dividers, pots, ladders (+15 V; raw -20 V watch 0.3 mA, decision 128; meter ladder 0.45 mA, decision 146)":(3.2,3.2)}
 fixed_m={"pots and dividers (-15 V)":(6.0,6.0),"ducking LED and its follower (decision 199; typical about 10 dB)":(0.7,2.2)}
 # +5 V from the L7805, taken from +15 V: meter LEDs 24 x 2 mA, GR LEDs 5 x 2 mA, PFL LED 2 mA, beat LED 2 mA (decision 216; lit only while a PFL is pressed)
 led5_typ,led5_max=24.0,62.0          # typical: about half the meter lit
 l7805_iq=(5.0,8.0)
 # signal load currents (average per rail): DRV135 into 600 ohm, headphones
-sig_typ={"DRV135 into 600 ohm (2 x 5 mA)":10.0,"headphones loud, 2 Vrms into 32 ohm":25.0}
-sig_max={"DRV135 into 600 ohm at full level (2 x 10 mA)":20.0,"headphones at full output into 32 ohm":108.0}
+sig_typ={"DRV135 into 600 ohm (2 x 5 mA)":10.0,"headphones loud, 2 Vrms into 32 ohm":25.0,"booth output into 10 kohm (decision 245)":1.0}
+sig_max={"DRV135 into 600 ohm at full level (2 x 10 mA)":20.0,"headphones at full output into 32 ohm":108.0,"booth output at full level (decision 245)":2.0}
 def total(k):
     i=1 if k=="max" else 0
     p=sum(n*(t if i==0 else m) for n,t,m,r in parts.values())

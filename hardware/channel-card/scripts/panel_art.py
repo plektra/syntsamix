@@ -354,7 +354,7 @@ if __name__ == "__main__":
 
 def knob_sheet():
     """The proposed knobs at life size in mm (the page shows them enlarged), one per colour: SVG for a 130 x 34 viewBox."""
-    items = [("CUTOFF", "Dark Red", 19, "Mini MXR"), ("TRIM, CV AMT, RES., PHONES", "Black", 12, "1900h"),
+    items = [("CUTOFF", "Dark Red", 19, "Mini MXR"), ("TRIM, CV AMT, RES., PHONES, BOOTH", "Black", 12, "1900h"),
              ("SENDS, AUX", "Dark Blue", 12, "1900h"), ("COMPRESSOR", "Mustard", 12, "1900h"),
              ("SIDECHAIN", "Forest", 12, "1900h")]
     o = ['<rect x="0" y="0" width="172" height="34" fill="#131313"/>']

@@ -13,6 +13,12 @@ switch sections add the R wiper into the L stage and halve its feedback, so L ca
 (units 3, 4, on at logic 0, driven by DET2), send 1 on its normally open sections
 (units 1, 2, on at logic 1) driven by MONO1, DET1 inverted by Q601 (fee-free, replaces
 the DG411; STATUS extended-part review item 4).
+
+Booth output (decision 245, references 66x): the inverted main sums MAIN_L/R_SUM ahead of the
+MASTER fader into a dual 10 kΩ log pot, one NE5532 (47 kΩ / 47 kΩ per side), 100 Ω, then a
+G6K-2F-Y on RLY_N (pole 2 left, pole 1 right): energised = driver to the tip, released = tip to
+AGND through 1 kΩ. Impedance-balanced (ring 100 Ω to AGND), tip clamps on the jack side of the
+relay, J603 pins 2/3 (left tip/ring) and 5/6 (right).
 """
 import json,os
 nets={}
@@ -46,9 +52,23 @@ for n,B in ((1,600),(2,620)):
     # supplies
     N("+15V",f"U9{B+1}3.8",f"C{B+2}.1"); N("-15V",f"U9{B+1}3.4",f"C{B+3}.1"); N("AGND",f"C{B+2}.2",f"C{B+3}.2")
 N("+15V","U96415.13","C642.1"); N("-15V","U96415.4","C643.1"); N("+5V","U96415.12"); N("AGND","U96415.5","C642.2","C643.2")
+# ---------------------------------------------------------------- booth output (decision 245)
+N("AGND","RV661.1","RV661.4"); N("MAIN_L_SUM","RV661.3"); N("MAIN_R_SUM","RV661.6")
+N("RV661_FRAME","RV661.MP","JP661.1"); N("AGND","JP661.2")
+# side: wiper, op amp (-, +, out), Rin, Rf, tip 100R, ring 100R, relay COM / NC / NO, release 1k, clamps to +15 V / -15 V, test pad
+for S,w,(u,m,p_,o),ri,rf,rt,rr,(com,nc,no),rg,dp,dm,tp in (
+        ("BL","2",("U661",2,3,1),"R661","R662","R663","R664",(6,7,5),"R669","D661","D662","TP661"),
+        ("BR","5",("U96612",6,5,7),"R665","R666","R667","R668",(3,2,4),"R670","D663","D664","TP662")):
+    N(f"{S}_W",f"RV661.{w}",f"{ri}.1"); N(f"{S}_N",f"{ri}.2",f"{rf}.1",f"{u}.{m}"); N("AGND",f"{u}.{p_}")
+    N(f"{S}_O",f"{u}.{o}",f"{rf}.2",f"{rt}.1",f"{tp}.1"); N(f"{S}_NO",f"{rt}.2",f"K661.{no}")
+    N(f"{S}_T",f"K661.{com}",f"{dp}.2",f"{dm}.1"); N("+15V",f"{dp}.1"); N("-15V",f"{dm}.2")
+    N(f"{S}_G",f"K661.{nc}",f"{rg}.1"); N("AGND",f"{rg}.2")
+    N(f"{S}_RING",f"{rr}.1"); N("AGND",f"{rr}.2")
+N("+15V","R671.2"); N("K4P","R671.1","K661.1","D665.1"); N("RLY_N","K661.8","D665.2")
+N("+15V","U96613.8","C662.1"); N("-15V","U96613.4","C663.1"); N("AGND","C662.2","C663.2")
 # ---------------------------------------------------------------- rear output ribbon J603 (decision 163), pin n = conductor n
-# ground between pairs: pins 2/3 and 5/6 unconnected (main L/R until decision 244), send 1 L, send 1 R, send 2 L, send 2 R; then DET1, DET2 (R jack ring switch contacts)
-for pin,net in ((8,"L1_T"),(9,"L1_RING"),(11,"R1_T"),(12,"R1_RING"),
+# ground between pairs: booth L, booth R (decision 245; main L/R until decision 244), send 1 L, send 1 R, send 2 L, send 2 R; then DET1, DET2 (R jack ring switch contacts)
+for pin,net in ((2,"BL_T"),(3,"BL_RING"),(5,"BR_T"),(6,"BR_RING"),(8,"L1_T"),(9,"L1_RING"),(11,"R1_T"),(12,"R1_RING"),
                 (14,"L2_T"),(15,"L2_RING"),(17,"R2_T"),(18,"R2_RING"),(20,"DET1"),(22,"DET2")): N(net,f"J603.{pin}")
 N("AGND",*[f"J603.{p}" for p in (1,4,7,10,13,16,19,21,23,24,25,26)])
 T=os.path.join(os.path.dirname(os.path.abspath(__file__)),'build')+'/'; os.makedirs(T,exist_ok=True)

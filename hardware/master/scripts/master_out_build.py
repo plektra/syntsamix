@@ -11,7 +11,7 @@ then G6K-2F-Y relays: energised = driver to the main output header (J701/J702, d
 through 1 kΩ (pole 2 hot, pole 1 cold). Master level: the channel fader law on a 10 kΩ linear pot.
 Relay control (LM339, +15 V / PGND): comparator A drops the relays at once when the raw
 +20 V falls below about 17.9 V, comparator C when the raw -20 V rises above about -17.9 V (decision 128); comparator B closes them about 2 s after power-up;
-an MMBT3904 sinks the coils (RLY_N also drives the headphone relay on its own sheet).
+an MMBT3904 sinks the coils (RLY_N also drives the headphone relay and the booth relay on their own sheets).
 G6K-2 pins (KiCad Relay library): 1 coil +, 8 coil -, pole 1 COM 3 / NC 2 / NO 4, pole 2 COM 6 / NC 7 / NO 5.
 """
 import json,os

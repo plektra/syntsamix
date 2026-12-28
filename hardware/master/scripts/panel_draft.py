@@ -37,6 +37,7 @@ SCALES = {
     "DECAY": ENDS("48ms", "1.2s"),                  # decision 90
     "DEPTH": [(0.0, "0"), (0.25, "10"), (0.5, "20"), (0.75, "30"), (1.0, "40")],   # decision 97: linear, 0 to 40 dB
     "PHONES LEVEL": ENDS("0", "10"),
+    "BOOTH": ENDS("−∞", "0"),                       # decision 245: off to 0 dB, as the sends
 }
 
 
@@ -81,6 +82,7 @@ def controls(aux_hi, aux_lo):
         ("MUTE", 66, aux_lo, "button", "red"), ("DUCK", 77, aux_lo, "button", "green"), ("COMP", 88, aux_lo, "button", "green"),
         # master
         ("TUNE", 66, 120, "led", "green"), ("PFL", 76, 120, "led", "yellow"),   # TUNE: the beat LED of decisions 216/221; legend confirmed 2026-12-10, position and colour [proposed]
+        ("BOOTH", 36, 118, "pot", 12),   # decision 245; position confirmed 2026-12-28
         ("PHONES LEVEL", 90, 118, "pot", 12), ("PHONES", 90, JACK_D, "jack63", None),
     ]
 
@@ -167,5 +169,5 @@ def table():
     groups = [("Compressor (rear)", "COMP ON button, AMOUNT, RELEASE and MIX knobs, five gain-reduction LEDs (1, 3, 6, 10, 15 dB) at the right"),
               ("Sidechain", "SC BUS and LISTEN buttons, SC LPF knob with its LPF button (lit = filter in); below them THRESHOLD, DECAY and DEPTH with the DUCKING LED"),
               ("AUX", "one row per bus: SEND and RETURN knobs, then MUTE, DUCK and COMP buttons for the return; between the same lines as the channels' AUX section"),
-              ("Master (front)", "stereo meter of 2 × 12 LEDs at the left, MASTER fader, TUNE LED (beat LED, a tuning aid, decision 216) and PFL light, PHONES LEVEL knob and the headphone jack at the right")]
+              ("Master (front)", "stereo meter of 2 × 12 LEDs at the left, MASTER fader, BOOTH knob (decision 245), TUNE LED (beat LED, a tuning aid, decision 216) and PFL light, PHONES LEVEL knob and the headphone jack at the right")]
     return "\n".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in groups)

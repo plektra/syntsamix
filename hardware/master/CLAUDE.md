@@ -10,7 +10,7 @@ KiCad project `master.kicad_pro`: compressor, master section, outputs. Decisions
 | AUX return 1 / 2 | `aux_return_*` | 2xx / 3xx | 2 / 3 |
 | Compressor | `compressor_*` | 4xx | 4 |
 | Sidechain and ducking | `sidechain_*` | 5xx | 5 |
-| AUX sends | `aux_sends_*` | 6xx | 6 |
+| AUX sends, booth output (66x, decision 245) | `aux_sends_*` | 6xx | 6 |
 | Master out | `master_out_*` | 701-750 | 7 |
 | Headphones | `headphones_*` | 751+ | 0 |
 | Master meter | `meter_*` | 8xx | 8 |
@@ -24,6 +24,7 @@ Power prefixes 0-9 are all used. References stay three digits.
 - New sheet: `sch_create_sheet` through `mcpcall.py` (see `build/calls_*_sheet.json`), add `<name>:<power prefix>` to `SHEETS` in `rebuild_all.sh`, write `reference/<name>_title.json`.
 - Root sheet pins nobody uses: list them in `scripts/reference/root_nc.json`; `root_links.py` puts no-connect markers on them.
 - Shared scripts (`check_netlist.py`, `mcpcall.py`, `post_wired.py`, `fix_paths.py`, `root_links.py`, `schlayout.py`, `make_reference.py`) are symlinks to `hardware/channel-card/scripts/`.
+- `"clean_justify": true` in a sheet's title file stops `post_wired.py` from leaving the text of vertical resistors on their bodies; `field_at` moves single texts.
 - Panel draft: `scripts/panel_draft.py`, drawn by `hardware/channel-card/scripts/panel_render.py`; its AUX band follows the channel strips' section lines.
 - Power budget: `scripts/power_budget.py [raw volts]` (decision 95). LM317/LM337 (onsemi LM317TG/LM337TG) sit on Wakefield 637-10ABPE heatsinks (12.67 °C/W, decision 174); the limit is the parts' 125 °C junction rating at decision 167's 57 °C inside air (LM317 about 111 °C worst case; the script prints the heatsink each case needs for 100 °C); the heatsinks are live (LM317 tab = +15 V, LM337 tab = raw −20 V), so keep them apart or insulate them.
 - Simulations behind the compressor and sidechain: `simulation/compressor/`, `simulation/sidechain/`. The shared op-amp model's 0.69 mA limit is its slew current; the output is a 50 Ω source, so it drives low-ohm loads like SC_ENV's 1.7 kΩ.
