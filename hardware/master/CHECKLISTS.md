@@ -44,6 +44,7 @@ Fee-free part swaps already drawn (decision 137, 2026-10-10): button LEDs on the
 
 ## Checks on delivery
 
+- **PJ-612G as the PHONES jack (trial, 2026-12-28):** fix one sample in a 1.6 mm panel by its nut and plug a headphone plug in and out with side load: no play of the bushing in the plastic body, the nut stays tight, firm contact on tip, ring and sleeve; depth behind the panel (about 28 mm expected) against the master card under it; panel hole (about 9.7 mm) against the hole drawn for the NYS230. Pass: refine decision 169 to the PJ-612G. Fail: keep the NYS230 and order its sample.
 - **HOOYA PJ-612G samples (decision 248):** the four checks in `hardware/input-module-6p3/CHECKLISTS.md`, Check on delivery. The NYS216 check that follows is superseded.
 - **Rean NYS216 sample (superseded by decision 248):** height above the board (at most about 17 mm for the flat row boards, decision 162), height to the bushing centre, bushing length past the housing; pin roles with a meter against the footprint (decision 132).
 - **Rean NYS230 sample:** depth behind a 1.6 mm panel (about 30 mm assumed, decision 162) and pin roles (decision 169).
