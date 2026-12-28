@@ -42,6 +42,89 @@
 		(45 "User.4" user)
 	)
 	(setup
+		(stackup
+			(layer "F.SilkS"
+				(type "Top Silk Screen")
+			)
+			(layer "F.Paste"
+				(type "Top Solder Paste")
+			)
+			(layer "F.Mask"
+				(type "Top Solder Mask")
+				(thickness 0.015)
+			)
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "dielectric 1"
+				(type "prepreg")
+				(thickness 0.0994)
+				(material "3313")
+				(epsilon_r 4.1)
+				(loss_tangent 0.02)
+			)
+			(layer "In1.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 2"
+				(type "core")
+				(thickness 0.55)
+				(material "FR4")
+				(epsilon_r 4.6)
+				(loss_tangent 0.02)
+			)
+			(layer "In2.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 3"
+				(type "prepreg")
+				(thickness 0.1088)
+				(material "2116")
+				(epsilon_r 4.16)
+				(loss_tangent 0.02)
+			)
+			(layer "In3.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 4"
+				(type "core")
+				(thickness 0.55)
+				(material "FR4")
+				(epsilon_r 4.6)
+				(loss_tangent 0.02)
+			)
+			(layer "In4.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 5"
+				(type "prepreg")
+				(thickness 0.0994)
+				(material "3313")
+				(epsilon_r 4.1)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "B.Mask"
+				(type "Bottom Solder Mask")
+				(thickness 0.015)
+			)
+			(layer "B.Paste"
+				(type "Bottom Solder Paste")
+			)
+			(layer "B.SilkS"
+				(type "Bottom Silk Screen")
+			)
+			(copper_finish "ENIG")
+			(dielectric_constraints no)
+		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
@@ -558,6 +641,7 @@
 		(property "Reference" "TP151"
 			(at 0 -1.648 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b58cf0f8-a6a7-46f4-81cd-ba1692dd4dca")
 			(effects
 				(font
@@ -669,9 +753,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U2"
-			(at 0 -3.4 0)
+			(at 3.243076 3.806635 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "a71ebcf5-0a22-4ca0-813d-a03cb1f673b7")
 			(effects
 				(font
@@ -1041,9 +1124,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U403"
-			(at 0 -3.4 90)
+			(at 7.556635 -3.475141 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0735888e-77a1-4126-9958-fca23436c54e")
 			(effects
 				(font
@@ -1797,9 +1879,8 @@
 		(descr "SOIC, 14 Pin (JEDEC MS-012AB, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_14.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U406"
-			(at 0 -5.28 270)
+			(at -4.806635 -0.202925 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "d475695b-371c-4fde-b458-e515861ffb5f")
 			(effects
 				(font
@@ -2403,9 +2484,8 @@
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U303"
-			(at 0 -5.9 180)
+			(at -4.806635 0 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "b4fb4d10-0bbe-4232-8c68-135b37cb6785")
 			(effects
 				(font
@@ -3632,7 +3712,7 @@
 		(descr "TRS 3.5mm, vertical, Thonkiconn, PCB mount, (http://www.qingpu-electronics.com/en/products/WQP-PJ398SM-362.html)")
 		(tags "WQP-PJ398SM WQP-PJ301M-12 TRS 3.5mm mono vertical jack thonkiconn qingpu")
 		(property "Reference" "J181"
-			(at -4.03 1.08 90)
+			(at -6.106635 5.98382 0)
 			(layer "F.SilkS")
 			(uuid "e1cc84a8-60f0-4d4f-9095-97efecc0d609")
 			(effects
@@ -4044,13 +4124,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U401"
-			(at 0 -3.4 0)
+			(at -1.00895 -3.715376 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "85e669d4-14f8-4f70-a09b-72257f5ba8e9")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -4428,13 +4507,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U205"
-			(at 0 -3.4 90)
+			(at 5.465376 4.401496 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "9155d1cb-7904-4c68-97a0-d6cbd82fda62")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -6957,6 +7035,7 @@
 		(property "Reference" "TP6"
 			(at 0 -1.648 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "a438184f-91a0-47ba-9811-967bc8f682d9")
 			(effects
 				(font
@@ -7068,12 +7147,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP505"
-			(at 0 -1.648 0)
+			(at -7.440126 0.802216 0)
 			(layer "F.SilkS")
 			(uuid "d0e04941-b8ee-430b-b10d-d0ae3d8a778b")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -7635,13 +7714,13 @@
 		(descr "SOT-89-3, http://ww1.microchip.com/downloads/en/DeviceDoc/3L_SOT-89_MB_C04-029C.pdf")
 		(tags "SOT-89-3")
 		(property "Reference" "U503"
-			(at 0 -3.5 0)
+			(at 1.168095 -4.651905 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "4c53c513-e300-4290-9325-86b045bc550b")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -8121,12 +8200,12 @@
 		(descr "Latching DPDT push switch 8.5x8.5 mm, CW Industries GPBS850L (datasheet Rev 2, 2014): pins 2.5 mm pitch, rows 5.4 mm apart; pressed = 2-3 and 5-6 closed")
 		(tags "switch push latching DPDT 8.5mm GPBS850L")
 		(property "Reference" "SW202"
-			(at 0 -5.9 0)
+			(at 0 -5.765375 0)
 			(layer "F.SilkS")
 			(uuid "e2a5e956-394f-4310-a4a6-4050600353d9")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -9780,9 +9859,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U3"
-			(at 0 -3.4 90)
+			(at 1.621539 -3.806635 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "24970b13-1196-4d27-9bda-62b66a3c8f36")
 			(effects
 				(font
@@ -10314,7 +10392,7 @@
 		(descr "Latching DPDT push switch 8.5x8.5 mm, CW Industries GPBS850L (datasheet Rev 2, 2014): pins 2.5 mm pitch, rows 5.4 mm apart; pressed = 2-3 and 5-6 closed")
 		(tags "switch push latching DPDT 8.5mm GPBS850L")
 		(property "Reference" "SW1"
-			(at 0 -5.9 0)
+			(at 0 5.856634 0)
 			(layer "F.SilkS")
 			(uuid "f14a9531-fefd-4c95-aacf-868fb5e0d0f7")
 			(effects
@@ -12506,9 +12584,8 @@
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U108"
-			(at 0 -5.9 0)
+			(at -0.200722 -6.306635 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "3836e7cf-b17c-43a1-9817-e0a5dbd36a2d")
 			(effects
 				(font
@@ -13278,12 +13355,12 @@
 		(descr "Latching DPDT push switch 8.5x8.5 mm, CW Industries GPBS850L (datasheet Rev 2, 2014): pins 2.5 mm pitch, rows 5.4 mm apart; pressed = 2-3 and 5-6 closed")
 		(tags "switch push latching DPDT 8.5mm GPBS850L")
 		(property "Reference" "SW303"
-			(at 0 -5.9 0)
+			(at 0 -5.765375 0)
 			(layer "F.SilkS")
 			(uuid "70fc17ba-73db-4f1c-a8ea-1c326916a301")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -13504,13 +13581,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U106"
-			(at 0 -3.4 0)
+			(at 1.412528 -3.715376 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "22ab7bba-7c2a-413f-9f82-b505bdbe20fb")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -13888,7 +13964,7 @@
 		(descr "Latching DPDT push switch 8.5x8.5 mm, CW Industries GPBS850L (datasheet Rev 2, 2014): pins 2.5 mm pitch, rows 5.4 mm apart; pressed = 2-3 and 5-6 closed")
 		(tags "switch push latching DPDT 8.5mm GPBS850L")
 		(property "Reference" "SW182"
-			(at 0 -5.9 0)
+			(at 2.461954 5.856634 0)
 			(layer "F.SilkS")
 			(uuid "a639be78-a57f-44dd-9c83-18c3345e77b8")
 			(effects
@@ -14608,6 +14684,7 @@
 		(property "Reference" "TP205"
 			(at 0 -1.648 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "fedd19d1-24b9-4697-a8d3-8baf78abbf57")
 			(effects
 				(font
@@ -14941,7 +15018,7 @@
 		(descr "Bourns single-gang slide potentiometer, 60.0mm travel, https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
 		(tags "Bourns single-gang slide potentiometer 60.0mm")
 		(property "Reference" "RV201"
-			(at 36.75 -4 0)
+			(at 36.75 7.856634 0)
 			(layer "F.SilkS")
 			(uuid "75bc69f7-7db6-43a3-a578-a88fcd983247")
 			(effects
@@ -16570,12 +16647,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP503"
-			(at 0 -1.648 0)
+			(at 3.687617 1.442396 0)
 			(layer "F.SilkS")
 			(uuid "0c271a96-1736-4810-b8f6-c06bfeda293b")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -18546,13 +18623,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U104"
-			(at 0 -3.4 90)
+			(at 0.806227 8.601905 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "9930f7f8-2e86-40ab-966b-6041b6bdb2d0")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -19094,6 +19170,7 @@
 		(property "Reference" "TP204"
 			(at 0 -1.648 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "1bcb8045-f5e3-48bd-959f-0c0a859aa198")
 			(effects
 				(font
@@ -19918,9 +19995,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U404"
-			(at 0 -3.4 0)
+			(at -0.200722 -3.806635 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "79778a9d-f9b8-4390-b5f6-8ece6c2a15c1")
 			(effects
 				(font
@@ -22407,9 +22483,8 @@
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U4"
-			(at 0 -5.9 0)
+			(at -5.27 1.424078 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "d9ca7c21-d84e-45e2-b5c2-3b108d20f731")
 			(effects
 				(font
@@ -23353,7 +23428,7 @@
 		(descr "Alpha RD90xF-40-00D 9 mm vertical pot, single-gang; pad positions from Alpha drawing SLH-211-414; frame legs are pads MP so they can take a frame net (decision 210)")
 		(tags "potentiometer vertical Alpha 9mm")
 		(property "Reference" "RV184"
-			(at 5.725 -4.91 0)
+			(at 13.706635 2.5 90)
 			(layer "F.SilkS")
 			(uuid "6dadf947-5ee0-428a-8205-30dd887766dc")
 			(effects
@@ -25388,9 +25463,8 @@
 		(descr "SOIC, 14 Pin (JEDEC MS-012AB, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_14.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U405"
-			(at 0 -5.28 270)
+			(at -4.806635 -0.202925 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "780f3a70-1b8c-4fc0-a049-c1da3a384b60")
 			(effects
 				(font
@@ -26371,12 +26445,12 @@
 		(descr "Alpha RD90xF-40-00D 9 mm vertical pot, single-gang; pad positions from Alpha drawing SLH-211-414; frame legs are pads MP so they can take a frame net (decision 210)")
 		(tags "potentiometer vertical Alpha 9mm")
 		(property "Reference" "RV181"
-			(at 5.725 -4.91 0)
+			(at 14.365375 9.325297 90)
 			(layer "F.SilkS")
 			(uuid "fa171c8f-c66e-4f0a-a322-3a9d872157dc")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -26578,7 +26652,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP604"
-			(at 0 -1.648 0)
+			(at -0.001254 9.107883 0)
 			(layer "F.SilkS")
 			(uuid "5d02940f-176a-4f99-a3ec-f8bbe56aadd4")
 			(effects
@@ -27581,6 +27655,7 @@
 		(property "Reference" "TP507"
 			(at 0 -1.648 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0e4ef0f1-93bb-498d-9bb9-f988ffc68786")
 			(effects
 				(font
@@ -28287,13 +28362,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U402"
-			(at 0 -3.4 180)
+			(at -1.008949 3.715376 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "6d1a6453-d605-4436-9437-0002d790431e")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -28869,13 +28943,12 @@
 		(descr "QSOP, 16 Pin (https://pdfserv.maximintegrated.com/package_dwgs/21-0055.PDF)")
 		(tags "QSOP SO")
 		(property "Reference" "U102"
-			(at 0 -3.4 0)
+			(at -0.20179 3.715375 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "dbdcd25a-325c-470c-8ead-5e74168306ba")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -29584,12 +29657,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP601"
-			(at 0 -1.648 0)
+			(at 10.437617 -6.211453 0)
 			(layer "F.SilkS")
 			(uuid "3977f00d-b420-452d-b69d-29de3533c98e")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -29859,12 +29932,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP153"
-			(at 0 -1.648 0)
+			(at 2.265373 -0.000001 90)
 			(layer "F.SilkS")
 			(uuid "bcd366ad-37c9-44f2-9a7d-ed3fe77289f1")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -30426,13 +30499,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U203"
-			(at 0 -3.4 90)
+			(at -8.465375 -4.601019 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "e49f6569-61bb-45bd-b0ad-839d27123692")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -31266,6 +31338,7 @@
 		(property "Reference" "JP202"
 			(at 0 -1.8 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "95af11c6-b38c-449a-b7fc-f9cff9ca4dc9")
 			(effects
 				(font
@@ -31922,7 +31995,7 @@
 		(descr "Latching DPDT push switch 8.5x8.5 mm, CW Industries GPBS850L (datasheet Rev 2, 2014): pins 2.5 mm pitch, rows 5.4 mm apart; pressed = 2-3 and 5-6 closed")
 		(tags "switch push latching DPDT 8.5mm GPBS850L")
 		(property "Reference" "SW601"
-			(at 0 -5.9 0)
+			(at 0 -5.856635 0)
 			(layer "F.SilkS")
 			(uuid "4d201c92-9dee-4a29-adbe-20d8e18604cf")
 			(effects
@@ -32824,7 +32897,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
-			(at 0 -1.648 0)
+			(at -8.429649 2.402489 0)
 			(layer "F.SilkS")
 			(uuid "0b8c6d9f-30aa-4598-a6cd-c308e95a6373")
 			(effects
@@ -34462,6 +34535,7 @@
 		(property "Reference" "JP302"
 			(at 0 -1.8 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "750c25b0-4a3d-4273-911e-73db9126b979")
 			(effects
 				(font
@@ -35604,6 +35678,7 @@
 		(property "Reference" "TP183"
 			(at 0 -1.648 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "7eabc072-80eb-427b-a71e-e4db3db1a68f")
 			(effects
 				(font
@@ -36201,13 +36276,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U204"
-			(at 0 -3.4 0)
+			(at 3.000664 -6.465376 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "e8a0f86b-313c-4c96-94ca-7d542716c3ee")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -38446,7 +38520,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP103"
-			(at 0 -1.648 0)
+			(at 6.079521 1.435961 0)
 			(layer "F.SilkS")
 			(uuid "f8e58b3d-24d0-4599-bfc2-90fcc0d7415e")
 			(effects
@@ -38733,7 +38807,7 @@
 		(descr "Alpha RD90xF-40-00D 9 mm vertical pot, single-gang; pad positions from Alpha drawing SLH-211-414; frame legs are pads MP so they can take a frame net (decision 210)")
 		(tags "potentiometer vertical Alpha 9mm")
 		(property "Reference" "RV202"
-			(at 5.725 -4.91 0)
+			(at 5.322313 -18.587143 90)
 			(layer "F.SilkS")
 			(uuid "f06f35ce-9e5c-4e57-ab40-81da8cace410")
 			(effects
@@ -39411,6 +39485,7 @@
 		(property "Reference" "TP301"
 			(at 0 -1.648 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "959f5a04-d340-467e-85ae-50ce9ecff76d")
 			(effects
 				(font
@@ -39846,7 +39921,7 @@
 		(descr "TRS 3.5mm, vertical, Thonkiconn, PCB mount, (http://www.qingpu-electronics.com/en/products/WQP-PJ398SM-362.html)")
 		(tags "WQP-PJ398SM WQP-PJ301M-12 TRS 3.5mm mono vertical jack thonkiconn qingpu")
 		(property "Reference" "J182"
-			(at -4.03 1.08 90)
+			(at 6.106634 5.98382 0)
 			(layer "F.SilkS")
 			(uuid "788f910e-72c1-4bbd-9c69-fa20dee31e97")
 			(effects
@@ -40679,7 +40754,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP506"
-			(at 0 -1.648 0)
+			(at -1.418037 -10.880774 90)
 			(layer "F.SilkS")
 			(uuid "ca5f60b5-f75e-443b-ba1f-9840935c766d")
 			(effects
@@ -41128,7 +41203,7 @@
 		(descr "Alpha RD90xF-40-00D 9 mm vertical pot, single-gang; pad positions from Alpha drawing SLH-211-414; frame legs are pads MP so they can take a frame net (decision 210)")
 		(tags "potentiometer vertical Alpha 9mm")
 		(property "Reference" "RV183"
-			(at 5.725 -4.91 180)
+			(at 6.939724 12.766635 0)
 			(layer "F.SilkS")
 			(uuid "f468eeca-3b80-4fc1-8bba-6358bc75a82a")
 			(effects
@@ -42439,7 +42514,7 @@
 		(descr "Alpha RD90xF-40-00D 9 mm vertical pot, dual-gang; pad positions from Alpha drawing SLH-211-414; frame legs are pads MP so they can take a frame net (decision 210)")
 		(tags "potentiometer vertical Alpha 9mm")
 		(property "Reference" "RV301"
-			(at 4.475 -4.86 0)
+			(at 17.477143 2.700353 0)
 			(layer "F.SilkS")
 			(uuid "b2c8361b-b7f5-47b3-8e7b-fd731c40edea")
 			(effects
@@ -42985,7 +43060,7 @@
 		(descr "Latching DPDT push switch 8.5x8.5 mm, CW Industries GPBS850L (datasheet Rev 2, 2014): pins 2.5 mm pitch, rows 5.4 mm apart; pressed = 2-3 and 5-6 closed")
 		(tags "switch push latching DPDT 8.5mm GPBS850L")
 		(property "Reference" "SW302"
-			(at 0 -5.9 0)
+			(at 7.79619 -3.4332 0)
 			(layer "F.SilkS")
 			(uuid "cd16ed41-0b3e-458e-a22e-8b4e22b92664")
 			(effects
@@ -43632,13 +43707,12 @@
 		(descr "QSOP, 16 Pin (https://pdfserv.maximintegrated.com/package_dwgs/21-0055.PDF)")
 		(tags "QSOP SO")
 		(property "Reference" "U101"
-			(at 0 -3.4 0)
+			(at -0.20179 -3.715376 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "c84867c2-82fd-4bed-b76e-fa0db91e9796")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -44310,7 +44384,7 @@
 		(descr "Latching DPDT push switch 8.5x8.5 mm, CW Industries GPBS850L (datasheet Rev 2, 2014): pins 2.5 mm pitch, rows 5.4 mm apart; pressed = 2-3 and 5-6 closed")
 		(tags "switch push latching DPDT 8.5mm GPBS850L")
 		(property "Reference" "SW301"
-			(at 0 -5.9 0)
+			(at 7.79619 -3.4332 0)
 			(layer "F.SilkS")
 			(uuid "8885179b-f195-450d-9c67-a1acf473c85e")
 			(effects
@@ -44990,7 +45064,7 @@
 		(descr "Latching DPDT push switch 8.5x8.5 mm, CW Industries GPBS850L (datasheet Rev 2, 2014): pins 2.5 mm pitch, rows 5.4 mm apart; pressed = 2-3 and 5-6 closed")
 		(tags "switch push latching DPDT 8.5mm GPBS850L")
 		(property "Reference" "SW201"
-			(at 0 -5.9 0)
+			(at 0 -5.856635 0)
 			(layer "F.SilkS")
 			(uuid "a958f055-1d60-4b4d-84db-2b84a9e5efbb")
 			(effects
@@ -45889,7 +45963,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP101"
-			(at 0 -1.648 0)
+			(at 2.890289 2.357884 0)
 			(layer "F.SilkS")
 			(uuid "d72844a9-3735-45c1-a719-c43be2daeeb6")
 			(effects
@@ -46002,9 +46076,8 @@
 		(descr "10-Lead SSOP, 3.9 x 4.9mm body, 1.00mm pitch (http://www.st.com/resource/en/datasheet/viper01.pdf)")
 		(tags "SSOP 3.9 4.9 1.00")
 		(property "Reference" "U201"
-			(at 0 -3.5 0)
+			(at -1.601659 -7.172381 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "88d3eba2-6748-4687-a7ff-296a9632fa5d")
 			(effects
 				(font
@@ -46804,7 +46877,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP182"
-			(at 0 -1.648 0)
+			(at -4.13203 -0.214354 0)
 			(layer "F.SilkS")
 			(uuid "6e148055-e93f-474b-9e7c-3ce8cad28bba")
 			(effects
@@ -47939,13 +48012,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U301"
-			(at 0 -3.4 90)
+			(at 4.715376 0 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4bafa1c5-2777-454a-b954-e26995ab1541")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -48789,7 +48861,7 @@
 		(descr "Alpha RD90xF-40-00D 9 mm vertical pot, dual-gang; pad positions from Alpha drawing SLH-211-414; frame legs are pads MP so they can take a frame net (decision 210)")
 		(tags "potentiometer vertical Alpha 9mm")
 		(property "Reference" "RV302"
-			(at 4.475 -4.86 0)
+			(at -8.527143 10.313803 0)
 			(layer "F.SilkS")
 			(uuid "03c50481-681d-46c2-82d6-9cd78a2f0f2a")
 			(effects
@@ -49964,9 +50036,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U1"
-			(at 0 -3.4 90)
+			(at -1.201658 4.27 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "d695db30-4288-473a-948e-8df74cd2459d")
 			(effects
 				(font
@@ -51352,7 +51423,7 @@
 		(descr "Latching DPDT push switch 8.5x8.5 mm, CW Industries GPBS850L (datasheet Rev 2, 2014): pins 2.5 mm pitch, rows 5.4 mm apart; pressed = 2-3 and 5-6 closed")
 		(tags "switch push latching DPDT 8.5mm GPBS850L")
 		(property "Reference" "SW181"
-			(at 0 -5.9 0)
+			(at 0 -5.856635 0)
 			(layer "F.SilkS")
 			(uuid "514c0310-caef-4c35-92b5-cfe23b6cd72f")
 			(effects
@@ -51860,12 +51931,12 @@
 		(descr "SMD Solder 3-pad Jumper, 1x1.5mm Pads, 0.3mm gap, pads 1-2 bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP301"
-			(at 0 -1.8 90)
+			(at -4.8945 -8.93762 0)
 			(layer "F.SilkS")
 			(uuid "48d3b385-647a-4bce-83cb-db787fdfb15e")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -53876,7 +53947,7 @@
 		(descr "Alpha RD90xF-40-00D 9 mm vertical pot, dual-gang; pad positions from Alpha drawing SLH-211-414; frame legs are pads MP so they can take a frame net (decision 210)")
 		(tags "potentiometer vertical Alpha 9mm")
 		(property "Reference" "RV1"
-			(at 4.475 -4.86 0)
+			(at 14.574761 -1.334218 0)
 			(layer "F.SilkS")
 			(uuid "b89dfa46-b360-4649-8076-01e76cea9d7d")
 			(effects
@@ -54470,7 +54541,7 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP184"
-			(at 0 1.8 180)
+			(at -5.779524 2.404423 0)
 			(layer "B.SilkS")
 			(uuid "540a2ae2-b7e5-48eb-b1e2-bde9c8f1365c")
 			(effects
@@ -56773,13 +56844,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U601"
-			(at 0 3.4 180)
+			(at -1.025082 -4.851905 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "a8a1f1cf-5476-41a4-a0cb-8d23e48fc7f0")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -57388,6 +57458,7 @@
 		(property "Reference" "TP181"
 			(at 0 1.648 180)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "ac659b06-963f-403b-9773-4cfc787ab721")
 			(effects
 				(font
@@ -58726,7 +58797,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
-			(at 0 1.648 180)
+			(at 5.127141 -0.205138 0)
 			(layer "B.SilkS")
 			(uuid "85d8beb5-3449-4051-a5ae-0f58f8015c7f")
 			(effects
@@ -58845,7 +58916,7 @@
 		(descr "Through hole straight pin header, 2x03, 2.54mm pitch, double rows")
 		(tags "Through hole pin header THT 2x03 2.54mm double row")
 		(property "Reference" "J301"
-			(at 1.27 2.38 270)
+			(at -0.925382 9.399524 0)
 			(layer "B.SilkS")
 			(uuid "eb3fc6d9-7a85-4632-a986-b6c6ca88b369")
 			(effects
@@ -60021,12 +60092,12 @@
 		(descr "Through hole straight pin header, 1x02, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x02 2.54mm single row")
 		(property "Reference" "JP182"
-			(at 0 2.38 0)
+			(at -5.535375 -1.877386 90)
 			(layer "B.SilkS")
 			(uuid "3911b36b-4db7-48da-aad6-c29c69b176e4")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -62116,12 +62187,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP502"
-			(at 0 1.648 180)
+			(at -3.280251 -2.266625 0)
 			(layer "B.SilkS")
 			(uuid "b48725c1-5cf4-41c9-b4b7-104e3b821410")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -64789,7 +64860,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP201"
-			(at 0 1.648 180)
+			(at -6.109141 3.435208 90)
 			(layer "B.SilkS")
 			(uuid "a9773ac7-17f5-4e50-a6e5-5be4e3edb16a")
 			(effects
@@ -65246,12 +65317,12 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP185"
-			(at 0 1.8 0)
+			(at 0 2.265375 0)
 			(layer "B.SilkS")
 			(uuid "6934655d-e62d-478f-a314-f859cdb021d8")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -65456,12 +65527,12 @@
 		(descr "Potentiometer, vertical, Bourns 3296W, https://www.bourns.com/pdfs/3296.pdf")
 		(tags "Potentiometer vertical Bourns 3296W")
 		(property "Reference" "RV101"
-			(at -2.54 3.66 270)
+			(at 0.468466 12.425374 90)
 			(layer "B.SilkS")
 			(uuid "7354ece6-c699-410c-8af6-db002e34e000")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -68164,13 +68235,12 @@
 		(descr "10-Lead SSOP, 3.9 x 4.9mm body, 1.00mm pitch (http://www.st.com/resource/en/datasheet/viper01.pdf)")
 		(tags "SSOP 3.9 4.9 1.00")
 		(property "Reference" "U613"
-			(at 0 3.5 90)
+			(at -4.365375 2.830278 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "18d817ec-a679-4de8-ad29-9d77dc3835a1")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -68874,7 +68944,7 @@
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
 		(property "Reference" "JP102"
-			(at 0 2.38 180)
+			(at -13.399524 -6.58761 0)
 			(layer "B.SilkS")
 			(uuid "1b876cf4-17a3-42ed-b27a-5e33c8c9cd5b")
 			(effects
@@ -69652,7 +69722,7 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP303"
-			(at 0 1.8 180)
+			(at -0.411775 2.356635 0)
 			(layer "B.SilkS")
 			(uuid "b375ba76-4b84-4a84-9830-d59d397c5471")
 			(effects
@@ -71253,7 +71323,7 @@
 		(descr "Through hole IDC box header, 2x17, 2.54mm pitch, DIN 41651 / IEC 60603-13, double rows, https://docs.google.com/spreadsheets/d/16SsEcesNF15N3Lb4niX7dcUr-NY5_MFPQhobNuNppn4/edit#gid=0")
 		(tags "Through hole vertical IDC box header THT 2x17 2.54mm double row")
 		(property "Reference" "J501"
-			(at 1.27 6.1 90)
+			(at -4.786635 -15.302353 0)
 			(layer "B.SilkS")
 			(uuid "ce33d9da-33f0-4046-a6b3-689f625ee614")
 			(effects
@@ -72747,7 +72817,7 @@
 		(descr "Potentiometer, vertical, Bourns 3296W, https://www.bourns.com/pdfs/3296.pdf")
 		(tags "Potentiometer vertical Bourns 3296W")
 		(property "Reference" "RV182"
-			(at -2.54 3.66 270)
+			(at -4.14793 15.516635 90)
 			(layer "B.SilkS")
 			(uuid "ddfe1a9f-0f70-41e5-9945-66e2eca471da")
 			(effects
@@ -74123,6 +74193,7 @@
 		(property "Reference" "TP7"
 			(at 0 1.648 180)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "b4e99b8a-e08b-4a89-a063-988542e5fea9")
 			(effects
 				(font
@@ -74864,9 +74935,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U605"
-			(at 0 3.4 0)
+			(at -6.572381 1.246991 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "2b0ae015-1d7b-4a60-811e-4dd6342845bd")
 			(effects
 				(font
@@ -76829,9 +76899,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U603"
-			(at 0 3.4 90)
+			(at -0.200722 3.806635 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "75fec607-a7b2-4c35-a7b4-fb19f8a5f89c")
 			(effects
 				(font
@@ -79658,7 +79727,7 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP201"
-			(at 0 1.8 180)
+			(at 0.823549 -2.356635 0)
 			(layer "B.SilkS")
 			(uuid "1ea3a7f8-111e-488e-accb-0ec712e2759f")
 			(effects
@@ -79870,6 +79939,7 @@
 		(property "Reference" "JP183"
 			(at 0 1.8 90)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "087e41b3-5d0b-4130-8856-ef40a6498ec6")
 			(effects
 				(font
@@ -82518,7 +82588,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
-			(at 0 1.648 180)
+			(at -1.073021 -3.178393 90)
 			(layer "B.SilkS")
 			(uuid "7515ac9a-66f3-4307-810e-9e9f45c4ba34")
 			(effects
@@ -82637,13 +82707,12 @@
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U620"
-			(at 0 5.9 90)
+			(at -4.715376 0 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "e8ba2086-c3b4-4127-8d39-a6e6dfd7a9b4")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -84630,7 +84699,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP202"
-			(at 0 1.648 180)
+			(at -2.359141 -4.130774 90)
 			(layer "B.SilkS")
 			(uuid "b6a73bfa-4972-41ac-9027-5554b6ebbf8b")
 			(effects
@@ -85766,9 +85835,8 @@
 		(descr "10-Lead SSOP, 3.9 x 4.9mm body, 1.00mm pitch (http://www.st.com/resource/en/datasheet/viper01.pdf)")
 		(tags "SSOP 3.9 4.9 1.00")
 		(property "Reference" "U612"
-			(at 0 3.5 90)
+			(at -4.853318 -10.472381 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "534c2ae2-834c-40c9-bb41-f7e33cab66c2")
 			(effects
 				(font
@@ -86294,7 +86362,7 @@
 		(descr "Through hole straight pin header, 2x03, 2.54mm pitch, double rows")
 		(tags "Through hole pin header THT 2x03 2.54mm double row")
 		(property "Reference" "J302"
-			(at 1.27 2.38 270)
+			(at -1.165654 -11.179524 0)
 			(layer "B.SilkS")
 			(uuid "f3ee1023-9702-49f2-8cf9-692130461822")
 			(effects
@@ -90622,7 +90690,7 @@
 		(descr "Through hole straight pin header, 2x02, 2.54mm pitch, double rows")
 		(tags "Through hole pin header THT 2x02 2.54mm double row")
 		(property "Reference" "JP101"
-			(at 1.27 2.38 180)
+			(at 9.149523 1.979205 0)
 			(layer "B.SilkS")
 			(uuid "a31c5c0e-99a5-4d07-a53a-6886ab2f8762")
 			(effects
@@ -94242,9 +94310,8 @@
 		(descr "TO-263/D2PAK/DDPAK SMD package, http://www.infineon.com/cms/en/product/packages/PG-TO263/PG-TO263-3-1/")
 		(tags "D2PAK DDPAK TO-263 D2PAK-3 TO-263-3 SOT-404")
 		(property "Reference" "U501"
-			(at 0 6.65 180)
+			(at -1.875 6.756634 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "fb78d666-a3de-4d6e-a87c-84a9cd01e94e")
 			(effects
 				(font
@@ -95472,6 +95539,7 @@
 		(property "Reference" "TP206"
 			(at 0 1.648 180)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "2b24530d-fe28-449e-8539-637e7e68c60c")
 			(effects
 				(font
@@ -95589,9 +95657,8 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U207"
-			(at 0 3.4 180)
+			(at -4.806635 0 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "b4d2480d-998d-462d-b16e-962b5798d910")
 			(effects
 				(font
@@ -96397,9 +96464,8 @@
 		(descr "TO-263/D2PAK/DDPAK SMD package, http://www.infineon.com/cms/en/product/packages/PG-TO263/PG-TO263-3-1/")
 		(tags "D2PAK DDPAK TO-263 D2PAK-3 TO-263-3 SOT-404")
 		(property "Reference" "U502"
-			(at 0 6.65 180)
+			(at -1.875 -6.756635 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "11c2088e-a281-48a7-bbc0-c8d5df6f6cc0")
 			(effects
 				(font
@@ -99679,13 +99745,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U107"
-			(at 0 3.4 180)
+			(at 7.465375 1.2003 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "f5d70e5e-aaf9-49f5-9eba-b0f531d14965")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -102088,6 +102153,7 @@
 		(property "Reference" "TP501"
 			(at 0 1.648 180)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "21a0337d-45f9-4a55-8081-03091826bf92")
 			(effects
 				(font
@@ -102543,7 +102609,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP401"
-			(at 0 1.648 180)
+			(at 2.064134 -2.357885 0)
 			(layer "B.SilkS")
 			(uuid "8c5dca76-2700-4900-892a-ba1a59445ba8")
 			(effects
@@ -106605,7 +106671,7 @@
 		(descr "Through hole IDC box header, 2x05, 2.54mm pitch, DIN 41651 / IEC 60603-13, double rows, https://docs.google.com/spreadsheets/d/16SsEcesNF15N3Lb4niX7dcUr-NY5_MFPQhobNuNppn4/edit#gid=0")
 		(tags "Through hole vertical IDC box header THT 2x05 2.54mm double row")
 		(property "Reference" "J503"
-			(at 1.27 6.1 90)
+			(at 7.326635 -11.710219 0)
 			(layer "B.SilkS")
 			(uuid "f6ac548e-a9cd-4c39-a15e-59073480d8bf")
 			(effects
@@ -107142,7 +107208,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP2"
-			(at 0 1.648 180)
+			(at 5.927141 -1.430209 0)
 			(layer "B.SilkS")
 			(uuid "a827ccb1-a870-455f-8a34-b163484b4fbe")
 			(effects
@@ -107599,7 +107665,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP102"
-			(at 0 1.648 180)
+			(at -4.475299 -3.107885 0)
 			(layer "B.SilkS")
 			(uuid "13d45336-162c-4616-b708-e0c3c3896d19")
 			(effects
@@ -108459,13 +108525,12 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012AA, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_8.pdf)")
 		(tags "SOIC SO")
 		(property "Reference" "U602"
-			(at 0 3.4 0)
+			(at -8.465375 5.401197 90)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "12728cf9-67ed-431a-a9c9-7c4de21eacca")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -108892,6 +108957,7 @@
 		(property "Reference" "TP602"
 			(at 0 1.648 180)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "936e0ebd-c389-45d1-9b04-401906c7298e")
 			(effects
 				(font
@@ -109180,6 +109246,7 @@
 		(property "Reference" "TP203"
 			(at 0 1.648 180)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "b9f0588c-27e2-403d-962e-e8c892daadf1")
 			(effects
 				(font
@@ -109650,6 +109717,7 @@
 		(property "Reference" "RV151"
 			(at -2.54 3.66 270)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "10bdf828-ed8d-4de6-90c6-76ea1cdf8b3a")
 			(effects
 				(font
@@ -111506,7 +111574,7 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP1"
-			(at 0 1.8 180)
+			(at -0.210421 -2.356635 0)
 			(layer "B.SilkS")
 			(uuid "a20fbc28-cd60-44fd-8069-9e25d534e9cc")
 			(effects
@@ -111703,9 +111771,8 @@
 		(descr "10-Lead SSOP, 3.9 x 4.9mm body, 1.00mm pitch (http://www.st.com/resource/en/datasheet/viper01.pdf)")
 		(tags "SSOP 3.9 4.9 1.00")
 		(property "Reference" "U611"
-			(at 0 3.5 180)
+			(at 5.872381 -0.601048 0)
 			(layer "B.SilkS")
-			(hide yes)
 			(uuid "5a4864f3-42a3-4990-a6b7-24a63725e7a2")
 			(effects
 				(font
@@ -114171,7 +114238,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP152"
-			(at 0 1.648 180)
+			(at -7.609142 5.302175 90)
 			(layer "B.SilkS")
 			(uuid "a49b3a67-2551-43d4-a5c2-51a214e250e7")
 			(effects
@@ -115135,7 +115202,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP5"
-			(at 0 1.648 180)
+			(at 6.112035 -6.107885 0)
 			(layer "B.SilkS")
 			(uuid "cfc79bc6-2812-4926-bded-310209082e04")
 			(effects
@@ -116099,12 +116166,12 @@
 		(descr "Through hole IDC box header, 2x06, 2.54mm pitch, DIN 41651 / IEC 60603-13, double rows, https://docs.google.com/spreadsheets/d/16SsEcesNF15N3Lb4niX7dcUr-NY5_MFPQhobNuNppn4/edit#gid=0")
 		(tags "Through hole vertical IDC box header THT 2x06 2.54mm double row")
 		(property "Reference" "J1"
-			(at 1.27 6.1 90)
+			(at -4.695376 -5.548441 0)
 			(layer "B.SilkS")
 			(uuid "3dc8ad0c-51fd-4ad8-bf03-16387d6091e8")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -116812,6 +116879,7 @@
 		(property "Reference" "TP207"
 			(at 0 1.648 180)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "3d33abd2-54cf-493d-8cc9-e86cb324028f")
 			(effects
 				(font
@@ -116931,6 +116999,7 @@
 		(property "Reference" "TP302"
 			(at 0 1.648 180)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "0a1720b5-5202-49cc-83e7-7aa24eab78d4")
 			(effects
 				(font
@@ -117412,12 +117481,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP603"
-			(at 0 1.648 180)
+			(at 1.029031 -3.68887 90)
 			(layer "B.SilkS")
 			(uuid "440abadb-c156-49e6-a633-8f549407bf1f")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -118950,6 +119019,7 @@
 		(property "Reference" "JP152"
 			(at 0 2.38 270)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "52ef40d2-d87e-4652-b238-b8f0ac204cfe")
 			(effects
 				(font
@@ -120246,7 +120316,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP504"
-			(at 0 1.648 180)
+			(at -4.13203 -0.214354 0)
 			(layer "B.SilkS")
 			(uuid "78144827-e280-4e5f-a2f8-f1b71dc35671")
 			(effects
@@ -120367,6 +120437,7 @@
 		(property "Reference" "JP151"
 			(at 1.27 2.38 270)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "eb400351-8044-476f-b91f-b0e91916aa25")
 			(effects
 				(font
@@ -125268,6 +125339,719 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "9dcb47bf-ed47-473a-9233-947887c0f258")
+	)
+	(gr_text "+15V"
+		(at 143.308494 131.280283 0)
+		(layer "F.SilkS")
+		(uuid "6a640c82-ecd2-4c0b-ad84-13f49aeced8e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "FLT"
+		(at 215.988571 124.860346 0)
+		(layer "F.SilkS")
+		(uuid "1fe4f7c0-cdef-4805-8d8d-c4730f3466d9")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "BUS"
+		(at 224.222857 124.565375 0)
+		(layer "F.SilkS")
+		(uuid "5a2f454c-d7da-45ed-80c0-c1e8fc812095")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "100k lin"
+		(at 313.879153 118.675375 0)
+		(layer "F.SilkS")
+		(uuid "4dc5dfd1-6856-4d22-9394-c40b7edc15ca")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "R_POSTFADE"
+		(at 143.244203 106.251607 90)
+		(layer "F.SilkS")
+		(uuid "d0501b38-7b34-4051-822d-550cb833a626")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "R_POSTFILT"
+		(at 229.348637 104.287321 90)
+		(layer "F.SilkS")
+		(uuid "e88c4411-79f9-4c29-afe5-4237c4d2bbf0")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "10k lin"
+		(at 112.60822 131.606634 0)
+		(layer "F.SilkS")
+		(uuid "56ec19b9-b2a4-40ec-a103-ad832a9a3317")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "L_PRE"
+		(at 152.309093 114.499527 0)
+		(layer "F.SilkS")
+		(uuid "1b8ea359-e855-4823-af47-1c3394d0dac0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "+5V"
+		(at 167.094807 131.643058 0)
+		(layer "F.SilkS")
+		(uuid "2a04c751-325b-44b4-beeb-816a74e1cf2f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "VEE"
+		(at 184.53944 125.107884 0)
+		(layer "F.SilkS")
+		(uuid "8fb71536-0c70-4def-ae0d-d25e7138f7e1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "SC_ENV"
+		(at 211.282902 131.205136 0)
+		(layer "F.SilkS")
+		(uuid "b851116f-8738-4c43-b446-2dea283b9215")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "10k audio"
+		(at 251.544285 131.204025 0)
+		(layer "F.SilkS")
+		(uuid "8f3030f1-1e42-4e83-890c-39bb447416ae")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "QW"
+		(at 253.249746 127.107884 0)
+		(layer "F.SilkS")
+		(uuid "d247a197-00f9-4287-88d2-fca7ebd6a693")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "R_SIN"
+		(at 274.809446 131.679177 0)
+		(layer "F.SilkS")
+		(uuid "cf9f40bd-88d9-4ac2-8d3d-efcb6da26962")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "L_SIN"
+		(at 294.35686 101.892115 0)
+		(layer "F.SilkS")
+		(uuid "a9843572-136d-450f-b4ab-a5c087df6d0e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "100k A"
+		(at 361.312857 102.647772 0)
+		(layer "F.SilkS")
+		(uuid "6cd5092b-3f4f-4908-9e7e-1d3f824b835a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "50k lin"
+		(at 292.931798 128.920476 90)
+		(layer "F.SilkS")
+		(uuid "66ec1b40-449b-456c-8279-c2a93e91901c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AGND"
+		(at 292.964099 108.726369 90)
+		(layer "F.SilkS")
+		(uuid "325bb3a7-02ab-4b8b-96bb-51cb582a653a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "R_PREFILT"
+		(at 301.093644 108.143035 90)
+		(layer "F.SilkS")
+		(uuid "9349d752-a18e-4660-bd2d-87f0ba5bb8ce")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "±20 V\nNOT EURORACK"
+		(at 191.277703 111.467677 0)
+		(layer "B.SilkS")
+		(uuid "4ca5f76e-193b-47f1-8660-3a7f980a4002")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "R Q COMP"
+		(at 268.076821 131.735374 0)
+		(layer "B.SilkS")
+		(uuid "fc728f7b-1b62-4830-9ae8-45ca5bc3c8e8")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "FULL"
+		(at 273.381125 131.735374 0)
+		(layer "B.SilkS")
+		(uuid "dc2e19b6-bba0-42ba-937c-1343022382e4")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "R OFFSET"
+		(at 297.112143 131.675941 0)
+		(layer "B.SilkS")
+		(uuid "6dbed1c9-618a-4b38-b873-e07167b3015b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "RES LIMIT\nON=FULL"
+		(at 303.774286 130.937638 0)
+		(layer "B.SilkS")
+		(uuid "9151dc94-3d40-4c1e-91e8-c4e06cd7af8b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "AGND"
+		(at 312.897332 119.516624 0)
+		(layer "B.SilkS")
+		(uuid "15720c70-2129-4a8e-8ff5-d27a695ba0c3")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "INPUT"
+		(at 327.190704 122.465375 0)
+		(layer "B.SilkS")
+		(uuid "574de946-c9fa-4a25-a9e8-cdb1b3539a80")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "VC_R"
+		(at 144.645233 111.788868 90)
+		(layer "B.SilkS")
+		(uuid "a107908f-8e06-463d-9c09-7c96c0dd8516")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "HALF"
+		(at 281.325374 127.420952 90)
+		(layer "B.SilkS")
+		(uuid "af77321e-9788-48ff-8b08-93711d0ab601")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "V/OCT"
+		(at 323.930374 124.11637 90)
+		(layer "B.SilkS")
+		(uuid "bda5fc07-d696-48dc-b758-1834ed0c0cc7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "r1 2026-12"
+		(at 55.392857 103.286634 0)
+		(layer "B.SilkS")
+		(uuid "97d48b78-e3f6-42fa-b7e7-cb353a87b999")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "JLCJLCJLCJLC"
+		(at 55.892858 119.786634 0)
+		(layer "B.SilkS")
+		(uuid "aafad48f-a4a0-4df1-8931-aabc5157a7cf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "SYNTSAMIX CH CARD"
+		(at 58.464286 101.286634 0)
+		(layer "B.SilkS")
+		(uuid "4c16d750-c038-4d5f-9e45-5a7a9139acf0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "MV"
+		(at 63.249746 118.357884 0)
+		(layer "B.SilkS")
+		(uuid "d53518de-7e7c-4d23-9ce2-dd27647c1bd2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "POST"
+		(at 91.239046 119.151635 0)
+		(layer "B.SilkS")
+		(uuid "219ca1f8-f877-4feb-93c8-25a7125db43d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "PRE"
+		(at 91.667618 113.754509 0)
+		(layer "B.SilkS")
+		(uuid "494a8531-8154-464d-9cc9-2cc0382ae05e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "AUX2"
+		(at 91.973927 109.598365 0)
+		(layer "B.SilkS")
+		(uuid "08ca9e3c-d23e-49bc-9058-68e57738298b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "-15V"
+		(at 95.385205 128.107884 0)
+		(layer "B.SilkS")
+		(uuid "cd2bc1e2-0f00-4691-98ba-9827557a1dba")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "PRE"
+		(at 113.33238 116.24549 0)
+		(layer "B.SilkS")
+		(uuid "24322497-ac62-425a-94f6-f1bc9a5e9b46")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "POST"
+		(at 113.760951 117.906144 0)
+		(layer "B.SilkS")
+		(uuid "44a6124f-299e-4e3b-974e-b95e100c718e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "AUX1"
+		(at 117.534761 115.202606 0)
+		(layer "B.SilkS")
+		(uuid "86eec53e-a78a-43f7-b33a-64bfd6e73140")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "VC_L"
+		(at 128.464208 131.214352 0)
+		(layer "B.SilkS")
+		(uuid "889d091e-2a4d-43c3-8569-34c82e65ed35")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "VC"
+		(at 129.999922 103.249999 0)
+		(layer "B.SilkS")
+		(uuid "1f425b7b-5b66-464b-9ba8-b1a5a5432f61")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "-20V_RAW"
+		(at 160.749746 131.707883 0)
+		(layer "B.SilkS")
+		(uuid "54ba35df-b58c-4262-b31d-474d420b808a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "HVCQ"
+		(at 169.749746 131.607883 0)
+		(layer "B.SilkS")
+		(uuid "a3cb0594-b39d-4daa-9e59-f800ce92ddf6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "1"
+		(at 180.153809 104.192448 0)
+		(layer "B.SilkS")
+		(uuid "46d3d44e-2d90-4f0c-8615-bc6e4f192fdd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "1"
+		(at 208.266055 121.943365 0)
+		(layer "B.SilkS")
+		(uuid "615f6c36-90f8-47d2-97ba-ea5e1cbd5c23")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "AUDIO"
+		(at 229.79927 121.943365 0)
+		(layer "B.SilkS")
+		(uuid "827cb5b2-8e79-44c6-ae27-67af57bfb1ff")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "L_HP"
+		(at 234.503596 122.107884 0)
+		(layer "B.SilkS")
+		(uuid "38181cd5-96d7-4d56-a1b1-3842aee778d3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "R_IV"
+		(at 256.380874 121.601659 0)
+		(layer "B.SilkS")
+		(uuid "19046d2c-96f0-4fb7-a01b-c0dfe0aaa81e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "L_IV"
+		(at 261.499744 110.142115 0)
+		(layer "B.SilkS")
+		(uuid "d922423f-de5a-4c72-81a4-b75a6a1b816e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "L Q COMP"
+		(at 263.124285 103.972226 0)
+		(layer "B.SilkS")
+		(uuid "7fa97c5a-1a22-41b7-8108-791be36c57bd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "FULL"
+		(at 269.148095 101.508349 0)
+		(layer "B.SilkS")
+		(uuid "7b7e282d-e958-4412-bfab-46b89e4d2467")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "HALF"
+		(at 280.125714 101.385828 0)
+		(layer "B.SilkS")
+		(uuid "cf673a3a-9663-4db9-b672-b51b74ed1aad")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "FCV"
+		(at 296.071351 129.285646 0)
+		(layer "B.SilkS")
+		(uuid "0d582c43-5d9b-427a-84fa-764773d661d4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "L_TRIM"
+		(at 335.701101 110.607884 0)
+		(layer "B.SilkS")
+		(uuid "0d3425d5-ce79-40ae-b5e0-108d5dde2589")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "R_RX"
+		(at 353.178141 124.285646 0)
+		(layer "B.SilkS")
+		(uuid "014cfc7a-488b-42b4-a8c9-25acc04064e7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "R_TRIM"
+		(at 354.142426 117.520884 0)
+		(layer "B.SilkS")
+		(uuid "83fa323e-9e0e-40de-b2e7-524736ad3741")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "VB"
+		(at 129.641859 127.788474 90)
+		(layer "B.SilkS")
+		(uuid "85f03204-8b45-408b-99e0-bec0109900cb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "L DRIVE"
+		(at 301.151635 110 90)
+		(layer "B.SilkS")
+		(uuid "0324537e-2870-45f6-bcf7-357494eedf40")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "1"
+		(at 325.183445 110.503809 90)
+		(layer "B.SilkS")
+		(uuid "eefdb7e5-36c7-48d0-b3a5-f0364a30a7ef")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "L_RX"
+		(at 352.107633 130.210773 90)
+		(layer "B.SilkS")
+		(uuid "b0f63942-a9ba-4323-a512-fbb2f6807291")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
 	)
 	(segment
 		(start 327.4556 129.7606)

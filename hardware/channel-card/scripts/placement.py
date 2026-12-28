@@ -356,8 +356,8 @@ def apply(pl):
             if ref in HEADER_DRILL and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
                 p.SetDrillSize(pcbnew.VECTOR2I(mm(HEADER_DRILL[ref]), mm(HEADER_DRILL[ref])))
         F.orient(fp, pt(d, u), rot, side)
-        # references on the silkscreen only for the parts set or soldered by hand; the rest keep theirs hidden
-        # until the silkscreen is drawn (dense SMD parts, text over pads)
+        # references on the silkscreen only for the parts set or soldered by hand; silk.py, run after this, places
+        # them and the labels (dense SMD parts, text over pads)
         fp.Reference().SetVisible(bool(fp.GetAttributes() & pcbnew.FP_THROUGH_HOLE) or ref.startswith(("JP", "TP")))
         add.append(fp)
     for h, (d, u, dia) in F.HOLES.items():
