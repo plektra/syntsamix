@@ -70,7 +70,7 @@ Signal flow per channel: input receiver and trim (with soft clip) → low-cut (s
 
 Panel layout, top to bottom, following the signal flow (post-fader AUX knobs sit above the fader, as on any console) **[confirmed]**:
 TRIM beside [LOW-CUT], CV IN + CV OUT jacks, CV AMT beside [+KNOB], CUTOFF, [HPF] in front of [FILTER BYPASS] in the left column beside RESONANCE on the right (decision 222), AUX 1 and AUX 2 (staggered), [SC SEND] [DUCK] [COMP BUS], [PFL] behind [MUTE] beside BALANCE, then the 8-LED meter beside the 60 mm fader at the bottom edge (decisions 195, 197, 222, 228; rows and distances in `MECHANICAL.md`).
-Channel input jacks (L/MONO and R, on the input module) on the rear panel; the cutoff CV IN and CV OUT jacks sit side by side on the top panel behind the CV AMT / +KNOB row, mounted on the channel card (decisions 166, 197); strip pitch 40 mm (decision 242, 35 mm before; `MECHANICAL.md`) **[confirmed]**; the channel's balanced direct output jacks (L and R, pre-fader, post-filter, decision 241) sit below the input jacks on the rear panel, their circuit **[proposed]**
+Channel input jacks (L/MONO and R, on the input module) on the rear panel; the cutoff CV IN and CV OUT jacks sit side by side on the top panel behind the CV AMT / +KNOB row, mounted on the channel card (decisions 166, 197); strip pitch 40 mm (decision 242, 35 mm before; `MECHANICAL.md`) **[confirmed]**; the channel's balanced direct output jacks (L and R, pre-fader, post-filter, decision 241) sit below the input jacks on the rear panel, impedance-balanced like the AUX sends **[confirmed]**
 
 Notes on the filter (SSI2144 datasheet Rev 3.0, January 2018, verified):
 - Supply ±4 V to ±16 V, absolute maximum ±18 V; datasheet specs are measured at ±12 V.

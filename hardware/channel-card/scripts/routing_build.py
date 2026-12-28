@@ -51,6 +51,10 @@ for name,sw,led,rl,rp in (("PFL","SW301","D301","R312","R313"),("SC","SW302","D3
     N("SC_OFF" if name=="SC" else f"{name}_CTRL",f"{sw}.1" if name=="SC" else f"{sw}.3",f"{rp}.2"); N("+5V",f"{sw}.2"); N(f"{name}_LEDK",f"{sw}.6",f"{led}.1"); N("PGND",f"{sw}.5")   # SC: released throw 1-2
     N(f"{name}_LED",f"{led}.2",f"{rl}.2"); N("+15V",f"{rl}.1"); N("PGND",f"{rp}.1")
 N("L_PRE","TP301.1"); N("R_PRE","TP302.1")
+# balanced direct output (decision 241), impedance-balanced as the master's AUX sends: 100 Ω from the pre-fader buffer
+# to J1 pins 1 / 12 (Input sheet), 1N4148W to ±15 V on the jack side; the cold 100 Ω sits on the input module
+for p,r,dp,dm in (("L","R321","D304","D305"),("R","R322","D306","D307")):
+    N(f"{p}_PRE",f"{r}.1"); N(f"DO_{p}",f"{r}.2",f"{dp}.2",f"{dm}.1"); N("+15V",f"{dp}.1"); N("-15V",f"{dm}.2")
 # supplies and decoupling
 N("+15V","U93013.8"); N("-15V","U93013.4")
 N("+15V","C301.1"); N("AGND","C301.2"); N("-15V","C302.1"); N("AGND","C302.2")

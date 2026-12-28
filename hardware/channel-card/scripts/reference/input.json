@@ -963,7 +963,7 @@
    ]
   },
   {
-   "name": "unconnected-(J1-Pin_1-Pad1)",
+   "name": "DO_L",
    "pins": [
     {
      "ref": "J1",
@@ -972,7 +972,7 @@
    ]
   },
   {
-   "name": "unconnected-(J1-Pin_12-Pad12)",
+   "name": "DO_R",
    "pins": [
     {
      "ref": "J1",

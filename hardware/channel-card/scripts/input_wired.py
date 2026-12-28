@@ -25,7 +25,7 @@ def rt(p,d=2.54): return (p[0]+d,p[1])
 NOCONNECT=[]
 
 # ------------------------------------------------------------- input header (labels to the RFI filters)
-# 2x6 box header, pinout of decision 181 (docs/INPUT-MODULE.md): odd pins left, even pins right; DO_L/DO_R (1, 12) open
+# 2x6 box header, pinout of decision 181 (docs/INPUT-MODULE.md): odd pins left, even pins right; DO_L/DO_R (1, 12) from the Routing sheet (decision 241)
 j=place("J1",45.72,157.48,0)
 for pin,net,side,rot in (("3","IN_L+",lt,180),("9","IN_R+",lt,180),("4","IN_L-",rt,0),("10","IN_R-",rt,0)):
     e=side(j(pin),5.08); s.wire(j(pin),e); s.label(net,e,rot)
@@ -35,7 +35,8 @@ for pins,side in ((("5","7","11"),lt),(("2","6","8"),rt)):
     for p,e in zip(pins,ends): s.wire(j(p),e)
     for a,b_ in zip(ends,ends[1:]): s.wire(a,b_)
     g=(xg,j("12")[1]+5.08); s.wire(ends[-1],g); gnd(g)
-NOCONNECT+=[j("1"),j("12")]
+for pin,net,side,rot in (("1","DO_L",lt,180),("12","DO_R",rt,0)):
+    e=side(j(pin),5.08); s.wire(j(pin),e); s.label(net,e,rot,"hierarchical","input")
 
 # ------------------------------------------------------------- receiver: TL072 difference amplifier, G = 1/2 (decision 143)
 # R1-R4 (10k 0.1 %, with the 220p RFI caps) are the first half of each 20k input leg. IN+ drives the inverting leg and

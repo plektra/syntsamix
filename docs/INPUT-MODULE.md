@@ -1,6 +1,6 @@
 # Input module interface
 
-Status: **[confirmed]** by the user (decisions 62, 67, 68, 99, 105, 160, 180, 181, 241 and 242; the pinout below by decision 181). Decision 241 (2026-12-27) puts the balanced direct output in the prototype scope and decision 242 sets the frame for it (40 mm strips, the jacks two by two); the output's circuit is **[proposed]**, and nothing is drawn yet.
+Status: **[confirmed]** by the user (decisions 62, 67, 68, 99, 105, 160, 180, 181, 241 and 242; the pinout below by decision 181). Decision 241 (2026-12-27) puts the balanced direct output in the prototype scope and decision 242 sets the frame for it (40 mm strips, the jacks two by two); the output's circuit is confirmed (2026-12-28) and drawn on the channel card; the module's jacks are not drawn yet.
 
 The channel card carries no input jacks. Its input sockets connect to a small **input module** that holds the connectors. The module options are interchangeable:
 
@@ -16,7 +16,7 @@ The module is passive: connectors, normalling and nothing that needs power. The 
 
 | Pin | Signal | Notes |
 |---|---|---|
-| 1 | DO_L | Pre-fader direct output, left (decision 241). Unconnected until it is drawn |
+| 1 | DO_L | Pre-fader direct output, left (decision 241). From U301 through 100 Ω on the card |
 | 2 | AGND | |
 | 3 | L+ | Hot, left (or mono) |
 | 4 | L− | Cold, left. Tied to AGND at the jack sleeve for unbalanced sources |
@@ -24,15 +24,15 @@ The module is passive: connectors, normalling and nothing that needs power. The 
 | 9 | R+ | Hot, right. Carries L+ when the module normals mono |
 | 10 | R− | Cold, right. Carries L− when the module normals mono |
 | 11 | AGND | |
-| 12 | DO_R | Pre-fader direct output, right (decision 241). Unconnected until it is drawn |
+| 12 | DO_R | Pre-fader direct output, right (decision 241). From U301 through 100 Ω on the card |
 
 - Standard two-row numbering: odd pins on the key-slot row. On the flat cable conductor n is pin n, so the order across the cable is DO_L, AGND, L+, L−, four AGND, R+, R−, AGND, DO_R: each hot/cold pair sits between grounds.
 - **Misplug rule:** since decision 224 the power-ribbon socket is a 2x5 (`CHAIN.md`): it enters the 2x6 shroud, but its key holds it half a pitch off the pins, so it cannot mate (dry-fit one on delivery). The pinout was made for the former 2x4 power socket and is kept as it is, as a second safeguard: a 2x4 socket fits into the 2x6 shroud, but its key holds it centred on pins 3-10: V− on 3-4, PGND on 5-8, V+ on 9-10. With this pinout the rails reach only L± and R±, where the receiver sees them through its 20 kΩ / 30 kΩ legs (about 1 mA; the header pins go only into the 10 kΩ RFI resistors and the ESD TVSs of decision 210, whose standoff of at least 22 V keeps them off at the raw rails), so no rail is shorted. PGND then lands on AGND pins 5-8: a second PGND–AGND join against the single-join rule of `CHAIN.md` (Grounding), accepted because it lasts only as long as the fault. Any pinout change keeps pins 3, 4, 9 and 10 for signals that tolerate the raw rails through at least 20 kΩ, and any clamp on these pins on the card tolerates the raw rails indefinitely (TVS standoff at least 22 V; no diodes to the regulated rails ahead of the 10 kΩ). A Eurorack power socket is a 2x5 like the mixer's own and cannot mate either; the 2x6 socket cannot mate the 2x17 audio, 2x13 rear or 2x5 power headers.
 - The cutoff CV jack is not on the input module: it belongs to the filter section on the channel card (decision 67).
-- DO_L and DO_R carry the stereo pre-fader direct output (reserved by decision 68, in the prototype scope by decision 241): post-filter, the PFL and meter tap, for multitrack recording. **[proposed]** impedance-balanced: on the card a build-out resistor per side from the pre-fader buffer; on the module the jack's tip on DO_L or DO_R, its ring through the same resistance to AGND, its sleeve on AGND, so the module stays passive. The direct output jacks sit on the input module, in the row below the input pair (decision 242).
+- DO_L and DO_R carry the stereo pre-fader direct output (reserved by decision 68, in the prototype scope by decision 241): post-filter, the PFL and meter tap, for multitrack recording. Impedance-balanced like the AUX sends (confirmed 2026-12-28): on the card a 100 Ω build-out resistor per side from the pre-fader buffer; on the module the jack's tip on DO_L or DO_R, its ring through 100 Ω to AGND, its sleeve on AGND, so the module stays passive. The direct output jacks sit on the input module, in the row below the input pair (decision 242).
 - Connector on both boards: Adam Tech BHR-12-VUA (`SX-CONN-024`), straight, through-hole, holes 1.02 mm, 3 A per contact, no latches. Drawing BHR-XX-VUA: outer 22.86 × 8.80 mm, 9.10 mm tall, key slot 4.50 mm wide centred on the odd-pin side; check the KiCad footprint against it.
 - The jack sleeves and the D-SUB shell connect to AGND through the module's AGND pins, matching the grounding rules in `CHAIN.md`.
-- ESD (decision 210): the module stays passive, with no clamps. The channel card clamps L+, L−, R+ and R− at J1 with bidirectional TVSs to AGND (standoff at least 22 V, the same part on both legs), ahead of the RFI resistors; every future module type relies on the same. DO_L and DO_R stay unconnected and unclamped until the direct output (decisions 68, 241) is drawn; the card then protects them as the CV OUT jack (diodes to the rails on the jack side of its series resistor).
+- ESD (decision 210): the module stays passive, with no clamps. The channel card clamps L+, L−, R+ and R− at J1 with bidirectional TVSs to AGND (standoff at least 22 V, the same part on both legs), ahead of the RFI resistors; every future module type relies on the same. DO_L and DO_R are clamped on the card by diodes to ±15 V on the jack side of the 100 Ω (D304-D307), as the CV OUT jack.
 
 ## Cable (decisions 99, 180, 181)
 

@@ -67,6 +67,8 @@ Still to check at layout: the header, socket and cable depth on the Würth drawi
 - **BOCHEN 3296W trimmers (decision 184):** the BOCHEN sheet numbers pins 1-2-3 but does not name the wiper: check with a meter that pin 2 is the wiper (as on the Bourns) before soldering, and that the body fits the Bourns 3296W footprint (2.5 mm drawn pitch against 2.54 mm).
 - **CD4052B switches (decision 183):** at bring-up measure VEE at TP507 (about −5.9 to −6.5 V); press and release COMP BUS, PFL and SC SEND with audio running and listen for clicks on the main, cue and SC buses (charge injection into the master's virtual earths, expected no worse than the DG413's); check that a released PFL and SC send leave nothing on the cue and SC buses.
 
+- **Direct output at bring-up (decision 241):** DC at TP301 / TP302 with the ladder, the HPF and the bypass (estimate about 30 mV typical, 130 mV at most); polarity against the input in all three; input open, TRIM at maximum, full resonance: no oscillation or rise at the top of the band through the input cable.
+
 ## Cost-cut levers (open)
 
 Frame set by the user (2026-10-09): the prototype is 4 channel cards, maybe 2; the full 16-channel console's cost stays in view in case the mixer becomes a product; the filter stays (rejected as a fitting option: the SSI2144 ladder filter is one of the features that make the mixer stand out). Overview: `docs/ROADMAP.md`, Cost review; system review `docs/reviews/2026-10-10-cost-system.md`.

@@ -31,7 +31,7 @@ python3 fix_paths.py
 python3 check_netlist.py level.json             # must report 0 problems and no duplicate references
 ```
 
-Use `filter` with power-reference prefix `1`, `input` with `0`, `routing` with `3`, `meter` with `4`, `chain` with `5` and `hpf` with `6` the same way. After adding a sheet, run `root_links.py`: it labels the root sheet pins that appear on more than one sheet, so outputs of one sheet reach inputs of another. Then run ERC on `channel-card.kicad_sch`.
+Use `filter` with power-reference prefix `1`, `input` with `0`, `routing` with `3`, `meter` with `4`, `chain` with `5` and `hpf` with `6` the same way. After adding a sheet, run `root_links.py`: it labels the root sheet pins that appear on more than one sheet, so outputs of one sheet reach inputs of another. `root_links.py` only labels existing pins: a new hierarchical label also needs its sheet pin in the root file (on both sheets), added by hand or script before it runs. Then run ERC on `channel-card.kicad_sch`.
 
 ## The scripts
 

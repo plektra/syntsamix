@@ -43,12 +43,14 @@ led5=(8.0,16.0)                            # typical: about half the meter lit
 iq78=(3.6,6.0)
 # signal current into the master's virtual earths: 11 bus lines at 22k, a few mA average
 sig=(2.0,6.0)
+# direct output into a recorder (decision 241): two sides into 10k, half-wave average per rail, +4 dBu typical, about +20 dBu max
+dout=(0.1,0.7)
 def total(i):
     p=sum(n*(t,m)[i] for n,t,m,r in parts.values())
     mneg=sum(n*(t,m)[i] for n,t,m,r in parts.values() if r=="pm")
     p+=sum(v[i] for v in fixed_p.values())+btn[i]; mneg+=sum(v[i] for v in fixed_m.values())
     i5=led5[i]+iq78[i]; p+=i5
-    p+=sig[i]+fcv[i]; mneg+=sig[i]+fcv[i]
+    p+=sig[i]+fcv[i]+dout[i]; mneg+=sig[i]+fcv[i]+dout[i]
     return p,mneg,i5
 def p78(i):
     vin=V15-RDROP*(led5[i]+iq78[i])/1000   # V at the 78L05 input
@@ -62,6 +64,6 @@ for i,k in enumerate(("typ","max")):
 # use-dependent loads (LEDs, signal) at their maximum. Read by tools/system_power_budget.py.
 K=1.5
 ic_p=sum(n*t for n,t,m,r in parts.values()); ic_m=sum(n*t for n,t,m,r in parts.values() if r=="pm")
-sp=K*(ic_p+iq78[0])+sum(v[1] for v in fixed_p.values())+btn[1]+led5[1]+sig[1]+fcv[1]
-sm=K*ic_m+sum(v[1] for v in fixed_m.values())+sig[1]+fcv[1]
+sp=K*(ic_p+iq78[0])+sum(v[1] for v in fixed_p.values())+btn[1]+led5[1]+sig[1]+fcv[1]+dout[1]
+sm=K*ic_m+sum(v[1] for v in fixed_m.values())+sig[1]+fcv[1]+dout[1]
 print(f"sizing: +15 V {sp:.0f} mA, -15 V {sm:.0f} mA")

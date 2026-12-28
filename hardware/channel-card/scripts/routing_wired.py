@@ -4,7 +4,7 @@
 
 Reference netlist: routing_build.py (check_netlist.py routing.json).
 Layout: pre-fader buffers (top left), bus assign (top middle), AUX sends with
-their pre/post jumpers (right), PFL and sidechain send with the PFL_ACT driver
+their pre/post jumpers (right), balanced direct output (left), PFL and sidechain send with the PFL_ACT driver
 (middle), buttons and supplies (bottom). The CD4052B VEE rail comes from the
 Chain and power sheet.
 """
@@ -36,6 +36,18 @@ for Pn,ref,unit,pins,y in (("L","U301",1,(3,2,1),50.8),("R","U93012",2,(5,6,7),7
     o=(55.88,a(po)[1]); s.wire(a(po),o,(68.58,o[1])); hier((68.58,o[1]),f"{Pn}_PRE",0,"output")
     s.tp("TP301" if Pn=="L" else "TP302",f"{Pn}_PRE",(63.5,o[1]),"up")
     s.wire(o,(o[0],o[1]+7.62),(35.56,o[1]+7.62),(35.56,a(pm)[1]),a(pm))
+
+# ------------------------------------------------------------- balanced direct output (decision 241)
+# Impedance-balanced as the master's AUX sends: 100R to the tip here, the ring's 100R to AGND on the input module; no
+# coupling capacitor. Rail diodes on the jack side of the resistor (invariant 10); DO_L / DO_R leave on J1 (Input sheet).
+for Pn,rref,dpr,dmr,y in (("L","R321","D304","D305",114.3),("R","R322","D306","D307",142.24)):
+    lab((17.78,y),f"{Pn}_PRE",180); r=R(rref,"100","SX-R-001",27.94,y,Note="Direct output build-out, matches the ring resistor on the input module (decision 241)")
+    s.wire((17.78,y),r(1)); xc=r(2)[0]+11.43; xm=xc+12.7; xe=71.12
+    dp=s.place("Device","D",dpr,"1N4148W",xc-3.81,y-7.62,0,fp="Diode_SMD:D_SOD-123",props=P("SX-D-003",Note="ESD clamp to +15 V at the direct output (decisions 210, 241)"))   # anode (2) on the stub
+    s.wire((xc,y),dp(2)); s.wire(dp(1),lt(dp(1),2.54),up(lt(dp(1),2.54),2.54)); s.power("+15V",up(lt(dp(1),2.54),2.54))
+    dm=s.place("Device","D",dmr,"1N4148W",xm+3.81,y-7.62,0,fp="Diode_SMD:D_SOD-123",props=P("SX-D-003",Note="ESD clamp to -15 V at the direct output (decisions 210, 241)"))   # cathode (1) on the stub
+    s.wire((xm,y),dm(1)); s.wire(dm(2),rt(dm(2),2.54),up(rt(dm(2),2.54),2.54)); s.power("-15V",up(rt(dm(2),2.54),2.54))
+    s.wire(r(2),(xc,y)); s.wire((xc,y),(xm,y)); s.wire((xm,y),(xe,y)); hier((xe,y),f"DO_{Pn}",0,"output")
 
 # ------------------------------------------------------------- CD4052B switches at the bus end of each bus resistor (decision 183)
 # Every throw is a master virtual earth or AGND, so the switch only sees millivolts.
