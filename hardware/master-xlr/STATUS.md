@@ -3,7 +3,7 @@
 Updated 2026-12-28 (`/board master`: project drawn, decision 244).
 
 - Schematic done: 5 nets match the reference, ERC 0/0.
-- PCB done: 54 x 31 mm, 2 layers, AGND pour on both sides, tracks 1.0 mm (hot, cold) and 1.5 mm (AGND). DRC: 0 errors, 0 unconnected, 0 parity issues, 10 silkscreen warnings (the XLR outline over holes on the front). Waiting for the user's review.
+- PCB done: 54 x 31 mm, 2 layers, AGND pour on both sides, tracks 1.0 mm (hot, cold) and 1.5 mm (AGND). DRC: 0 errors, 0 unconnected, 0 parity issues, 10 silkscreen warnings (the XLR outline over holes on the front). Reviewed by the user 2026-12-28.
 - No assembly: the user solders the leads, then the XLRs. No sample order (the user, 2026-12-28).
 
 ## Fit, from the cheeks model (NYS216 height still assumed)
@@ -14,4 +14,5 @@ Measured from the XLR axis: top edge 16 mm (the booth row board's solder side ab
 
 1. Recheck the 18 mm above the axis when the booth row board is drawn (an NYS216 taller than 15.5 mm moves it).
 2. Order with the other boards: lead-free finish, 1.6 mm.
-3. Checks when the parts arrive: `hardware/master/CHECKLISTS.md`, Main output headers.
+3. At the BOM freeze: choose the two cable ties (at most 2.5 mm wide) and give them and the screws their REACH entries (invariant 11).
+4. Checks when the parts arrive: `hardware/master/CHECKLISTS.md`, Main output headers.
