@@ -159,6 +159,11 @@ NEAR = collections.OrderedDict([
     ("C603", ("R613", "2")), ("C604", ("R615", "2")), ("C633", ("R643", "2")), ("C634", ("R645", "2")),
     # the 5 V regulator's output capacitor
     ("C512", ("U503", "1")),
+    # direct output (decision 241): the rail diodes at J1's pins 1 and 12 (invariant 10) and the 100 R beside them,
+    # at the header and not at the buffer U301: no room is left round U301, and so the long run from the buffer is
+    # L_PRE / R_PRE itself, driven straight from the op amp
+    ("D304", ("J1", "1")), ("D305", ("J1", "1")), ("D306", ("J1", "12")), ("D307", ("J1", "12")),
+    ("R321", ("D304", "2")), ("R322", (262.0, 14.0)),   # R322 beside R321, in front of the receiver: R_PRE stops there
 ])
 # placed by the same rule before anything else: the regulators' capacitors. Those at the pins first (LM317 input,
 # LM337 output), then the two on the tab nets (LM317 output, LM337 input), which sit at the edge of the tab's copper
