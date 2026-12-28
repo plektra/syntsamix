@@ -4,6 +4,8 @@ Read for layout, assembly, cost and value work; the session state is in `STATUS.
 
 ## Check before layout
 
+- **Superseded in part by decision 248 (2026-12-28):** the jack is the vertical HOOYA PJ-612G. The items below on flat row boards, 11.4 mm cut-outs, the NYS216's size and its pin roles describe the former jack; the PJ-612G checks are under Check on delivery (panel holes about 9.7 mm). They are rewritten when the module is redrawn.
+
 - **Placement (decisions 241, 242, `docs/MECHANICAL.md`, Rear panel and input module):** two flat row boards between the upper and lower rear rails (62.2 mm clear), in the lower two of three rows 19.7 mm apart: inputs L/MONO and R side by side (20 mm between centres) above the direct outputs L and R; fixed only by the jack nuts on the rear strip; the cable header faces forward. Replaces the on-edge position of decision 160.
 - **Rear strip:** the 39.8 mm FR4 panel with four 11.4 mm cut-outs and legends (preliminary wording in the cheeks model: IN L/MONO, IN R, DIRECT L, DIRECT R) is drawn with this board. It carries the exhaust of decision 242 in its top row: nine routed 2 × 15 mm slots at 4 mm pitch (about 2.7 cm²; `docs/MECHANICAL.md`, Ventilation).
 - Measure the NYS216 (body height taken as 15.5 mm, width over the solder pads 19.75 mm): two side by side have 0.3 mm spare in the 39.8 mm strip, three rows 3.7 mm spare. Report the measured size to /system: it decides 40 against 41-42 mm pitch (decision 242, `docs/MECHANICAL.md` Open 4).
