@@ -1,0 +1,5 @@
+{"title":"Master XLR board","date":"2026-12-28","rev":"0.1","dnp":[],
+ "field_at":{"J1":{"Reference":[0,-8.89],"Value":[0,-6.35]},"J2":{"Reference":[0,-8.89],"Value":[0,-6.35]}},
+ "comments":["Main outputs L and R on Neutrik NC3MAV, parallel to and 24 mm behind the rear piece (decision 244)",
+ "Passive, no assembly: each XLR on one ready-made lead from the master card (J701 left, J702 right)",
+ "Pin 1 AGND, 2 hot, 3 cold; the G contact (mating shell, panel screws) joins pin 1, never the frame"]}

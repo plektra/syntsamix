@@ -1,0 +1,17 @@
+# Master XLR board status
+
+Updated 2026-12-28 (`/board master`: project drawn, decision 244).
+
+- Schematic done: 5 nets match the reference, ERC 0/0.
+- PCB done: 54 x 31 mm, 2 layers, AGND pour on both sides, tracks 1.0 mm (hot, cold) and 1.5 mm (AGND). DRC: 0 errors, 0 unconnected, 0 parity issues, 10 silkscreen warnings (the XLR outline over holes on the front). Waiting for the user's review.
+- No assembly: the user solders the leads, then the XLRs. No sample order (the user, 2026-12-28).
+
+## Fit, from the cheeks model (NYS216 height still assumed)
+
+Measured from the XLR axis: top edge 16 mm (the booth row board's solder side about 18 mm), bottom edge 15 mm (bottom rear rail about 23 mm), side edges 13 mm outside each axis (3.5 mm from the end of the rear piece). The board sits about 24 mm behind the rear piece.
+
+## Next
+
+1. Recheck the 18 mm above the axis when the booth row board is drawn (an NYS216 taller than 15.5 mm moves it).
+2. Order with the other boards: lead-free finish, 1.6 mm.
+3. Checks when the parts arrive: `hardware/master/CHECKLISTS.md`, Main output headers.

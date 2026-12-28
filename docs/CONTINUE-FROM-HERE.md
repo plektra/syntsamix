@@ -12,8 +12,9 @@ Project-level handoff, updated 2026-12-28 (/board channel-card schematic: balanc
 | Power board | done, four sheets, ERC 0/0; J401/J402 redrawn as 2×5 headers 2026-12-12 (10-way power ribbon, decision 224); power bay form and two module sizes (decision 162); values confirmed, start-up ramp added; full-size brick GSM220B24-R7B (decision 145); converter dividers on fee-free E24 values (decision 156); power switch a rear-panel rocker on J102 (decision 157); C103 and sync capacitors chosen (decision 158); D201 SS54 on SMA (decision 159); power LED on the bay's top strip via J103 (decision 168); 2026-10-19/20: panel-mount brick jack wired to J101 (182), small module without chain 2 (185); 2026-10-20: input EMI pi filter C108/L101 after Q102 (187), DNP switch-node snubber footprints (189) | done 2026-10-20, reviewed by the user: 2 layers, 177 × 35 mm referenced to the panel, two brackets to the top strip (186); DRC clean; built by `scripts/build_pcb.sh`; rebuilt with the input filter (187) and snubber footprints (189), reviewed by the user ; rebuilt 2026-12-12 with the 2×5 headers of decision 224 (DRC 0/0/0, the reviewed routing frozen in `scripts/fixed_routes.json`), waiting for the user's review | `hardware/power/STATUS.md` |
 | Chain coupler | not needed for the prototype: two shrouded 2x17 headers joining the 8-card audio cable sections, drawn before the first build of more than 8 cards (decision 175) | not started | (none yet; `docs/MECHANICAL.md`, Chain headers) |
 | Rear row boards (master; output and input) | not started: new KiCad projects, jacks + 26-pin header (+ SW901 on the input board), pinouts decision 163; measure an NYS216 sample first | not started | `hardware/master/STATUS.md` |
+| Master XLR board (`hardware/master-xlr`, decision 244) | done 2026-12-28, ERC 0/0: two NC3MAV wired to J701/J702 on the master card | done 2026-12-28 (54 × 31 mm, DRC 0 errors), waiting for the user's review; recheck its top edge against a measured NYS216 | `hardware/master-xlr/STATUS.md` |
 
-Decisions 1-243; last pushed commit: see `git log -1`.
+Decisions 1-244; last pushed commit: see `git log -1`.
 
 ## Order of work
 

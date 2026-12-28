@@ -7,7 +7,7 @@ SSI2162 (one VC for both sides) with I-V stages (NE5532, 10 kΩ ∥ 100 pF) that
 soft clip (back-to-back 6V2 zeners with 4.7 kΩ, onset about +14 dBu as on the channels);
 their outputs are MAIN_L/R_OUT (meter, headphones). DRV135 balanced drivers (THAT1646 pinout, decision 125; +6 dB) with
 10 µF common-mode offset capacitors and rail clamp diodes (THAT doc 600078 Figures 5 and 8),
-then G6K-2F-Y relays: energised = driver to the jack, released = each conductor to AGND
+then G6K-2F-Y relays: energised = driver to the main output header (J701/J702, decision 244), released = each conductor to AGND
 through 1 kΩ (pole 2 hot, pole 1 cold). Master level: the channel fader law on a 10 kΩ linear pot.
 Relay control (LM339, +15 V / PGND): comparator A drops the relays at once when the raw
 +20 V falls below about 17.9 V, comparator C when the raw -20 V rises above about -17.9 V (decision 128); comparator B closes them about 2 s after power-up;
@@ -43,7 +43,8 @@ for side,(u,ccp,ccn,csp,csn,dpp,dpn,dnp,dnn,k,rgh,rgc,j) in (
     N("+15V",f"{dpp}.1",f"{dpn}.1"); N("-15V",f"{dnp}.2",f"{dnn}.2")      # D pin 1 = K: clamps to the rails
     N(f"MAIN_{side}_HOT",f"{k}.6"); N(f"{side}_GH",f"{k}.7",f"{rgh}.1"); N("AGND",f"{rgh}.2")
     N(f"MAIN_{side}_COLD",f"{k}.3"); N(f"{side}_GC",f"{k}.2",f"{rgc}.1"); N("AGND",f"{rgc}.2")
-    # the jack sits on the rear output row board (decision 163): HOT/COLD go to the ribbon header J603 on the AUX sends sheet
+    # 3-pin header for the lead to the XLR board; header pin n = XLR pin n: 1 AGND, 2 hot, 3 cold (decision 244)
+    N("AGND",f"{j}.1"); N(f"MAIN_{side}_HOT",f"{j}.2"); N(f"MAIN_{side}_COLD",f"{j}.3")
 # ---------------------------------------------------------------- master level law (as the channel fader, decision 72)
 # U705 = OPA2171 (buffer A, summer B), U706 = TL072 (superdiodes), as decision 102
 N("RV701_FRAME","RV701.MP","JP701.1"); N("AGND","JP701.2")   # fader frame to AGND by bridged solder jumper (decision 210)

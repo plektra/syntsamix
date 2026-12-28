@@ -6,7 +6,7 @@ Decisions 24 and 51. Per send n (references 6xx: send 1 from 601, send 2 from 62
 dual-gang 10 kΩ log master pot on the inverted bus sums AUXn_L/R_SUM (CCW = off),
 inverting stages (47 kΩ / 47 kΩ, NE5532) restore polarity, impedance-balanced outputs
 (tip through 100 Ω, ring through 100 Ω to AGND) on 6.3 mm TRS jacks on the rear output row board,
-through the 26-pin ribbon header J603, which also carries the main outputs from the Master out sheet (decision 163).
+through the 26-pin ribbon header J603 (decision 163); the main outputs left it for J701/J702 on the Master out sheet (decision 244).
 L/MONO: the R jack's ring switch contact (RN) detects a plug; with R unplugged, analog
 switch sections add the R wiper into the L stage and halve its feedback, so L carries
 (L+R)/2. One DG413 (U641) serves both sends: send 2 on its normally closed sections
@@ -47,8 +47,8 @@ for n,B in ((1,600),(2,620)):
     N("+15V",f"U9{B+1}3.8",f"C{B+2}.1"); N("-15V",f"U9{B+1}3.4",f"C{B+3}.1"); N("AGND",f"C{B+2}.2",f"C{B+3}.2")
 N("+15V","U96415.13","C642.1"); N("-15V","U96415.4","C643.1"); N("+5V","U96415.12"); N("AGND","U96415.5","C642.2","C643.2")
 # ---------------------------------------------------------------- rear output ribbon J603 (decision 163), pin n = conductor n
-# ground between pairs: main L, main R, send 1 L, send 1 R, send 2 L, send 2 R; then DET1, DET2 (R jack ring switch contacts)
-for pin,net in ((2,"MAIN_L_HOT"),(3,"MAIN_L_COLD"),(5,"MAIN_R_HOT"),(6,"MAIN_R_COLD"),(8,"L1_T"),(9,"L1_RING"),(11,"R1_T"),(12,"R1_RING"),
+# ground between pairs: pins 2/3 and 5/6 unconnected (main L/R until decision 244), send 1 L, send 1 R, send 2 L, send 2 R; then DET1, DET2 (R jack ring switch contacts)
+for pin,net in ((8,"L1_T"),(9,"L1_RING"),(11,"R1_T"),(12,"R1_RING"),
                 (14,"L2_T"),(15,"L2_RING"),(17,"R2_T"),(18,"R2_RING"),(20,"DET1"),(22,"DET2")): N(net,f"J603.{pin}")
 N("AGND",*[f"J603.{p}" for p in (1,4,7,10,13,16,19,21,23,24,25,26)])
 T=os.path.join(os.path.dirname(os.path.abspath(__file__)),'build')+'/'; os.makedirs(T,exist_ok=True)

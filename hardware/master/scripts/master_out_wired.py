@@ -5,7 +5,7 @@
 Reference netlist: master_out_build.py (check_netlist.py master_out.json).
 Top left: SSI2162 with the I-V stages and their soft-clip zeners (MAIN_L/R_OUT).
 Right: per side the DRV135 driver (THAT1646 pinout, decision 125) with its common-mode capacitors and rail clamps,
-the protection relay (drawn rotated, commons on top) and the output jack.
+the protection relay (drawn rotated, commons on top) and the header for the lead to the main output XLR (decision 244).
 Bottom: master level law (as the channel fader), relay control, supplies.
 """
 SMD={"SX-C-024":dict(Manufacturer="ROQANG",MPN="RVT1V100M0505",Supplier="LCSC",SupplierPN="C72486"),
@@ -16,7 +16,7 @@ R0805="Resistor_SMD:R_0805_2012Metric"; C0805="Capacitor_SMD:C_0805_2012Metric";
 SO14="Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
 CP10="Capacitor_SMD:CP_Elec_5x5.4"   # decision 172: two 10 µF electrolytics back to back (− to −) per former bipolar position
 PAIR={"C701":"C726","C702":"C727","C707":"C728","C708":"C729","C709":"C730","C710":"C731"}   # first + toward the source, partner + toward the load (decision 172)
-JK="syntsamix:Jack_6.35mm_Rean_NYS216_Horizontal"
+KK3="Connector_Molex:Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical"
 TI={"Manufacturer":"Texas Instruments"}
 ST072={"Manufacturer":"STMicroelectronics","MPN":"TL072CDT","Supplier":"LCSC","SupplierPN":"C6961"}   # SX-IC-007 fee-free (decision 137)
 s=Sheet(); NC=[]
@@ -107,10 +107,13 @@ def output(side,Yt,u_ref,ccp,ccn,dpp,dpn,dnp,dnn,k_ref,rgh,rgc,j_ref,coil_r,fly)
     xn=kp[0]+12.7; s.wire((xn,kp[1]),(xn,k("8")[1]-2.54),(k("8")[0],k("8")[1]-2.54),k("8"))
     s.wire((xn,k("8")[1]-2.54),(xn+7.62,k("8")[1]-2.54)); lab((xn+7.62,k("8")[1]-2.54),"RLY_N",0)
     r=R(coil_r,"330","SX-R-066",kp[0],kp[1]+7.62,0); s.wire(kp,r(1)); s.wire(r(2),dn(r(2),5.08)); s.power("+15V",dn(r(2),5.08),180)
-    # jack on the rear output row board (decision 163): ring from pole 1 COM (3), tip from pole 2 COM (6), to the ribbon header J603 (AUX sends sheet)
-    jy=Yt-55.88; jt,jr=(Xj+5.08,jy+5.08),(Xj+5.08,jy)
-    s.wire(jr,(k("3")[0],jr[1]),k("3")); hier(jr,f"MAIN_{side}_COLD",180,"output")
-    s.wire(jt,(k("6")[0],jt[1]),k("6")); hier(jt,f"MAIN_{side}_HOT",180,"output")
+    # header for the lead to the XLR board (decision 244), header pin n = XLR pin n: 1 AGND, 2 hot (pole 2 COM, 6), 3 cold (pole 1 COM, 3)
+    j=s.place("Connector_Generic","Conn_01x03",j_ref,f"MAIN {side} XLR",Xj,Yt-50.8,180,fp=KK3,
+              props=P("SX-CONN-020",Manufacturer="Molex",MPN="22-27-2031",Supplier="Mouser",SupplierPN="538-22-27-2031",
+                      Note=f"KK 254 header for the lead to the main {side} XLR (NC3MAV on the XLR board, decision 244): 1 AGND, 2 hot, 3 cold; print MAIN {side} beside it"))
+    for pin,com,net in (("3","3","COLD"),("2","6","HOT")):
+        lp=rt(j(pin),7.62); s.wire(j(pin),lp); s.wire(lp,(k(com)[0],lp[1]),k(com)); lab(lp,f"MAIN_{side}_{net}",0)
+    g=rt(j("1"),2.54); s.wire(j("1"),g,dn(g,2.54)); gnd(dn(g,2.54))
 output("L",101.6,"U703","C707","C708","D705","D706","D707","D708","K701","R710","R711","J701","R730","D715")
 output("R",203.2,"U704","C709","C710","D709","D710","D711","D712","K702","R712","R713","J702","R731","D716")
 

@@ -40,8 +40,10 @@ BOARDS = {
     "input-module-6p3": "hardware/input-module-6p3/input-module-6p3.kicad_sch",
     "master": "hardware/master/master.kicad_sch",
     "power": "hardware/power/power.kicad_sch",
+    "master-xlr": "hardware/master-xlr/master-xlr.kicad_sch",
 }
 PER_CHANNEL = ("channel-card", "input-module-6p3")
+NOT_ASSEMBLED = ("input-module-6p3", "master-xlr")  # no SMD parts: hand-soldered, no JLCPCB assembly
 THT_HINTS = ("Potentiometer", "Jack", "PinHeader", "IDC-Header", "Molex", "TO-220", "Relay",
              "SW_Latching", "CP_Radial", "Fuse_2920", "LED_D3.0mm", "heatsink", "KPJX")
 NO_FEE = ("basic", "preferred")  # JLCPCB library classes without the extended-part fee in Economic PCBA (decision 137)
@@ -269,9 +271,9 @@ def sets_compare(channels, set_counts, o, md):
 def estimate_lines(channels, o, per_design=False, sets=1):
     """(lines, total, unpriced) of one order of `sets` identical mixers with `channels` channel cards each."""
     boms = all_boms(o)
-    count = {"channel-card": channels * sets, "input-module-6p3": channels * sets, "master": sets, "power": sets}
-    # JLCPCB assembles at least jlc_min_assembled boards of a design (the input module has no SMD parts)
-    built = {b: n if b == "input-module-6p3" else max(n, int(o["jlc_min_assembled"])) for b, n in count.items()}
+    count = {"channel-card": channels * sets, "input-module-6p3": channels * sets, "master": sets, "power": sets, "master-xlr": sets}
+    # JLCPCB assembles at least jlc_min_assembled boards of a design (the input module and the XLR board have no SMD parts)
+    built = {b: n if b in NOT_ASSEMBLED else max(n, int(o["jlc_min_assembled"])) for b, n in count.items()}
     # order quantity per part type across all boards, for volume price breaks
     order_qty = defaultdict(int)
     for b, items in boms.items():
@@ -279,7 +281,7 @@ def estimate_lines(channels, o, per_design=False, sets=1):
             order_qty[i["pn"]] += i["qty"] * (count[b] if i["tht"] else built[b])
     lines, total, unpriced = [], 0.0, set()
     ext_types = set()
-    designs = [b for b in BOARDS if b != "input-module-6p3"]
+    designs = [b for b in BOARDS if b not in NOT_ASSEMBLED]
     # Economic PCBA takes at most this many boards of a design unpanelled (its 250 mm panel cannot hold the
     # 318 mm channel card); above it the design goes to Standard PCBA
     standard = {b for b in designs if built[b] > o["jlc_economic_max_boards"] or b in TWO_SIDED}
@@ -331,8 +333,8 @@ def estimate_lines(channels, o, per_design=False, sets=1):
            + max(o["pcb_min_eur_per_design"], o["pcb_input_eur"] * count["input-module-6p3"])
            + max(o["pcb_min_eur_per_design"], o["pcb_master_eur"] * built["master"])
            + max(o["pcb_min_eur_per_design"], o["pcb_power_eur"] * built["power"])
-           # the master's two rear row boards (decision 162), two designs without assembly
-           + 2 * max(o["pcb_min_eur_per_design"], o["pcb_rear_row_eur"] * sets))
+           # the master's rear boards: two row boards (decision 162) and the XLR board (decision 244), three designs without assembly
+           + 3 * max(o["pcb_min_eur_per_design"], o["pcb_rear_row_eur"] * sets))
     lines.append(("PCBs", pcb)); total += pcb
     panels = max(o["pcb_min_eur_per_design"], o["panel_strip_eur"] * channels * sets) + o["panel_master_rear_eur"] * sets
     lines.append(("FR4 panels", panels)); total += panels

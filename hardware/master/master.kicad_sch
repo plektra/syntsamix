@@ -1073,46 +1073,6 @@
 				(justify left)
 			)
 		)
-		(pin "MAIN_L_HOT" input
-			(at 190.5 66.04 0)
-			(uuid "e9cdf756-eb03-439e-90c4-2074a6022d2a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "MAIN_L_COLD" input
-			(at 190.5 68.58 0)
-			(uuid "0bb5580a-7c50-408f-b214-5564ee94592a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "MAIN_R_HOT" input
-			(at 190.5 71.12 0)
-			(uuid "ea11154b-24d9-4051-bf7f-6a2b71f67cec")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "MAIN_R_COLD" input
-			(at 190.5 73.66 0)
-			(uuid "1f33bb26-beba-41bd-844a-9ea7bd5d510f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(instances
 			(project "master"
 				(path "/e58f7b8d-79d3-4449-9042-9214947ce872"
@@ -1218,46 +1178,6 @@
 		(pin "RLY_N" output
 			(at 190.5 101.6 0.0000)
 			(uuid "7ff98cef-faaa-4cdf-bd3c-1af22e92d463")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "MAIN_L_HOT" output
-			(at 190.5 104.14 0)
-			(uuid "5320760e-9f3e-4b47-bf78-ea5d3699d1e6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "MAIN_L_COLD" output
-			(at 190.5 106.68 0)
-			(uuid "f9f4627c-41d7-43fd-8ce6-59932aad24b3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "MAIN_R_HOT" output
-			(at 190.5 109.22 0)
-			(uuid "f2a7257e-167b-4f42-a416-2cae670a83c8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "MAIN_R_COLD" output
-			(at 190.5 111.76 0)
-			(uuid "11b3c38f-2554-4414-b121-96b93863c3ed")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1578,14 +1498,6 @@
 	(label "AUX2_L_SUM" (at 154.94 71.12 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c0ffee00-e533-4789-be8e-016478eb7287"))
 	(wire (pts (xy 160.02 73.66) (xy 154.94 73.66)) (stroke (width 0) (type default)) (uuid "c0ffee00-8bc7-4404-a33f-9fb90f329c0b"))
 	(label "AUX2_R_SUM" (at 154.94 73.66 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c0ffee00-5383-45ae-b23f-dfbb9fcf9483"))
-	(wire (pts (xy 190.5 66.04) (xy 195.58 66.04)) (stroke (width 0) (type default)) (uuid "c0ffee00-fc4e-4259-965e-1e4b9222ab18"))
-	(label "MAIN_L_HOT" (at 195.58 66.04 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0ffee00-a9bf-4e18-9f53-2676e78140a2"))
-	(wire (pts (xy 190.5 68.58) (xy 195.58 68.58)) (stroke (width 0) (type default)) (uuid "c0ffee00-1e48-4641-bef2-626805ebed1a"))
-	(label "MAIN_L_COLD" (at 195.58 68.58 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0ffee00-19e8-47c5-bce3-fc65532a5ba0"))
-	(wire (pts (xy 190.5 71.12) (xy 195.58 71.12)) (stroke (width 0) (type default)) (uuid "c0ffee00-c465-4c59-95e9-78fe10e44e38"))
-	(label "MAIN_R_HOT" (at 195.58 71.12 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0ffee00-59f0-47b9-ad0b-a9989ebe3fd2"))
-	(wire (pts (xy 190.5 73.66) (xy 195.58 73.66)) (stroke (width 0) (type default)) (uuid "c0ffee00-6f39-4e20-b933-8ad80f8c1ef2"))
-	(label "MAIN_R_COLD" (at 195.58 73.66 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0ffee00-7e70-4bbc-8491-02188138d6d0"))
 	(wire (pts (xy 160.02 104.14) (xy 154.94 104.14)) (stroke (width 0) (type default)) (uuid "c0ffee00-2870-4148-9793-ec3b32c43fa0"))
 	(label "-20V_RAW" (at 154.94 104.14 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c0ffee00-1b27-4ede-b4f8-bfc90c025d30"))
 	(wire (pts (xy 160.02 96.52) (xy 154.94 96.52)) (stroke (width 0) (type default)) (uuid "c0ffee00-0201-4c82-9e20-9ad87582e1e6"))
@@ -1600,14 +1512,6 @@
 	(label "MAIN_R_OUT" (at 195.58 99.06 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0ffee00-4e29-4aac-a8b4-7345dc274d1f"))
 	(wire (pts (xy 190.5 101.6) (xy 195.58 101.6)) (stroke (width 0) (type default)) (uuid "c0ffee00-7257-4358-b257-ed62d541ba35"))
 	(label "RLY_N" (at 195.58 101.6 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0ffee00-6df7-4783-a87f-ef5bb3b9cfac"))
-	(wire (pts (xy 190.5 104.14) (xy 195.58 104.14)) (stroke (width 0) (type default)) (uuid "c0ffee00-e134-441d-9a9b-a1407d67ebb4"))
-	(label "MAIN_L_HOT" (at 195.58 104.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0ffee00-6a88-4bb6-91a8-430a0225cb73"))
-	(wire (pts (xy 190.5 106.68) (xy 195.58 106.68)) (stroke (width 0) (type default)) (uuid "c0ffee00-e9ce-424c-a5b3-73073b51fedc"))
-	(label "MAIN_L_COLD" (at 195.58 106.68 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0ffee00-f383-4e06-8a95-a28096996c01"))
-	(wire (pts (xy 190.5 109.22) (xy 195.58 109.22)) (stroke (width 0) (type default)) (uuid "c0ffee00-a00b-4f7a-852e-2005173ebaee"))
-	(label "MAIN_R_HOT" (at 195.58 109.22 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0ffee00-9f58-46c0-8ab1-2dab07745b62"))
-	(wire (pts (xy 190.5 111.76) (xy 195.58 111.76)) (stroke (width 0) (type default)) (uuid "c0ffee00-67fa-44a1-8e27-b6f241167bb5"))
-	(label "MAIN_R_COLD" (at 195.58 111.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c0ffee00-0d2b-428a-9e49-4f9cd0615f35"))
 	(wire (pts (xy 215.9 40.64) (xy 210.82 40.64)) (stroke (width 0) (type default)) (uuid "c0ffee00-2c1e-4ce7-80e4-ed93ae8e42a5"))
 	(label "MAIN_L_OUT" (at 210.82 40.64 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c0ffee00-4d97-42c4-a17d-e6f45b75d616"))
 	(wire (pts (xy 215.9 43.18) (xy 210.82 43.18)) (stroke (width 0) (type default)) (uuid "c0ffee00-b18f-4880-b9a0-c94d5d08d35d"))

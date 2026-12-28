@@ -6,7 +6,7 @@ Reference netlist: aux_sends_build.py (check_netlist.py aux_sends.json).
 Per send: the dual master pot as a labelled block (left), the L stage with its mono
 switches below it, the R stage, then the impedance-balanced output jacks (right) with
 the plug-detect pull-up; jacks on the rear output row board, reached through
-the ribbon header J603 (decision 163), which also carries the main outputs. Supplies at the bottom.
+the ribbon header J603 (decision 163). Supplies at the bottom.
 """
 import json,os
 from schlayout import Sheet
@@ -108,21 +108,21 @@ def ribbon_header(h,pins,label):
         for p in side:
             a=h(p)
             if pins[p]=="G": s.wire(a,(xb,a[1])); gy.append(a[1])
+            elif pins[p]=="NC": NC.append(a)
             else: e=(a[0]+sg*12.7,a[1]); s.wire(a,e); label(pins[p],e,180 if left else 0)
         yb=max(h(p)[1] for p in side)+5.08
         s.wire((xb,min(gy)),(xb,yb)); gnd((xb,yb))
 
 # ======================================================================== rear output ribbon (decision 163)
-# 26-pin shrouded keyed IDC header to the rear output row board (main outs, both sends); pin n = ribbon conductor n.
-# Pairs with a ground between them; DET lines last; jack sleeves return on the ground pins.
-OUT_PINS={1:"G",2:"MAIN_L_HOT",3:"MAIN_L_COLD",4:"G",5:"MAIN_R_HOT",6:"MAIN_R_COLD",7:"G",8:"L1_T",9:"L1_RING",10:"G",
+# 26-pin shrouded keyed IDC header to the rear output row board (both sends); pin n = ribbon conductor n.
+# Pins 2/3 and 5/6 carried the main outputs until decision 244 and are free. Pairs with a ground between them; DET lines last; jack sleeves return on the ground pins.
+OUT_PINS={1:"G",2:"NC",3:"NC",4:"G",5:"NC",6:"NC",7:"G",8:"L1_T",9:"L1_RING",10:"G",
           11:"R1_T",12:"R1_RING",13:"G",14:"L2_T",15:"L2_RING",16:"G",17:"R2_T",18:"R2_RING",19:"G",20:"DET1",21:"G",22:"DET2",
           23:"G",24:"G",25:"G",26:"G"}
-HIER={"MAIN_L_HOT","MAIN_L_COLD","MAIN_R_HOT","MAIN_R_COLD"}   # from the Master out sheet (relay contacts)
-h=s.place("Connector_Generic","Conn_02x13_Odd_Even","J603","REAR OUTPUTS",340.36,195.58,0,fp="Connector_IDC:IDC-Header_2x13_P2.54mm_Vertical",
+h=s.place("Connector_Generic","Conn_02x13_Odd_Even","J603","REAR SENDS",340.36,195.58,0,fp="Connector_IDC:IDC-Header_2x13_P2.54mm_Vertical",
           props=P("SX-CONN-017",Manufacturer="Wurth Elektronik",MPN="61202621621",Supplier="Mouser",SupplierPN="710-61202621621",
                   Note="26-pin shrouded keyed box header to the rear output row board (decision 163); hand-soldered"))
-ribbon_header(h,OUT_PINS,lambda net,e,rot: s.label(net,e,rot,"hierarchical","input") if net in HIER else lab(e,net,rot))
+ribbon_header(h,OUT_PINS,lambda net,e,rot: lab(e,net,rot))
 
 # supplies and decoupling
 Y2=375.92; x=33.02
