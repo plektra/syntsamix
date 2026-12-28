@@ -19,7 +19,8 @@ PROJ = os.path.dirname(HERE)
 NAME = 'channel-card'
 CLI = '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
 M = pcbnew.FromMM
-LAYER = {'F.Cu': pcbnew.F_Cu, 'In2.Cu': pcbnew.In2_Cu, 'In3.Cu': pcbnew.In3_Cu, 'B.Cu': pcbnew.B_Cu}
+LAYER = {'F.Cu': pcbnew.F_Cu, 'In1.Cu': pcbnew.In1_Cu, 'In2.Cu': pcbnew.In2_Cu, 'In3.Cu': pcbnew.In3_Cu, 'In4.Cu': pcbnew.In4_Cu,
+         'B.Cu': pcbnew.B_Cu}   # the plane layers too: a lane of pf_one.py --lane
 # DRC error types that do not stop a landing, each with its reason (STATUS.md, 2026-12-05)
 ACCEPTED = {
     'lib_footprint_mismatch': 'J501/J503 drills 1.1 mm by intent (Wuerth)',

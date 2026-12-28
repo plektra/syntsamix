@@ -271,6 +271,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 244 | Main output XLRs: Neutrik NC3MAV on a small XLR board behind the rear piece, wired by two KK leads to J701/J702 on the master card; 1 AGND, 2 hot, 3 cold, G contact to pin 1; mains off ribbon J603; refines 163, 243 | confirmed (the user 2026-12-28); lead length at layout | [master-card](master-card.md) |
 | 245 | Booth output: stereo, tapped before the MASTER fader (MAIN_L/R_SUM), own BOOTH knob, driver as the AUX sends (impedance-balanced), mute relay on RLY_N; refines 58, 85, 243 | confirmed (the user 2026-12-28); knob position and ribbon pins **[proposed]**; load **[estimate]**; to draw | [master-card](master-card.md) |
 | 246 | Input module's output board: own KiCad project in the input module's folder (J4 OUT L, J5 OUT R, R1/R2, J6); third FCS-12-SG socket on the input cable (channel card, input board mid-cable, output board), no new part type; refines 62, 99, 181, 241, 242 | confirmed (the user 2026-12-28, ring resistors SX-R-124 included); cable length [estimate] until the layout; `INPUT-MODULE.md` cable table to follow in /system | [input-module](input-module.md) |
+| 247 | Two tracks in the channel card's L5 ground plane: L_PRE and R_PRE (direct output feeds) run about 130 mm each inside the L5 AGND plane, the plane in one piece, L2 whole; the six parts added with every old track kept; refines 238, 239 | confirmed (the user 2026-12-28); coupling figure **[estimate]** | [channel-card](channel-card.md) |
 
 ## Proposed but not confirmed
 

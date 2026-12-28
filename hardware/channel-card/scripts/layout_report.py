@@ -3,7 +3,8 @@
 """Channel card layout report: figures from the routed copper that KiCad's DRC does not give. KiCad's Python:
   layout_report.py [board, default ../channel-card.kicad_pcb]
 Track length by layer, plane pieces, vias on SMD pads, the comb's spine width, supply track resistance, regulator
-copper, the ground path of the ESD parts and the longest close parallel runs. Resistances: DC at 20 degC, 1 oz outer
+copper, the ground path of the ESD parts, the longest close parallel runs, the nets kept apart and the tracks that
+lie in a plane layer with what runs over them on the next layers. Resistances: DC at 20 degC, 1 oz outer
 (35 um) and 0.5 oz inner (17.5 um) copper, along the best single path (parallel paths ignored, so on the high side)."""
 import collections, heapq, math, os, sys
 import pcbnew
@@ -172,3 +173,88 @@ for (l, ang), s in seg.items():
 for (m, n), v in par.most_common(40):
     if v >= PAR_MIN:
         print('  %5.1f mm  %s | %s' % (v, m, n))
+
+print('## Nets kept apart (pcbroute_rules.py APART, %.1f mm): the nearest copper on one layer, edge to edge' % rr.APART_MM)
+
+
+def seg_dist(a, e, c, f):
+    """Least distance between the segments a-e and c-f (points for a via or a pad corner)."""
+    def pd(p, q, r):
+        vx, vy = r[0] - q[0], r[1] - q[1]; n = vx * vx + vy * vy
+        t = 0 if n == 0 else max(0, min(1, ((p[0] - q[0]) * vx + (p[1] - q[1]) * vy) / n))
+        return math.hypot(p[0] - q[0] - t * vx, p[1] - q[1] - t * vy)
+    o = lambda p, q, r: (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    if a != e and c != f and o(a, e, c) * o(a, e, f) < 0 and o(c, f, a) * o(c, f, e) < 0:
+        return 0.0
+    return min(pd(a, c, f), pd(e, c, f), pd(c, a, e), pd(f, a, e))
+
+
+def shapes(nets):
+    """-> [(layer id, [segments], half width, text)] of the nets' tracks, vias and pads."""
+    out = []
+    for t in tracks:
+        if t.GetNetname() in nets:
+            out.append((t.GetLayer(), [(D(t.GetStart()), D(t.GetEnd()))], MM(t.GetWidth()) / 2, '%s track %s' % (t.GetNetname(), b.GetLayerName(t.GetLayer()))))
+    for v in vias:
+        if v.GetNetname() in nets:
+            out.append((None, [(D(v.GetPosition()), D(v.GetPosition()))], MM(v.GetWidth(pcbnew.F_Cu)) / 2, '%s via' % v.GetNetname()))
+    for p in pads:
+        if p.GetNetname() in nets:
+            bb = p.GetBoundingBox(); c = [D(pcbnew.VECTOR2I(x, y)) for x, y in ((bb.GetLeft(), bb.GetTop()), (bb.GetRight(), bb.GetTop()), (bb.GetRight(), bb.GetBottom()), (bb.GetLeft(), bb.GetBottom()))]
+            lay = None if p.HasHole() else (pcbnew.F_Cu if p.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu)
+            out.append((lay, list(zip(c, c[1:] + c[:1])), 0.0, '%s pad %s' % (p.GetNetname(), name(p))))
+    return out
+
+
+for A, B in rr.APART:
+    sa, sb = shapes(set(A)), shapes(set(B))
+    found = []
+    for la, ga, wa, ta in sa:
+        for lb, gb, wb, tb in sb:
+            if la is not None and lb is not None and la != lb:
+                continue
+            if abs(ga[0][0][0] - gb[0][0][0]) > 40:
+                continue
+            dist = min(seg_dist(p, q, r, s) for p, q in ga for r, s in gb) - wa - wb
+            if dist < 3 * rr.APART_MM:
+                found.append((round(dist, 2), ta, tb, ga[0][0]))
+    seen, n = set(), 0
+    for dist, ta, tb, at in sorted(found):
+        if (ta, tb) in seen:
+            continue
+        seen.add((ta, tb)); n += 1
+        if n <= 12:
+            print('  %5.2f mm  %s | %s  at d %.1f u %.1f%s' % (dist, ta, tb, at[0], at[1], '' if dist >= rr.APART_MM else '  (closer than the rule)'))
+    if not found:
+        print('  nothing within %.1f mm' % (3 * rr.APART_MM))
+
+print('## Tracks in a plane layer (a lane of pf_one.py --lane) and the tracks and pads of the next layers within %.1f mm of them' % 0.3)
+STACK = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.B_Cu]
+SIGNAL = (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)
+lane = collections.defaultdict(list)
+for t in tracks:
+    if t.GetLayer() not in SIGNAL and t.GetNetname() not in SUP:
+        lane[(t.GetNetname(), t.GetLayer())].append((D(t.GetStart()), D(t.GetEnd()), MM(t.GetWidth()) / 2))
+for (net, l), segs in sorted(lane.items()):
+    print('  %s on %s: %.1f mm, d %.1f to %.1f' % (net, b.GetLayerName(l), sum(math.dist(a, e) for a, e, w in segs),
+                                                  min(min(a[0], e[0]) for a, e, w in segs), max(max(a[0], e[0]) for a, e, w in segs)))
+    near = [STACK[i] for i in (STACK.index(l) - 1, STACK.index(l) + 1)]
+    over = collections.Counter()
+    for kind, la, g, w, text in [('t', *x) for x in shapes({t.GetNetname() for t in tracks} - {net})]:
+        if la not in near or text.split(' ')[1] != 'track':
+            continue
+        (p, q), = g
+        n = max(1, int(math.dist(p, q) / 0.25))
+        for i in range(n):
+            x = (p[0] + (q[0] - p[0]) * (i + .5) / n, p[1] + (q[1] - p[1]) * (i + .5) / n)
+            if any(abs(a[0] - x[0]) < 12 and seg_dist(x, x, a, e) - w - hw <= 0.3 for a, e, hw in segs if min(a[0], e[0]) - 1 < x[0] < max(a[0], e[0]) + 1):
+                over[text] += math.dist(p, q) / n
+    for p in pads:
+        if p.GetNetname() != net and any(p.IsOnLayer(x) for x in near):
+            c = D(p.GetPosition()); r = MM(max(p.GetSize(near[0]).x, p.GetSize(near[0]).y)) / 2 if hasattr(p, 'GetSize') else 0.5
+            if any(seg_dist(c, c, a, e) - hw <= 0.3 + r * 0 and abs(a[0] - c[0]) < 12 for a, e, hw in segs):
+                over['%s pad %s (centre over the lane)' % (p.GetNetname(), name(p))] += 0
+    for text, v in sorted(over.items(), key=lambda kv: -kv[1])[:25]:
+        print('    %5.1f mm  %s' % (v, text) if v else '           %s' % text)
+if not lane:
+    print('  none')

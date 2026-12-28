@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Lari Mahlio
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Channel card routing, step 2: Freerouting on the base board of pf_export.py. KiCad's Python, KiCad closed:
-  fr_route.py <work dir> [--passes N] [--long-first] [--import-only] [--opt=<freerouting option> ...]
+  fr_route.py <work dir> [--passes N] [--long-first] [--import-only] [--add] [--opt=<freerouting option> ...]
 1 exports <work>/base.kicad_pcb as Specctra DSN with the widths of pcbroute_rules.py as net classes, and draws the
   board outline in by the edge rule (KiCad's export does not carry the 0.5 mm copper-to-edge rule),
 2 runs Freerouting without its fanout stage (about 800 vias more), optimizer and automatic neckdown (tracks under
@@ -9,6 +9,13 @@
   allows them on the whole board when it sees the stitching vias in the regulators' tab pads; the locked copper (critical nets, stitching vias) is fixed for it,
 3 imports the session, removes dangling ends and writes <work>/routes.json, the format pcbroute_build.py puts on the
   board. A run is not repeatable, so the kept result is the data (pcbroute_routes.json), not the run.
+With --add the base is a routed board with new parts on it (placement.py --add and --apply, then pf_export.py
+--keep): all its copper is fixed and only the open nets are routed. Tracks and vias in <work>/one.json (pf_one.py:
+a long net that Freerouting finds no way for) are put on the base first, locked. routes.json is all the copper of
+the result that a plain export does not hold, the old routes with the new, for a build in a second work folder
+(pf_export.py without --keep; copy its base.kicad_pcb to <work>/plain.kicad_pcb before this step). The step prints
+what changed against pcbroute_routes.json. Unlocking the old signal tracks for it was tried and dropped
+(2026-12-28: two thirds of the old copper moved and the long nets stayed open).
 Freerouting 2.6.0's command-line build: set FREEROUTING to its path if it is not in ~/.local/opt."""
 import json, os, re, shutil, subprocess, sys
 import pcbnew
@@ -19,6 +26,31 @@ import pcbroute_rules as rr
 FR = os.environ.get('FREEROUTING', os.path.expanduser('~/.local/opt/freerouting-2.6.0/freerouting-cli'))
 MM = pcbnew.ToMM
 LONG = 60.0
+
+
+def add_one(work):
+    """--add: the tracks and vias of <work>/one.json onto the base board, locked."""
+    oj, base = os.path.join(work, 'one.json'), os.path.join(work, 'base.kicad_pcb')
+    if not os.path.exists(oj):
+        return
+    r, b, M = json.load(open(oj)), pcbnew.LoadBoard(base), pcbnew.FromMM
+    have = {key(t) for t in b.GetTracks()}
+    P = lambda p: pcbnew.VECTOR2I(M(rr.X0 + p[0]), M(rr.Y0 + p[1]))
+    n = 0
+    for t in r['tracks']:
+        for a, e in zip(t['pts'], t['pts'][1:]):
+            s = pcbnew.PCB_TRACK(b); s.SetStart(P(a)); s.SetEnd(P(e)); s.SetWidth(M(t['width']))
+            s.SetLayer(b.GetLayerID(t['layer'])); s.SetNet(b.FindNet(t['net'])); s.SetLocked(True)
+            if key(s) not in have:
+                b.Add(s); n += 1
+    for v in r['vias']:
+        x = pcbnew.PCB_VIA(b); x.SetPosition(P(v['at'])); x.SetViaType(pcbnew.VIATYPE_THROUGH)
+        x.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); x.SetWidth(pcbnew.F_Cu, M(rr.VIA)); x.SetDrill(M(rr.VIA_DRILL))
+        x.SetNet(b.FindNet(v['net'])); x.SetLocked(True)
+        if key(x) not in have:
+            b.Add(x); n += 1
+    pcbnew.SaveBoard(base, b)
+    print('one.json: %d segments and vias put on the base' % n, flush=True)
 
 
 def export(work, name='base'):
@@ -62,7 +94,8 @@ def session(work, clean=False):
     """Import, drop dangling ends, write routes.json. After a Remove KiCad's SWIG layer returns untyped objects for the
     rest of the process, a newly loaded board's too: save and start the script again (--clean) until none is left."""
     base, tmp = os.path.join(work, 'base.kicad_pcb'), os.path.join(work, 'session.kicad_pcb')
-    fixed = {key(t) for t in pcbnew.LoadBoard(base).GetTracks()}
+    add = os.path.exists(os.path.join(work, 'add'))
+    fixed = {key(t) for t in pcbnew.LoadBoard(os.path.join(work, 'plain.kicad_pcb') if add else base).GetTracks()}
     b = pcbnew.LoadBoard(tmp if clean else base)
     if not clean:
         assert pcbnew.ImportSpecctraSES(b, os.path.join(work, 'out.ses')), 'SES import'
@@ -86,6 +119,14 @@ def session(work, clean=False):
         else:
             out['tracks'].append({'net': k[1], 'layer': b.GetLayerName(k[2]), 'width': round(MM(t.GetWidth()), 4),
                                   'pts': [list(k[3]), list(k[4])]})
+    if add:   # what changed against the routes in the repository, by net
+        old = json.load(open(os.path.join(HERE, 'pcbroute_routes.json')))
+        ks = lambda r: ({('t', t['net'], t['layer']) + tuple(sorted(map(tuple, t['pts']))) for t in r['tracks']}
+                        | {('v', v['net'], tuple(v['at'])) for v in r['vias']})
+        a, e = ks(old), ks(out)
+        nets = lambda s: ', '.join('%s (%d)' % (n, sum(1 for k in s if k[1] == n)) for n in sorted({k[1] for k in s}))
+        print('kept %d of %d old segments and vias' % (len(a & e), len(a)), flush=True)
+        print('gone:', nets(a - e) or 'none', flush=True); print('new:', nets(e - a) or 'none', flush=True)
     out['tracks'].sort(key=lambda t: (t['net'], t['layer'], t['pts'])); out['vias'].sort(key=lambda v: (v['net'], v['at']))
     json.dump(out, open(os.path.join(work, 'routes.json'), 'w'))
     print('fixed %d, new segments %d, vias %d, unconnected %d' % (
@@ -118,9 +159,13 @@ def long_first(work, opts):
 def main():
     work = os.path.abspath(sys.argv[1])
     passes = int(sys.argv[sys.argv.index('--passes') + 1]) if '--passes' in sys.argv else 100
+    if '--add' in sys.argv:   # kept as a file: session() starts the script again without the arguments
+        open(os.path.join(work, 'add'), 'w').close()
     if '--clean' not in sys.argv and '--import-only' not in sys.argv:
         opts = ['--router.fanout.enabled=false', '--router.automatic_neckdown=false',
                 '--router.autorouter.via_touching_pad=false', '--router.scoring.via_costs=25'] + [a[6:] for a in sys.argv if a.startswith('--opt=')]
+        if '--add' in sys.argv:
+            add_one(work)
         export(work)
         if '--long-first' in sys.argv:
             long_first(work, opts)
