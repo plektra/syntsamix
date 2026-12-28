@@ -56,6 +56,8 @@ A top panel draft, drawn only: `scripts/panel_draft.py`, shown beside two channe
 
 ## For /system
 
+- 2026-12-28 (decision 245, booth output drawn): `docs/MECHANICAL.md` texts to refresh: the BOOTH knob's place is confirmed (x 36 / d 118 in the panel draft; three places say **[proposed]** or open), and the Ventilation estimate for 8 cards is 25 K (24 K before, `tools/heat_budget.py`).
+
 - 2026-12-28 (decision 244): the contract texts are up to date; still to do: the cheeks model (`hardware/mechanical/cheeks/cheeks.py`, XLR constants: NC3MAV mounted from behind, 25.3 × 25.3 mm, cutout 22 mm, two 3.2 mm holes 19.8 × 19.8 mm apart, top left and bottom right seen from behind the mixer, ring 1.1 mm proud, XLR board 54 × 31 mm about 24 mm behind the rear piece).
 
 - 2026-12-27 (decision 242): the rear has three rows at 19.7 mm between the rear rails; the rows are filled by decision 243 (next item). The master stays 140 mm (decision 243; the 120 mm proposal and its placement trial are dropped).
