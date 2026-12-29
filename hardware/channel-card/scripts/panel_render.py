@@ -26,6 +26,7 @@ ROW = dict(MUTE=99, BAL=107, PFL=110.75, ROW3=127, AUX2=151, AUX1=173, HPF=205.1
 LINES = [116.6, 134.3, 188.6, 288.0]     # between fader/PFL/MUTE, the bus buttons, the AUX sends, the filter, the input
 FADER_D = 57.0                # travel centre; travel 60 mm
 FADER_U = 25.5                # 9 mm right of the card's centreline (the user, 2026-11-24)
+FADER_RAIL = 5.0              # fader scale: its rail left of the slot's centre, 1 mm clear of the 8 mm printed cap (2026-12-29)
 METER_U = 4.0
 METER_TOP = FADER_D + 21.0    # CLIP at d 78, -30 at d 36: centred on the fader's travel (decision 233)
 POWER_HDR_D, AUDIO_HDR_D = 141.88, 180.0   # chain header centres (J503 a 2x5 since decision 224, pin 1 at d 136.8)
@@ -109,9 +110,9 @@ def strip(x0, title):
     o.append(f'<rect x="{fx - 2.25}" y="{Y(FADER_D) - 32.5}" width="4.5" height="65" rx="1" class="slotf"/>')
     for lab, pc in FADER:
         y = Y(FADER_D - 30 + 0.6 * pc)
-        o.append(f'<path d="M{fx - 3.4} {y}h{-2.6 if lab == "0" else -1.6}" class="tick"/><text x="{fx - 6.8}" y="{y + 0.75}" class="sm" text-anchor="end">{lab}</text>')
+        o.append(f'<path d="M{fx - FADER_RAIL} {y}h{-2.6 if lab == "0" else -1.6}" class="tick"/><text x="{fx - FADER_RAIL - 3.4}" y="{y + 0.75}" class="sm" text-anchor="end">{lab}</text>')
     y0 = Y(FADER_D - 30 + 0.6 * 75)
-    o.append(f'<rect x="{fx - 4.5}" y="{y0 - 7.5}" width="9" height="15" rx="1.2" class="fcap"/><path d="M{fx - 4.5} {y0}h9" class="fline"/>')
+    o.append(f'<rect x="{fx - 4}" y="{y0 - 5.5}" width="8" height="11" rx="1.2" class="fcap"/><path d="M{fx - 4} {y0}h8" class="fline"/>')
     o.append("</g>")
     return "\n".join(o)
 
@@ -344,7 +345,7 @@ __SVG__
 <p class="note">Left ruler: distance from the panel's front end in mm. Lighter bands at both ends rest on the frame rails. The dashed field is where tape goes; it is not printed. White bars head the sections (panel art B2: stage names in signal order, arrows toward the operator; SIDECHAIN points to the compressor behind it). Button colours are the LED colours already chosen.</p>
 <section>
 <h2>Knobs and fader caps from above</h2>
-<p class="note">Thonk Davies 1900h clone (12 mm at the base) on every pot, the Mini MXR (19 mm wide) on CUTOFF, drawn enlarged in the colours proposed per section. Each has a skirt at the base, a gripped body, a flat top and a white line from the centre over the skirt. Fader caps: Thonk's Sifam Sleek slider cap (7.9 mm across, 10.1 mm along the travel, 12.15 mm tall), grey on the channels and white on the master; the only cap Thonk sells for a 4 mm metal arm (it names a 4 &times; 1.2 mm arm; the Bourns PTA DP lever is 4.0 &times; 0.9 mm, so the fit needs a sample). Thonk gives no colour codes or skirt size: shades and proportions are approximate, to be checked on samples.</p>
+<p class="note">Thonk Davies 1900h clone (12 mm at the base) on every pot, the Mini MXR (19 mm wide) on CUTOFF, drawn enlarged in the colours proposed per section. Each has a skirt at the base, a gripped body, a flat top and a white line from the centre over the skirt. Fader caps: printed (hardware/mechanical/fader-cap, the user 2026-12-29): 8 mm across, 11 mm along the travel, 10.7 mm tall, floating 1.2 mm above the panel, grey on the channels and white on the master; the fader scale stands 1 mm clear of the cap. Thonk gives no colour codes or skirt size: shades and proportions are approximate, to be checked on samples.</p>
 <div class="fig"><svg viewBox="0 0 172 34" role="img" aria-label="Enlarged top views of the proposed knobs and fader caps in their colours" style="min-width:0">
 __KNOBS__
 </svg></div>

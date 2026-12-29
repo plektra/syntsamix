@@ -70,6 +70,8 @@ JACK_PADS = 19.5        # across the solder pads
 JACK_SIDE = 20.0        # channel: L and R side by side on a flat row board (decision 242)
 ROW_UNDER = 3.6         # master row boards: PCB and solder tails under the jacks (estimate)
 ROW_PITCH = JACK_H + ROW_UNDER + 0.6
+LIFT_PCB, LIFT_PROUD = 24.2, 2.5            # FACT (decision 254): ground-lift button's board behind the rear strip (248,
+                                            # "about"), its cap's face above the strip when released
 # --- main output XLR (decision 244): Neutrik NC3MAV, mounted from behind on its own board; FACT from Neutrik's
 # drawing ST-NC3MAV index C as recorded with the decision, except where marked ---
 XLR_SIDE = 25.3         # square body behind the rear strip
@@ -350,14 +352,16 @@ MXR_FLUTES = 10                         # ESTIMATED: count them on a sample
 MXR_FLUTE_R, MXR_FLUTE_DEEP = 6.0, 0.75  # ESTIMATED: broad shallow grooves over the grip's whole height
 MXR_LINE = (1.0, 1.5, 7.0)              # ESTIMATED: pointer width, from and to radius (top face)
 MXR_DOT = (1.1, 8.8)                    # ESTIMATED: dot on the skirt, diameter and radius
-SLEEK_W, SLEEK_L, SLEEK_H = 7.9, 10.1, 12.15    # FACT (Thonk's page): across the slot, along the travel, height
-SLEEK_BAND = 3.0                        # FACT (drawing): straight band at the foot of the two finger faces
-SLEEK_DISH_R = 20.5                     # FACT (drawing): the finger faces' hollow above the band
-SLEEK_TOP_L = 5.2                       # FACT (drawing 5.00 on the core; the outline is drawn a little outside it)
-SLEEK_TAPER = math.radians(2.0)         # FACT (drawing): 4 deg included, each pair of faces
-SLEEK_EDGE = 0.3                        # FACT (drawing): outer edge radius
-SLEEK_LINE = 1.0                        # ESTIMATED: line across the top, square to the travel
-LEVER = (0.9, 4.0)                      # FACT (decision 208): fader lever, across the slot and along the travel
+# FACT: hardware/mechanical/fader-cap/fader_cap.py (printed cap, the user 2026-12-29); keep in step with it.
+FCAP_W, FCAP_L, FCAP_H = 8.0, 11.0, 10.7        # across the slot, along the travel, height
+FCAP_BAND = 2.5                         # straight band at the foot of the two finger faces
+FCAP_SAG = 0.5                          # how far the finger faces are hollowed above the band
+FCAP_TOP_L = 7.0                        # the top, along the travel
+FCAP_TAPER = math.radians(2.0)          # the two side faces lean in
+FCAP_EDGE = 0.4                         # outer edge radius
+FCAP_LINE = 1.2                         # line across the top, square to the travel
+FCAP_GAP = 1.2                          # the cap's underside above the panel (the lever's tip stops in its slot)
+LEVER = (1.2, 4.0, 9.9)                 # FACT (decision 253, Same Sky PTNS2): lever across the slot, along the travel, above the panel
 
 
 def _flat_edges(s, z):
@@ -406,34 +410,32 @@ def mini_mxr():
     return skirt.fuse(grip).removeSplitter(), mark
 
 
-def sleek():
-    """Sifam Sleek fader cap (drawing 05/LK080): (body, line). x across the slot, y along the travel."""
-    h, t = SLEEK_H, math.tan(SLEEK_TAPER)
-    y0, yt = SLEEK_L / 2, SLEEK_TOP_L / 2
-    ya = y0 - SLEEK_BAND * t                            # top of the straight band
-    cx, cz = yt - ya, h - SLEEK_BAND                    # chord of the hollow
-    c = math.hypot(cx, cz)
-    sag = SLEEK_DISH_R - math.sqrt(SLEEK_DISH_R ** 2 - c * c / 4)
-    my, mz = (ya + yt) / 2 - sag * cz / c, (SLEEK_BAND + h) / 2 + sag * cx / c     # arc's middle, toward the lever
+def fader_cap():
+    """Printed fader cap (hardware/mechanical/fader-cap): (body, line). x across the slot, y along the travel."""
+    h, t = FCAP_H, math.tan(FCAP_TAPER)
+    y0, yt = FCAP_L / 2, FCAP_TOP_L / 2
+    cy, cz = yt - y0, h - FCAP_BAND                     # chord of the hollow
+    c = math.hypot(cy, cz)
+    my, mz = (y0 + yt) / 2 - FCAP_SAG * cz / c, (FCAP_BAND + h) / 2 + FCAP_SAG * cy / c    # arc's middle, toward the lever
 
     def P(y, z):
         return V(0, y, z)
 
-    edges = [Part.makeLine(P(-y0, 0), P(y0, 0)), Part.makeLine(P(y0, 0), P(ya, SLEEK_BAND)),
-             Part.Arc(P(ya, SLEEK_BAND), P(my, mz), P(yt, h)).toShape(), Part.makeLine(P(yt, h), P(-yt, h)),
-             Part.Arc(P(-yt, h), P(-my, mz), P(-ya, SLEEK_BAND)).toShape(), Part.makeLine(P(-ya, SLEEK_BAND), P(-y0, 0))]
-    body = Part.Face(Part.Wire(edges)).extrude(V(SLEEK_W + 2, 0, 0))
-    body.translate(V(-SLEEK_W / 2 - 1, 0, 0))
-    x0, xt = SLEEK_W / 2, SLEEK_W / 2 - h * t
+    edges = [Part.makeLine(P(-y0, 0), P(y0, 0)), Part.makeLine(P(y0, 0), P(y0, FCAP_BAND)),
+             Part.Arc(P(y0, FCAP_BAND), P(my, mz), P(yt, h)).toShape(), Part.makeLine(P(yt, h), P(-yt, h)),
+             Part.Arc(P(-yt, h), P(-my, mz), P(-y0, FCAP_BAND)).toShape(), Part.makeLine(P(-y0, FCAP_BAND), P(-y0, 0))]
+    body = Part.Face(Part.Wire(edges)).extrude(V(FCAP_W + 2, 0, 0))
+    body.translate(V(-FCAP_W / 2 - 1, 0, 0))
+    x0, xt = FCAP_W / 2, FCAP_W / 2 - h * t
     side = Part.Face(Part.makePolygon([V(-x0, 0, 0), V(x0, 0, 0), V(xt, 0, h), V(-xt, 0, h), V(-x0, 0, 0)]))
-    side = side.extrude(V(0, SLEEK_L + 2, 0))
-    side.translate(V(0, -SLEEK_L / 2 - 1, 0))
+    side = side.extrude(V(0, FCAP_L + 2, 0))
+    side.translate(V(0, -FCAP_L / 2 - 1, 0))
     body = body.common(side)
     try:
-        body = body.makeFillet(SLEEK_EDGE, [e for e in body.Edges if e.BoundBox.ZMax > 0.01])
+        body = body.makeFillet(FCAP_EDGE, [e for e in body.Edges if e.BoundBox.ZMax > 0.01])
     except Part.OCCError:
         pass
-    return body, Part.makeBox(2 * xt - 0.1, SLEEK_LINE, 0.25, V(-xt + 0.05, -SLEEK_LINE / 2, h - 0.2))
+    return body, Part.makeBox(2 * xt - 0.1, FCAP_LINE, 0.25, V(-xt + 0.05, -FCAP_LINE / 2, h - 0.2))
 
 
 SHAPES = {}                 # the three caps and their marks about their own axes, for web/ (filled by controls())
@@ -451,10 +453,10 @@ def controls():
         return x0 + CARD_U0 + ucard, CARD_GAP + d    # (x, u)
 
     top = PANEL_T
-    for key, f in (("pot", davies), ("big", mini_mxr), ("fader", sleek)):
+    for key, f, gap in (("pot", davies, KNOB_GAP), ("big", mini_mxr, KNOB_GAP), ("fader", fader_cap, FCAP_GAP)):
         body, mark = f()
-        SHAPES[key] = body.translated(V(0, 0, KNOB_GAP))
-        SHAPES[key + "_mark"] = mark.translated(V(0, 0, KNOB_GAP))
+        SHAPES[key] = body.translated(V(0, 0, gap))
+        SHAPES[key + "_mark"] = mark.translated(V(0, 0, gap))
     for x0, w, kind in panel_spans():
         if kind == "channel":
             items = CH + [("fader", FADER_D, FADER_U, "grey")]
@@ -494,7 +496,7 @@ def controls():
             elif kind_i == "fader":             # slot 4.5 x 65, cap at 0 dB (75 % of travel)
                 add("slots", T(Part.makeBox(4.5, 65.0, 0.02, V(x - 2.25, u - 32.5, top))))
                 uf = u - TRAVEL / 2 + 0.75 * TRAVEL
-                add("nuts", T(Part.makeBox(LEVER[0], LEVER[1], 6.0, V(x - LEVER[0] / 2, uf - LEVER[1] / 2, top - 2.0))))
+                add("nuts", T(Part.makeBox(LEVER[0], LEVER[1], LEVER[2] + 1.5, V(x - LEVER[0] / 2, uf - LEVER[1] / 2, top - 2.0))))     # ends 0.5 mm inside the cap
                 add("fader_" + arg, T(SHAPES["fader"].translated(V(x, uf, top))))
                 add("fader_line", T(SHAPES["fader_mark"].translated(V(x, uf, top))))
             elif kind_i == "power":             # 3 mm LED in its clip (decision 168)
@@ -564,10 +566,12 @@ def rear_parts():
                 for px, pv in ((XLR_PIN, 0), (-XLR_PIN, 0), (0, -XLR_PIN)):     # pins 1, 2, 3 and their tails
                     nuts.append(ucyl(x + px, v + pv, 1.2, ui - 10, uo).fuse(
                         ucyl(x + px, v + pv, 0.6, ui - XLR_PCB - XLR_TAIL, ui - 10)))
-            elif typ == "switch":               # ground-lift toggle
-                p = p.cut(ucyl(x, v, 3.1, ui - 1, uo + 1))
-                nuts.append(ucyl(x, v, 4.5, uo, uo + 2).fuse(ucyl(x, v, 1.3, uo, uo + 11)))
-                bodies.append(lbox(x - 6.5, x + 6.5, ui - 12, ui, v - JACK_H / 2, v + JACK_H / 2))
+            elif typ == "switch":               # ground-lift button: GPBS850L on the upright board, tall cap (decision 254)
+                p = p.cut(lbox(x - 4.2, x + 4.2, ui - 1, uo + 1, v - 4.2, v + 4.2))             # 8.4 mm square hole
+                cap = lbox(x - 4.0, x + 4.0, ui - LIFT_PCB + 11.2, uo + LIFT_PROUD, v - 4.0, v + 4.0)
+                bodies.append(cap.fuse(lbox(x - 5.0, x + 5.0, ui - 1.3, ui - 0.3, v - 5.0, v + 5.0)))    # captive flange
+                bodies.append(lbox(x - 4.25, x + 4.25, ui - LIFT_PCB, ui - LIFT_PCB + 8.5, v - 4.25, v + 4.25))
+                boards.append(lbox(x - 8.0, x + 8.0, ui - LIFT_PCB - 1.6, ui - LIFT_PCB, v - 8.0, v + 8.0))
         if kind == "channel":                   # two flat row boards: inputs above direct outputs (decisions 241, 242)
             for v in ROWS[1:]:
                 boards.append(lbox(x0 + 0.15, x0 + w - 0.15, ui - 45, ui - 0.5, v - JACK_H / 2 - 1.6, v - JACK_H / 2))

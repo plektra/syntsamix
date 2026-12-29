@@ -111,10 +111,10 @@ CAP_COLOUR = {"Black": "#202020", "Grey": "#8a8d8f", "White": "#e9e9e6"}
 
 
 def fader_cap(x, y, colour="Grey"):
-    """Thonk's Sifam Sleek slider cap seen from above (7.9 mm across, 10.1 mm along the travel, 12.15 mm tall; for a
-    4 x 1.2 mm arm; the Bourns PTA DP lever is 4.0 x 0.9 mm): body, flat top and a line across the middle."""
+    """The printed fader cap seen from above (hardware/mechanical/fader-cap: 8 mm across, 11 mm along the travel,
+    10.7 mm tall, for a 4 x 1.2 mm lever): body, flat top and a line across the middle."""
     base = CAP_COLOUR[colour]
-    w, l = 7.9, 10.1
+    w, l = 8.0, 11.0
     line = "#111" if colour != "Black" else "#f2f2f2"
     return (f'<rect x="{x - w / 2:.2f}" y="{y - l / 2:.2f}" width="{w}" height="{l}" rx="1.6" fill="{shade(base, -0.35)}" '
             f'stroke="#000" stroke-width="0.2"/>'
@@ -184,10 +184,10 @@ def strip(x0, style, title):
     fx = X(pr.FADER_U)
     o.append(f'<rect x="{fx - 2.25}" y="{Y(pr.FADER_D) - 32.5}" width="4.5" height="65" rx="1" class="slotf"/>')
     # fader scale: a printed rail beside the slot, long ticks at the numbered marks, 0 dB longest
-    o.append(f'<path d="M{fx - 3.4} {Y(pr.FADER_D - 30)}V{Y(pr.FADER_D + 30)}" class="tick"/>')
+    o.append(f'<path d="M{fx - pr.FADER_RAIL} {Y(pr.FADER_D - 30)}V{Y(pr.FADER_D + 30)}" class="tick"/>')
     for lab, pc in pr.FADER:
         y = Y(pr.FADER_D - 30 + 0.6 * pc)
-        o.append(f'<path d="M{fx - 3.4} {y}h{-2.6 if lab == "0" else -1.5}" class="tick"/><text x="{fx - 6.6}" y="{y + 0.75}" class="sca" text-anchor="end">{lab}</text>')
+        o.append(f'<path d="M{fx - pr.FADER_RAIL} {y}h{-2.6 if lab == "0" else -1.5}" class="tick"/><text x="{fx - pr.FADER_RAIL - 3.2}" y="{y + 0.75}" class="sca" text-anchor="end">{lab}</text>')
     y0 = Y(pr.FADER_D - 30 + 0.6 * 75)
     o.append(fader_cap(fx, y0, "Grey"))
     o.append("</g>")
@@ -243,10 +243,10 @@ def master_strip(x0, style, title=""):
         o.append(f'<text x="{x0 + mx}" y="{Y(M.METER_TOP - 66) + 6.4}" class="sca" text-anchor="middle">{side}</text>')
     fx = x0 + M.FADER_X
     o.append(f'<rect x="{fx - 2.25}" y="{Y(M.FADER_D) - 32.5}" width="4.5" height="65" rx="1" class="slotf"/>')
-    o.append(f'<path d="M{fx - 3.4} {Y(M.FADER_D - 30)}V{Y(M.FADER_D + 30)}" class="tick"/>')
+    o.append(f'<path d="M{fx - pr.FADER_RAIL} {Y(M.FADER_D - 30)}V{Y(M.FADER_D + 30)}" class="tick"/>')
     for lab, pc in M.FADER:
         y = Y(M.FADER_D - 30 + 0.6 * pc)
-        o.append(f'<path d="M{fx - 3.4} {y}h{-2.6 if lab == "0" else -1.5}" class="tick"/><text x="{fx - 6.6}" y="{y + 0.75}" class="sca" text-anchor="end">{lab}</text>')
+        o.append(f'<path d="M{fx - pr.FADER_RAIL} {y}h{-2.6 if lab == "0" else -1.5}" class="tick"/><text x="{fx - pr.FADER_RAIL - 3.2}" y="{y + 0.75}" class="sca" text-anchor="end">{lab}</text>')
     y0 = Y(M.FADER_D - 30 + 0.6 * 75)
     o.append(fader_cap(fx, y0, "White"))
     o.append(f'<text x="{fx}" y="{Y(M.FADER_D) + 37.5}" class="lega" text-anchor="middle">MASTER</text>')
@@ -367,5 +367,5 @@ def knob_sheet():
         cx = 141 + k * 20
         o.append(fader_cap(cx, 14, colour))
         o.append(f'<text x="{cx}" y="28" class="lega" text-anchor="middle" style="font-size:1.95px">{use}</text>')
-        o.append(f'<text x="{cx}" y="31.4" class="sca" text-anchor="middle">Sifam Sleek, {colour.lower()}</text>')
+        o.append(f'<text x="{cx}" y="31.4" class="sca" text-anchor="middle">printed cap, {colour.lower()}</text>')
     return "\n".join(o)

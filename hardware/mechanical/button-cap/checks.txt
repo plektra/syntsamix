@@ -4,4 +4,8 @@ shroud 11.0 (front to back, 13.3 with the LED channel) x 10.7 x 9.9 mm
 released  : face +3.6 mm above the panel, 0.4 mm of cap inside the hole; gaps: switch body 2.70, panel 0.20, shroud 1.41, LED 10.48
 latched   : face +2.1 mm above the panel, 1.6 mm of cap inside the hole; gaps: switch body 1.20, panel 0.20, shroud 0.55, LED 8.99
 full press: face +1.1 mm above the panel, 1.6 mm of cap inside the hole; gaps: switch body 0.20, panel 0.20, shroud 0.55, LED 8.00
+rear cap 8.0 x 8.0 x 17.1 mm, flange 10.0 x 10.0 x 2.0, board to rear piece 24.2 mm
+rear released  : face +2.5 mm above the rear piece, flange 0.3 mm behind it; gaps: switch body 2.70, rear piece 0.20
+rear latched   : face +1.0 mm above the rear piece, flange 1.8 mm behind it; gaps: switch body 1.20, rear piece 0.20
+rear full press: face +0.0 mm above the rear piece, flange 2.8 mm behind it; gaps: switch body 0.20, rear piece 0.20
 RESULT: all checks passed

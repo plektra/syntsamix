@@ -11,12 +11,12 @@ Project-level handoff, updated 2026-12-29 (/system: handoff tidied; the session 
 | Channel card | done, ERC 0/0 (HPF, BALANCE, direct output drawn; HPF values **[proposed]** until breadboard test 15) | routed 2026-12-21 on 6 layers, 563 parts, DRC clean; validated 2026-12-28; next: MINOR 3 to 6 | `hardware/channel-card/STATUS.md` |
 | Input module | done as two row boards (decision 246), ERC 0/0, but out of date since the jack change of decision 248: redrawn after the PJ-612G samples, as one upright board **[proposed]** | not started | `hardware/input-module-6p3/STATUS.md` |
 | Master card | done, ten sheets, ERC 0/0 (booth output 245, ESD parts 226, 2×5 power header); open: RV701's part after decision 253, the coupling pairs' loads after decision 249 | not started; waits for the rear boards | `hardware/master/STATUS.md` |
-| Master rear boards | not started: wait for the PJ-612G samples and the one-board question (decision 248; pinouts today by decision 163) | not started | `hardware/master/STATUS.md` |
+| Master rear boards | not started: wait for the PJ-612G samples and the one-board question (decision 248; pinouts today by decision 163); the ground-lift switch on it is the GPBS850L button with a tall captive cap (decision 254) | not started | `hardware/master/STATUS.md` |
 | Master XLR board (decision 244) | done 2026-12-28, ERC 0/0 | done (54 × 31 mm), reviewed; not ordered until decision 248's one-board question is settled | `hardware/master-xlr/STATUS.md` |
 | Power board | done, four sheets, ERC 0/0 | done; rebuilt 2026-12-12 with the 2×5 headers (decision 224), reviewed by the user 2026-12-20; the three SMD capacitors of decision 236, placed after that review, wait for the user's look (its `STATUS.md`, Waiting) | `hardware/power/STATUS.md` |
 | Chain coupler | not needed for the prototype; drawn before the first build of more than 8 cards (decision 175) | not started | (none yet; `docs/MECHANICAL.md`, Chain headers) |
 
-Decisions 1-253; last pushed commit: see `git log -1`.
+Decisions 1-254; last pushed commit: see `git log -1`.
 
 ## Order of work
 
@@ -36,6 +36,8 @@ Cross-board budgets, chain lines, invariants and the open system items: `docs/AR
 
 Open for the next /system sessions:
 
+- **Fader cap (the user, 2026-12-29):** a printed cap replaces the Sifam Sleek that decision 208 proposes; wanted: the ruling as a decision refining 208, the fader cap text of `MECHANICAL.md`, whether decision 235's V-0 filament rule covers a cap, and the knob figures in `docs/costs/overheads.csv` (channel `STATUS.md`, For /system).
+- **Ground-lift button (decision 254):** `MECHANICAL.md` Rear connectors (an 8.4 mm square hole), the rear legend, and how the star and CHASSIS conductors reach SW901 on the upright board (master `STATUS.md`, For /system); with the rear boards below.
 - **Master fader after decision 253:** whether RV701 takes the Same Sky PTNS2-6015M-B10 on the prototype like the channel's RV201; then the fader row of `MECHANICAL.md` and the tightest-parts row of `ARCHITECTURE.md` (channel and master `STATUS.md`, For /system).
 - **Rear boards after the jack samples (decision 248):** if one upright board is confirmed, these change together: `INPUT-MODULE.md` (module position, cable table; decision 246's output board and third socket fall away), `MECHANICAL.md` (Rows, Input module, Rear connectors), invariant 2 and the ground-lift text of `CHAIN.md` (SW901 leaves the input row board), decision 163's two ribbons, the XLR board of 244, the cheeks model. Until then the cable table of `INPUT-MODULE.md` still shows the two-socket cable from before decision 246.
 - **Direct output beside the input pins on J1** (channel `STATUS.md`, For /system): pins 1 and 3, and 10 and 12, are neighbours in the header with up to +28 dB between them; the flat cable has a ground wire between. **[proposed]**: keep the pinout and rely on the bring-up check at full trim.
@@ -46,7 +48,7 @@ Open for the next /system sessions:
 
 - **Frame (decision 234):** the oak cheeks' construction (rail pockets, one M5 per rail end; lip figures of decision 251). Concept model with renders and a 3D page: `hardware/mechanical/cheeks/`; open there: the cover's fixing at the tilted rails. Fire safety (235), the rear (240, 242) and the power bay's rear strip (250) are settled.
 - **Bottom cover make** (decision 235 fixes only metal and holes at most 3 mm). Claude's proposal **[proposed]**, not recorded as a decision: GAH Alberts Kantoflex perforated aluminium, anodised, Ø2 mm holes at 3.5 mm pitch, 1000 × 200 × 0.8 mm (Bauhaus 1069371, EUR 40.50 on 2026-12-20); the prototype cover (about 315 × 340-360 mm) as two 315 mm pieces from one sheet, overlapped 20-40 mm front to back and joined with 3-4 aluminium pop rivets; stainless screws with large washers through the perforation; a scraped spot under a serrated washer for the bonding wire, each piece checked with a meter. Still open: the front fixing against the rail's 6° tilt (printed V-0 wedges proposed), feet on the cheeks, re-pricing `frame_fixed_eur` (EUR 40). A 16-channel cover needs two sheets and more seams or a cross bar. The outline can be drawn once the rear boards give the rear inside height; a trial pair in MDF can come before.
-- **Still [proposed] in the contracts:** legend wording, fader caps (208), the logo's place on the power bay strip (207), the regulators under the fader, the beat LED's colour and place (216), the booth and rear legends, the V/OCT trimmer's fixed value for the product.
+- **Still [proposed] in the contracts:** legend wording, the printed fader cap (in place of 208's Sifam Sleek), the logo's place on the power bay strip (207), the regulators under the fader, the beat LED's colour and place (216), the booth and rear legends, the V/OCT trimmer's fixed value for the product.
 - **Licensing wording (decision 209).**
 - Nothing waits on the channel card, master card or power board decisions made under delegation: 125-128, 139-143, 144, 146-150 and 177 are accepted.
 
@@ -61,7 +63,8 @@ Estimate from `tools/costs.py estimate` (2026-12-29, before VAT and shipping): �
 - **Faders:** the prototype's Same Sky PTNS2-6015M-B10 from Mouser (decision 253); for the product a quote or sample of the TT PS60-1 with a 15 or 17.3 mm lever (decision 252).
 - **Panel pots and knobs** from Thonk and Tayda for the prototype, every pot with a threaded bushing and nut (decision 229); Tayda only for C10K, C100K, A500K and the dual B10K: combine orders, and record the duties and fees paid with `/cost ledger`. The BALANCE pot SX-POT-018 (Alpha B100K with centre detent, Thonk): buy spares with the knob samples. An email to Thonk went out 2026-12-19 (pot codes, special values, RoHS and REACH, VAT); update `docs/parts.csv` when the reply comes.
 - **RoHS:** the declaration for the AS3046D (master) was requested by email 2026-10-09; without it the part blocks the master's PCB order. Supplier declarations live in git-ignored `docs/rohs/`. Every part needs a `RoHS: <source>` in `docs/parts.csv` when chosen (decision 116).
-- **Ground-lift switch part** to choose (decision 61), with the master's rear board.
+- **Ground-lift switch:** the GPBS850L button with a tall captive printed cap (decision 254, 2026-12-29); the cap length from a measured PJ-612G, then a print on a real switch; drawn with the master's rear board.
+- **Fader cap:** printed in place of the Sifam Sleek (the user, 2026-12-29; `hardware/mechanical/fader-cap/`); waiting on a test print of the fit coupon on a delivered fader.
 - **CE (EU) and FCC (USA) compliance** before any sale: outline in the `ROADMAP.md` backlog (not decided). The user: no emails or quote requests to EMC labs until the full build is ready.
 - **User documentation** (none yet): it must carry the warning of decision 224, that the 10-pin power ribbon inside the unit is not a Eurorack power connector (other pinout, ±20 V).
 - **Commercialization (decision 209, wording [proposed]):** an IP lawyer's review of the trademark section of `LICENSE.md` and the Contributor Agreement before the first sale, with the GPL-3.0 commits from before decision 70; the private business repository named in `CLAUDE.md` rule 10 before the first real quote or price arrives; EU trademark registration is the user's call.
