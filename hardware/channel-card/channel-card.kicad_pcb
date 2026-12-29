@@ -90413,7 +90413,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-022"
+		(property "ProjectPN" "SX-C-033"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -119870,7 +119870,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-022"
+		(property "ProjectPN" "SX-C-033"
 			(at 0 0 270)
 			(layer "B.SilkS")
 			(hide yes)

@@ -344,7 +344,7 @@
   "value": "10p C0G",
   "footprint": "Capacitor_SMD:C_0805_2012Metric",
   "props": {
-   "ProjectPN": "SX-C-022"
+   "ProjectPN": "SX-C-033"
   },
   "units": [
    1
@@ -472,7 +472,7 @@
   "value": "10p C0G",
   "footprint": "Capacitor_SMD:C_0805_2012Metric",
   "props": {
-   "ProjectPN": "SX-C-022"
+   "ProjectPN": "SX-C-033"
   },
   "units": [
    1
