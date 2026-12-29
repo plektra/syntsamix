@@ -1,6 +1,6 @@
 # Power decisions
 
-The power board (`hardware/power`): 24 V DC brick input, protection, non-isolated converters to the raw ±20 V chain rails. Chain voltage and power injection (40, 80) are in `system.md`.
+The power board (`hardware/power`): 24 V DC brick input, protection, non-isolated converters to the raw ±20 V chain rails. Chain voltage and power injection (40, 80) are in `chain.md`.
 
 Current rulings (decision 154): each entry says what holds now, with later refinements folded in. The full text (figures, simulations, sources, rejected options) is in `record/power.md` under the same number; read it when a figure or source is needed or before reopening a decision. Decision 100 in the record is the power board's design reference. Numbers are global and never reused. Text marked **[proposed]** still needs the user's confirmation.
 

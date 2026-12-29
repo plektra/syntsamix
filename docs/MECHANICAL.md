@@ -1,6 +1,6 @@
 # Mechanical interface
 
-Status: **[confirmed]** where a decision is named; sections marked *open* are still to settle in a `/system mechanical` session. Decisions behind this file: `decisions/mechanical.md` items 55, 59, 75, 86, 106 to 109, 119 to 121, 160, 162, 176, 188, 201, 203, 205 to 208, 222, 225, 228, 233, 235, 240, 242 and 251; `decisions/power.md` items 168 (power LED), 182 (brick jack), 185 and 186 (power board size and form); `decisions/system.md` item 175 (multi-drop chain cables); `decisions/channel-card.md` item 197 (panel option C); `decisions/system-rules.md` items 118 (jack sizes) and 252 (fader part).
+Status: **[confirmed]** where a decision is named; sections marked *open* are still to settle in a `/system mechanical` session. Decisions behind this file: `decisions/mechanical.md` items 59, 106, 109, 121, 160, 162, 176, 188, 201, 203, 235, 240, 242 and 251; `decisions/panel.md` items 55, 75, 86, 107, 108, 119, 120, 205 to 208, 222, 225, 228 and 233; `decisions/power.md` items 168 (power LED), 182 (brick jack), 185 and 186 (power board size and form); `decisions/chain.md` item 175 (multi-drop chain cables); `decisions/channel-card-filter.md` item 197 (panel option C); `decisions/system-rules.md` items 118 (jack sizes) and 252 (fader part).
 
 The mechanical contract between the boards, the panels and the frame: what every board layout must fit. Changed only by a confirmed decision (invariant 5 in `ARCHITECTURE.md`).
 

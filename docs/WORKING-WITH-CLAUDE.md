@@ -9,7 +9,7 @@ How to run development sessions so the conversation stays small and nothing gets
 | Project overview and rules for Claude | `CLAUDE.md` |
 | Which board is where, order of work | `docs/CONTINUE-FROM-HERE.md` |
 | Every decision, with status and area file | `docs/decisions/INDEX.md` |
-| Decisions by area: current rulings | `docs/decisions/system.md`, `system-rules.md`, `channel-card.md`, `channel-card-parts.md`, `input-module.md`, `master-card.md`, `master-card-sheets.md`, `power.md`, `mechanical.md`, `process.md` |
+| Decisions by area: current rulings | `docs/decisions/system.md`, `chain.md`, `system-rules.md`, `channel-card.md`, `channel-card-filter.md`, `channel-card-parts.md`, `input-module.md`, `master-card.md`, `master-card-sheets.md`, `power.md`, `mechanical.md`, `panel.md`, `process.md` |
 | Decisions by area: full text (figures, sources, rejected options) | `docs/decisions/record/` (same file names; decision 154) |
 | Shared schematic workflow and hard-won rules | `hardware/CLAUDE.md` |
 | One board's specifics and status | `hardware/<board>/CLAUDE.md`, `hardware/<board>/STATUS.md`; checklists, cost levers and value list in `hardware/<board>/CHECKLISTS.md` |
@@ -28,7 +28,7 @@ Claude has no memory between sessions; each role is a kind of session (or sub-ag
 | Role | How you start it | Owns | Decides? |
 |---|---|---|---|
 | **Board designer** | `/board <board> [phase]` | that board's files, its `STATUS.md`, its decision file | proposes; you decide |
-| **Architect** | `/system [topic]` | `docs/ARCHITECTURE.md`, `docs/decisions/system.md`, `CHAIN.md`, `INPUT-MODULE.md`, `MECHANICAL.md`, the root rules, the order of work | proposes; you decide |
+| **Architect** | `/system [topic]` | `docs/ARCHITECTURE.md`, `docs/decisions/system.md` and `chain.md`, `CHAIN.md`, `INPUT-MODULE.md`, `MECHANICAL.md`, the root rules, the order of work | proposes; you decide |
 | **Architecture reviewer** | runs automatically in `/handoff` (sub-agent `architect`) | nothing (read-only) | no; reports conflicts with contracts, budgets and invariants |
 | **Validator** | `/validate <scope> [deep]` (sub-agent `validator`) | its reports in `docs/reviews/` | no; reports findings by severity |
 | **Cost controller** | `/cost <scope> [deep]` (sub-agent `cost-controller`) | its reports in `docs/reviews/` | no; proposes cost levers judged by the live-device principle (decision 135) |

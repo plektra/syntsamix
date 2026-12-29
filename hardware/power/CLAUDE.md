@@ -1,6 +1,6 @@
 # Power board
 
-The power input board (decisions 81, 100), next to the master card. Decisions: `docs/decisions/power.md`; chain voltage and power injection are decisions 40 and 80 in `docs/decisions/system.md`; ribbon pinouts in `docs/CHAIN.md`. Shared workflow: `hardware/CLAUDE.md`. Status: `STATUS.md`.
+The power input board (decisions 81, 100), next to the master card. Decisions: `docs/decisions/power.md`; chain voltage and power injection are decisions 40 and 80 in `docs/decisions/chain.md`; ribbon pinouts in `docs/CHAIN.md`. Shared workflow: `hardware/CLAUDE.md`. Status: `STATUS.md`.
 
 KiCad project `power.kicad_pro`: 24 V brick in, TPS54560 buck to +20 V and inverting buck-boost to −20 V, two power ribbon headers (master, chain 1): the small power module, up to 8 channel cards (decision 185).
 
