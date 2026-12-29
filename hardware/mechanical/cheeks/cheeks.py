@@ -70,14 +70,21 @@ JACK_PADS = 19.5        # across the solder pads
 JACK_SIDE = 20.0        # channel: L and R side by side on a flat row board (decision 242)
 ROW_UNDER = 3.6         # master row boards: PCB and solder tails under the jacks (estimate)
 ROW_PITCH = JACK_H + ROW_UNDER + 0.6
-# --- main output XLR (decision 243): preliminary part Neutrik NC3MD-LX, front-mounted; FACT from Neutrik's drawing
-# ST-NC3MD-LX (19.06.06) except the body diameter, which is scaled off it ---
-XLR_W, XLR_H, XLR_T = 26.0, 31.0, 2.0   # flange across, up, thickness in front of the panel
-XLR_HOLE = 23.6         # panel cutout, at least; fixing holes 19 x 24 mm on one diagonal
-XLR_BODY = 23.5         # over the body's three bumps and the front ring (scaled, not dimensioned)
-XLR_BACK = 20.3         # behind the flange's rear face to the solder cup ends
-XLR_RING = 2.7          # front ring proud of the flange
+# --- main output XLR (decision 244): Neutrik NC3MAV, mounted from behind on its own board; FACT from Neutrik's
+# drawing ST-NC3MAV index C as recorded with the decision, except where marked ---
+XLR_SIDE = 25.3         # square body behind the rear strip
+XLR_HOLE = 22.0         # panel cutout, at least
+XLR_BARREL = 21.6       # front ring through the cutout: DESIGN, just under the cutout (not dimensioned here)
+XLR_RING = 1.1          # front ring proud of the 1.6 mm strip (2.7 ahead of the mounting face)
+XLR_SCREW = 19.8        # two fixing holes of 3.2 mm, this far apart both ways on one diagonal: top left and
+#                         bottom right seen from behind the mixer; screw 2.9 x 8 mm, its head 5.6 x 2.2 ESTIMATED
+XLR_PCB = 24.0          # mounting face to the board's component face
+XLR_BODY = 16.2         # body behind the mounting face: it ends 7.8 mm above the board (hardware/master-xlr)
+XLR_TAIL = 3.5          # pin tails beyond the board's component face
+XLR_PIN = 3.81          # pins from the axis: 1 and 2 beside it, 3 below
+XLR_BOARD = (54.0, 31.0, 16.0)   # XLR board across, up, and its top edge above the axis (hardware/master-xlr)
 XLR_PITCH = 28.0        # between the two connectors
+XLR_EDGE = 16.5         # right connector's axis from the strip's edge (DESIGN, as drawn since decision 243)
 
 # --- PROPOSED: decision 234 construction, not yet confirmed ---
 CHEEK_T = 20.0          # 18-20 mm blank
@@ -179,7 +186,7 @@ def rear_layout(kind, w):
                 ("DIRECT L", w / 2 + JACK_SIDE / 2, ROWS[2], "jack"), ("DIRECT R", w / 2 - JACK_SIDE / 2, ROWS[2], "jack"),
                 ("", 2.9, ROWS[0], "vent9")]
     if kind == "master":
-        xl, xr = 3.5 + XLR_W / 2 + XLR_PITCH, 3.5 + XLR_W / 2
+        xl, xr = XLR_EDGE + XLR_PITCH, XLR_EDGE
         col = [w - 9.9 - JACK_SIDE * k for k in range(4)]       # four columns at the right, 20 mm apart
         out = [("MAIN L", xl, (ROWS[1] + ROWS[2]) / 2, "xlr"), ("MAIN R", xr, (ROWS[1] + ROWS[2]) / 2, "xlr"),
                ("BOOTH L", xl, ROWS[0], "jack"), ("BOOTH R", xr, ROWS[0], "jack"),
@@ -440,17 +447,18 @@ def rear_parts():
                     lbox(x - 6.3, x + 6.3, ui - 14, uo + 1, v - 9.5, v + 9.5)).fuse(
                     lbox(x - 5.0, x + 5.0, uo + 1, uo + 4, v - 8, v)))
                 p = p.cut(lbox(x - 6.45, x + 6.45, ui - 1, uo + 1, v - ROCKER_CUT / 2, v + ROCKER_CUT / 2))
-            elif typ == "xlr":                  # D-size flange in front of the strip, body behind it
+            elif typ == "xlr":                  # NC3MAV behind the strip, its ring through the cutout (decision 244)
                 p = p.cut(ucyl(x, v, XLR_HOLE / 2, ui - 1, uo + 1))
-                f = lbox(x - XLR_W / 2, x + XLR_W / 2, uo, uo + XLR_T, v - XLR_H / 2, v + XLR_H / 2)
-                nuts.append(f.cut(ucyl(x, v, XLR_BODY / 2, uo - 1, uo + XLR_T + 1)))
-                for sx, sv in ((-9.5, 12.0), (9.5, -12.0)):
-                    nuts.append(ucyl(x + sx, v + sv, 2.6, uo + XLR_T, uo + XLR_T + 1.2))
-                shell = ucyl(x, v, XLR_BODY / 2, uo - XLR_BACK, uo + XLR_T + XLR_RING).cut(ucyl(x, v, 8.6, uo - 12, uo + XLR_T + XLR_RING + 1))
-                bodies.append(shell)
-                for a in (90, 210, 330):        # three pins
-                    px, pv = x + 4.6 * math.cos(math.radians(a)), v + 4.6 * math.sin(math.radians(a))
-                    nuts.append(ucyl(px, pv, 1.2, uo - 12, uo + 1))
+                d = XLR_SCREW / 2
+                for sx, sv in ((d, d), (-d, -d)):   # seen from the rear the larger x is on the left
+                    p = p.cut(ucyl(x + sx, v + sv, 1.6, ui - 1, uo + 1))
+                    nuts.append(ucyl(x + sx, v + sv, 2.8, uo, uo + 2.2).cut(ucyl(x + sx, v + sv, 1.1, uo + 1.2, uo + 3)))
+                body = lbox(x - XLR_SIDE / 2, x + XLR_SIDE / 2, ui - XLR_BODY, ui, v - XLR_SIDE / 2, v + XLR_SIDE / 2)
+                body = body.fuse(ucyl(x, v, XLR_BARREL / 2, ui - 1, uo + XLR_RING))
+                bodies.append(body.cut(ucyl(x, v, 8.6, ui - 10, uo + XLR_RING + 1)))
+                for px, pv in ((XLR_PIN, 0), (-XLR_PIN, 0), (0, -XLR_PIN)):     # pins 1, 2, 3 and their tails
+                    nuts.append(ucyl(x + px, v + pv, 1.2, ui - 10, uo).fuse(
+                        ucyl(x + px, v + pv, 0.6, ui - XLR_PCB - XLR_TAIL, ui - 10)))
             elif typ == "switch":               # ground-lift toggle
                 p = p.cut(ucyl(x, v, 3.1, ui - 1, uo + 1))
                 nuts.append(ucyl(x, v, 4.5, uo, uo + 2).fuse(ucyl(x, v, 1.3, uo, uo + 11)))
@@ -462,6 +470,9 @@ def rear_parts():
             for xa, xb, v in ((3.5, 57.5, ROWS[0]), (w - 80.0, w - 40.0, ROWS[0]), (w - 80.0, w - 0.15, ROWS[1]),
                               (w - 80.0, w - 0.15, ROWS[2])):
                 boards.append(lbox(x0 + xa, x0 + xb, ui - 45, ui - 0.5, v - JACK_H / 2 - 1.6, v - JACK_H / 2))
+            bw, bh, top = XLR_BOARD             # the XLR board, parallel to the strip behind both connectors
+            xm, vm = x0 + XLR_EDGE + XLR_PITCH / 2, (ROWS[1] + ROWS[2]) / 2
+            boards.append(lbox(xm - bw / 2, xm + bw / 2, ui - XLR_PCB - 1.6, ui - XLR_PCB, vm + top - bh, vm + top))
         strips.append(p)
     return compound(strips), compound(nuts), compound(bodies), compound(boards)
 
