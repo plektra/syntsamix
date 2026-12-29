@@ -17,6 +17,11 @@ Shield 0.5 mm aluminium on the right relief floor, 499.5 mm from the left inside
 Clear between the two rear rails: 62.2 mm; rear panel 90 deg to the top panels
   three rows (jack height assumed): 58.5 mm, 3.7 mm spare ok
 Channel rear strip 39.8 mm: two jacks side by side over their solder pads 39.5 mm, 0.3 mm spare ok
+Power bay rear strip 34.8 mm, jack and rocker on the bottom row (decision 250), above the bottom rear rail:
+  jack hole: 6.7 mm ok
+  jack screws (M2.5): 2.4 mm ok
+  rocker cutout: 3.5 mm ok
+  exhaust: 46 holes of 3 mm, 3.25 cm2, bars 1.5 mm; 2.4 mm to the strip's edges, 3.4 mm above the legend frame ok
   overlap of rear_jacks and frame: 0.00 mm3
   overlap of rear_jacks and cover: 0.00 mm3
   overlap of rear_boards and frame: 0.00 mm3
