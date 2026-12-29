@@ -70,6 +70,8 @@ JACK_PADS = 19.5        # across the solder pads
 JACK_SIDE = 20.0        # channel: L and R side by side on a flat row board (decision 242)
 ROW_UNDER = 3.6         # master row boards: PCB and solder tails under the jacks (estimate)
 ROW_PITCH = JACK_H + ROW_UNDER + 0.6
+LIFT_PCB, LIFT_PROUD = 24.2, 2.5            # FACT (decision 254): ground-lift button's board behind the rear strip (248,
+                                            # "about"), its cap's face above the strip when released
 # --- main output XLR (decision 244): Neutrik NC3MAV, mounted from behind on its own board; FACT from Neutrik's
 # drawing ST-NC3MAV index C as recorded with the decision, except where marked ---
 XLR_SIDE = 25.3         # square body behind the rear strip
@@ -564,10 +566,12 @@ def rear_parts():
                 for px, pv in ((XLR_PIN, 0), (-XLR_PIN, 0), (0, -XLR_PIN)):     # pins 1, 2, 3 and their tails
                     nuts.append(ucyl(x + px, v + pv, 1.2, ui - 10, uo).fuse(
                         ucyl(x + px, v + pv, 0.6, ui - XLR_PCB - XLR_TAIL, ui - 10)))
-            elif typ == "switch":               # ground-lift toggle
-                p = p.cut(ucyl(x, v, 3.1, ui - 1, uo + 1))
-                nuts.append(ucyl(x, v, 4.5, uo, uo + 2).fuse(ucyl(x, v, 1.3, uo, uo + 11)))
-                bodies.append(lbox(x - 6.5, x + 6.5, ui - 12, ui, v - JACK_H / 2, v + JACK_H / 2))
+            elif typ == "switch":               # ground-lift button: GPBS850L on the upright board, tall cap (decision 254)
+                p = p.cut(lbox(x - 4.2, x + 4.2, ui - 1, uo + 1, v - 4.2, v + 4.2))             # 8.4 mm square hole
+                cap = lbox(x - 4.0, x + 4.0, ui - LIFT_PCB + 11.2, uo + LIFT_PROUD, v - 4.0, v + 4.0)
+                bodies.append(cap.fuse(lbox(x - 5.0, x + 5.0, ui - 1.3, ui - 0.3, v - 5.0, v + 5.0)))    # captive flange
+                bodies.append(lbox(x - 4.25, x + 4.25, ui - LIFT_PCB, ui - LIFT_PCB + 8.5, v - 4.25, v + 4.25))
+                boards.append(lbox(x - 8.0, x + 8.0, ui - LIFT_PCB - 1.6, ui - LIFT_PCB, v - 8.0, v + 8.0))
         if kind == "channel":                   # two flat row boards: inputs above direct outputs (decisions 241, 242)
             for v in ROWS[1:]:
                 boards.append(lbox(x0 + 0.15, x0 + w - 0.15, ui - 45, ui - 0.5, v - JACK_H / 2 - 1.6, v - JACK_H / 2))

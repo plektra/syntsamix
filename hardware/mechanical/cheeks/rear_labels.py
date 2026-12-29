@@ -16,8 +16,8 @@ each connector keeps only the last word of its legend (DIRECT OUT, with L and R 
 has one, and the pairs with mono normalling say L/MONO (decisions 21, 24).
 
 Small print, facts from the decisions: the XLR pins under MAIN OUT (244), the brick plug's pins under the power
-frame (100), balanced or not under the key (SPEC; SC IN is tip only, 163). The ends of the ground-lift toggle
-(LIFT up, GND down) are PROPOSED: nothing rules how the switch is turned.
+frame (100), balanced or not under the key (SPEC; SC IN is tip only, 163). The ground-lift button (decision 254) is
+bonded when out and lifts when pressed in: the line under it says so, wording PROPOSED.
 """
 import json
 import os
@@ -50,7 +50,7 @@ GROUPS = {
     "bay": [(("24 V DC", "POWER"), "in", None)],
 }
 DC = "24 V DC"              # drawn as 24 V and the direct current symbol
-TOGGLE = ("LIFT", "GND")    # above and below the ground-lift switch
+LIFT_NOTE = "IN: LIFT"       # under the ground-lift button (decision 254: out = bonded, in = lift)
 XLR_PINS = "1 GND · 2 HOT · 3 COLD"
 DC_PINS = ("PINS 1, 4: +24 V", "PINS 2, 3: 0 V")
 BALANCE = ("IN AND OUT JACKS: BALANCED TRS, TS OK", "SC IN: UNBALANCED TS")
@@ -126,8 +126,7 @@ def strip_svg(kind, w, rear, items):
                 text = "L/MONO"                          # wider: a little outward, clear of the title
                 x += 2.5 if dx < (f["x0"] + f["x1"]) / 2 else -2.5
         if typ == "switch":
-            white.append(legend(TOGGLE[0], X(dx), Y(v + 5.3), SMALL - 0.2))
-            white.append(legend(TOGGLE[1], X(dx), Y(v - 6.9), SMALL - 0.2))
+            white.append(legend(LIFT_NOTE, X(dx), Y(v - 6.9), SMALL - 0.2))
         (cut if f and f["way"] == "out" else white).append(legend(text, x, y))
     for f in fr:
         if f["title"]:
