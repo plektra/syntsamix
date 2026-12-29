@@ -96,11 +96,15 @@ async function main() {
 
   // frame parts and cheeks
   const parts = {};
-  for (const [name, r] of Object.entries(mesh)) {
-    let g = new THREE.BufferGeometry();
+  const solid = r => {
+    const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(r.v, 3));
     g.setIndex(r.i);
-    g = toCreasedNormals(g, .6);
+    return toCreasedNormals(g, .6);
+  };
+  for (const [name, r] of Object.entries(mesh)) {
+    if (name.startsWith('shape_')) continue;     // the caps, drawn once each: placed with the controls below
+    let g = solid(r);
     let m = M[name];
     if (name.startsWith('cheek_') && name !== 'cheek_screws') {
       const side = name.slice(6); m = ['side', 'top', 'end'].map(k => new THREE.MeshPhysicalMaterial({map: tex[`oak-${side}-${k}.jpg`], roughness: .55, clearcoat: .2, clearcoatRoughness: .45}));
@@ -155,23 +159,12 @@ async function main() {
     return new THREE.ExtrudeGeometry(s, {depth: z - 2 * e, bevelSize: e, bevelThickness: e, bevelSegments: 2, curveSegments: 5}).translate(0, 0, e);
   };
   const turned = (pts, seg = 40) => upright(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), seg));
-  const grip = (r0, r1, h, n, depth) => {      // fluted knob body, flat top
-    const s = new THREE.Shape(), N = n * 4;
-    for (let i = 0; i <= N; i++) { const t = i / N * 2 * Math.PI, r = r0 - (i % 4 < 2 ? 0 : depth); s[i ? 'lineTo' : 'moveTo'](r * Math.cos(t), r * Math.sin(t)); }
-    const g = new THREE.ExtrudeGeometry(s, {depth: h, bevelEnabled: false}), p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) { const k = 1 - (1 - r1 / r0) * p.getZ(i) / h; p.setX(i, p.getX(i) * k); p.setY(i, p.getY(i) * k); }
-    g.computeVertexNormals(); return g;
-  };
+  const cap = k => once('shape_' + k, () => solid(mesh['shape_' + k]));     // from cheeks.py, z from the panel's face
   const T = U.thick;
   for (const [kind, x, u, col] of U.controls) {
     if (kind === 'pot' || kind === 'big') {
-      const b = kind === 'big', R = b ? 9.5 : 6, r = b ? 8 : 4.8, r1 = b ? 6.6 : 4, h = b ? 12.5 : 13;
-      const m = once('k' + col, () => mat(KNOB[col], .42));
-      place(kind + 's' + col, once(kind + 's', () => turned([[0, 0], [R, 0], [R, 2], [r + .3, 3], [0, 3]])), m, x, u, T + 1);
-      place(kind + 'g' + col, once(kind + 'g', () => grip(r, r1, h, b ? 18 : 30, b ? .45 : .22)), m, x, u, T + 4);
-      const wd = b ? .75 : .6;
-      place(kind + 'p', once(kind + 'p', () => box(wd, r1 - .8, .12).translate(0, r1 / 2 + .2, 0)), M.white, x, u, T + 4 + h);
-      place(kind + 'q', once(kind + 'q', () => box(wd, R - r - .3, .12).translate(0, (R + r) / 2, 0)), M.white, x, u, T + 3.2);
+      place(kind + col, cap(kind), once('k' + col, () => mat(KNOB[col], .42)), x, u, T);
+      place(kind + 'p', cap(kind + '_mark'), M.white, x, u, T);
     } else if (kind === 'button') place('b' + col, once('b', () => box(8, 8, 2.5, 1.4)), once('mb' + col, () => mat(LED[col], .35, 0, {emissive: LED[col], emissiveIntensity: .04})), x, u, T);
     else if (kind === 'jack35' || kind === 'jack63') {
       const r = kind === 'jack35' ? 4 : 6.5, i = kind === 'jack35' ? 1.8 : 3.2, h = kind === 'jack35' ? 2 : 2.4;
@@ -179,9 +172,9 @@ async function main() {
       place(kind + 'h', once(kind + 'h', () => new THREE.CircleGeometry(i, 24)), M.dark, x, u, T + .3);
     } else if (kind === 'fader') {
       place('slot', once('slot', () => box(4.5, 65, .05)), M.dark, x, u, T);
-      place('lever', once('lever', () => box(4, .9, 6)), M.nut, x, u + 15, T);
-      place('f' + col, once('f', () => box(7.9, 10.1, 12.15, 1.6)), once('mf' + col, () => mat(FADER[col], .5)), x, u + 15, T + 1);
-      place('fl', once('fl', () => box(6.1, .45, .1)), M.dark, x, u + 15, T + 13.15);
+      place('lever', once('lever', () => box(.9, 4, 4)), M.nut, x, u + 15, T - 2);
+      place('f' + col, cap('fader'), once('mf' + col, () => mat(FADER[col], .5)), x, u + 15, T);
+      place('fl', cap('fader_mark'), M.dark, x, u + 15, T);
     } else if (kind === 'led') {
       place('bz', once('bz', () => box(5, 6, .06)), M.bezel, x, u, T);
       place('l' + col, once('l', () => box(4, 4.5, .12)), once('ml' + col, () => mat(LED[col], .4, 0, {emissive: LED[col], emissiveIntensity: .25})), x, u, T);

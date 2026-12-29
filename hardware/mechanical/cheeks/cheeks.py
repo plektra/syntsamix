@@ -333,6 +333,110 @@ def master_controls():
     return out
 
 
+# --- knobs and fader cap (decision 208), each drawn once about its own axis, z = 0 at its underside ---
+# FACT: Thonk's page figures and Sifam drawing 05/LK080 issue 03 (the Sleek cap, linked from Thonk's page).
+# ESTIMATED: read off Thonk's product photos; Thonk gives no drawing of the knobs. Measure a sample.
+KNOB_GAP = 1.0                          # DESIGN: knob underside above the panel
+DAVIES_D, DAVIES_H = 12.0, 16.0         # FACT (Thonk 1900h clone, T18): base diameter, height
+DAVIES_TOP = 11.0                       # ESTIMATED: across the ridges at the top
+DAVIES_FLUTES = 10                      # ESTIMATED: count them on a sample
+DAVIES_FLUTE_R, DAVIES_FLUTE_DEEP = 1.8, 0.6    # ESTIMATED: groove radius, depth at the top
+DAVIES_SMOOTH = 4.5                     # ESTIMATED: the grooves run out this far above the underside
+DAVIES_LINE = (0.8, 1.0, 4.4)           # ESTIMATED: pointer width, from and to radius (top face only)
+MXR_D, MXR_H = 19.0, 15.5               # FACT (Thonk Mini MXR, T18): skirt diameter, height
+MXR_SKIRT_H = 2.5                       # ESTIMATED: plain round skirt with an upright rim
+MXR_GRIP, MXR_TOP = 16.2, 15.4          # ESTIMATED: across the ridges above the skirt and at the top
+MXR_FLUTES = 10                         # ESTIMATED: count them on a sample
+MXR_FLUTE_R, MXR_FLUTE_DEEP = 6.0, 0.75  # ESTIMATED: broad shallow grooves over the grip's whole height
+MXR_LINE = (1.0, 1.5, 7.0)              # ESTIMATED: pointer width, from and to radius (top face)
+MXR_DOT = (1.1, 8.8)                    # ESTIMATED: dot on the skirt, diameter and radius
+SLEEK_W, SLEEK_L, SLEEK_H = 7.9, 10.1, 12.15    # FACT (Thonk's page): across the slot, along the travel, height
+SLEEK_BAND = 3.0                        # FACT (drawing): straight band at the foot of the two finger faces
+SLEEK_DISH_R = 20.5                     # FACT (drawing): the finger faces' hollow above the band
+SLEEK_TOP_L = 5.2                       # FACT (drawing 5.00 on the core; the outline is drawn a little outside it)
+SLEEK_TAPER = math.radians(2.0)         # FACT (drawing): 4 deg included, each pair of faces
+SLEEK_EDGE = 0.3                        # FACT (drawing): outer edge radius
+SLEEK_LINE = 1.0                        # ESTIMATED: line across the top, square to the travel
+LEVER = (0.9, 4.0)                      # FACT (decision 208): fader lever, across the slot and along the travel
+
+
+def _flat_edges(s, z):
+    return [e for e in s.Edges if e.BoundBox.ZLength < 1e-6 and abs(e.BoundBox.ZMin - z) < 1e-6]
+
+
+def _flutes(body, n, rc, z0, d0, z1, d1):
+    """Cut n round grooves into a turned body: the groove axis stands d0 from the knob's axis at height z0 and d1 at
+    z1, so a groove may fade out where its axis leans away from the surface. A ridge, not a groove, faces +y."""
+    k = (d1 - d0) / (z1 - z0)
+    za, zb = z0 - 2.0, z1 + 1.0
+    a, b = V(d0 + k * (za - z0), 0, za), V(d1 + k * (zb - z1), 0, zb)
+    cut = Part.makeCylinder(rc, (b - a).Length, a, b - a)
+    for i in range(n):
+        c = cut.copy()
+        c.rotate(V(0, 0, 0), V(0, 0, 1), 90.0 + (i + 0.5) * 360.0 / n)
+        body = body.cut(c)
+    return body
+
+
+def davies():
+    """Thonk Davies 1900h clone: (body, pointer). One tapered body, its grooves fading out above a smooth foot."""
+    r0, r1, h = DAVIES_D / 2, DAVIES_TOP / 2, DAVIES_H
+    body = Part.makeCone(r0, r1, h)
+    body = body.makeFillet(0.7, _flat_edges(body, h))
+    rz = r0 - (r0 - r1) * DAVIES_SMOOTH / h
+    body = _flutes(body, DAVIES_FLUTES, DAVIES_FLUTE_R, DAVIES_SMOOTH, rz + DAVIES_FLUTE_R,
+                   h, r1 + DAVIES_FLUTE_R - DAVIES_FLUTE_DEEP)
+    w, a, b = DAVIES_LINE
+    return body, Part.makeBox(w, b - a, 0.25, V(-w / 2, a, h - 0.2))
+
+
+def mini_mxr():
+    """Thonk Mini MXR: (body, pointer and dot). Round skirt, fluted grip with a slight taper, flat top."""
+    r, h, hs = MXR_D / 2, MXR_H, MXR_SKIRT_H
+    skirt = Part.makeCylinder(r, hs)
+    skirt = skirt.makeFillet(0.5, _flat_edges(skirt, hs))
+    g0, g1 = MXR_GRIP / 2, MXR_TOP / 2
+    grip = Part.makeCone(g0, g1, h - hs, V(0, 0, hs))
+    grip = grip.makeFillet(0.5, _flat_edges(grip, h))
+    d = MXR_FLUTE_R - MXR_FLUTE_DEEP
+    grip = _flutes(grip, MXR_FLUTES, MXR_FLUTE_R, hs, g0 + d, h, g1 + d)
+    w, a, b = MXR_LINE
+    dd, dr = MXR_DOT
+    mark = Part.makeBox(w, b - a, 0.25, V(-w / 2, a, h - 0.2)).fuse(Part.makeCylinder(dd / 2, 0.25, V(0, dr, hs - 0.2)))
+    return skirt.fuse(grip).removeSplitter(), mark
+
+
+def sleek():
+    """Sifam Sleek fader cap (drawing 05/LK080): (body, line). x across the slot, y along the travel."""
+    h, t = SLEEK_H, math.tan(SLEEK_TAPER)
+    y0, yt = SLEEK_L / 2, SLEEK_TOP_L / 2
+    ya = y0 - SLEEK_BAND * t                            # top of the straight band
+    cx, cz = yt - ya, h - SLEEK_BAND                    # chord of the hollow
+    c = math.hypot(cx, cz)
+    sag = SLEEK_DISH_R - math.sqrt(SLEEK_DISH_R ** 2 - c * c / 4)
+    my, mz = (ya + yt) / 2 - sag * cz / c, (SLEEK_BAND + h) / 2 + sag * cx / c     # arc's middle, toward the lever
+
+    def P(y, z):
+        return V(0, y, z)
+
+    edges = [Part.makeLine(P(-y0, 0), P(y0, 0)), Part.makeLine(P(y0, 0), P(ya, SLEEK_BAND)),
+             Part.Arc(P(ya, SLEEK_BAND), P(my, mz), P(yt, h)).toShape(), Part.makeLine(P(yt, h), P(-yt, h)),
+             Part.Arc(P(-yt, h), P(-my, mz), P(-ya, SLEEK_BAND)).toShape(), Part.makeLine(P(-ya, SLEEK_BAND), P(-y0, 0))]
+    body = Part.Face(Part.Wire(edges)).extrude(V(SLEEK_W + 2, 0, 0))
+    body.translate(V(-SLEEK_W / 2 - 1, 0, 0))
+    x0, xt = SLEEK_W / 2, SLEEK_W / 2 - h * t
+    side = Part.Face(Part.makePolygon([V(-x0, 0, 0), V(x0, 0, 0), V(xt, 0, h), V(-xt, 0, h), V(-x0, 0, 0)]))
+    side = side.extrude(V(0, SLEEK_L + 2, 0))
+    side.translate(V(0, -SLEEK_L / 2 - 1, 0))
+    body = body.common(side)
+    try:
+        body = body.makeFillet(SLEEK_EDGE, [e for e in body.Edges if e.BoundBox.ZMax > 0.01])
+    except Part.OCCError:
+        pass
+    return body, Part.makeBox(2 * xt - 0.1, SLEEK_LINE, 0.25, V(-xt + 0.05, -SLEEK_LINE / 2, h - 0.2))
+
+
+SHAPES = {}                 # the three caps and their marks about their own axes, for web/ (filled by controls())
 SCENE = []                  # every control as [kind, x, u, colour], for web/ (filled by controls())
 
 
@@ -347,6 +451,10 @@ def controls():
         return x0 + CARD_U0 + ucard, CARD_GAP + d    # (x, u)
 
     top = PANEL_T
+    for key, f in (("pot", davies), ("big", mini_mxr), ("fader", sleek)):
+        body, mark = f()
+        SHAPES[key] = body.translated(V(0, 0, KNOB_GAP))
+        SHAPES[key + "_mark"] = mark.translated(V(0, 0, KNOB_GAP))
     for x0, w, kind in panel_spans():
         if kind == "channel":
             items = CH + [("fader", FADER_D, FADER_U, "grey")]
@@ -368,15 +476,10 @@ def controls():
         for kind_i, d, uc, arg in items:
             x, u = at(x0, d, uc)
             SCENE.append([kind_i, round(x, 3), round(u, 3), arg])
-            if kind_i == "pot":                 # Davies 1900h clone: 12 mm at the base, 16 mm tall
-                k = Part.makeCone(4.8, 4.0, 13.0, V(x, u, top + 4.0))
-                k = k.fuse(Part.makeCone(6.0, 5.6, 3.0, V(x, u, top + 1.0)))
-                add("knob_" + arg, T(k))
-                add("pointers", T(Part.makeBox(0.6, 3.2, 0.1, V(x - 0.3, u + 0.7, top + 17.0))))
-            elif kind_i == "big":               # Mini MXR, 19 mm, 15.5 mm tall
-                add("knob_" + arg, T(Part.makeCone(8.0, 6.6, 12.5, V(x, u, top + 4.0)).fuse(
-                    Part.makeCone(9.5, 9.0, 3.0, V(x, u, top + 1.0)))))
-                add("pointers", T(Part.makeBox(0.75, 5.2, 0.1, V(x - 0.375, u + 1.1, top + 16.5))))
+            if kind_i in ("pot", "big"):        # Davies 1900h clone; Mini MXR on CUTOFF
+                body, mark = SHAPES[kind_i], SHAPES[kind_i + "_mark"]
+                add("knob_" + arg, T(body.translated(V(x, u, top))))
+                add("pointers", T(mark.translated(V(x, u, top))))
             elif kind_i == "button":            # 8 mm printed cap, 2.5 mm proud
                 b = Part.makeBox(8.0, 8.0, 2.5, V(x - 4, u - 4, top))
                 try:
@@ -391,7 +494,9 @@ def controls():
             elif kind_i == "fader":             # slot 4.5 x 65, cap at 0 dB (75 % of travel)
                 add("slots", T(Part.makeBox(4.5, 65.0, 0.02, V(x - 2.25, u - 32.5, top))))
                 uf = u - TRAVEL / 2 + 0.75 * TRAVEL
-                add("fader_" + arg, T(Part.makeBox(7.9, 10.1, 12.15, V(x - 3.95, uf - 5.05, top + 1.0))))
+                add("nuts", T(Part.makeBox(LEVER[0], LEVER[1], 6.0, V(x - LEVER[0] / 2, uf - LEVER[1] / 2, top - 2.0))))
+                add("fader_" + arg, T(SHAPES["fader"].translated(V(x, uf, top))))
+                add("fader_line", T(SHAPES["fader_mark"].translated(V(x, uf, top))))
             elif kind_i == "power":             # 3 mm LED in its clip (decision 168)
                 add("nuts", T(Part.makeCylinder(3.05, 0.8, V(x, u, top)).cut(Part.makeCylinder(1.6, 2, V(x, u, top - 0.5)))))
                 add("led_" + arg, T(Part.makeCylinder(1.5, 1.6, V(x, u, top))))
@@ -550,7 +655,7 @@ FINISH = {   # colour (sRGB 0..1); render_blender.py keys its materials on the s
     "knob_mustard": (0.71, 0.54, 0.16), "knob_forest": (0.18, 0.32, 0.21),
     "cap_white": (0.92, 0.92, 0.90), "cap_green": (0.45, 0.80, 0.55), "cap_yellow": (0.95, 0.82, 0.35),
     "cap_red": (0.92, 0.40, 0.36),
-    "fader_grey": (0.55, 0.56, 0.58), "fader_white": (0.92, 0.92, 0.90),
+    "fader_grey": (0.55, 0.56, 0.58), "fader_white": (0.92, 0.92, 0.90), "fader_line": (0.04, 0.04, 0.04),
     "led_red": (0.88, 0.28, 0.25), "led_yellow": (0.90, 0.74, 0.23), "led_green": (0.27, 0.71, 0.42),
     "led_white": (0.93, 0.92, 0.90),
 }
@@ -578,7 +683,7 @@ def main():
     every = dict(parts, cheek_left=cl, cheek_right=cr)
     compound(list(every.values())).exportStep(os.path.join(OUT, "assembly.step"))
     for name, s in every.items():                       # meshes for render_blender.py, in metres-free mm
-        mesh = MeshPart.meshFromShape(Shape=s, LinearDeflection=0.05 if name.startswith("cheek") else 0.1,
+        mesh = MeshPart.meshFromShape(Shape=s, LinearDeflection=0.05 if name.startswith("cheek") else 0.03 if name[:5] in ("knob_", "fader") else 0.1,
                                       AngularDeflection=0.2, Relative=False)
         mesh.write(os.path.join(OUT, "build", f"{name}.stl"))
 
@@ -628,6 +733,10 @@ def web(every):
         mesh = MeshPart.meshFromShape(Shape=every[name], LinearDeflection=0.05, AngularDeflection=0.2, Relative=False)
         pts, tri = mesh.Topology
         recs.append({"name": name, "v": [round(c, 2) for p in pts for c in p], "i": [k for t in tri for k in t]})
+    for name, s in SHAPES.items():                      # caps about their own axes, z from the panel's top face
+        mesh = MeshPart.meshFromShape(Shape=s, LinearDeflection=0.02, AngularDeflection=0.15, Relative=False)
+        pts, tri = mesh.Topology
+        recs.append({"name": "shape_" + name, "v": [round(c, 3) for p in pts for c in p], "i": [k for t in tri for k in t]})
     with open(os.path.join(out, "scene.json"), "w") as f:
         f.write("[\n" + ",\n".join(json.dumps(r, separators=(",", ":")) for r in recs) + "\n]\n")
     for side in ("left", "right"):

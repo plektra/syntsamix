@@ -23,7 +23,7 @@ import oak  # noqa: E402  (numpy is not needed for the constants)
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAMPLES = int(ARGS[ARGS.index("--samples") + 1]) if "--samples" in ARGS else 96
-VIEWS = ARGS[ARGS.index("--views") + 1].split(",") if "--views" in ARGS else ["hero", "top", "side", "rear", "legends", "jacks", "frame"]
+VIEWS = ARGS[ARGS.index("--views") + 1].split(",") if "--views" in ARGS else ["hero", "top", "side", "rear", "legends", "knobs", "fader", "jacks", "frame"]
 RES = (1800, 1100)
 SCALE = int(ARGS[ARGS.index("--percent") + 1]) if "--percent" in ARGS else 100
 MM = 0.001
@@ -212,6 +212,7 @@ def materials():
         mats["cap_" + k] = principled("cap_" + k, c, 0.3)
     mats["fader_grey"] = principled("fader_grey", (0.50, 0.51, 0.53), 0.45)
     mats["fader_white"] = principled("fader_white", (0.92, 0.92, 0.90), 0.45)
+    mats["fader_line"] = principled("fader_line", (0.03, 0.03, 0.03), 0.5)
     leds = {"red": (0.95, 0.25, 0.20), "yellow": (0.95, 0.75, 0.20), "green": (0.25, 0.85, 0.40),
             "white": (0.95, 0.95, 0.92)}
     for k, c in leds.items():
@@ -230,7 +231,7 @@ def load(mats):
         o.name = name
         bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)   # object space = world, metres
         o.data.materials.append(mats.get(name, mats["frame"]))
-        if name.startswith("cheek_") or name.startswith("knob_") or name in ("feet",):
+        if name.startswith(("cheek_", "knob_", "fader_")) or name in ("feet",):
             bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
         objs[name] = o
     return objs
@@ -318,6 +319,13 @@ def camera(sc, loc, target, lens=50):
     cam.data.dof.use_dof = False
 
 
+def _at(kind, dx=0.0, du=0.0, dv=0.0):
+    """A point near the first control of a kind (cheeks.py axes): dx across, du up the panel, dv off its face."""
+    _, x, u, _ = next(c for c in UNIT["controls"] if c[0] == kind)
+    a, u, v = UNIT["slope"], u + du, UNIT["thick"] + dv
+    return (x + dx, u * math.cos(a) - v * math.sin(a), u * math.sin(a) + v * math.cos(a) + UNIT["z0"])
+
+
 VIEW = {   # camera position and target, mm in cheeks.py axes; objects hidden
     "hero": ((-300, -560, 470), (W / 2 - 5, 160, 5), 45, ()),
     "top": ((W / 2, 40, 1050), (W / 2, 164, 25), 53, ()),
@@ -325,6 +333,8 @@ VIEW = {   # camera position and target, mm in cheeks.py axes; objects hidden
     "rear": ((W + 230, 900, 330), (W / 2 + 50, 300, 30), 40, ()),
     "legends": ((W - 22, 597, 168), (W - 98, 345, 42), 50, ()),         # the master's rear strip, close, in the rear view's direction
     "jacks": ((W + 160, 800, 230), (W / 2 + 70, 330, 40), 36, ("rear_strips", "rear_nuts", "rear_print_")),
+    "knobs": (_at("big", -72, -112, 122), _at("big", 5, -14, 6), 75, ()),      # the first channel's filter section, close
+    "fader": (_at("fader", -70, -75, 95), _at("fader", 0, 12, 6), 85, ()),   # its fader cap, close
     "frame": ((-300, 0, 175), (W - 130, 180, 22), 22, ("panels", "rear_print_", "rear_strips", "rear_nuts", "rear_jacks", "rear_boards", "cheek_left", "cheek_screws", "feet") + CONTROLS),
 }
 
