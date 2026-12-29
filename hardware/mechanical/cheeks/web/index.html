@@ -172,7 +172,7 @@ async function main() {
       place(kind + 'h', once(kind + 'h', () => new THREE.CircleGeometry(i, 24)), M.dark, x, u, T + .3);
     } else if (kind === 'fader') {
       place('slot', once('slot', () => box(4.5, 65, .05)), M.dark, x, u, T);
-      place('lever', once('lever', () => box(.9, 4, 4)), M.nut, x, u + 15, T - 2);
+      place('lever', once('lever', () => box(1.2, 4, 11.4)), M.nut, x, u + 15, T - 2);
       place('f' + col, cap('fader'), once('mf' + col, () => mat(FADER[col], .5)), x, u + 15, T);
       place('fl', cap('fader_mark'), M.dark, x, u + 15, T);
     } else if (kind === 'led') {

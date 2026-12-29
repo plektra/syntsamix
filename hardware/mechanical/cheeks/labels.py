@@ -54,11 +54,11 @@ def channel(x0):
     for i, (lab, _) in enumerate(pr.METER):
         o.append(f'<text x="{X(pr.METER_U) + 3.4}" y="{Y(METER_CLIP - 6 * i) + 0.75}" class="sca">{lab}</text>')
     fx = X(pr.FADER_U)
-    o.append(f'<path d="M{fx - 3.4} {Y(27)}V{Y(87)}" class="tick"/>')
+    o.append(f'<path d="M{fx - pr.FADER_RAIL} {Y(27)}V{Y(87)}" class="tick"/>')
     for lab, pc in pr.FADER:
         y = Y(27 + 0.6 * pc)
-        o.append(f'<path d="M{fx - 3.4} {y}h{-2.6 if lab == "0" else -1.5}" class="tick"/>'
-                 f'<text x="{fx - 6.6}" y="{y + 0.75}" class="sca" text-anchor="end">{lab}</text>')
+        o.append(f'<path d="M{fx - pr.FADER_RAIL} {y}h{-2.6 if lab == "0" else -1.5}" class="tick"/>'
+                 f'<text x="{fx - pr.FADER_RAIL - 3.2}" y="{y + 0.75}" class="sca" text-anchor="end">{lab}</text>')
     return "".join(o)
 
 

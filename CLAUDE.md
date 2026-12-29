@@ -63,7 +63,7 @@ hardware/        CLAUDE.md: shared schematic workflow; each board has CLAUDE.md 
   libs/          shared symbols (syntsamix.kicad_sym) and footprints
   master/        KiCad project (compressor, master, outputs)
   master-xlr/    KiCad project (passive board for the two main output XLRs, decision 244)
-  mechanical/    FreeCAD scripts with their outputs: printed parts (button cap), the oak cheeks concept model with renders and a 3D page
+  mechanical/    FreeCAD scripts with their outputs: printed parts (button cap, fader cap), the oak cheeks concept model with renders and a 3D page
   power/         KiCad project (24 V brick input, non-isolated converters to ±20 V; decisions 81, 100)
 simulation/      ngspice model, filter results, breadboard plan, BOM and order files
 ```
