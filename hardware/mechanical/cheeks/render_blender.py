@@ -4,7 +4,7 @@
 
 Run cheeks.py first (it writes the meshes to build/), then:
 
-    /Applications/Blender.app/Contents/MacOS/Blender -b -P render_blender.py [-- --samples 96 --views hero,top,side,rear,jacks,frame]
+    /Applications/Blender.app/Contents/MacOS/Blender -b -P render_blender.py [-- --samples 96 --views hero,top,side,rear,legends,jacks,frame]
 
 Writes renders/<view>.png next to this file. The oak is a 3D shader built from the recipe in oak.py: growth rings
 around a pith axis that runs front to back, so the side faces show flat-sawn grain and the ends show end grain.
@@ -23,7 +23,7 @@ import oak  # noqa: E402  (numpy is not needed for the constants)
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAMPLES = int(ARGS[ARGS.index("--samples") + 1]) if "--samples" in ARGS else 96
-VIEWS = ARGS[ARGS.index("--views") + 1].split(",") if "--views" in ARGS else ["hero", "top", "side", "rear", "jacks", "frame"]
+VIEWS = ARGS[ARGS.index("--views") + 1].split(",") if "--views" in ARGS else ["hero", "top", "side", "rear", "legends", "jacks", "frame"]
 RES = (1800, 1100)
 SCALE = int(ARGS[ARGS.index("--percent") + 1]) if "--percent" in ARGS else 100
 MM = 0.001
@@ -323,6 +323,7 @@ VIEW = {   # camera position and target, mm in cheeks.py axes; objects hidden
     "top": ((W / 2, 40, 1050), (W / 2, 164, 25), 53, ()),
     "side": ((-560, 40, 95), (-10, 175, 25), 45, ()),
     "rear": ((W + 230, 900, 330), (W / 2 + 50, 300, 30), 40, ()),
+    "legends": ((W - 22, 597, 168), (W - 98, 345, 42), 50, ()),         # the master's rear strip, close, in the rear view's direction
     "jacks": ((W + 160, 800, 230), (W / 2 + 70, 330, 40), 36, ("rear_strips", "rear_nuts", "rear_print_")),
     "frame": ((-300, 0, 175), (W - 130, 180, 22), 22, ("panels", "rear_print_", "rear_strips", "rear_nuts", "rear_jacks", "rear_boards", "cheek_left", "cheek_screws", "feet") + CONTROLS),
 }
