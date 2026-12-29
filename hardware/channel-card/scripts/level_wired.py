@@ -97,7 +97,7 @@ audio("R",50,147.32,v(9),v(7),("U92022",2,(6,5,7)),("U92032",2,(6,5,7)),False)
 
 # ------------------------------------------------------------- fader law
 fv=s.place("Device","R_Potentiometer_MountingPin","RV201","10k lin FADER",45.72,210.82,0,fp="Potentiometer_THT:Potentiometer_Bourns_PTA6043_Single_Slide",
-           props=P("SX-POT-001",Manufacturer="Bourns",MPN="PTA6043-2015DPB103",Note="Pin 1 = bottom of travel (datasheet: output rises from terminal 1)"))
+           props=P("SX-POT-019",Manufacturer="Same Sky",MPN="PTNS2-6015M-B10",Supplier="Mouser",SupplierPN="179-PTNS2-6015M-B10",Note="Pin 1 = bottom of travel (datasheet: output rises from terminal 1). Prototype part, 10,000 cycles: a longer-life fader on the same holes for the product (decisions 252, 253)"))
 s.wire(fv(1),up(fv(1),5.08)); s.power("-15V",up(fv(1),5.08),180)
 s.wire(fv(3),dn(fv(3),5.08)); gnd(dn(fv(3),5.08))
 # fader frame tabs (MP) to AGND through bridged solder jumper JP201, cut for a metal panel (decision 210)

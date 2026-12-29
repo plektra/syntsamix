@@ -58,6 +58,8 @@ A top panel draft, drawn only: `scripts/panel_draft.py`, shown beside two channe
 
 ## For /system
 
+- **Fader RV701, from the channel card session 2026-12-29 (decision 253):** the channel prototype's fader is the Same Sky PTNS2-6015M-B10 (SX-POT-019: 15 mm metal lever, −10 to +75 °C, the hole pattern of the footprint as drawn, 10,000 cycles, marked for a later substitute), because the TT PS60-1 of decision 252 is stocked only with a 10 mm lever, which the user ruled out; its 15 and 17.3 mm levers are orders of 600 pieces or more. RV701 still carries SX-POT-001 (Bourns PTA6043, +50 °C). Open for /system and then a master schematic session: the same Same Sky part for RV701 on the prototype (fields only, same footprint; `scripts/master_out_wired.py` and its reference), and the fader row of `docs/MECHANICAL.md`. The Sifam Sleek cap is left about 1 mm short of home on a 15 mm lever (`hardware/channel-card/CHECKLISTS.md`).
+
 - **Settled by /system 2026-12-29 (decision 252):** the fader RV701 becomes the TT Electronics PS60-1 (−10 to +70 °C; the PTA6043 was rated to +50 °C against the 57 °C design air), a drop-in on the same footprint by its drawing. The channel card session chooses the order code and registers the part; this board then sets RV701's BOM fields to it and rechecks the lever height and the white cap on the master panel.
 
 - **From the channel card, 2026-12-29 (decision 249), to check in a master session:** the channel's 10 µF coupling pairs (5 µF) gave −1.9 dB at 20 Hz where they worked into 3k9 and about 3.2k, not the 10k that decision 161 assumed. The master's pairs (decision 172) have not been checked against their real loads; SPEC section 5's ±0.5 dB applies to the whole path. `simulation/response/run.py` is the channel's model.

@@ -7,7 +7,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | [system.md](system.md) | System scope, signal levels, buses, cross-board functions, chain and grounding |
 | [system-rules.md](system-rules.md) | Project-wide rules: jack sizes (118), RoHS (122), shared jack part (132), cost principle (135), REACH (213) |
 | [channel-card.md](channel-card.md) | Channel card |
-| [channel-card-parts.md](channel-card-parts.md) | Channel card: part and mechanical choices (110-115, 117, 161, 229) |
+| [channel-card-parts.md](channel-card-parts.md) | Channel card: part and mechanical choices (110-115, 117, 161, 229, 253) |
 | [input-module.md](input-module.md) | Input module |
 | [master-card.md](master-card.md) | Master/compressor card: scope and part choices (125: DRV135, 150: hand-soldered ICs) |
 | [master-card-sheets.md](master-card-sheets.md) | Master/compressor card: sheet implementations (87-95, 103, 104, 126-128, 131, 138, 144, 146-149, 163, 172-174, 177, 199, 221, 226, 237) |
@@ -277,6 +277,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 250 | Power bay rear strip: brick jack and rocker side by side on the bottom jack row, 46 round holes of 3 mm (about 3.2 cm²) in the band above them, top in line with the channel slots; estimate 22 / 24 / 26 K for 4 / 8 / 16 cards; refines 167, 188, 235 | confirmed (the user 2026-12-29); press on a real strip at delivery | [mechanical](mechanical.md) |
 | 251 | Raw-rail parts at a channel card's side edges, restated for the 40 mm strip: top-side parts and copper on the raw ±20 V up to 3 mm tall anywhere, taller ones at least 2 mm inside each side edge (at least 5.5 mm to the wood); replaces 235's 4 mm figure; refines 235, follows 242 | confirmed (the user 2026-12-29); lip depth and position to check at the cheek drawing | [mechanical](mechanical.md) |
 | 252 | Fader: TT Electronics PS60-1 (−10 to +70 °C, 100,000 cycles) in place of the Bourns PTA6043 (−10 to +50 °C, under the 57 °C design air), drop-in on the same footprint, channels and master; GPBS850L buttons stay (8 K inside); refines 48, 107, 167, 196 | confirmed (the user 2026-12-29); order code (lever), footprint check, cap fit and `parts.csv` row in the board session | [system-rules](system-rules.md) |
+| 253 | Channel fader on the prototype: Same Sky PTNS2-6015M-B10 (SX-POT-019; 15 mm metal lever, −10 to +75 °C, same hole pattern, no copper change), marked for a later substitute because of its 10,000-cycle life (TT PS60-1 of 252 with a 15 or 17.3 mm lever); no 10 mm lever; refines 48, 252 | confirmed (the user 2026-12-29); master RV701 and the `MECHANICAL.md` fader row for /system | [channel-card-parts](channel-card-parts.md) |
 
 ## Proposed but not confirmed
 
