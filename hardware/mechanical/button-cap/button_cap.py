@@ -70,6 +70,17 @@ CH_REAR_CLEAR = 0.5     # LED to the channel's rear wall
 CH_SIDE_CLEAR = 0.4     # LED pads to the channel's side walls
 RAMP = 2.1              # 45 degree reflector at the top of the channel, run = rise
 
+# --- FACT: rear panel, the ground-lift button SW901 on the master's upright rear board (decisions 248, 254) ---
+REAR_PCB_TO_PANEL = 24.2    # board face to the rear piece's inner face: the PJ-612G's 1.2 mm collar + 23.0 mm body
+                            # ("about" in decision 248: measure a sample jack, then set this)
+
+# --- DESIGN: tall rear cap (decision 254): no LED, solid above the socket, captive behind the rear piece ---
+REAR_PROUD = 2.5        # face above the rear piece's outer face, released (flush at full press)
+FLANGE = 10.0           # captive flange, square: wider than the panel hole, so the cap cannot be pulled out
+FLANGE_T = 1.0          # flat part of the flange
+FLANGE_GAP = 0.3        # flange to the rear piece's inner face, released
+LEAD_IN = 0.2           # socket mouth wider per side over the first 0.4 mm (printed mouth down)
+
 # --- derived ---
 PANEL_Z0 = PCB_TO_PANEL
 PANEL_Z1 = PCB_TO_PANEL + PANEL_T
@@ -130,6 +141,36 @@ def make_cap(fit=FIT):
     return cap, body, window
 
 
+def chamfer_bottom(s, c):
+    bot = s.BoundBox.ZMin
+    edges = [e for e in s.Edges if abs(e.BoundBox.ZMin - bot) < 1e-6 and abs(e.BoundBox.ZMax - bot) < 1e-6]
+    return s.makeChamfer(c, edges)
+
+
+REAR_Z0 = REAR_PCB_TO_PANEL                         # rear piece, inner face
+REAR_Z1 = REAR_PCB_TO_PANEL + PANEL_T               # rear piece, outer face
+REAR_CAP_Z1 = REAR_Z1 + REAR_PROUD                  # cap face, released
+FLANGE_Z1 = REAR_Z0 - FLANGE_GAP                    # flange's flat face toward the rear piece, released
+FLANGE_RUN = (FLANGE - CAP) / 2                     # 45 degree underside, so it prints without support
+
+
+def make_rear_cap(fit=FIT):
+    """Tall cap for the rear ground-lift button, released position. Printed socket mouth down."""
+    outer = chamfer_top(rrect(CAP, CAP, CAP_R, CAP_Z0, REAR_CAP_Z1), CHAMFER)
+    flange = chamfer_bottom(rrect(FLANGE, FLANGE, CAP_R + FLANGE_RUN, FLANGE_Z1 - FLANGE_T - FLANGE_RUN, FLANGE_Z1),
+                            FLANGE_RUN - 0.01)
+    sx, sy = TIP_X / 2 + fit, TIP_Y / 2 + fit
+    socket = box(-sx, sx, -sy, sy, CAP_Z0 - 0.01, CAP_CEIL).fuse(
+        box(-sx - LEAD_IN, sx + LEAD_IN, -sy - LEAD_IN, sy + LEAD_IN, CAP_Z0 - 0.01, CAP_Z0 + 0.4))
+    return outer.fuse(flange).cut(socket).removeSplitter()
+
+
+def make_rear_refs():
+    pcb = box(-9, 9, -9, 9, -1.6, 0)
+    panel = box(-9, 9, -9, 9, REAR_Z0, REAR_Z1).cut(rrect(HOLE, HOLE, CAP_R + HOLE_CLEAR, REAR_Z0 - 1, REAR_Z1 + 1))
+    return pcb, panel
+
+
 def make_shroud():
     ring_o = box(-XI - SH_WALL, XI + SH_WALL, -YI - SH_WALL, YI + SH_WALL, 0, SH_H)
     chim_o = box(XI, CH_X1 + SH_WALL, -CH_Y - SH_WALL, CH_Y + SH_WALL, 0, SH_H)
@@ -173,9 +214,9 @@ def stl(shape, name):
     mesh.write(os.path.join(OUT, name))
 
 
-def section_svg(parts_by_state, path):
+def section_svg(parts_by_state, path, h=19.0):
     """Cut on the y = 0 plane (through the plunger and the LED), one view per plunger position."""
-    sc, w, h, gap = 22.0, 24.0, 19.0, 3.0
+    sc, w, gap = 22.0, 24.0, 3.0
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {(w + gap) * len(parts_by_state) * sc:.0f} {(h + 3) * sc:.0f}" '
          f'font-family="Helvetica, Arial, sans-serif" font-size="{0.75 * sc:.1f}">', '<rect width="100%" height="100%" fill="#ffffff"/>']
     for i, (title, parts) in enumerate(parts_by_state):
@@ -228,9 +269,35 @@ def main():
             ok = False
             say(f"{n}: not one valid solid ({len(s.Solids)} solids)")
 
+    # --- tall rear cap (ground-lift button, decision 254): checks over the travel ---
+    rcap = make_rear_cap()
+    rpcb, rpanel = make_rear_refs()
+    say(f"rear cap {CAP} x {CAP} x {REAR_CAP_Z1 - CAP_Z0:.1f} mm, flange {FLANGE} x {FLANGE} x {FLANGE_T + FLANGE_RUN:.1f}, "
+        f"board to rear piece {REAR_PCB_TO_PANEL} mm")
+    for name, t in (("released", 0.0), ("latched", TRAVEL_LOCK), ("full press", TRAVEL_FULL)):
+        c = moved(rcap, -t)
+        row = []
+        for fname, f in (("switch body", body), ("rear piece", rpanel)):
+            vol = c.common(f).Volume
+            if vol > 1e-6:
+                ok = False
+            row.append(f"{fname} {'COLLIDES' if vol > 1e-6 else f'{c.distToShape(f)[0]:.2f}'}")
+        say(f"rear {name:10s}: face {REAR_CAP_Z1 - t - REAR_Z1:+.1f} mm above the rear piece, flange {REAR_Z0 - (FLANGE_Z1 - t):.1f} mm "
+            f"behind it; gaps: " + ", ".join(row))
+    if FLANGE <= HOLE:
+        ok = False
+        say("rear cap: the flange passes through the panel hole")
+    if not rcap.isValid() or len(rcap.Solids) != 1:
+        ok = False
+        say(f"rear cap: not one valid solid ({len(rcap.Solids)} solids)")
+
     # --- FreeCAD document: assembly, released position ---
     doc = App.newDocument("button_cap")
-    for name, shape in (("Cap_one_piece", cap), ("Cap_2mat_body", cap_body), ("Cap_2mat_window", cap_window), ("Shroud", shroud),
+    rear = [(n, moved(sh, 0)) for n, sh in (("Rear_cap", rcap), ("Rear_ref_board", rpcb), ("Rear_ref_switch_body", body),
+                                            ("Rear_ref_plunger", plunger), ("Rear_ref_panel", rpanel))]
+    for _, sh in rear:
+        sh.translate(V(0, 40, 0))       # the rear set stands beside the top-panel set
+    for name, shape in tuple(rear) + (("Cap_one_piece", cap), ("Cap_2mat_body", cap_body), ("Cap_2mat_window", cap_window), ("Shroud", shroud),
                         ("Ref_board", pcb), ("Ref_switch_body", body), ("Ref_plunger", plunger), ("Ref_LED", led), ("Ref_panel", panel)):
         doc.addObject("Part::Feature", name).Shape = shape
     doc.recompute()
@@ -249,6 +316,9 @@ def main():
     stl(p_body, "cap-two-material-body.stl")
     stl(p_win, "cap-two-material-window.stl")
     stl(p_shroud, "shroud.stl")
+    p_rear = moved(rcap, -CAP_Z0)       # socket mouth on the bed: the flange's flat face stays up
+    p_rear.exportStep(os.path.join(OUT, "cap-rear.step"))
+    stl(p_rear, "cap-rear.stl")
 
     # --- fit coupon: five one-piece caps, socket oversize 0.00 to 0.20 mm per side, pointed end = tightest ---
     fits = [0.00, 0.05, 0.10, 0.15, 0.20]
@@ -273,6 +343,11 @@ def main():
                                (shroud, "#f4f1ea", "#7a756a"), (moved(cap_body, -t), "#c9c2b3", "#6f6a5e"),
                                (moved(cap_window, -t), "#ffd98a", "#b98a1e")]))
     section_svg(states, os.path.join(OUT, "section.svg"))
+    states = []
+    for title, t in (("rear: released (bonded)", 0.0), ("rear: latched (LIFT)", TRAVEL_LOCK), ("rear: full press", TRAVEL_FULL)):
+        states.append((title, [(rpcb, "#2e6b3e", "#1d4a2a"), (rpanel, "#3b3b3b", "#111111"), (body, "#8a8f98", "#4d5057"),
+                               (moved(plunger, -t), "#5b6068", "#33363b"), (moved(rcap, -t), "#55524c", "#222222")]))
+    section_svg(states, os.path.join(OUT, "section-rear.svg"), h=32.0)
 
     say("RESULT: " + ("all checks passed" if ok else "CHECKS FAILED"))
     with open(os.path.join(OUT, "checks.txt"), "w") as f:
