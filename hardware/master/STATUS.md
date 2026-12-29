@@ -58,6 +58,9 @@ A top panel draft, drawn only: `scripts/panel_draft.py`, shown beside two channe
 
 ## For /system
 
+- **From the channel card, 2026-12-29 (decision 249), to check in a master session:** the channel's 10 µF coupling pairs (5 µF) gave −1.9 dB at 20 Hz where they worked into 3k9 and about 3.2k, not the 10k that decision 161 assumed. The master's pairs (decision 172) have not been checked against their real loads; SPEC section 5's ±0.5 dB applies to the whole path. `simulation/response/run.py` is the channel's model.
+
+
 - 2026-12-28 (decision 248): if the one upright rear board is confirmed, SW901 leaves the input row board, so these need /system together: `docs/ARCHITECTURE.md` invariant 2 (ground lift on J903 pins 25/26), the ground-lift text of `docs/CHAIN.md`, decision 163's J603/J903 arrangement (two ribbons onto one board, the XLR leads of 244), `docs/MECHANICAL.md` Rear connectors, and the cheeks model (`hardware/mechanical/cheeks/cheeks.py` still draws the NYS216 and the row boards).
 
 - 2026-12-28 (decision 245, booth output drawn): `docs/MECHANICAL.md` texts to refresh: the BOOTH knob's place is confirmed (x 36 / d 118 in the panel draft; three places say **[proposed]** or open), and the Ventilation estimate for 8 cards is 25 K (24 K before, `tools/heat_budget.py`).

@@ -13,15 +13,15 @@ import json,os
 from schlayout import Sheet,pins_of
 R0805="Resistor_SMD:R_0805_2012Metric"; C0805="Capacitor_SMD:C_0805_2012Metric"
 SO8="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"; SO16="Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"   # decision 111: SMD bipolar, 5.4 mm tall
-CP10="Capacitor_SMD:CP_Elec_5x5.4"   # decision 160: two 10 µF electrolytics back to back (− to −) per coupling position
-B2B={"Manufacturer":"ROQANG","MPN":"RVT1V100M0505","Supplier":"LCSC","SupplierPN":"C72486"}   # SX-C-024
+CP10="Capacitor_SMD:CP_Elec_5x5.4"   # decisions 161, 249: two 47 µF electrolytics back to back (− to −) per coupling position
+B2B={"Manufacturer":"ROQANG","MPN":"RVE1V470M0505","Supplier":"LCSC","SupplierPN":"C41435082"}   # SX-C-032
 TI={"Manufacturer":"Texas Instruments"}; VI={"Manufacturer":"Vishay"}
 ST={"Manufacturer":"STMicroelectronics","MPN":"TL072CDT","Supplier":"LCSC","SupplierPN":"C6961"}   # SX-IC-007, JLCPCB basic (decision 137)
 s=Sheet()
 P=lambda pn,**k: {"ProjectPN":pn,**k}
 def R(ref,val,pn,x,y,rot=90,fp=R0805,**k): return s.place("Device","R",ref,val,x,y,rot,fp=fp,props=P(pn,**k))
 def C(ref,val,pn,x,y,rot=90,fp=C0805,**k): return s.place("Device","C",ref,val,x,y,rot,fp=fp,props=P(pn,**k))
-def CP(ref,x,y,rot=90): return s.place("Device","C_Polarized",ref,"10u 35V",x,y,rot,fp=CP10,props=P("SX-C-024",**B2B))
+def CP(ref,x,y,rot=90): return s.place("Device","C_Polarized",ref,"47u 35V",x,y,rot,fp=CP10,props=P("SX-C-032",**B2B))
 SYM={"OPA2171":"Opamp_Dual"}; MPN={"OPA2171":{"MPN":"OPA2171AIDR"},"TL072":ST}   # no OPA2171 symbol in the KiCad library; same pinout
 def OA(part,ref,unit,x,y,pn): return s.place("Amplifier_Operational",SYM.get(part,part),ref,part,x,y,0,unit,SO8,P(pn,**{**TI,**MPN.get(part,{})}))
 def gnd(at,rot=0): s.power("GNDA",at,rot)       # renamed to AGND in post-processing

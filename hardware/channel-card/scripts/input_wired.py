@@ -6,7 +6,7 @@ The reference netlist and part fields come from the label-connected sheet that w
 verified before this redraw (make_reference.py Input input -> reference/input.json,
 reference/input_parts.json); check_netlist.py input.json proves the drawing is identical.
 Layout: input header, RFI filters and TL072 difference receiver (decision 143), trim stage with soft clip,
-150 Hz low-cut, DG413 low-cut select; L above, R below; trim pot, button and supplies
+101 Hz low-cut, DG413 low-cut select; L above, R below; trim pot, button and supplies
 along the bottom.
 """
 import json,os
@@ -90,7 +90,7 @@ def channel(Pn,dy,rx,cpl,rin,trim_unit,c_fb,r_fb,r_z,dz1,dz2,c_a,c_b,r_a,r_b,hp_
     s.wire((TX,yz),(TX,yz+5.08)); s.label(f"{Pn}_TRIM",(TX,yz+5.08),270)
     d1=place(dz1,165.1,yz,180); s.wire(rz(2),d1(1))
     d2=place(dz2,156.21,yz,0); s.wire(d1(2),d2(2)); s.wire(d2(1),(SX,yz))
-    # 150 Hz low-cut (Sallen-Key, unity-gain follower)
+    # 101 Hz low-cut (Sallen-Key, unity-gain follower)
     ca=place(c_a,190.5,tn[1],90); s.wire(tn,ca(1))
     ha=(200.66,tn[1]); s.wire(ca(2),ha)
     cb=place(c_b,210.82,tn[1],90); s.wire(ha,cb(1))

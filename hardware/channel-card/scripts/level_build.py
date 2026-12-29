@@ -16,8 +16,8 @@ def R(ref,val,pn,a,b,x,y,fp=R0805,props=None):
     S("Device","R",ref,val,x,y,fp,pn,props=props); N(a,ref+".1"); N(b,ref+".2")
 def C(ref,val,pn,a,b,x,y,fp=C0805,props=None):
     S("Device","C",ref,val,x,y,fp,pn,props=props); N(a,ref+".1"); N(b,ref+".2")
-def CP(ref,a,b,x,y):   # SX-C-024 back to back (decision 160): a on pin 1 (+), b on pin 2 (−, the shared middle)
-    S("Device","C_Polarized",ref,"10u 35V",x,y,"Capacitor_SMD:CP_Elec_5x5.4","SX-C-024",props={"Manufacturer":"ROQANG","MPN":"RVT1V100M0505","Supplier":"LCSC","SupplierPN":"C72486"}); N(a,ref+".1"); N(b,ref+".2")
+def CP(ref,a,b,x,y):   # SX-C-032 back to back (decisions 161, 249): a on pin 1 (+), b on pin 2 (−, the shared middle)
+    S("Device","C_Polarized",ref,"47u 35V",x,y,"Capacitor_SMD:CP_Elec_5x5.4","SX-C-032",props={"Manufacturer":"ROQANG","MPN":"RVE1V470M0505","Supplier":"LCSC","SupplierPN":"C41435082"}); N(a,ref+".1"); N(b,ref+".2")
 SYM={"OPA2171":"Opamp_Dual"}   # no OPA2171 symbol in the KiCad library; Opamp_Dual has the same pinout
 MPN={"OPA2171":{"MPN":"OPA2171AIDR"}}
 def OA(part,ref,unit,x,y,pins,pn):

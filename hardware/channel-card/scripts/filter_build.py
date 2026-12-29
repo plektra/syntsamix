@@ -17,6 +17,8 @@ def C(ref,val,pn,a,b,x,y,fp=C0805,props=None):
     S("Device","C",ref,val,x,y,fp,pn,props=props); N(a,ref+".1"); N(b,ref+".2")
 def CP(ref,a,b,x,y):   # SX-C-024 back to back (decision 160): a on pin 1 (+), b on pin 2 (−, the shared middle)
     S("Device","C_Polarized",ref,"10u 35V",x,y,"Capacitor_SMD:CP_Elec_5x5.4","SX-C-024",props={"Manufacturer":"ROQANG","MPN":"RVT1V100M0505","Supplier":"LCSC","SupplierPN":"C72486"}); N(a,ref+".1"); N(b,ref+".2")
+def CP47(ref,a,b,x,y):   # SX-C-032, 47 uF in the same can: the pairs that feed 10k or less (decision 249)
+    S("Device","C_Polarized",ref,"47u 35V",x,y,"Capacitor_SMD:CP_Elec_5x5.4","SX-C-032",props={"Manufacturer":"ROQANG","MPN":"RVE1V470M0505","Supplier":"LCSC","SupplierPN":"C41435082"}); N(a,ref+".1"); N(b,ref+".2")
 NE={"Manufacturer":"Texas Instruments"}
 def ne(ref,unit,x,y,temp=None):
     S("Amplifier_Operational","NE5532",temp or ref,"NE5532",x,y,"Package_SO:SOIC-8_3.9x4.9mm_P1.27mm","SX-IC-004",unit,NE)
@@ -26,7 +28,7 @@ def side(P,o,dy,ssi,ota_unit,ota_ref,ota_pins,pre,iv,post,dgA,dgB):
     # o: ref offset; dy: y offset
     r=lambda n:f"R{n+o}"; c=lambda n:f"C{n+o}"
     y=lambda v:v+dy
-    CP(c(101),f"{P}_PREFILT",f"{P}_FAC_M",36,y(70)); CP(c(108),f"{P}_FAC",f"{P}_FAC_M",44,y(70))
+    CP47(c(101),f"{P}_PREFILT",f"{P}_FAC_M",36,y(70)); CP47(c(108),f"{P}_FAC",f"{P}_FAC_M",44,y(70))
     R(r(101),"10k","SX-R-002",f"{P}_FAC",f"{P}_PSUM",60,y(70))
     R(r(102),"10k","SX-R-002",f"{P}_PSUM",f"{P}_FIN",80,y(42))
     R(r(103),"16k","SX-R-005",f"{P}_PSUM",f"{P}_DRVA",100,y(42))
