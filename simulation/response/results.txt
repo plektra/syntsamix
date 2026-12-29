@@ -1,0 +1,64 @@
+Channel response, input header to POSTFADE, dB relative to 1 kHz (VCA at unity, low-cut off)
+POSTFILT column: the pre-fader node (PFL, meter, direct output, pre-fader AUX)
+
+values                caps     mode    trim       gain dB       20       30       40    10000    20000  POSTFILT 20 Hz
+10u pairs, C7 56p     nominal  bypass  minimum     -13.68    -1.86    -0.87    -0.50    -0.04    -0.15           -1.75
+10u pairs, C7 56p     nominal  bypass  50k          22.17    -1.85    -0.87    -0.50    -0.19    -0.74           -1.75
+10u pairs, C7 56p     nominal  bypass  maximum      28.11    -1.85    -0.87    -0.50    -0.62    -2.13           -1.74
+10u pairs, C7 56p     nominal  bypass  max +20 %    29.68    -1.85    -0.87    -0.49    -0.85    -2.77           -1.74
+10u pairs, C7 56p     nominal  ladder  minimum     -13.61    -1.19    -0.55    -0.31    -0.04    -0.15           -1.08
+10u pairs, C7 56p     nominal  ladder  50k          22.23    -1.19    -0.55    -0.31    -0.19    -0.74           -1.08
+10u pairs, C7 56p     nominal  ladder  maximum      28.18    -1.18    -0.54    -0.30    -0.62    -2.13           -1.08
+10u pairs, C7 56p     nominal  ladder  max +20 %    29.74    -1.18    -0.54    -0.30    -0.85    -2.77           -1.07
+10u pairs, C7 56p     -20 %    bypass  minimum     -13.68    -2.75    -1.33    -0.77    -0.04    -0.15           -2.58
+10u pairs, C7 56p     -20 %    bypass  50k          22.16    -2.74    -1.33    -0.77    -0.19    -0.74           -2.58
+10u pairs, C7 56p     -20 %    bypass  maximum      28.11    -2.74    -1.32    -0.77    -0.62    -2.13           -2.57
+10u pairs, C7 56p     -20 %    bypass  max +20 %    29.68    -2.74    -1.32    -0.76    -0.85    -2.77           -2.57
+10u pairs, C7 56p     -20 %    ladder  minimum     -13.61    -1.80    -0.84    -0.48    -0.04    -0.15           -1.63
+10u pairs, C7 56p     -20 %    ladder  50k          22.23    -1.80    -0.84    -0.48    -0.19    -0.74           -1.63
+10u pairs, C7 56p     -20 %    ladder  maximum      28.18    -1.80    -0.84    -0.48    -0.62    -2.13           -1.63
+10u pairs, C7 56p     -20 %    ladder  max +20 %    29.74    -1.79    -0.83    -0.47    -0.85    -2.77           -1.63
+
+values                caps     mode    trim       gain dB       20       30       40    10000    20000  POSTFILT 20 Hz
+22u pairs, C7 22p     nominal  bypass  minimum     -13.68    -0.42    -0.19    -0.11    -0.04    -0.15           -0.40
+22u pairs, C7 22p     nominal  bypass  50k          22.17    -0.42    -0.19    -0.11    -0.07    -0.27           -0.40
+22u pairs, C7 22p     nominal  bypass  maximum      28.12    -0.42    -0.19    -0.10    -0.15    -0.60           -0.39
+22u pairs, C7 22p     nominal  bypass  max +20 %    29.69    -0.42    -0.19    -0.10    -0.20    -0.78           -0.39
+22u pairs, C7 22p     nominal  ladder  minimum     -13.61    -0.26    -0.12    -0.06    -0.04    -0.15           -0.24
+22u pairs, C7 22p     nominal  ladder  50k          22.23    -0.26    -0.12    -0.06    -0.07    -0.27           -0.24
+22u pairs, C7 22p     nominal  ladder  maximum      28.18    -0.26    -0.11    -0.06    -0.15    -0.60           -0.24
+22u pairs, C7 22p     nominal  ladder  max +20 %    29.75    -0.26    -0.11    -0.06    -0.20    -0.78           -0.23
+22u pairs, C7 22p     -20 %    bypass  minimum     -13.68    -0.64    -0.29    -0.17    -0.04    -0.15           -0.61
+22u pairs, C7 22p     -20 %    bypass  50k          22.17    -0.64    -0.29    -0.17    -0.07    -0.27           -0.61
+22u pairs, C7 22p     -20 %    bypass  maximum      28.12    -0.64    -0.29    -0.16    -0.15    -0.60           -0.61
+22u pairs, C7 22p     -20 %    bypass  max +20 %    29.69    -0.64    -0.29    -0.16    -0.20    -0.78           -0.61
+22u pairs, C7 22p     -20 %    ladder  minimum     -13.61    -0.40    -0.18    -0.10    -0.04    -0.15           -0.37
+22u pairs, C7 22p     -20 %    ladder  50k          22.23    -0.40    -0.18    -0.10    -0.07    -0.27           -0.37
+22u pairs, C7 22p     -20 %    ladder  maximum      28.18    -0.40    -0.18    -0.10    -0.15    -0.60           -0.36
+22u pairs, C7 22p     -20 %    ladder  max +20 %    29.75    -0.40    -0.18    -0.10    -0.20    -0.78           -0.36
+
+values                caps     mode    trim       gain dB       20       30       40    10000    20000  POSTFILT 20 Hz
+47u pairs, C7 10p     nominal  bypass  minimum     -13.68    -0.09    -0.04    -0.02    -0.04    -0.15           -0.09
+47u pairs, C7 10p     nominal  bypass  50k          22.17    -0.09    -0.04    -0.02    -0.05    -0.18           -0.09
+47u pairs, C7 10p     nominal  bypass  maximum      28.12    -0.09    -0.04    -0.02    -0.07    -0.29           -0.09
+47u pairs, C7 10p     nominal  bypass  max +20 %    29.69    -0.09    -0.04    -0.02    -0.09    -0.34           -0.09
+47u pairs, C7 10p     nominal  ladder  minimum     -13.61    -0.06    -0.03    -0.01    -0.04    -0.15           -0.05
+47u pairs, C7 10p     nominal  ladder  50k          22.23    -0.06    -0.03    -0.01    -0.05    -0.18           -0.05
+47u pairs, C7 10p     nominal  ladder  maximum      28.18    -0.06    -0.03    -0.01    -0.07    -0.29           -0.05
+47u pairs, C7 10p     nominal  ladder  max +20 %    29.75    -0.06    -0.03    -0.01    -0.09    -0.34           -0.05
+47u pairs, C7 10p     -20 %    bypass  minimum     -13.68    -0.15    -0.06    -0.04    -0.04    -0.15           -0.14
+47u pairs, C7 10p     -20 %    bypass  50k          22.17    -0.15    -0.06    -0.04    -0.05    -0.18           -0.14
+47u pairs, C7 10p     -20 %    bypass  maximum      28.12    -0.14    -0.06    -0.04    -0.07    -0.29           -0.14
+47u pairs, C7 10p     -20 %    bypass  max +20 %    29.69    -0.14    -0.06    -0.04    -0.09    -0.34           -0.14
+47u pairs, C7 10p     -20 %    ladder  minimum     -13.61    -0.09    -0.04    -0.02    -0.04    -0.15           -0.08
+47u pairs, C7 10p     -20 %    ladder  50k          22.23    -0.09    -0.04    -0.02    -0.05    -0.18           -0.08
+47u pairs, C7 10p     -20 %    ladder  maximum      28.18    -0.09    -0.04    -0.02    -0.07    -0.29           -0.08
+47u pairs, C7 10p     -20 %    ladder  max +20 %    29.75    -0.09    -0.04    -0.02    -0.09    -0.34           -0.08
+
+Largest deviation with the filter bypassed, 20 Hz to 20 kHz, any trim setting:
+  10u pairs, C7 56p, capacitors nominal: -2.77 dB
+  10u pairs, C7 56p, capacitors -20 %: -2.77 dB
+  22u pairs, C7 22p, capacitors nominal: -0.78 dB
+  22u pairs, C7 22p, capacitors -20 %: -0.78 dB
+  47u pairs, C7 10p, capacitors nominal: -0.34 dB
+  47u pairs, C7 10p, capacitors -20 %: -0.34 dB

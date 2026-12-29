@@ -12096,7 +12096,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 3.7 0)
 			(layer "F.Fab")
 			(uuid "76d973d1-16ce-45ad-baa6-18ad04fffa00")
@@ -12141,7 +12141,7 @@
 				)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12165,7 +12165,7 @@
 				)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12189,7 +12189,7 @@
 				)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17095,7 +17095,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 3.7 0)
 			(layer "F.Fab")
 			(uuid "27af7dd8-ee0b-42f5-adb8-3b7a79720e87")
@@ -17140,7 +17140,7 @@
 				)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17164,7 +17164,7 @@
 				)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17188,7 +17188,7 @@
 				)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45301,7 +45301,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 3.7 270)
 			(layer "F.Fab")
 			(uuid "e3913378-78cb-4c20-a5a8-d116002811eb")
@@ -45346,7 +45346,7 @@
 				)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45370,7 +45370,7 @@
 				)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45394,7 +45394,7 @@
 				)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -49094,7 +49094,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 3.7 270)
 			(layer "F.Fab")
 			(uuid "1d50edfb-0b47-473f-b41e-fd5cd653991a")
@@ -49139,7 +49139,7 @@
 				)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -49163,7 +49163,7 @@
 				)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -49187,7 +49187,7 @@
 				)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52345,7 +52345,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 3.7 90)
 			(layer "F.Fab")
 			(uuid "cda49c4c-4859-4458-b97c-a97247563b75")
@@ -52390,7 +52390,7 @@
 				)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52414,7 +52414,7 @@
 				)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52438,7 +52438,7 @@
 				)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -65990,7 +65990,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 -3.7 0)
 			(layer "B.Fab")
 			(uuid "aad51f3c-d0d0-4fc7-9f15-0b069b91cef7")
@@ -66039,7 +66039,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -66065,7 +66065,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -66091,7 +66091,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -77341,7 +77341,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 -3.7 180)
 			(layer "B.Fab")
 			(uuid "024627f1-f76c-4547-ac89-e6de4760a517")
@@ -77390,7 +77390,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -77416,7 +77416,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -77442,7 +77442,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -80732,7 +80732,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 -3.7 0)
 			(layer "B.Fab")
 			(uuid "63bda7d7-623d-44bc-96b9-bab70c02baac")
@@ -80781,7 +80781,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -80807,7 +80807,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -80833,7 +80833,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -83174,7 +83174,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 -3.7 180)
 			(layer "B.Fab")
 			(uuid "92559237-0d21-4df1-beb5-de84724b5bfb")
@@ -83223,7 +83223,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -83249,7 +83249,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -83275,7 +83275,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -87420,7 +87420,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 -3.7 90)
 			(layer "B.Fab")
 			(uuid "eb929909-a1c9-440d-b2a7-373f92186695")
@@ -87469,7 +87469,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -87495,7 +87495,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -87521,7 +87521,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -90364,7 +90364,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "56p C0G"
+		(property "Value" "10p C0G"
 			(at 0 -1.68 90)
 			(layer "B.Fab")
 			(uuid "19da14ca-cb8f-4220-9ef1-c172e831b51a")
@@ -90413,7 +90413,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-027"
+		(property "ProjectPN" "SX-C-033"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -97024,7 +97024,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 -3.7 180)
 			(layer "B.Fab")
 			(uuid "bad39493-4c73-4eb4-ada5-385eb443b6dd")
@@ -97073,7 +97073,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -97099,7 +97099,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -97125,7 +97125,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -119821,7 +119821,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "56p C0G"
+		(property "Value" "10p C0G"
 			(at 0 -1.68 270)
 			(layer "B.Fab")
 			(uuid "f5726682-7209-4d68-8290-bc3c0aac21b6")
@@ -119870,7 +119870,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-027"
+		(property "ProjectPN" "SX-C-033"
 			(at 0 0 270)
 			(layer "B.SilkS")
 			(hide yes)
@@ -121411,7 +121411,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10u 35V"
+		(property "Value" "47u 35V"
 			(at 0 -3.7 180)
 			(layer "B.Fab")
 			(uuid "4a57c20a-a271-43ea-a2f5-79d315d4b6ae")
@@ -121460,7 +121460,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProjectPN" "SX-C-024"
+		(property "ProjectPN" "SX-C-032"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -121486,7 +121486,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RVT1V100M0505"
+		(property "MPN" "RVE1V470M0505"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -121512,7 +121512,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SupplierPN" "C72486"
+		(property "SupplierPN" "C41435082"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)

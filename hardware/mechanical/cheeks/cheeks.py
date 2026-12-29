@@ -4,7 +4,8 @@
 
 The rear follows decisions 240 and 242: a third 2020 rail at the bottom rear, the rear panel square to the top
 panels, and (242, the user 2026-12-27) 40 mm strips with 104 mm inside at the rear for three rows: on a channel
-a row of vents above the two inputs above the two direct outputs of decision 241.
+a row of vents above the two inputs above the two direct outputs of decision 241. The power bay's rear strip
+follows decision 250: jack and rocker on the bottom row, round exhaust holes above them.
 
 Run with FreeCAD's GUI so the oak texture is stored in the document (FreeCAD 1.x):
 
@@ -151,6 +152,23 @@ V_TOP = PANEL_T + EXT_TOP             # cheek's top edge, parallel to the panels
 RAILS = ((-RAIL, 0.0), (CONTROL, 0.0), (CONTROL, V_BOT + RAIL))   # each rail's front face u and top face v
 ROWS = [V_MID + r * ROW_PITCH + ROW_UNDER / 2 for r in (1, 0, -1)]   # three rear rows, top to bottom (decision 242)
 SLOT_H = 15.0           # exhaust slots 2 x 15 mm at 4 mm pitch (decision 242)
+# --- decision 250: power bay rear strip, jack and rocker on the bottom row, round exhaust holes above them ---
+BAY_HOLE, BAY_PITCH, BAY_ROWS = 3.0, 4.5, 7     # round holes (decision 235), staggered, rows of 7 and 6
+BAY_HOLE_TOP = 2.0      # first row's upper edge below the upper rear rail
+BAY_SIDE = 8.2          # jack and rocker centres either side of the strip's centreline
+POWER_SCREW = 19.0      # KPJX-PM-4S: its two M2.5 screws, upright (decision 182)
+ROCKER_CUT = 19.4       # rocker cutout along v, for a 1.6 mm panel (decision 157)
+LEGEND_TOP = 14.2 + 2.3 + 0.65   # legend frame's top above the jack centre (rear_labels.py, proposed)
+
+
+def bay_holes(w):
+    """Centres (x from the strip's left edge, v) of the bay's exhaust holes."""
+    out = []
+    for r in range(BAY_ROWS):
+        n = 7 - r % 2
+        v = -RAIL - BAY_HOLE_TOP - BAY_HOLE / 2 - r * BAY_PITCH * math.sqrt(3) / 2
+        out += [(w / 2 + BAY_PITCH * (k - (n - 1) / 2), v) for k in range(n)]
+    return out
 
 
 def rear_layout(kind, w):
@@ -172,7 +190,8 @@ def rear_layout(kind, w):
         for k, name in enumerate(("RETURN 1 L", "RETURN 1 R", "RETURN 2 L", "RETURN 2 R")):
             out.append((name, col[k], ROWS[2], "jack"))
         return out
-    return [("24 V DC", w / 2 - 8.2, V_MID, "power"), ("POWER", w / 2 + 8.2, V_MID, "rocker")]
+    return [("24 V DC", w / 2 - BAY_SIDE, ROWS[2], "power"), ("POWER", w / 2 + BAY_SIDE, ROWS[2], "rocker"),
+            ("", w / 2, -RAIL - BAY_HOLE_TOP, "holes")]
 
 
 # ---------------------------------------------------------------- cheeks
@@ -409,6 +428,18 @@ def rear_parts():
             elif typ == "vent9":                # nine slots, dx = the first slot's left edge
                 for k in range(9):
                     p = p.cut(lbox(x + 4 * k, x + 2 + 4 * k, ui - 1, uo + 1, v - SLOT_H / 2, v + SLOT_H / 2))
+            elif typ == "holes":                # the bay's round exhaust holes (decisions 235, 250)
+                for hx, hv in bay_holes(w):
+                    p = p.cut(ucyl(x0 + hx, hv, BAY_HOLE / 2, ui - 1, uo + 1))
+            elif typ == "power":                # power jack KPJX-PM-4S, upright (decision 182)
+                p = p.cut(ucyl(x, v, 6.5, ui - 1, uo + 1))
+                f = lbox(x - 7.1, x + 7.1, uo, uo + 2, v - 12.6, v + 12.6)
+                bodies.append(f.fuse(ucyl(x, v, 4.95, ui - 10, uo + 1)).cut(ucyl(x, v, 4.0, uo - 4, uo + 3)))
+            elif typ == "rocker":               # power rocker, upright (decision 157)
+                bodies.append(lbox(x - 7.5, x + 7.5, uo, uo + 2, v - 10.5, v + 10.5).fuse(
+                    lbox(x - 6.3, x + 6.3, ui - 14, uo + 1, v - 9.5, v + 9.5)).fuse(
+                    lbox(x - 5.0, x + 5.0, uo + 1, uo + 4, v - 8, v)))
+                p = p.cut(lbox(x - 6.45, x + 6.45, ui - 1, uo + 1, v - ROCKER_CUT / 2, v + ROCKER_CUT / 2))
             elif typ == "xlr":                  # D-size flange in front of the strip, body behind it
                 p = p.cut(ucyl(x, v, XLR_HOLE / 2, ui - 1, uo + 1))
                 f = lbox(x - XLR_W / 2, x + XLR_W / 2, uo, uo + XLR_T, v - XLR_H / 2, v + XLR_H / 2)
@@ -431,16 +462,6 @@ def rear_parts():
             for xa, xb, v in ((3.5, 57.5, ROWS[0]), (w - 80.0, w - 40.0, ROWS[0]), (w - 80.0, w - 0.15, ROWS[1]),
                               (w - 80.0, w - 0.15, ROWS[2])):
                 boards.append(lbox(x0 + xa, x0 + xb, ui - 45, ui - 0.5, v - JACK_H / 2 - 1.6, v - JACK_H / 2))
-        if kind == "bay":                       # power jack KPJX-PM-4S and rocker, upright (decisions 157, 182)
-            x = xc - 8.2
-            p = p.cut(ucyl(x, V_MID, 6.5, ui - 1, uo + 1))
-            f = lbox(x - 7.1, x + 7.1, uo, uo + 2, V_MID - 12.6, V_MID + 12.6)
-            bodies.append(f.fuse(ucyl(x, V_MID, 4.95, ui - 10, uo + 1)).cut(ucyl(x, V_MID, 4.0, uo - 4, uo + 3)))
-            x = xc + 8.2
-            bodies.append(lbox(x - 7.5, x + 7.5, uo, uo + 2, V_MID - 10.5, V_MID + 10.5).fuse(
-                lbox(x - 6.3, x + 6.3, ui - 14, uo + 1, V_MID - 9.5, V_MID + 9.5)).fuse(
-                lbox(x - 5.0, x + 5.0, uo + 1, uo + 4, V_MID - 8, V_MID)))
-            p = p.cut(lbox(x - 6.45, x + 6.45, ui - 1, uo + 1, V_MID - 9.7, V_MID + 9.7))
         strips.append(p)
     return compound(strips), compound(nuts), compound(bodies), compound(boards)
 
@@ -487,6 +508,16 @@ def checks(cl, cr, parts):
     need = JACK_SIDE + JACK_PADS
     lines.append(f"Channel rear strip {PANEL_W:.1f} mm: two jacks side by side over their solder pads {need:.1f} mm, "
                  f"{PANEL_W - need:.1f} mm spare {'ok' if need <= PANEL_W else 'DOES NOT FIT'}")
+    rail_top, v = V_BOT + RAIL, ROWS[2]              # bay: bottom rear rail's top face, jack and rocker centres
+    lines.append(f"Power bay rear strip {BAY_W:.1f} mm, jack and rocker on the bottom row (decision 250), above the bottom rear rail:")
+    for name, low in (("jack hole", v - 6.5), ("jack screws (M2.5)", v - POWER_SCREW / 2 - 1.25), ("rocker cutout", v - ROCKER_CUT / 2)):
+        lines.append(f"  {name}: {low - rail_top:.1f} mm {'ok' if low - rail_top >= 2.0 else 'TOO CLOSE'}")
+    h = bay_holes(BAY_W)
+    side = min(min(x for x, _ in h), BAY_W - max(x for x, _ in h)) - BAY_HOLE / 2
+    gap = min(hv for _, hv in h) - BAY_HOLE / 2 - (v + LEGEND_TOP)
+    lines.append(f"  exhaust: {len(h)} holes of {BAY_HOLE:.0f} mm, {len(h) * math.pi * BAY_HOLE ** 2 / 400:.2f} cm2, bars "
+                 f"{BAY_PITCH - BAY_HOLE:.1f} mm; {side:.1f} mm to the strip's edges, {gap:.1f} mm above the legend frame "
+                 f"{'ok' if side >= 2.0 and gap >= 2.0 else 'TOO CLOSE'}")
     for a in ("rear_jacks", "rear_boards"):
         for b in ("frame", "cover"):
             lines.append(f"  overlap of {a} and {b}: {parts[a].common(parts[b]).Volume:.2f} mm3")

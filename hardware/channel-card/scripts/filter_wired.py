@@ -25,6 +25,8 @@ P=lambda pn,**k: {"ProjectPN":pn,**k}
 def R(ref,val,pn,x,y,rot=90,fp=R0805,**k): return s.place("Device","R",ref,val,x,y,rot,fp=fp,props=P(pn,**k))
 def C(ref,val,pn,x,y,rot=90,fp=C0805,**k): return s.place("Device","C",ref,val,x,y,rot,fp=fp,props=P(pn,**k))
 def CP(ref,x,y,rot=90): return s.place("Device","C_Polarized",ref,"10u 35V",x,y,rot,fp=CP10,props=P("SX-C-024",**B2B))
+B2B47={"Manufacturer":"ROQANG","MPN":"RVE1V470M0505","Supplier":"LCSC","SupplierPN":"C41435082"}   # SX-C-032: 47 uF pairs where the load is 10k or less (decision 249)
+def CP47(ref,x,y,rot=90): return s.place("Device","C_Polarized",ref,"47u 35V",x,y,rot,fp=CP10,props=P("SX-C-032",**B2B47))
 def OA(part,ref,unit,x,y,pn,fp=SO8,props=TI): return s.place("Amplifier_Operational",part,ref,part,x,y,0,unit,fp,P(pn,**(ST if pn=="SX-IC-007" else props)))
 def gnd(at,rot=0): s.power("GNDA",at,rot)
 def pgnd(at,rot=0): s.power("GNDPWR",at,rot)
@@ -39,7 +41,7 @@ def side(Pn,o,y0,ssi,ota,pre,iv,post,dg_dry,dg_filt):
     # ---- input and drive stage
     yi=y0-10.16
     s.wire((25.4,yi),(31.75,yi)); s.label(f"{Pn}_PREFILT",(25.4,yi),180,"hierarchical","input")
-    ci=CP(cc(101),35.56,yi); cj=CP(cc(108),45.72,yi,270); s.wire(ci(2),cj(2))   # back to back (decision 160)
+    ci=CP47(cc(101),35.56,yi); cj=CP47(cc(108),45.72,yi,270); s.wire(ci(2),cj(2))   # back to back (decision 160)
     fac=(50.8,yi); s.wire(cj(1),fac)
     s.wire(fac,(fac[0],yi-10.16)); s.label(f"{Pn}_FAC",(fac[0],yi-10.16),90,"hierarchical","output")   # also the HPF sheet's input (decision 217)
     r1=R(rr(101),"10k","SX-R-002",58.42,yi); s.wire(fac,r1(1))

@@ -26,7 +26,7 @@ AMBIENT=35.0        # C, warm stage
 STACK=0.05          # m, height from intake to exhaust
 CD=0.6              # discharge coefficient of a slotted opening
 SINK,JC=12.67,6.0   # C/W master heatsink (Wakefield 637-10ABPE, decision 174) and junction-to-sink: change together with hardware/master/scripts/power_budget.py
-SLOTS_STRIP,SLOTS_FIXED=2.7,3.9   # cm2 exhaust: 9 slots 2 x 15 mm in the top row of each channel rear strip (decision 242); master (2.7, nine slots in its top row, decision 243, proposed) and bay (1.2, round holes, decision 235) rear pieces [estimate]
+SLOTS_STRIP,SLOTS_FIXED=2.7,5.9   # cm2 exhaust: 9 slots 2 x 15 mm in the top row of each channel rear strip (decision 242); master (2.7, nine slots in its top row, decision 243, proposed) and bay (3.2, 46 round holes of 3 mm above the jack and rocker, decisions 235 and 250) rear pieces [estimate]
 def rise(total,ha,area):
     """Inside air rise (K) with `area` m2 of exhaust: panels plus stack flow, solved by bisection."""
     lo,hi=0.0,100.0
