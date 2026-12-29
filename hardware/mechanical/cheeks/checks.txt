@@ -9,7 +9,7 @@ Oak left (each at least 6 mm, decision 235):
   below the front rail pocket: 6.2 mm ok
   below the bottom rear rail pocket: 6.2 mm ok
   behind the rear rail pockets: 6.5 mm ok
-First card edge to wood: 8.5 mm (5 mm needed)
+First card edge to the relief floor: 8.5 mm (5 mm needed; 3.5 mm in plan to the lip, decision 251)
 Cheek left: volume 464 cm3, valid True, blank 20 x 391 x 119 mm
 Cheek right: volume 464 cm3, valid True, blank 20 x 391 x 119 mm
 Relief's top edge 1.4 mm under the panel underside: oak above it 8.0 mm

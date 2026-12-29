@@ -495,7 +495,8 @@ def checks(cl, cr, parts):
                     ("below the bottom rear rail pocket", G(CONTROL - POCKET_CLR, V_BOT - POCKET_CLR)[1] - Z_BOT),
                     ("behind the rear rail pockets", U_BACK - U_REAR - POCKET_CLR)):
         lines.append(f"  {name}: {t:.1f} mm {'ok' if t >= WOOD_MIN else 'TOO THIN'}")
-    lines.append(f"First card edge to wood: {(STRIP - 33.0) / 2 + RELIEF:.1f} mm (5 mm needed)")
+    lines.append(f"First card edge to the relief floor: {(STRIP - 33.0) / 2 + RELIEF:.1f} mm (5 mm needed; "
+                 f"{(STRIP - 33.0) / 2:.1f} mm in plan to the lip, decision 251)")
     for n, s in (("left", cl), ("right", cr)):
         bb = s.BoundBox
         lines.append(f"Cheek {n}: volume {s.Volume / 1000:.0f} cm3, valid {s.isValid()}, "
