@@ -39,7 +39,7 @@ BLOCK = ['SYNTSAMIX CH CARD', 'r1 2026-12', 'JLCJLCJLCJLC']
 LABELS = {
     'RV101': ('L OFFSET', 'L OFS'), 'RV151': ('R OFFSET', 'R OFS'), 'RV182': 'V/OCT',
     'JP101': ('L DRIVE\n2x=MED', 'L DRIVE', 'L DRV'), 'JP151': ('R DRIVE\n2x=MED', 'R DRIVE', 'R DRV'),
-    'JP102': 'L Q COMP', 'JP152': 'R Q COMP', 'JP182': ('RES LIMIT\nON=FULL', 'RES LIMIT'), 'J301': 'AUX1', 'J302': 'AUX2',
+    'JP102': 'L Q COMP', 'JP152': 'R Q COMP', 'JP182': ('RES LIMIT\nON=FULL', 'RES LIMIT', 'RES LIM\nON=FULL', 'RES\nLIMIT', 'RES\nLIM', 'RES LIM'), 'J301': 'AUX1', 'J302': 'AUX2',
     'J1': 'INPUT', 'J501': 'AUDIO', 'J503': '±20 V\nNOT EURORACK',
 }
 # texts at a pad: what the jumper position at that pad does, and pin 1 of the headers
@@ -202,7 +202,8 @@ def main():
                 if not label(text, side, court[ref], centre(court[ref]), '%s "%s"' % (ref, first.replace('\n', ' / ')), ref, reach):
                     unnamed.add(ref)
 
-    labels(lambda ref: ref in LABELS, FAR)
+    labels(lambda ref: ref in LABELS and ref != 'JP182', FAR)
+    labels(lambda ref: ref == 'JP182', FAR)   # last: it has the most short forms, and took RV151's only spot
     labels(lambda ref: ref.startswith('TP'), GAPS)
     labelling = False   # from here on references: among the parts with the same letters
     hand = {f.GetReference() for f in fps if f.GetAttributes() & pcbnew.FP_THROUGH_HOLE}   # set and soldered by hand

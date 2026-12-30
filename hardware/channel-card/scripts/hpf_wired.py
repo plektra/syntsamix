@@ -199,6 +199,7 @@ for i in range(9):
     cpos=C(f"C{k}","100n","SX-C-002",x,Y2-7.62,0); s.power("+15V",cpos(1)); gnd(cpos(2)); k+=1
     cneg=C(f"C{k}","100n","SX-C-002",x,Y2+20.32,0); s.wire(cneg(1),up(cneg(1),2.54)); s.power("-15V",up(cneg(1),2.54),180); gnd(cneg(2)); k+=1
     x+=12.7
+c5=C("C689","100n","SX-C-002",x,Y2-7.62,0); s.power("+5V",c5(1)); gnd(c5(2))   # U620's logic supply pin 12 (decision 257)
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

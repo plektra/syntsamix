@@ -165,6 +165,7 @@ for k in range(13,21,2):
     cp=place(f"C{k}",x,Y2-7.62,0); s.power("+15V",cp("1")); gnd(cp("2"))
     cn=place(f"C{k+1}",x,Y2+20.32,0); s.wire(cn("1"),up(cn("1"),2.54)); s.power("-15V",up(cn("1"),2.54),180); gnd(cn("2"))
     x+=12.7
+c5=place("C23",x,Y2-7.62,0); s.power("+5V",c5("1")); gnd(c5("2"))   # U4's logic supply pin 12 (decision 257)
 # power flags live on the Chain and power sheet, where the rails enter the card
 
 json.dump([["kicad_set_project",{"project_dir":CARD.rstrip('/'),"sch_file":CARD+'input.kicad_sch'}],["sch_build_circuit",s.build_args()]],open(T+'calls_input_wired.json','w'))

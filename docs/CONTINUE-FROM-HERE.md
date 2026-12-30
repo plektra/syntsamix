@@ -2,13 +2,13 @@
 
 Project-level handoff, updated 2026-12-29 (/system: handoff tidied; the session history that stood here is in `git log` and in each board's `STATUS.md`). Read `CLAUDE.md` first. Board detail lives in each board's `STATUS.md` and `CLAUDE.md`; shared schematic workflow in `hardware/CLAUDE.md`; decisions in `docs/decisions/` (start at `INDEX.md`; area files hold short current rulings, `record/` the full text, decision 154).
 
-**Where it stands:** every schematic is drawn (ERC 0/0). The channel card is routed as a 6-layer ENIG board (decisions 238, 239) with the direct output in the layout (241, 247) and was validated on 2026-12-28 (`docs/reviews/2026-12-28-channel-card.md`): MAJOR 1 is fixed by values (decision 249), MAJOR 2 by the prototype fader (Same Sky PTNS2-6015M-B10, decision 253, after 252). **Next: `/board channel-card`, validator findings MINOR 3 to 6** (`hardware/channel-card/STATUS.md`, Next 3h). The rear boards (input module, master rear) wait for the HOOYA PJ-612G samples (decision 248).
+**Where it stands:** every schematic is drawn (ERC 0/0). The channel card is routed as a 6-layer ENIG board (decisions 238, 239) with the direct output in the layout (241, 247) and was validated on 2026-12-28 (`docs/reviews/2026-12-28-channel-card.md`): MAJOR 1 is fixed by values (decision 249), MAJOR 2 by the prototype fader (Same Sky PTNS2-6015M-B10, decision 253, after 252). **Next: `/board channel-card`, validator findings MINOR 3 and 6** (MINOR 4 and 5 closed by decisions 256 and 257) (`hardware/channel-card/STATUS.md`, Next 3h). The rear boards (input module, master rear) wait for the HOOYA PJ-612G samples (decision 248).
 
 ## Boards
 
 | Board | Schematic | PCB | Status file |
 |---|---|---|---|
-| Channel card | done, ERC 0/0 (HPF, BALANCE, direct output drawn; HPF values **[proposed]** until breadboard test 15) | routed 2026-12-21 on 6 layers, 563 parts, DRC clean; validated 2026-12-28; next: MINOR 3 to 6 | `hardware/channel-card/STATUS.md` |
+| Channel card | done, ERC 0/0 (HPF, BALANCE, direct output drawn; HPF values **[proposed]** until breadboard test 15) | routed 2026-12-21 on 6 layers, 566 parts, DRC clean; validated 2026-12-28; next: MINOR 3 and 6 | `hardware/channel-card/STATUS.md` |
 | Input module | done as two row boards (decision 246), ERC 0/0, but out of date since the jack change of decision 248: redrawn after the PJ-612G samples, as one upright board **[proposed]** | not started | `hardware/input-module-6p3/STATUS.md` |
 | Master card | done, ten sheets, ERC 0/0 (booth output 245, ESD parts 226, 2×5 power header); open: RV701's part after decision 253, the coupling pairs' loads after decision 249 | not started; waits for the rear boards | `hardware/master/STATUS.md` |
 | Master rear boards | not started: wait for the PJ-612G samples and the one-board question (decision 248; pinouts today by decision 163); the ground-lift switch on it is the GPBS850L button with a tall captive cap (decision 254) | not started | `hardware/master/STATUS.md` |
@@ -16,13 +16,13 @@ Project-level handoff, updated 2026-12-29 (/system: handoff tidied; the session 
 | Power board | done, four sheets, ERC 0/0 | done; rebuilt 2026-12-12 with the 2×5 headers (decision 224), reviewed by the user 2026-12-20; the three SMD capacitors of decision 236, placed after that review, wait for the user's look (its `STATUS.md`, Waiting) | `hardware/power/STATUS.md` |
 | Chain coupler | not needed for the prototype; drawn before the first build of more than 8 cards (decision 175) | not started | (none yet; `docs/MECHANICAL.md`, Chain headers) |
 
-Decisions 1-254; last pushed commit: see `git log -1`.
+Decisions 1-257; last pushed commit: see `git log -1`.
 
 ## Order of work
 
 Done and no longer listed: the decision 97/98 board changes, the channel schematic touch-ups, the RoHS audit (2026-10-09), the chain cable design (decisions 175, 178, 224), the power board PCB, the channel HPF, BALANCE, beat LED and direct output schematics.
 
-1. **Channel card PCB** (`hardware/channel-card/STATUS.md`): the remaining validator findings (MINOR 3 to 6); the card then waits for the order of item 6. The HPF's circuit values and the provisional filter values wait for the breadboard (item 2). The fader's order code and delivery checks are in its `CHECKLISTS.md`.
+1. **Channel card PCB** (`hardware/channel-card/STATUS.md`): the remaining validator findings (MINOR 3 and 6); the card then waits for the order of item 6. The HPF's circuit values and the provisional filter values wait for the breadboard (item 2). The fader's order code and delivery checks are in its `CHECKLISTS.md`.
 2. **SSI2144 breadboard**, in progress (`simulation/filter/BREADBOARD.md`, results in its tables; lessons in `simulation/CLAUDE.md`). Done: tests 1, 3, 12, 13 (pin range, 2026-12-26) and 14; filter values settled by decisions 218 and 219; the V/OCT trimmer stays on the prototype (a fixed value is **[proposed]** for the product). Next: test 10 (fader law, no soldering). Tests 4, 6 and 7 need the audio interface with REW. Test 15 **[proposed plan]** (one side of the channel HPF on its own board) waits for the fourth Electrokit order (placed 2026-12-30) and settles the HPF's values.
 3. **Jack samples (decision 248):** when the 50 PJ-612G arrive, the checks in `hardware/input-module-6p3/CHECKLISTS.md`; then the user decides on one upright board per input module and one for the master's rear (both **[proposed]**), /system rewrites the contracts (below), and the input module is redrawn.
 4. **Master card:** RV701's part (for /system, below), the coupling pairs against their real loads (decision 249), the breadboard items in `hardware/master/CHECKLISTS.md` (beat LED on real synth sounds, +22 dB makeup check); the rear boards after item 3; then its panel draft review and the PCB (audio header at the channel card's position, decision 203; heatsink zone, decisions 176, 188).

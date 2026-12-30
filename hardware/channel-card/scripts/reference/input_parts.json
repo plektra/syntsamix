@@ -894,5 +894,16 @@
   "units": [
    1
   ]
+ },
+ "C23": {
+  "lib": "Device:C",
+  "value": "100n",
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "props": {
+   "ProjectPN": "SX-C-002"
+  },
+  "units": [
+   1
+  ]
  }
 }

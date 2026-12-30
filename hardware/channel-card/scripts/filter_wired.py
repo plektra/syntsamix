@@ -87,7 +87,7 @@ def side(Pn,o,y0,ssi,ota,pre,iv,post,dg_dry,dg_filt):
     # FREQ leg 820R + 180R = 1k (decision 130 topology; tempco part to the backlog, decision 141)
     tc=(157.48,r8(2)[1]); s.wire(r8(2),tc)
     r22=R(rr(122),"180","SX-R-090",tc[0],tc[1]+3.81,0,Note="With R108/R158 820R = 1k FREQ leg (decision 141)"); gnd(r22(2))
-    r9=R(rr(109),"470k","SX-R-048",n2[0],fq[1]+3.81,0); s.wire(n2,r9(1))
+    r9=R(rr(109),"1M","SX-R-060",n2[0],fq[1]+3.81,0); s.wire(n2,r9(1))
     tv=s.place("Device","R_Potentiometer_Trim",f"RV{101+o}","50k OFFSET",144.78,fq[1]+11.43,0,fp=TRIM,props=P("SX-TRIM-002",Manufacturer="BOCHEN",MPN="3296W-1-503",Supplier="LCSC",SupplierPN="C118911"))
     s.wire(r9(2),(n2[0],tv(2)[1]),tv(2))
     s.wire(tv(1),up(tv(1),2.54)); s.power("+15V",up(tv(1),2.54))
@@ -304,6 +304,7 @@ for i in range(8):
     cpos=C(f"C{k}","100n","SX-C-002",x,Y2-7.62,0); s.power("+15V",cpos(1)); gnd(cpos(2)); k+=1
     cneg=C(f"C{k}","100n","SX-C-002",x,Y2+20.32,0); s.wire(cneg(1),up(cneg(1),2.54)); s.power("-15V",up(cneg(1),2.54),180); gnd(cneg(2)); k+=1
     x+=12.7
+c5=C("C207","100n","SX-C-002",x,Y2-7.62,0); s.power("+5V",c5(1)); gnd(c5(2))   # U108's logic supply pin 12 (decision 257)
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

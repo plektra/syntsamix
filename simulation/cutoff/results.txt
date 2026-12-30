@@ -1,121 +1,121 @@
-Cutoff summer clamp (decisions 165, 230): pot range +-5.03 V CV; trim +-10 mV at the pin for the extremes
+Cutoff summer clamp (decisions 165, 230, 256): pot range +-5.03 V CV; OFFSET trimmer at its end for the extremes
 Columns: zener, tolerance end, V/OCT trimmer set for a chip of that scale (end 0: rheostat at 0), worst error inside
 the pot range (oct), FCV clamp (V), pin extremes (mV). SSI2144: -120..+150 mV specified, dropout > ~+175 mV, recovery ~+135 mV.
 
 knee NBV = 2
-C9V1  min  18 mV  err 0.419 oct  FCV +- 9.06 V  pin  +94.9 /  -94.9 mV
-C9V1  min  19 mV  err 0.419 oct  FCV +- 9.06 V  pin  +99.7 /  -99.7 mV
-C9V1  min  20 mV  err 0.419 oct  FCV +- 9.06 V  pin +104.4 / -104.4 mV
-C9V1  min  end 0  err 0.419 oct  FCV +- 9.06 V  pin +108.3 / -108.3 mV
-C9V1  max  18 mV  err 0.044 oct  FCV +- 9.97 V  pin +103.4 / -103.4 mV
-C9V1  max  19 mV  err 0.044 oct  FCV +- 9.97 V  pin +108.6 / -108.6 mV
-C9V1  max  20 mV  err 0.044 oct  FCV +- 9.97 V  pin +113.8 / -113.8 mV
-C9V1  max  end 0  err 0.044 oct  FCV +- 9.97 V  pin +118.1 / -118.1 mV
-C10   min  18 mV  err 0.060 oct  FCV +- 9.91 V  pin +102.9 / -102.9 mV
-C10   min  19 mV  err 0.060 oct  FCV +- 9.91 V  pin +108.0 / -108.0 mV
-C10   min  20 mV  err 0.060 oct  FCV +- 9.91 V  pin +113.2 / -113.2 mV
-C10   min  end 0  err 0.060 oct  FCV +- 9.91 V  pin +117.5 / -117.5 mV
-C10   max  18 mV  err 0.013 oct  FCV +-10.90 V  pin +112.2 / -112.2 mV
-C10   max  19 mV  err 0.013 oct  FCV +-10.90 V  pin +117.9 / -117.9 mV
-C10   max  20 mV  err 0.013 oct  FCV +-10.90 V  pin +123.6 / -123.6 mV
-C10   max  end 0  err 0.013 oct  FCV +-10.90 V  pin +128.3 / -128.3 mV
-C11   min  18 mV  err 0.013 oct  FCV +-10.86 V  pin +111.8 / -111.8 mV
-C11   min  19 mV  err 0.013 oct  FCV +-10.86 V  pin +117.4 / -117.4 mV
-C11   min  20 mV  err 0.013 oct  FCV +-10.86 V  pin +123.1 / -123.1 mV
-C11   min  end 0  err 0.013 oct  FCV +-10.86 V  pin +127.7 / -127.7 mV
-C11   max  18 mV  err 0.013 oct  FCV +-11.95 V  pin +122.0 / -122.0 mV
-C11   max  19 mV  err 0.013 oct  FCV +-11.95 V  pin +128.3 / -128.3 mV
-C11   max  20 mV  err 0.013 oct  FCV +-11.95 V  pin +134.5 / -134.5 mV
-C11   max  end 0  err 0.013 oct  FCV +-11.95 V  pin +139.6 / -139.6 mV
-C12   min  18 mV  err 0.013 oct  FCV +-11.80 V  pin +120.6 / -120.6 mV
-C12   min  19 mV  err 0.013 oct  FCV +-11.80 V  pin +126.8 / -126.8 mV
-C12   min  20 mV  err 0.013 oct  FCV +-11.80 V  pin +132.9 / -132.9 mV
-C12   min  end 0  err 0.013 oct  FCV +-11.80 V  pin +138.0 / -138.0 mV
-C12   max  18 mV  err 0.013 oct  FCV +-13.00 V  pin +131.8 / -131.8 mV
-C12   max  19 mV  err 0.013 oct  FCV +-13.00 V  pin +138.6 / -138.6 mV
-C12   max  20 mV  err 0.013 oct  FCV +-13.00 V  pin +145.4 / -145.4 mV
-C12   max  end 0  err 0.013 oct  FCV +-13.00 V  pin +150.9 / -150.9 mV
+C9V1  min  18 mV  err 0.419 oct  FCV +- 9.06 V  pin  +99.9 /  -99.9 mV
+C9V1  min  19 mV  err 0.419 oct  FCV +- 9.06 V  pin +104.6 / -104.6 mV
+C9V1  min  20 mV  err 0.419 oct  FCV +- 9.06 V  pin +109.3 / -109.3 mV
+C9V1  min  end 0  err 0.419 oct  FCV +- 9.06 V  pin +113.3 / -113.3 mV
+C9V1  max  18 mV  err 0.044 oct  FCV +- 9.97 V  pin +108.4 / -108.4 mV
+C9V1  max  19 mV  err 0.044 oct  FCV +- 9.97 V  pin +113.6 / -113.6 mV
+C9V1  max  20 mV  err 0.044 oct  FCV +- 9.97 V  pin +118.8 / -118.8 mV
+C9V1  max  end 0  err 0.044 oct  FCV +- 9.97 V  pin +123.2 / -123.2 mV
+C10   min  18 mV  err 0.060 oct  FCV +- 9.91 V  pin +107.8 / -107.8 mV
+C10   min  19 mV  err 0.060 oct  FCV +- 9.91 V  pin +113.0 / -113.0 mV
+C10   min  20 mV  err 0.060 oct  FCV +- 9.91 V  pin +118.1 / -118.1 mV
+C10   min  end 0  err 0.060 oct  FCV +- 9.91 V  pin +122.5 / -122.5 mV
+C10   max  18 mV  err 0.013 oct  FCV +-10.90 V  pin +117.2 / -117.2 mV
+C10   max  19 mV  err 0.013 oct  FCV +-10.90 V  pin +122.8 / -122.8 mV
+C10   max  20 mV  err 0.013 oct  FCV +-10.90 V  pin +128.5 / -128.5 mV
+C10   max  end 0  err 0.013 oct  FCV +-10.90 V  pin +133.3 / -133.3 mV
+C11   min  18 mV  err 0.013 oct  FCV +-10.86 V  pin +116.7 / -116.7 mV
+C11   min  19 mV  err 0.013 oct  FCV +-10.86 V  pin +122.4 / -122.4 mV
+C11   min  20 mV  err 0.013 oct  FCV +-10.86 V  pin +128.0 / -128.0 mV
+C11   min  end 0  err 0.013 oct  FCV +-10.86 V  pin +132.8 / -132.8 mV
+C11   max  18 mV  err 0.013 oct  FCV +-11.95 V  pin +127.0 / -127.0 mV
+C11   max  19 mV  err 0.013 oct  FCV +-11.95 V  pin +133.2 / -133.2 mV
+C11   max  20 mV  err 0.013 oct  FCV +-11.95 V  pin +139.4 / -139.4 mV
+C11   max  end 0  err 0.013 oct  FCV +-11.95 V  pin +144.7 / -144.7 mV
+C12   min  18 mV  err 0.013 oct  FCV +-11.80 V  pin +125.6 / -125.6 mV
+C12   min  19 mV  err 0.013 oct  FCV +-11.80 V  pin +131.7 / -131.7 mV
+C12   min  20 mV  err 0.013 oct  FCV +-11.80 V  pin +137.9 / -137.9 mV
+C12   min  end 0  err 0.013 oct  FCV +-11.80 V  pin +143.1 / -143.1 mV
+C12   max  18 mV  err 0.013 oct  FCV +-13.00 V  pin +136.8 / -136.8 mV
+C12   max  19 mV  err 0.013 oct  FCV +-13.00 V  pin +143.6 / -143.6 mV
+C12   max  20 mV  err 0.013 oct  FCV +-13.00 V  pin +150.3 / -150.3 mV
+C12   max  end 0  err 0.013 oct  FCV +-13.00 V  pin +156.1 / -156.1 mV
 
 knee NBV = 4
-C9V1  min  18 mV  err 0.587 oct  FCV +- 8.87 V  pin  +93.2 /  -93.2 mV
-C9V1  min  19 mV  err 0.587 oct  FCV +- 8.87 V  pin  +97.8 /  -97.8 mV
-C9V1  min  20 mV  err 0.587 oct  FCV +- 8.87 V  pin +102.4 / -102.4 mV
-C9V1  min  end 0  err 0.587 oct  FCV +- 8.87 V  pin +106.2 / -106.2 mV
-C9V1  max  18 mV  err 0.191 oct  FCV +- 9.78 V  pin +101.6 / -101.6 mV
-C9V1  max  19 mV  err 0.191 oct  FCV +- 9.78 V  pin +106.7 / -106.7 mV
-C9V1  max  20 mV  err 0.191 oct  FCV +- 9.78 V  pin +111.8 / -111.8 mV
-C9V1  max  end 0  err 0.191 oct  FCV +- 9.78 V  pin +116.0 / -116.0 mV
-C10   min  18 mV  err 0.215 oct  FCV +- 9.72 V  pin +101.1 / -101.1 mV
-C10   min  19 mV  err 0.215 oct  FCV +- 9.72 V  pin +106.1 / -106.1 mV
-C10   min  20 mV  err 0.215 oct  FCV +- 9.72 V  pin +111.2 / -111.2 mV
-C10   min  end 0  err 0.215 oct  FCV +- 9.72 V  pin +115.4 / -115.4 mV
-C10   max  18 mV  err 0.014 oct  FCV +-10.71 V  pin +110.4 / -110.4 mV
-C10   max  19 mV  err 0.014 oct  FCV +-10.71 V  pin +116.0 / -116.0 mV
-C10   max  20 mV  err 0.014 oct  FCV +-10.71 V  pin +121.5 / -121.5 mV
-C10   max  end 0  err 0.014 oct  FCV +-10.71 V  pin +126.1 / -126.1 mV
-C11   min  18 mV  err 0.015 oct  FCV +-10.66 V  pin +109.9 / -109.9 mV
-C11   min  19 mV  err 0.015 oct  FCV +-10.66 V  pin +115.5 / -115.5 mV
-C11   min  20 mV  err 0.015 oct  FCV +-10.66 V  pin +121.0 / -121.0 mV
-C11   min  end 0  err 0.015 oct  FCV +-10.66 V  pin +125.6 / -125.6 mV
-C11   max  18 mV  err 0.013 oct  FCV +-11.75 V  pin +120.2 / -120.2 mV
-C11   max  19 mV  err 0.013 oct  FCV +-11.75 V  pin +126.3 / -126.3 mV
-C11   max  20 mV  err 0.013 oct  FCV +-11.75 V  pin +132.4 / -132.4 mV
-C11   max  end 0  err 0.013 oct  FCV +-11.75 V  pin +137.5 / -137.5 mV
-C12   min  18 mV  err 0.013 oct  FCV +-11.60 V  pin +118.8 / -118.8 mV
-C12   min  19 mV  err 0.013 oct  FCV +-11.60 V  pin +124.8 / -124.8 mV
-C12   min  20 mV  err 0.013 oct  FCV +-11.60 V  pin +130.9 / -130.9 mV
-C12   min  end 0  err 0.013 oct  FCV +-11.60 V  pin +135.8 / -135.8 mV
-C12   max  18 mV  err 0.013 oct  FCV +-12.80 V  pin +130.0 / -130.0 mV
-C12   max  19 mV  err 0.013 oct  FCV +-12.80 V  pin +136.6 / -136.6 mV
-C12   max  20 mV  err 0.013 oct  FCV +-12.80 V  pin +143.3 / -143.3 mV
-C12   max  end 0  err 0.013 oct  FCV +-12.80 V  pin +148.8 / -148.8 mV
+C9V1  min  18 mV  err 0.587 oct  FCV +- 8.87 V  pin  +98.1 /  -98.1 mV
+C9V1  min  19 mV  err 0.587 oct  FCV +- 8.87 V  pin +102.7 / -102.7 mV
+C9V1  min  20 mV  err 0.587 oct  FCV +- 8.87 V  pin +107.3 / -107.3 mV
+C9V1  min  end 0  err 0.587 oct  FCV +- 8.87 V  pin +111.2 / -111.2 mV
+C9V1  max  18 mV  err 0.191 oct  FCV +- 9.78 V  pin +106.6 / -106.6 mV
+C9V1  max  19 mV  err 0.191 oct  FCV +- 9.78 V  pin +111.7 / -111.7 mV
+C9V1  max  20 mV  err 0.191 oct  FCV +- 9.78 V  pin +116.8 / -116.8 mV
+C9V1  max  end 0  err 0.191 oct  FCV +- 9.78 V  pin +121.1 / -121.1 mV
+C10   min  18 mV  err 0.215 oct  FCV +- 9.72 V  pin +106.0 / -106.0 mV
+C10   min  19 mV  err 0.215 oct  FCV +- 9.72 V  pin +111.1 / -111.1 mV
+C10   min  20 mV  err 0.215 oct  FCV +- 9.72 V  pin +116.1 / -116.1 mV
+C10   min  end 0  err 0.215 oct  FCV +- 9.72 V  pin +120.4 / -120.4 mV
+C10   max  18 mV  err 0.014 oct  FCV +-10.71 V  pin +115.4 / -115.4 mV
+C10   max  19 mV  err 0.014 oct  FCV +-10.71 V  pin +120.9 / -120.9 mV
+C10   max  20 mV  err 0.014 oct  FCV +-10.71 V  pin +126.5 / -126.5 mV
+C10   max  end 0  err 0.014 oct  FCV +-10.71 V  pin +131.2 / -131.2 mV
+C11   min  18 mV  err 0.015 oct  FCV +-10.66 V  pin +114.9 / -114.9 mV
+C11   min  19 mV  err 0.015 oct  FCV +-10.66 V  pin +120.4 / -120.4 mV
+C11   min  20 mV  err 0.015 oct  FCV +-10.66 V  pin +126.0 / -126.0 mV
+C11   min  end 0  err 0.015 oct  FCV +-10.66 V  pin +130.7 / -130.7 mV
+C11   max  18 mV  err 0.013 oct  FCV +-11.75 V  pin +125.1 / -125.1 mV
+C11   max  19 mV  err 0.013 oct  FCV +-11.75 V  pin +131.2 / -131.2 mV
+C11   max  20 mV  err 0.013 oct  FCV +-11.75 V  pin +137.4 / -137.4 mV
+C11   max  end 0  err 0.013 oct  FCV +-11.75 V  pin +142.6 / -142.6 mV
+C12   min  18 mV  err 0.013 oct  FCV +-11.60 V  pin +123.7 / -123.7 mV
+C12   min  19 mV  err 0.013 oct  FCV +-11.60 V  pin +129.8 / -129.8 mV
+C12   min  20 mV  err 0.013 oct  FCV +-11.60 V  pin +135.8 / -135.8 mV
+C12   min  end 0  err 0.013 oct  FCV +-11.60 V  pin +140.9 / -140.9 mV
+C12   max  18 mV  err 0.013 oct  FCV +-12.80 V  pin +134.9 / -134.9 mV
+C12   max  19 mV  err 0.013 oct  FCV +-12.80 V  pin +141.6 / -141.6 mV
+C12   max  20 mV  err 0.013 oct  FCV +-12.80 V  pin +148.2 / -148.2 mV
+C12   max  end 0  err 0.013 oct  FCV +-12.80 V  pin +153.9 / -153.9 mV
 
 knee NBV = 6
-C9V1  min  18 mV  err 0.747 oct  FCV +- 8.68 V  pin  +91.4 /  -91.4 mV
-C9V1  min  19 mV  err 0.747 oct  FCV +- 8.68 V  pin  +95.9 /  -95.9 mV
-C9V1  min  20 mV  err 0.747 oct  FCV +- 8.68 V  pin +100.4 / -100.4 mV
-C9V1  min  end 0  err 0.747 oct  FCV +- 8.68 V  pin +104.1 / -104.1 mV
-C9V1  max  18 mV  err 0.347 oct  FCV +- 9.58 V  pin  +99.8 /  -99.8 mV
-C9V1  max  19 mV  err 0.347 oct  FCV +- 9.58 V  pin +104.8 / -104.8 mV
-C9V1  max  20 mV  err 0.347 oct  FCV +- 9.58 V  pin +109.8 / -109.8 mV
-C9V1  max  end 0  err 0.347 oct  FCV +- 9.58 V  pin +113.9 / -113.9 mV
-C10   min  18 mV  err 0.371 oct  FCV +- 9.52 V  pin  +99.3 /  -99.3 mV
-C10   min  19 mV  err 0.371 oct  FCV +- 9.52 V  pin +104.2 / -104.2 mV
-C10   min  20 mV  err 0.371 oct  FCV +- 9.52 V  pin +109.2 / -109.2 mV
-C10   min  end 0  err 0.371 oct  FCV +- 9.52 V  pin +113.3 / -113.3 mV
-C10   max  18 mV  err 0.053 oct  FCV +-10.52 V  pin +108.6 / -108.6 mV
-C10   max  19 mV  err 0.053 oct  FCV +-10.52 V  pin +114.1 / -114.1 mV
-C10   max  20 mV  err 0.053 oct  FCV +-10.52 V  pin +119.5 / -119.5 mV
-C10   max  end 0  err 0.053 oct  FCV +-10.52 V  pin +124.0 / -124.0 mV
-C11   min  18 mV  err 0.062 oct  FCV +-10.47 V  pin +108.1 / -108.1 mV
-C11   min  19 mV  err 0.062 oct  FCV +-10.47 V  pin +113.6 / -113.6 mV
-C11   min  20 mV  err 0.062 oct  FCV +-10.47 V  pin +119.0 / -119.0 mV
-C11   min  end 0  err 0.062 oct  FCV +-10.47 V  pin +123.5 / -123.5 mV
-C11   max  18 mV  err 0.013 oct  FCV +-11.56 V  pin +118.3 / -118.3 mV
-C11   max  19 mV  err 0.013 oct  FCV +-11.56 V  pin +124.4 / -124.4 mV
-C11   max  20 mV  err 0.013 oct  FCV +-11.56 V  pin +130.4 / -130.4 mV
-C11   max  end 0  err 0.013 oct  FCV +-11.56 V  pin +135.3 / -135.3 mV
-C12   min  18 mV  err 0.013 oct  FCV +-11.41 V  pin +116.9 / -116.9 mV
-C12   min  19 mV  err 0.013 oct  FCV +-11.41 V  pin +122.9 / -122.9 mV
-C12   min  20 mV  err 0.013 oct  FCV +-11.41 V  pin +128.8 / -128.8 mV
-C12   min  end 0  err 0.013 oct  FCV +-11.41 V  pin +133.7 / -133.7 mV
-C12   max  18 mV  err 0.013 oct  FCV +-12.60 V  pin +128.1 / -128.1 mV
-C12   max  19 mV  err 0.013 oct  FCV +-12.60 V  pin +134.7 / -134.7 mV
-C12   max  20 mV  err 0.013 oct  FCV +-12.60 V  pin +141.2 / -141.2 mV
-C12   max  end 0  err 0.013 oct  FCV +-12.60 V  pin +146.6 / -146.6 mV
+C9V1  min  18 mV  err 0.747 oct  FCV +- 8.68 V  pin  +96.3 /  -96.3 mV
+C9V1  min  19 mV  err 0.747 oct  FCV +- 8.68 V  pin +100.8 / -100.8 mV
+C9V1  min  20 mV  err 0.747 oct  FCV +- 8.68 V  pin +105.4 / -105.4 mV
+C9V1  min  end 0  err 0.747 oct  FCV +- 8.68 V  pin +109.2 / -109.2 mV
+C9V1  max  18 mV  err 0.347 oct  FCV +- 9.58 V  pin +104.8 / -104.8 mV
+C9V1  max  19 mV  err 0.347 oct  FCV +- 9.58 V  pin +109.8 / -109.8 mV
+C9V1  max  20 mV  err 0.347 oct  FCV +- 9.58 V  pin +114.8 / -114.8 mV
+C9V1  max  end 0  err 0.347 oct  FCV +- 9.58 V  pin +119.0 / -119.0 mV
+C10   min  18 mV  err 0.371 oct  FCV +- 9.52 V  pin +104.2 / -104.2 mV
+C10   min  19 mV  err 0.371 oct  FCV +- 9.52 V  pin +109.2 / -109.2 mV
+C10   min  20 mV  err 0.371 oct  FCV +- 9.52 V  pin +114.1 / -114.1 mV
+C10   min  end 0  err 0.371 oct  FCV +- 9.52 V  pin +118.3 / -118.3 mV
+C10   max  18 mV  err 0.053 oct  FCV +-10.52 V  pin +113.5 / -113.5 mV
+C10   max  19 mV  err 0.053 oct  FCV +-10.52 V  pin +119.0 / -119.0 mV
+C10   max  20 mV  err 0.053 oct  FCV +-10.52 V  pin +124.5 / -124.5 mV
+C10   max  end 0  err 0.053 oct  FCV +-10.52 V  pin +129.1 / -129.1 mV
+C11   min  18 mV  err 0.062 oct  FCV +-10.47 V  pin +113.1 / -113.1 mV
+C11   min  19 mV  err 0.062 oct  FCV +-10.47 V  pin +118.5 / -118.5 mV
+C11   min  20 mV  err 0.062 oct  FCV +-10.47 V  pin +124.0 / -124.0 mV
+C11   min  end 0  err 0.062 oct  FCV +-10.47 V  pin +128.6 / -128.6 mV
+C11   max  18 mV  err 0.013 oct  FCV +-11.56 V  pin +123.3 / -123.3 mV
+C11   max  19 mV  err 0.013 oct  FCV +-11.56 V  pin +129.3 / -129.3 mV
+C11   max  20 mV  err 0.013 oct  FCV +-11.56 V  pin +135.3 / -135.3 mV
+C11   max  end 0  err 0.013 oct  FCV +-11.56 V  pin +140.4 / -140.4 mV
+C12   min  18 mV  err 0.013 oct  FCV +-11.41 V  pin +121.9 / -121.9 mV
+C12   min  19 mV  err 0.013 oct  FCV +-11.41 V  pin +127.8 / -127.8 mV
+C12   min  20 mV  err 0.013 oct  FCV +-11.41 V  pin +133.8 / -133.8 mV
+C12   min  end 0  err 0.013 oct  FCV +-11.41 V  pin +138.8 / -138.8 mV
+C12   max  18 mV  err 0.013 oct  FCV +-12.60 V  pin +133.0 / -133.0 mV
+C12   max  19 mV  err 0.013 oct  FCV +-12.60 V  pin +139.6 / -139.6 mV
+C12   max  20 mV  err 0.013 oct  FCV +-12.60 V  pin +146.2 / -146.2 mV
+C12   max  end 0  err 0.013 oct  FCV +-12.60 V  pin +151.7 / -151.7 mV
 
-no clamp (end 0): FCV +13.51 / -13.51 V, pin +146.5 / -146.5 mV before the trim
+no clamp (end 0): FCV +13.51 / -13.51 V, pin +146.7 / -146.7 mV before the trim
 
 V/OCT trimmer: rheostat, pin scale (mV/oct), FCV scale (V/oct)
-   0.0k    -20.77   -1.915
-   2.5k    -19.70   -1.915
-   5.0k    -18.74   -1.915
-   7.5k    -17.86   -1.915
-  10.0k    -17.06   -1.915
-  set for a chip of 18.0 / 18.4 / 19.0 / 19.6 / 19.9 / 20.0 mV/oct: 7.2k / 6.1k / 4.4k / 2.9k / 2.1k / 1.9k
+   0.0k    -20.80   -1.915
+   2.5k    -19.72   -1.915
+   5.0k    -18.76   -1.915
+   7.5k    -17.88   -1.915
+  10.0k    -17.08   -1.915
+  set for a chip of 18.0 / 18.4 / 19.0 / 19.6 / 19.9 / 20.0 mV/oct: 7.3k / 6.1k / 4.5k / 2.9k / 2.2k / 2.0k
 
-OFFSET trims, worst case (rheostat 10k), cutoff control at 0 V: left trim from -10 to +10 mV
-  left pin moves 19.97 mV, right pin 0.0195 mV (1.23 cents)
+OFFSET trims, worst case (rheostat 10k), cutoff control at 0 V: left trim from end to end
+  left pin moves 29.87 mV, right pin 0.0293 mV (1.85 cents)
 
 CV OUT (R189 100k, R190 51k + R191 2k, R192 1k), V per CV volt into 100k / 50k / open
   1.0075 / 0.9976 / 1.0176

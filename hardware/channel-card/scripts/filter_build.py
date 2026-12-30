@@ -51,7 +51,7 @@ def side(P,o,dy,ssi,ota_unit,ota_ref,ota_pins,pre,iv,post,dgA,dgB):
     R(r(107),"13k","SX-R-011",f"{P}_QP","AGND",155,y(135))
     R(r(108),"820","SX-R-100",f"{P}_FC",f"{P}_TC",165,y(145),props={"Note":"Plain 820R: temperature compensation moved to the backlog (decision 141); with R122/R172 180R = 1k; fit a TFPT here to restore it"})
     R(r(122),"180","SX-R-090",f"{P}_TC","AGND",165,y(150),props={"Note":"With R108/R158 820R = 1k FREQ leg (decision 141)"})
-    R(r(109),"470k","SX-R-048",f"{P}_FC",f"{P}_OFS",145,y(145))
+    R(r(109),"1M","SX-R-060",f"{P}_FC",f"{P}_OFS",145,y(145))
     rv=f"RV{101+o}"
     S("Device","R_Potentiometer_Trim",rv,"50k (OFFSET)",125,y(145),"Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical","SX-TRIM-002",props={"Manufacturer":"BOCHEN","MPN":"3296W-1-503","Supplier":"LCSC","SupplierPN":"C118911"})
     N("+15V",rv+".1"); N(f"{P}_OFS",rv+".2"); N("-15V",rv+".3")
@@ -171,6 +171,7 @@ for i in range(8):
     x=455+i*13
     C(f"C{k}","100n","SX-C-002","+15V","AGND",x,Y+12); k+=1
     C(f"C{k}","100n","SX-C-002","-15V","AGND",x,Y+38); k+=1
+C("C207","100n","SX-C-002","+5V","AGND",455+8*13,Y+12)   # U108's logic supply pin 12 (decision 257)
 netl=[]
 for n,p in nets.items():
     d={"name":n,"pins":p}

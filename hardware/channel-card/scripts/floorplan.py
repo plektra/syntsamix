@@ -164,6 +164,8 @@ NEAR = collections.OrderedDict([
     # L_PRE / R_PRE itself, driven straight from the op amp
     ("D304", ("J1", "1")), ("D305", ("J1", "1")), ("D306", ("J1", "12")), ("D307", ("J1", "12")),
     ("R321", ("D304", "2")), ("R322", (262.0, 14.0)),   # R322 beside R321, in front of the receiver: R_PRE stops there
+    # DG413 logic supply pins 12 (decision 257)
+    ("C689", ("U620", "12")), ("C207", ("U108", "12")), ("C23", ("U4", "12")),
 ])
 # placed by the same rule before anything else: the regulators' capacitors. Those at the pins first (LM317 input,
 # LM337 output), then the two on the tab nets (LM317 output, LM337 input), which sit at the edge of the tab's copper

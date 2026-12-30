@@ -8,8 +8,8 @@ DC sweep of the total cutoff control (pot plus CV, in CV volts at 1 V/oct) throu
 inverting summer (100k input, fixed 192k feedback: FCV is -1.92 V/oct) with two zeners back
 to back across the feedback. The V/OCT trimmer sits in the ladder branch (decision 230): a 10k
 rheostat from FCV to a node that feeds both SSI2144 frequency pins through 91k / 1k, set here
-for a -18 / -19 / -20 mV/oct chip and at its two ends; each pin also has its 470k offset trim
-(set to +-10 mV at the pin for the worst case). Until decision 230 the trimmer was in the
+for a -18 / -19 / -20 mV/oct chip and at its two ends; each pin also has its 1M offset trim
+(decision 256; at its end, +-15.1 V, for the worst case). Until decision 230 the trimmer was in the
 summer's feedback and also scaled CV OUT and the HPF. For each zener type at both ends of its
 tolerance it reports:
   - the largest error inside the pot's range (+-5.03 V: the pot across +-15.1 V through
@@ -55,13 +55,14 @@ Ro o out 50
 # BZT52 series, hongjiacheng datasheet Rev 2.1: VZ min / max at 5 mA
 ZENERS = {"C9V1": (8.65, 9.56), "C10": (9.50, 10.50), "C11": (10.45, 11.55), "C12": (11.40, 12.60)}
 VPOT = 15.1 / 3          # pot full scale in CV volts (R181 + R188 = 300k against R182 100k)
-VTRIM = 4.75             # 470k from the trim wiper: about +-10 mV at the pin
+VTRIM = 15.1             # OFFSET trimmer at its end: about +-15 mV at the pin through ROFS
+ROFS = 1e6               # R109 / R159 (decision 256; was 470k, about +-32 mV)
 RF, RL, RTRIM = 192e3, 91e3, 10e3    # summer feedback, per-side ladder input, V/OCT rheostat
 
 
 def rheostat(mv_oct):
-    """Rheostat setting for a chip of mv_oct: pin scale = RF/100k * 1k' / (RL + 1k' + 2 R), 1k' = 1k || 470k."""
-    leg = 1 / (1 / 1e3 + 1 / 470e3)
+    """Rheostat setting for a chip of mv_oct: pin scale = RF/100k * 1k' / (RL + 1k' + 2 R), 1k' = 1k || ROFS."""
+    leg = 1 / (1 / 1e3 + 1 / ROFS)
     return (RF / 100e3 * leg / (mv_oct * 1e-3) - RL - leg) / 2
 
 
@@ -85,11 +86,11 @@ RV182 fcv ld {max(rt, 1e-3)}
 R110 ld pin {RL}
 R108 pin 0 1k
 Vtr tr 0 {vtrim}
-R109 tr pin 470k
+R109 tr pin {ROFS}
 R160 ld pin2 {RL}
 R158 pin2 0 1k
 Vtr2 tr2 0 {vtrim2}
-R159 tr2 pin2 470k
+R159 tr2 pin2 {ROFS}
 {OPAMP}
 .dc Vt -17 17 0.05
 .control
@@ -110,7 +111,7 @@ def sim(**k):
 
 def main():
     settings = [(f"{m} mV", rheostat(m)) for m in (18, 19, 20)] + [("end 0", 0.0)]
-    out = [f"Cutoff summer clamp (decisions 165, 230): pot range +-{VPOT:.2f} V CV; trim +-10 mV at the pin for the extremes",
+    out = [f"Cutoff summer clamp (decisions 165, 230, 256): pot range +-{VPOT:.2f} V CV; OFFSET trimmer at its end for the extremes",
            "Columns: zener, tolerance end, V/OCT trimmer set for a chip of that scale (end 0: rheostat at 0), worst error inside",
            "the pot range (oct), FCV clamp (V), pin extremes (mV). SSI2144: -120..+150 mV specified, dropout > ~+175 mV, recovery ~+135 mV."]
     for nbv in (2, 4, 6):
@@ -148,7 +149,7 @@ def main():
             rows = [list(map(float, l.split())) for l in Path(d, "out.txt").read_text().splitlines() if l.strip()]
         mid = min(rows, key=lambda q: abs(q[0]))
         return mid[3] * 1e3, mid[5] * 1e3
-    out.append("\nOFFSET trims, worst case (rheostat 10k), cutoff control at 0 V: left trim from -10 to +10 mV")
+    out.append("\nOFFSET trims, worst case (rheostat 10k), cutoff control at 0 V: left trim from end to end")
     a, b = pins(RTRIM, -VTRIM, 0), pins(RTRIM, VTRIM, 0)
     out.append(f"  left pin moves {b[0]-a[0]:.2f} mV, right pin {b[1]-a[1]:.4f} mV ({(b[1]-a[1])/19*1200:.2f} cents)")
     out.append("\nCV OUT (R189 100k, R190 51k + R191 2k, R192 1k), V per CV volt into 100k / 50k / open")

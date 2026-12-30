@@ -89,6 +89,7 @@ k=671
 for i in range(9):
     C(f"C{k}","100n","SX-C-002","+15V","AGND"); k+=1
     C(f"C{k}","100n","SX-C-002","-15V","AGND"); k+=1
+C("C689","100n","SX-C-002","+5V","AGND")   # U620's logic supply pin 12 (decision 257)
 HIER={"L_FAC":"input","R_FAC":"input","L_FILT":"input","R_FILT":"input","FCV":"input","QW":"input","QLIM":"input","L_FSEL":"output","R_FSEL":"output"}
 netl=[]
 for n_,p in nets.items():
