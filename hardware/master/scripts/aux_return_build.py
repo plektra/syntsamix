@@ -74,6 +74,7 @@ def build(n):
     # supplies and decoupling
     for ref in (t(1,3),t(2,3),t(4,3),t(5,3),t(6,3),t(7,3)): N("+15V",f"{ref}.8"); N("-15V",f"{ref}.4")
     for ref in (t(9,5),): N("+15V",f"{ref}.13"); N("-15V",f"{ref}.4"); N("+5V",f"{ref}.12"); N("AGND",f"{ref}.5")
+    N("+5V",f"{c(38)}.1"); N("AGND",f"{c(38)}.2")   # DG413 logic supply pin 12 (decision 260)
     for k in range(8):   # C232/C233 went with U+8 (decision 177)
         N("+15V",f"{c(16+2*k)}.1"); N("AGND",f"{c(16+2*k)}.2"); N("-15V",f"{c(17+2*k)}.1"); N("AGND",f"{c(17+2*k)}.2")
     return nets

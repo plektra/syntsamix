@@ -222,6 +222,8 @@ for k in range(8):
     cp=C(f"C{505+2*k}","100n","SX-C-002",x,Y2-20.32,0); s.power("+15V",cp(1)); gnd(cp(2))
     cn=C(f"C{506+2*k}","100n","SX-C-002",x,Y2+5.08,0); s.wire(cn(1),up(cn(1),2.54)); s.power("-15V",up(cn(1),2.54),180); gnd(cn(2))
     x+=12.7
+for c in ("C522","C523","C524"):   # U506, U507, U508: DG413 logic supply pin 12 (decision 260)
+    c5=C(c,"100n","SX-C-002",x,Y2-20.32,0); s.power("+5V",c5(1)); gnd(c5(2)); x+=12.7
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

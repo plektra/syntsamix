@@ -169,6 +169,7 @@ for cp_,cn_ in (("C602","C603"),("C622","C623"),("C642","C643"),("C662","C663"))
     cp=C(cp_,"100n","SX-C-002",x,Y2-20.32,0); s.power("+15V",cp(1)); gnd(cp(2))
     cn=C(cn_,"100n","SX-C-002",x,Y2+5.08,0); s.wire(cn(1),up(cn(1),2.54)); s.power("-15V",up(cn(1),2.54),180); gnd(cn(2))
     x+=12.7
+c5=C("C644","100n","SX-C-002",x,Y2-20.32,0); s.power("+5V",c5(1)); gnd(c5(2))   # DG413 logic supply pin 12 (decision 260)
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

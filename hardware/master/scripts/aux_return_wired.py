@@ -215,6 +215,7 @@ def draw(n):
         cp=C(16+2*k,"100n","SX-C-002",x,Y2-17.78,0); s.power("+15V",cp(1)); gnd(cp(2))
         cn=C(17+2*k,"100n","SX-C-002",x,Y2+2.54,0); s.wire(cn(1),up(cn(1),2.54)); s.power("-15V",up(cn(1),2.54),180); gnd(cn(2))
         x+=12.7
+    c5=C(38,"100n","SX-C-002",x,Y2-17.78,0); s.power("+5V",c5(1)); gnd(c5(2))   # DG413 logic supply pin 12 (decision 260)
     return s,NC
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

@@ -300,6 +300,7 @@ for k in range(9):
     x+=12.7
 for c in ("C430","C431"):
     cp=C(c,"100n","SX-C-002",x,Y2-20.32,0); s.power("+15V",cp(1)); s.power("GNDPWR",cp(2)); x+=12.7
+c5=C("C434","100n","SX-C-002",x,Y2-20.32,0); s.power("+5V",c5(1)); gnd(c5(2))   # DG413 logic supply pin 12 (decision 260)
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

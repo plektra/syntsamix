@@ -1,0 +1,1 @@
+../../channel-card/scripts/bom_fields.py

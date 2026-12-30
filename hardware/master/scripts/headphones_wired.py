@@ -124,6 +124,7 @@ for ref in ("C753","C754","C758"):
 c=s.place("Device","C_Polarized","C755","10u 35V",x+5.08,Y2-7.62,0,fp=CP,props=P("SX-C-024",Manufacturer="ROQANG",MPN="RVT1V100M0505",Supplier="LCSC",SupplierPN="C72486",Note="TPA6120A2 bulk decoupling")); s.power("+15V",c(1)); gnd(c(2))
 c=s.place("Device","C_Polarized","C756","10u 35V",x+5.08,Y2+17.78,0,fp=CP,props=P("SX-C-024",Manufacturer="ROQANG",MPN="RVT1V100M0505",Supplier="LCSC",SupplierPN="C72486",Note="TPA6120A2 bulk decoupling")); s.wire(c(1),up(c(1),5.08)); gnd(up(c(1),5.08),180)
 s.wire(c(2),dn(c(2),5.08)); s.power("-15V",dn(c(2),5.08))
+c=C("C766","100n","SX-C-002",152.4,Y2-7.62); s.power("+5V",c(1)); gnd(c(2))   # DG413 logic supply pin 12 (decision 260)
 
 # ======================================================================== beat LED on the cue bus (decision 216; simulation/beat)
 # U753A: inverting half-wave rectifier summing both cue sides, averaging feedback; envelope negative-going on BT_RECT
