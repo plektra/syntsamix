@@ -154,13 +154,13 @@ def svg(x0, aux_band, title="master section, third draft"):
         o.append(f'<text x="{x0 + mx}" y="{Y(METER_TOP - 66) + 6.4}" class="sm" text-anchor="middle">{side}</text>')
     # master fader, drawn at 0 dB, marks at its left as on the channel strips: 1 mm clear of the 8 mm printed cap
     fx = x0 + FADER_X
-    o.append(f'<rect x="{fx - 2.25}" y="{Y(FADER_D) - 32.5}" width="4.5" height="65" rx="1" class="slotf"/>')
+    o.append(f'<rect x="{fx - 2.25}" y="{Y(FADER_D) - 33}" width="4.5" height="66" rx="1" class="slotf"/>')
     for lab, pc in FADER:
         y = Y(FADER_D - 30 + 0.6 * pc)
         o.append(f'<path d="M{fx - 5.0} {y}h{-2.6 if lab == "0" else -1.6}" class="tick"/><text x="{fx - 8.4}" y="{y + 0.75}" class="sm" text-anchor="end">{lab}</text>')
     y0 = Y(FADER_D - 30 + 0.6 * 75)
     o.append(f'<rect x="{fx - 4}" y="{y0 - 5.5}" width="8" height="11" rx="1.2" class="fcap"/><path d="M{fx - 4} {y0}h8" class="fline"/>')
-    o.append(f'<text x="{fx}" y="{Y(FADER_D) + 37.5}" class="leg" text-anchor="middle">MASTER</text>')
+    o.append(f'<text x="{fx}" y="{Y(FADER_D) + 40.5}" class="leg" text-anchor="middle">MASTER</text>')
     o.append("</g>")
     return "\n".join(o)
 

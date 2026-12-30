@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Lari Mahlio
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-"""Printed fader cap for the 60 mm faders (decisions 208, 253): small, and clear of the panel.
+"""Printed fader cap for the 60 mm faders (decisions 253, 255): small, and clear of the panel.
 
 Run with FreeCAD's command line (FreeCAD 1.x):
 
@@ -30,10 +30,12 @@ from FreeCAD import Vector as V
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 
-# --- FACT: docs/MECHANICAL.md, Panel stack (decision 107) ---
+# --- FACT: docs/MECHANICAL.md, Panel stack (decisions 107, 255) ---
 PCB_TO_PANEL = 10.0     # board top to panel underside
 PANEL_T = 1.6           # FR4 panel
-SLOT_W, SLOT_L = 4.5, 65.0      # panel slot for the lever ("about")
+SLOT_W, SLOT_L = 4.5, 66.0      # panel slot for the lever
+SCREW_Y = 35.5          # M2 fader screws, from the travel's centre
+HEAD_D, HEAD_H, SCREW_D = 3.8, 1.2, 2.4     # countersunk M2, flush: head and clearance hole (standard sizes, check the bought screws)
 
 # --- FACT: Same Sky PTNS2-6015M-B10 (decision 253; docs/parts.csv SX-POT-019, datasheet rev. 1.0) ---
 BODY_L, BODY_W, BODY_H = 75.0, 9.0, 6.5     # fader body; its top is BODY_H above the board
@@ -133,6 +135,15 @@ def make_refs(y=0.0):
     return pcb, body, lever, panel
 
 
+def make_screws():
+    """The two countersunk fader screws, heads flush with the panel's top."""
+    out = None
+    for y in (-SCREW_Y, SCREW_Y):
+        s = Part.makeCone(1.0, HEAD_D / 2, HEAD_H, V(0, y, PANEL_Z1 - HEAD_H)).fuse(Part.makeCylinder(1.0, PANEL_Z1 - BODY_H, V(0, y, BODY_H)))
+        out = s if out is None else out.fuse(s)
+    return out
+
+
 def placed(s, y=0.0):
     c = s.copy()
     c.translate(V(0, y, CAP_Z0))
@@ -197,17 +208,25 @@ def main():
             say(f"FAIL: wall under {MIN_WALL} mm at the {name}")
 
     # collisions at the travel's centre and both ends
+    screws = make_screws()
     for name, y in (("travel centre", 0.0), ("front end", -TRAVEL / 2), ("rear end", TRAVEL / 2)):
         c = placed(cap, y)
         _, _, lev, _ = make_refs(y)
         row = []
-        for fname, f in (("panel", panel), ("lever", lev)):
+        for fname, f in (("panel", panel), ("lever", lev), ("screws", screws)):
             vol = c.common(f).Volume
             if vol > 1e-6:
                 ok = False
             row.append(f"{fname} {'COLLIDES' if vol > 1e-6 else f'{c.distToShape(f)[0]:.2f}'}")
-        end_gap = SLOT_L / 2 - abs(y) - TANG_W / 2
-        say(f"{name:13s}: gaps: " + ", ".join(row) + f"; lever to the slot's end {end_gap:.1f} mm")
+        # the wide part of the lever runs in the slot (its step lies inside the panel); the rounded slot end costs a little more
+        r = SLOT_W / 2
+        width = SHOULDER_W if SHOULDER_Z > PANEL_Z0 else TANG_W
+        end_gap = SLOT_L / 2 - abs(y) - width / 2 - (r - math.sqrt(r * r - (LEVER_T / 2) ** 2))
+        if end_gap < 0.3:
+            ok = False
+            say(f"FAIL: lever within 0.3 mm of the slot's end ({name})")
+        say(f"{name:13s}: gaps: " + ", ".join(row) + f"; lever to the slot's end {end_gap:.2f} mm")
+    say(f"panel left between slot and countersink, top face: {SCREW_Y - HEAD_D / 2 - SLOT_L / 2:.2f} mm")
     cover = CAP_W / 2 - SLOT_W / 2
     say(f"the cap covers the panel slot's width with {cover:.2f} mm to spare per side")
     if cover <= 0:
@@ -220,7 +239,7 @@ def main():
     # --- FreeCAD document: assembly at the travel's centre ---
     doc = App.newDocument("fader_cap")
     for name, shape in (("Cap_one_piece", placed(cap)), ("Cap_2mat_body", placed(cap_body)), ("Cap_2mat_line", placed(cap_line)),
-                        ("Ref_board", pcb), ("Ref_fader_body", body), ("Ref_lever", lever), ("Ref_panel", panel)):
+                        ("Ref_board", pcb), ("Ref_fader_body", body), ("Ref_lever", lever), ("Ref_panel", panel), ("Ref_screws", make_screws())):
         doc.addObject("Part::Feature", name).Shape = shape
     doc.recompute()
     fcstd = os.path.join(OUT, "fader-cap.FCStd")

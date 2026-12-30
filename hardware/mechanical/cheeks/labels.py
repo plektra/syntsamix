@@ -29,7 +29,7 @@ STAGES = [(314.5, "INPUT"), (288.0, "FILTER"), (188.6, "SENDS"), (134.3, "BUS"),
 METER_CLIP = 78.0           # decision 233
 POTS = [("TRIM", 303, 8.5, 12, None, 0), ("CV AMT", 261, 8.5, 12, None, 0), ("CUTOFF", 236, 16.5, 19, 14.7, 1.5),
         ("RESONANCE", 211, 24.5, 12, None, 0), ("AUX 1", 173, 10.0, 12, None, 0), ("AUX 2", 151, 23.0, 12, None, 0),
-        ("BALANCE", 107, 24.5, 12, 15.5, 0)]
+        ("BALANCE", 107, 24.5, 12, None, 0)]
 # button and jack legends: (text, u, d of the baseline)
 LEGENDS = [("LOW CUT", 24.5, 295.5), ("CV IN", 8.5, 273.5), ("CV OUT", 24.5, 273.5), ("+KNOB", 24.5, 253.5),
            ("BYPASS", 8.5, 210.05), ("HPF", 8.5, 197.6), ("SC", 5.0, 119.5), ("DUCK", 16.5, 119.5),

@@ -493,8 +493,11 @@ def controls():
                 r, h = (4.0, 2.0) if kind_i == "jack35" else (6.5, 2.4)
                 n = Part.makeCylinder(r, h, V(x, u, top)).cut(Part.makeCylinder(r * 0.45, h + 1, V(x, u, top - 0.5)))
                 add("nuts", T(n))
-            elif kind_i == "fader":             # slot 4.5 x 65, cap at 0 dB (75 % of travel)
-                add("slots", T(Part.makeBox(4.5, 65.0, 0.02, V(x - 2.25, u - 32.5, top))))
+            elif kind_i == "fader":             # slot 4.5 x 66 (decision 255), cap at 0 dB (75 % of travel)
+                add("slots", T(Part.makeBox(4.5, 66.0, 0.02, V(x - 2.25, u - 33.0, top))))
+                for us in (u - 35.5, u + 35.5):     # its two countersunk M2 screws, flush (decision 255)
+                    add("screws", T(Part.makeCylinder(1.9, 0.04, V(x, us, top))))
+                    add("slots", T(Part.makeCylinder(0.65, 0.06, V(x, us, top))))
                 uf = u - TRAVEL / 2 + 0.75 * TRAVEL
                 add("nuts", T(Part.makeBox(LEVER[0], LEVER[1], LEVER[2] + 1.5, V(x - LEVER[0] / 2, uf - LEVER[1] / 2, top - 2.0))))     # ends 0.5 mm inside the cap
                 add("fader_" + arg, T(SHAPES["fader"].translated(V(x, uf, top))))

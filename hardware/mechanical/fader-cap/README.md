@@ -1,6 +1,6 @@
 # Printed fader cap
 
-A small cap for the 60 mm faders that stays clear of the panel (the user, 2026-12-29; replaces the Sifam Sleek proposed in decision 208, to be recorded in `/system mechanical`). **Not test-printed yet**: print the fit coupon first.
+A small cap for the 60 mm faders that stays clear of the panel (decision 255; replaces the Sifam Sleek proposed in decision 208). **Not test-printed yet**: print the fit coupon first.
 
 Rebuild everything in this folder:
 
@@ -22,7 +22,7 @@ The fader's lever (Same Sky PTNS2-6015M-B10, decision 253) ends 9.9 mm above the
 
 ## The cap
 
-8.0 mm across the card, 11.0 mm along the travel, 10.7 mm tall, the two finger faces hollowed above a 2.5 mm band, top 7 mm long with a line across it. Solid, with the slot as its only opening: 8.7 mm of grip on the lever, walls of 3.3 mm or more around the slot. Its top is 11.9 mm above the panel (the Sleek's: 12 mm). The gap to the panel is `GAP`; the slot depth follows from it.
+8.0 mm across the card, 11.0 mm along the travel, 10.7 mm tall, the two finger faces hollowed above a 2.5 mm band, top 7 mm long with a line across it. Solid, with the slot as its only opening: 8.7 mm of grip on the lever, walls of 3.3 mm or more around the slot. Its top is 11.9 mm above the panel (the Sleek's: 12 mm). The gap to the panel is `GAP`; the slot depth follows from it. At both ends of the travel the cap passes over the fader's two screws, so these are countersunk M2, flush with the panel; the panel slot is 66 mm long, because the lever is 5 mm wide where it passes the panel (decision 255).
 
 ## Parts
 
@@ -39,5 +39,6 @@ The fader's lever (Same Sky PTNS2-6015M-B10, decision 253) ends 9.9 mm above the
 
 - The press fit (`FIT_T`, 0.05 mm per side as drawn): print the coupon, try each cap on a delivered fader, put the best value in `FIT_T` and rebuild. The cap must go fully home by hand and not come off when the fader is thrown.
 - The lever's dimensions are from the maker's drawing; measure one on delivery (thickness, width, and the 9.9 mm above the panel on an assembled strip).
-- Material and colour: PETG is assumed; the colours of decision 208 (grey on the channels, white on the master) and the line's colour are the user's to choose. A cap is not a bracket or a bezel, so decision 235's V-0 filament rule does not name it; ask in `/system` if it should.
-- The master's fader (RV701) has no part chosen with this lever yet (`hardware/master/STATUS.md`); the cap fits any 15 mm lever with a 4 × 1.2 mm tang. For a 17.3 mm lever set `LEVER_L` and the slot deepens with it up to the tang's 10 mm.
+- Filament and colours are settled by decision 255: Bambu PETG HF (`SX-MECH-008`), grey on the channels, white on the master; the line's colour is the user's to choose. The cap is under decision 235's 1750 mm³ limit, so it needs no V-0 filament.
+- The slot's end clearance (about 0.4 mm) on a delivered fader, and the 0.6 mm of FR4 between countersink and slot on a test piece.
+- The master's fader RV701 is the same part on the prototype (decision 255); for a 17.3 mm lever set `LEVER_L` and the slot deepens with it up to the tang's 10 mm.

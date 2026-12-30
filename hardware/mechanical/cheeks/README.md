@@ -47,6 +47,7 @@ Every dimension is a parameter at the top of `cheeks.py`, marked FACT (project d
   - Mini MXR: 19 mm skirt and 15.5 mm tall (Thonk); a plain round skirt 2.5 mm high, a grip of 16.2 mm tapering to 15.4 mm with ten broad grooves over its whole height, a pointer line on the top and a dot on the skirt (all estimated).
   - Printed fader cap (`../fader-cap/`, the user 2026-12-29, in place of the Sifam Sleek proposed in decision 208): 8 mm across the slot, 11 mm along the travel, 10.7 mm tall, the two finger faces straight for 2.5 mm and then hollowed to a top 7 mm long, a 1.2 mm line across the top; its underside floats 1.2 mm above the panel, because the lever's tip stops in the cap's slot. The lever under it is 1.2 mm across the slot and 4 mm along the travel and ends 9.9 mm above the panel (decision 253). The shape is copied from `fader_cap.py` into `cheeks.py`: change both together. The fader scale's rail is 5.0 mm left of the slot's centre, 1 mm clear of the cap (`FADER_RAIL` in `panel_render.py`).
   - The knobs stand 1 mm above the panel (a choice for the view; the real height depends on the shaft and is to be checked on the samples, as is the fit over the pot nut).
+- Faders: the 4.5 × 66 mm slot and the two countersunk M2 screws, flush with the panel (decision 255), as dark and steel shapes on the panel's surface, not cut into it.
 - The button caps are still plain 8 mm blocks standing 2.5 mm proud; the printed cap has its own model in `../button-cap/`.
 
 ## Choices made here (not decisions)

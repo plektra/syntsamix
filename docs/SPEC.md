@@ -53,7 +53,7 @@ Signal flow per channel: input receiver and trim (with soft clip) → low-cut (s
 | Resonance limit | A jumper per card (decision 200): fitted (default) the RESONANCE knob reaches self-oscillation (about 480 µA Q current, k about 4.6 to 5.9, calculated); open, the Q current is limited to about 280 µA (k about 3) so no chip self-oscillates. A 10 kΩ link between L and R locks the two oscillations. Values provisional until the breadboard (no chip has self-oscillated yet) | confirmed |
 | Resonance bass loss | Half compensation by default: bass loss at maximum Q drops from -12 dB to -6 dB and the resonant peak stays about +9.5 dB above nominal (full compensation would put it at about +15.5 dB, at the internal maximum). Built with the datasheet's external Q VCA (SSI2144 Figure 9, one LM13700 per card for L and R) instead of a make-up gain stage; a prototype jumper selects none, half or full compensation (decision 71) | confirmed |
 | Level | Level fader | confirmed |
-| Fader type | Linear 60 mm fader (TT Electronics PS60-1, decision 252; the Bourns PTA6043-2015DPB103 before it, same footprint) generating the control voltage for an SSI2162 dual VCA (one chip per card covers L and R); a resistor network shapes a console-style dB law | confirmed |
+| Fader type | Linear 60 mm fader (prototype: Same Sky PTNS2-6015M-B10, decisions 253, 255; product: TT Electronics PS60-1, decision 252; the Bourns PTA6043-2015DPB103 before it, same footprint) generating the control voltage for an SSI2162 dual VCA (one chip per card covers L and R); a resistor network shapes a console-style dB law | confirmed |
 | Fader range | +10 dB at the top, -∞ at the bottom (the VCA's -100 dB attenuation, with the control overdriven at the end stop) | confirmed |
 | Fader scale | 0 dB at about 75% of travel; markings +10, +5, 0, -5, -10, -20, -30, -40, -60, -∞ | confirmed |
 | Mute | Mute; click-free via VCA | confirmed |
@@ -144,7 +144,7 @@ Notes on mono/stereo (L/MONO convention everywhere):
 - Channel input jacks are on the passive input module behind a small FR4 rear panel strip, cabled to the channel card (decisions 62, 99; two flat row boards, inputs above direct outputs, jacks two by two, decision 242; the jacks are vertical since decision 248 and one upright board is **[proposed]**); the headphone jack is on the master section's top panel (decision 162)
 - Frame: front and back aluminium rails (2020 extrusion, cut to length) that the strips screw onto (one centred M3 button-head screw per panel end into a T-nut, plus a printed locating key; decisions 108, 120), with wedge side cheeks in oak or a similar hardwood (sloped, decisions 160, 162, 234); longer rails for more strips
 - One multi-drop chain cable per 8-card section runs under the strips (decision 175)
-- Knobs: Thonk Davies 1900h clone on every pot, Mini MXR on CUTOFF, coloured by section (decision 208); fader caps Sifam Sleek **[proposed]** (208)
+- Knobs: Thonk Davies 1900h clone on every pot, Mini MXR on CUTOFF, coloured by section (decision 208); fader caps printed, grey on the channels, white on the master (255)
 
 ## 5. Performance targets (confirmed; refine after simulation and measurement)
 
