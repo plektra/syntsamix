@@ -185,7 +185,7 @@
 				)
 			)
 		)
-		(property "Supplier" "TME"
+		(property "Supplier" "Mouser"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -197,7 +197,7 @@
 				)
 			)
 		)
-		(property "SupplierPN" "NTR-NC3MAV"
+		(property "SupplierPN" "568-NC3MAV"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1124,7 +1124,7 @@
 				)
 			)
 		)
-		(property "Supplier" "TME"
+		(property "Supplier" "Mouser"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1136,7 +1136,7 @@
 				)
 			)
 		)
-		(property "SupplierPN" "NTR-NC3MAV"
+		(property "SupplierPN" "568-NC3MAV"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
