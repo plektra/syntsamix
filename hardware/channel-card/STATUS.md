@@ -9,10 +9,10 @@ Reference lists: `CHECKLISTS.md` (checks before layout and on delivery, cost-cut
 - **Schematic complete, seven sheets:** Input, Filter, Level, Routing, Meter, Chain and power, HPF. ERC 0/0; every sheet matches its reference netlist (input 50, filter 102, level 63, routing 59, meter 46, chain 29, hpf 59 nets); no duplicate references.
 - **What is drawn, by decision:** TL072 receiver (143) with ESD parts (211); trim, soft clip, 101 Hz low-cut; ladder with cutoff CV chaining, CV AMT and +KNOB (165, 197, 198), resonance limit jumper and L/R link (200), V/OCT trimmer in the ladder branch (230), OFFSET trim about ±15 mV (256), R111/R161 8k2 (219); HPF on its own sheet (217, 220; circuit and values **[proposed]** until breadboard test 15; its damping control mix is not simulated with the real values yet, `simulation/filter/hpf.py` uses the ideal mix); level with MUTE/DUCK on the buttons (142) and BALANCE (227); routing on CD4052B (183) with the filter buses (192) and the balanced direct output (241); meter as 0805 LEDs (119); chain sheet with one 2×17 audio and one 2×5 power header (175, 224), 78L05 dropper (193); coupling pairs 47 µF into loads of 10k or less and 10 pF trim feedback (249).
 - **Supply (`scripts/power_budget.py`):** 149 / 131 mA typical, 294 / 255 mA worst case, sizing 234 / 198 mA; regulators at worst case LM317 1.44 W, LM337 1.25 W (Next 4).
-- **Cost (`tools/costs.py estimate`, 2026-12-30):** €1,092 / €1,419 / €2,155 at 4 / 8 / 16 channels for the whole system.
+- **Cost (`tools/costs.py estimate`, 2026-12-30):** €1,092 / €1,419 / €2,154 at 4 / 8 / 16 channels for the whole system.
 - **Fader (decision 253):** RV201 is the Same Sky PTNS2-6015M-B10 (SX-POT-019, Mouser 179-PTNS2-6015M-B10): 15 mm metal lever (4 × 1.2 mm), −10 to +75 °C, the hole pattern of the footprint as drawn. Marked for a later substitute (10,000 cycles): the TT PS60-1 of decision 252 with a 15 or 17.3 mm lever on the same holes (quote or sample from TT).
 - **Hand-soldered on the prototype:** the SSI2144s and the SSI2162s (decisions 155, 190). SSI2144 package: 16-lead SSOP, JEDEC MO-137-AB, on `Package_SO:QSOP-16_3.9x4.9mm_P0.635mm`, verified against the maker's drawing and a chip (`parts.csv` SX-IC-001).
-- **PCB:** routed on six layers, 566 parts (three added 2026-12-30, decision 257), DRC clean, validated 2026-12-28 with 563 (section PCB and Next 3h).
+- **PCB:** routed on six layers, 566 parts (three added 2026-12-30, decision 257), DRC clean, validated 2026-12-28 with 563 (section PCB and Next 3h); decision 259 changes it again (Next 0a).
 - The final filter values wait for the breadboard (section below).
 
 ## PCB (decisions 194, 195)
@@ -59,6 +59,7 @@ Chosen (fields on the symbols, sources and RoHS in `docs/parts.csv`): regulators
 
 ## Next
 
+0a. **Decoupling between the grounds (decision 259, /system 2026-12-30): schematic and layout change, before the order.** (1) Check the supply currents of the DG413's logic pin (VL) and the CD4052B in the datasheets, then set one series resistor of about 1 kΩ **[proposed]** (E24, a value already on the card) from +5 V to a new supply net for U4, U108, U620 (pin 12) and U302, U303, U304 (pin 16); C23, C207, C689, C303, C305 and C307 stay beside the chips, new net to AGND. LEDs, buttons, C512 and TP505 stay on +5 V; decide JP301's +5 V pad (an address input of U302) so that it never stands above the chip's supply. Check the logic levels, and the injected current at power-up, with the chips' supply behind the resistor. (2) C410 and C411 return to AGND instead of PGND; the LM339s' ground pin is on PGND, so check that the comparators still switch cleanly, otherwise put a resistor in their +15 V feed (size it from the LM339's supply current and input range) and leave the capacitors on PGND. C511 stays. (3) Scripts, reference netlists, ERC, then the routed board (the +5 V net splits; the how-to for new parts is in `scripts/README.md`), DRC, `layout_report.py`. If the reroute proves unreasonable, bring it back to /system: the board as routed is safe by calculation for 4 cards only.
 0. ngspice of the L/R link with the compensation path and the open jumper, and the headroom with half compensation at oscillation (decision 200); the CV AMT pot comes from Thonk (SX-POT-016, decision 229).
 0d. Meter 9 mm forward (decision 233): in the layout. Still to follow: the Mixer Top Panels artifact is ahead of `panel_render.py` and `panel_art.py` (HPF, BALANCE and meter rows, underside headers): do not republish it from the scripts before they have these rows. The Syntsamix Simulator artifact still draws the old meter place and legends.
 0c. BALANCE (decisions 227, 228): drawn and in the layout. Still open: the pots are measured before soldering (Alpha allows the electrical centre at 40 to 60 % of the track, `CHECKLISTS.md`); ask Thonk for the Alpha order code and RoHS cover; the pot direction check of 3e.
@@ -84,8 +85,7 @@ Chosen (fields on the symbols, sources and RoHS in `docs/parts.csv`): regulators
 
 ## For /system
 
-- **AGND to PGND through the +5 V capacitors (2026-12-30, architect review):** the +5 V rail returns to PGND (U503, C512 10 µF), but its 100 nF capacitors at the switches go to AGND: C303, C305, C307 since the Routing sheet, and C23, C207, C689 since decision 257 (300 → 600 nF per card). In series with C512 that is an AC path between the grounds of about 265 Ω at 1 kHz and 13 Ω at 20 kHz per card (calculated), where invariant 2 and `CHAIN.md` (decision 212) name only the two 2.2 nF capacitors, about 1.8 kΩ at 20 kHz. Little effect expected with millivolts between the grounds (not simulated). Wanted: accept it and correct the wording of both, or change the +5 V return.
-
+- **AGND to PGND through the decoupling capacitors: settled by decision 259 (2026-12-30), to draw: Next 0a.**
 
 - **Fader and cap: settled by decision 255 (2026-12-30).** Printed cap, RV701 the same Same Sky part, panel slot 3.0 × 66 mm, countersunk M2 screws; nothing changes on this board. Still at bring-up: the fader body's temperature above the regulators (`CHECKLISTS.md`).
 
