@@ -182,7 +182,7 @@ def strip(x0, style, title):
         o.append(f'<rect x="{mx - 2}" y="{y - 2.25}" width="4" height="4.5" rx="0.4" fill="{pr.LED[col]}" opacity="0.92"/>')
         o.append(f'<text x="{mx + 3.4}" y="{y + 0.75}" class="sca">{lab}</text>')
     fx = X(pr.FADER_U)
-    o.append(f'<rect x="{fx - 2.25}" y="{Y(pr.FADER_D) - 32.5}" width="4.5" height="65" rx="1" class="slotf"/>')
+    o.append(f'<rect x="{fx - 1.5}" y="{Y(pr.FADER_D) - 33}" width="3" height="66" rx="1" class="slotf"/>')
     # fader scale: a printed rail beside the slot, long ticks at the numbered marks, 0 dB longest
     o.append(f'<path d="M{fx - pr.FADER_RAIL} {Y(pr.FADER_D - 30)}V{Y(pr.FADER_D + 30)}" class="tick"/>')
     for lab, pc in pr.FADER:
@@ -242,14 +242,14 @@ def master_strip(x0, style, title=""):
                 o.append(f'<text x="{x0 + mx + 3.4}" y="{y + 0.75}" class="sca">{lab}</text>')
         o.append(f'<text x="{x0 + mx}" y="{Y(M.METER_TOP - 66) + 6.4}" class="sca" text-anchor="middle">{side}</text>')
     fx = x0 + M.FADER_X
-    o.append(f'<rect x="{fx - 2.25}" y="{Y(M.FADER_D) - 32.5}" width="4.5" height="65" rx="1" class="slotf"/>')
+    o.append(f'<rect x="{fx - 1.5}" y="{Y(M.FADER_D) - 33}" width="3" height="66" rx="1" class="slotf"/>')
     o.append(f'<path d="M{fx - pr.FADER_RAIL} {Y(M.FADER_D - 30)}V{Y(M.FADER_D + 30)}" class="tick"/>')
     for lab, pc in M.FADER:
         y = Y(M.FADER_D - 30 + 0.6 * pc)
         o.append(f'<path d="M{fx - pr.FADER_RAIL} {y}h{-2.6 if lab == "0" else -1.5}" class="tick"/><text x="{fx - pr.FADER_RAIL - 3.2}" y="{y + 0.75}" class="sca" text-anchor="end">{lab}</text>')
     y0 = Y(M.FADER_D - 30 + 0.6 * 75)
     o.append(fader_cap(fx, y0, "White"))
-    o.append(f'<text x="{fx}" y="{Y(M.FADER_D) + 37.5}" class="lega" text-anchor="middle">MASTER</text>')
+    o.append(f'<text x="{fx}" y="{Y(M.FADER_D) + 40.5}" class="lega" text-anchor="middle">MASTER</text>')
     o.append("</g>")
     return "\n".join(o)
 

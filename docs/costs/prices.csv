@@ -105,7 +105,7 @@ SX-TRIM-001,1.58,EUR,Mouser 652-3296W-1-503LF (10+),2026-10-10,hand,"Bourns 3296
 SX-TRIM-002,0.1424,USD,LCSC C118911 (50+),2026-10-19,hand,"BOCHEN 3296W-1-503 (decision 184); 0.2022 at 1+, 0.1263 at 150+; 44309 in stock 2026-10-19; bought at LCSC with the master's hand-soldered LCSC parts (DG413, DRV135)"
 SX-IC-026,0.2218,USD,LCSC C6521 (50+),2026-10-19,preferred,"TI CD4052BM96 (decision 183): JLCPCB preferred, no fee; 0.2796 at 1+, 0.1935 at 150+; 99321 in stock 2026-10-19"
 SX-POT-003,1.29,USD,Tayda A-4730,2026-10-10,hand,Alpha RD901F-40-15K-B50K
-SX-MECH-003,44.60,EUR,TME GSM120B24-R7B,2026-10-10,hand,"Mean Well GSM120B24-R7B prototype brick; TME 42.50 at 5, 40.60 at 10, 171 in stock; Mouser 44.12 (1), 40.16 (10+)"
+SX-MECH-003,44.12,EUR,Mouser 709-GSM120B24-R7B,2026-10-10,hand,"Mean Well GSM120B24-R7B prototype brick; 40.16 at 10; TME GSM120B24-R7B 44.60 (1), 42.50 at 5, 40.60 at 10, 171 in stock"
 SX-MECH-005,72.90,EUR,TME GSM220B24-R7B,2026-10-10,hand,"Mean Well GSM220B24-R7B full-size brick (decision 145); TME 69.40 at 5, 66.30 at 10, 64.40 at 20, 105 in stock; Mouser and Digi-Key about EUR 72, no stock"
 SX-D-012,0.0444,USD,LCSC C22452,2026-10-11,basic,MDD SS54 SMA: JLCPCB basic (decision 159; lcsc-check had no row)
 SX-MECH-006,0.189,EUR,Mouser 749-CR-104,2026-10-13,hand,"Bivar CR-104 3 mm LED clip and ring for the power LED (decision 168); off-board: counted with the frame in tools/costs.py",,10:0.788;100:0.661
@@ -138,7 +138,7 @@ SX-R-120,0.0034,USD,LCSC C26112,2026-12-10,preferred,2M 1% 0805 UNI-ROYAL 0805W8
 SX-C-030,0.0924,USD,LCSC C97907,2026-12-10,extended,Murata GRM2195C1H153JA01D 15 nF C0G 50 V 0805: JLCPCB extended (channel HPF integrators; value open)
 SX-CONN-031,0.417,EUR,Mouser 710-61201021621 (1+),2026-12-10,hand,"Wurth 61201021621 2x5 box header (decision 224); 0.382 at 50, 0.342 at 100, 0.304 at 260",,50:0.916;100:0.820;260:0.729
 SX-CONN-032,0.426,EUR,Mouser 710-61201023021 (1+),2026-12-10,hand,"Wurth 61201023021 2x5 IDC socket, off-board (power chain, decision 224); 0.382 at 50, 0.346 at 96, 0.302 at 576",,50:0.897;96:0.812;576:0.709
-SX-CONN-033,1.52,EUR,TME NTR-NC3MAV,2026-12-28,hand,"Neutrik NC3MAV main output XLR on the XLR board (decision 244); 1.38 at 100",,
+SX-CONN-033,1.60,EUR,Mouser 568-NC3MAV,2026-12-28,hand,"Neutrik NC3MAV main output XLR on the XLR board (decision 244); TME NTR-NC3MAV 1.52, 1.38 at 100",,
 SX-WIRE-007,2.13,EUR,Mouser 710-63911015521CAB,2026-12-10,hand,"Wurth 63911015521CAB 10-way flat cable (decision 224), 1 m cut, price per metre; 1.95 at 5, 1.78 at 10, 1.56 at 30",,5:0.915;10:0.836;30:0.732
 SX-POT-018,1.77,GBP,Thonk,2026-12-19,hand,Alpha 9 mm T18 B100K centre detent (decision 227)
 SX-R-121,0.0026,USD,LCSC C17866,2026-12-19,extended,91k 1% 0805 UNI-ROYAL 0805W8F9102T5E

@@ -7,7 +7,7 @@ WIRE="Connector_Wire:SolderWire-0.5sqmm_1x03_P4.6mm_D0.9mm_OD2.1mm"
 s=Sheet()
 for side,jx,jw,y,card in (("L","J1","J3",63.5,"J701"),("R","J2","J4",114.3,"J702")):
     x=s.place("Connector_Audio","NC3MAV",jx,"NC3MAV",101.6,y,0,fp="Connector_Audio:Jack_XLR_Neutrik_NC3MAV_Vertical",
-              props={"ProjectPN":"SX-CONN-033","Manufacturer":"Neutrik","MPN":"NC3MAV","Supplier":"TME","SupplierPN":"NTR-NC3MAV",
+              props={"ProjectPN":"SX-CONN-033","Manufacturer":"Neutrik","MPN":"NC3MAV","Supplier":"Mouser","SupplierPN":"568-NC3MAV",
                      "Note":f"Main output {side}; screwed to the rear piece from behind, 2 x A-SCREW-1-8 (decision 244)"})
     w=s.place("Connector_Generic","Conn_01x03",jw,f"MAIN {side} LEAD",152.4,y,0,fp=WIRE,
               props={"ProjectPN":"none (PCB wire pads)","Note":f"Free ends of the lead SX-CONN-021 from {card} on the master card: 1 AGND, 2 hot, 3 cold"})

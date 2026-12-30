@@ -171,7 +171,11 @@ async function main() {
       place(kind, once(kind, () => turned([[i, 0], [r, 0], [r, h - .3], [r - .3, h], [i, h], [i, 0]])), M.nut, x, u, T);
       place(kind + 'h', once(kind + 'h', () => new THREE.CircleGeometry(i, 24)), M.dark, x, u, T + .3);
     } else if (kind === 'fader') {
-      place('slot', once('slot', () => box(4.5, 65, .05)), M.dark, x, u, T);
+      place('slot', once('slot', () => box(3, 66, .05)), M.dark, x, u, T);
+      for (const us of [u - 35.5, u + 35.5]) {      // countersunk M2 screws, flush (decision 255)
+        place('csk', once('csk', () => turned([[0, .05], [1.8, .05], [1.9, 0]])), M.screw, x, us, T);
+        place('cskh', once('cskh', () => turned([[0, .08], [.65, .08], [.65, 0]])), M.dark, x, us, T);
+      }
       place('lever', once('lever', () => box(1.2, 4, 11.4)), M.nut, x, u + 15, T - 2);
       place('f' + col, cap('fader'), once('mf' + col, () => mat(FADER[col], .5)), x, u + 15, T);
       place('fl', cap('fader_mark'), M.dark, x, u + 15, T);

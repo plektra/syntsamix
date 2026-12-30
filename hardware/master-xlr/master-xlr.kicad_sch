@@ -1211,7 +1211,7 @@
 				)
 			)
 		)
-		(property "Supplier" "TME"
+		(property "Supplier" "Mouser"
 			(at 101.6 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -1222,7 +1222,7 @@
 				)
 			)
 		)
-		(property "SupplierPN" "NTR-NC3MAV"
+		(property "SupplierPN" "568-NC3MAV"
 			(at 101.6 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -1951,7 +1951,7 @@
 				)
 			)
 		)
-		(property "Supplier" "TME"
+		(property "Supplier" "Mouser"
 			(at 101.6 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -1962,7 +1962,7 @@
 				)
 			)
 		)
-		(property "SupplierPN" "NTR-NC3MAV"
+		(property "SupplierPN" "568-NC3MAV"
 			(at 101.6 114.3 0)
 			(hide yes)
 			(show_name no)
