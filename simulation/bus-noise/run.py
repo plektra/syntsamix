@@ -4,7 +4,7 @@
 
 """Noise of the master's virtual-earth bus summers against the channel count (calculated, not simulated).
 
-Circuit (master Bus sheet, `hardware/master/scripts/bus_build.py`): NE5532, 22 kΩ ∥ 100 pF feedback.
+Circuit (master Bus sheet, `hardware/master/scripts/bus_build.py`): NE5532, 22 kΩ ∥ 47 pF feedback (decision 258).
 Every channel drives each bus through 22 kΩ (decision 74) plus a CD4052B at the bus end (rON about 200 Ω
 typical, decision 183). MAIN also takes three fixed master feeds through 22 kΩ: both AUX returns (R234 and
 its twin) and the compressor mix (R412). Worst case: every channel assigned to MAIN. AUX buses take the
@@ -23,7 +23,7 @@ op-amp current noise into the feedback resistor. White noise, 20 Hz to 20 kHz, 3
 integrating the IEC A curve. NE5532 figures: TI SLOS075K (December 2025), section 5.5 at ±15 V and 25 °C,
 typical at 1 kHz (no maximum given); 8 nV/√Hz and 2.7 pA/√Hz at 30 Hz, so 1/f noise adds about 0.1 dB flat
 and nothing visible A-weighted. Not counted: each channel's own idle output noise on the bus, the stages after the summer,
-1/f noise, the 100 pF feedback pole (72 kHz).
+1/f noise, the 47 pF feedback pole (154 kHz).
 """
 import math
 

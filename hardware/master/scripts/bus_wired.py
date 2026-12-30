@@ -4,7 +4,7 @@
 
 Reference netlist: bus_build.py (check_netlist.py bus.json).
 Layout: audio ribbon header on the left (labels to the buses), then one row per
-bus: hierarchical bus node, virtual-earth amplifier with 22k ∥ 100p feedback,
+bus: hierarchical bus node, virtual-earth amplifier with 22k ∥ 47p feedback,
 hierarchical <bus>_SUM output. PFL_ACT pull-up beside the header, supplies at the bottom.
 """
 import json,os
@@ -14,7 +14,8 @@ TI={"Manufacturer":"Texas Instruments"}
 s=Sheet()
 P=lambda pn,**k: {"ProjectPN":pn,**k}
 def R(ref,val,pn,x,y,rot=90): return s.place("Device","R",ref,val,x,y,rot,fp=R0805,props=P(pn))
-def C(ref,val,pn,x,y,rot=90): return s.place("Device","C",ref,val,x,y,rot,fp=C0805,props=P(pn))
+def C(ref,val,pn,x,y,rot=90,**kw): return s.place("Device","C",ref,val,x,y,rot,fp=C0805,props=P(pn,**kw))
+C47={"Manufacturer":"Samsung Electro-Mechanics","MPN":"CL21C470JBANNNC","Supplier":"LCSC","SupplierPN":"C14857"}   # SX-C-034, JLCPCB basic
 ST072={"Manufacturer":"STMicroelectronics","MPN":"TL072CDT","Supplier":"LCSC","SupplierPN":"C6961"}   # SX-IC-007 fee-free (decision 137)
 JFET={"U106","U91062","U91063"}   # SC bus and the spare half: TL072 (decision 173); the audible buses stay NE5532 (noise gain up to about 17 at 16 cards)
 def OA(ref,unit,x,y):
@@ -62,7 +63,7 @@ for i,b in enumerate(BUSES):
     a=OA(ref_d,unit,129.54,y-2.54); s.wire(n,a(pm))
     s.wire(a(pp),lt(a(pp)),up(lt(a(pp)))); gnd(up(lt(a(pp))),180)
     o=(142.24,y-2.54); s.wire(a(po),o)
-    rf=R(f"R{111+i}","22k","SX-R-047",128.27,y+7.62); cf=C(f"C{121+i}","100p C0G","SX-C-008",128.27,y+15.24)
+    rf=R(f"R{111+i}","22k","SX-R-047",128.27,y+7.62); cf=C(f"C{121+i}","47p C0G","SX-C-034",128.27,y+15.24,**C47)   # decision 258
     s.wire(n,(n[0],y+7.62)); s.wire((n[0],y+7.62),(n[0],y+15.24))
     s.wire((n[0],y+7.62),rf(1)); s.wire((n[0],y+15.24),cf(1))
     s.wire(rf(2),(o[0],y+7.62)); s.wire(cf(2),(o[0],y+15.24))

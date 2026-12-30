@@ -120,7 +120,7 @@ output("R",203.2,"U704","C709","C710","D709","D710","D711","D712","K702","R712",
 # ======================================================================== master level law (as the channel fader, decision 72)
 Y=279.4; VBX=96.52; SUMX=241.3
 fv=s.place("Device","R_Potentiometer_MountingPin","RV701","MASTER 10k lin FADER",45.72,Y,0,fp="Potentiometer_THT:Potentiometer_Bourns_PTA6043_Single_Slide",
-           props=P("SX-POT-001",Manufacturer="Bourns",MPN="PTA6043-2015DPB103",Note="Panel MASTER fader (decision 196): pin 1 = bottom of travel (off); 0 dB at 75 %, +10 dB at the top"))
+           props=P("SX-POT-019",Manufacturer="Same Sky",MPN="PTNS2-6015M-B10",Supplier="Mouser",SupplierPN="179-PTNS2-6015M-B10",Note="Panel MASTER fader (decisions 196, 255; prototype part): pin 1 = bottom of travel (off); 0 dB at 75 %, +10 dB at the top"))
 s.wire(fv(1),up(fv(1),5.08)); s.power("-15V",up(fv(1),5.08),180); s.wire(fv(3),dn(fv(3),5.08)); gnd(dn(fv(3),5.08))
 # fader frame tabs (MP) to AGND through bridged solder jumper JP701, cut for a metal panel (decision 210), as the channel's JP201
 yf=fv("MP")[1]+20.32; s.wire(fv("MP"),lt(fv("MP"),2.54),(fv("MP")[0]-2.54,yf))

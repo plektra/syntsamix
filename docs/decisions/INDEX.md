@@ -285,6 +285,7 @@ The decision log, split by area and kept in two tiers (decision 154). Read this 
 | 255 | Fader caps printed in PETG (grey channels, white master) in place of the Sifam Sleek; RV701 the Same Sky PTNS2-6015M-B10 on the prototype; panel slot 3.0 × 66 mm; countersunk M2 fader screws; refines 107, 196, 208, 228, 235, 252, 253 | confirmed (the user 2026-12-30); travel, slot clearance and cap fit on a delivered fader, countersink on a test piece; RV701 fields in a master session | [panel](panel.md) |
 | 256 | OFFSET trim resistors R109/R159 470k → 1M (SX-R-060): about ±15 mV at the FREQ pin instead of ±32 mV, pin at most 144.7 mV at any trimmer setting; refines 50, 79 | confirmed (the user 2026-12-30); drawn 2026-12-30 | [channel-card-filter](channel-card-filter.md) |
 | 257 | 100 nF at the logic supply pin (VL, +5 V) of each DG413: C23 at U4, C207 at U108, C689 at U620; added to the routed board, only MODE_A routed again | confirmed (the user 2026-12-30); drawn and routed 2026-12-30 | [channel-card](channel-card.md) |
+| 258 | Master bus summer feedback capacitors C121-C131 100 pF → 47 pF (SX-C-034): 20 kHz loss per summer 0.32 → 0.07 dB; the 10 µF coupling pairs of 172 stay; refines 74, 79 | confirmed (the user 2026-12-30); drawn 2026-12-30 | [master-card-sheets](master-card-sheets.md) |
 
 ## Proposed but not confirmed
 
