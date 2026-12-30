@@ -50,7 +50,7 @@ N("BT_LK","Q751.3","C763.2","D755.1"); N("BT_LA","D755.2","R773.2"); N("+5V","R7
 N("PFL_ACT","R774.1"); N("BT_PB","R774.2","Q752.1")
 N("+15V","U97533.8","C764.1"); N("-15V","U97533.4","C765.1"); N("AGND","C764.2","C765.2")
 # ---------------------------------------------------------------- supplies
-N("+15V","U97515.13","C757.1"); N("-15V","U97515.4","C758.1"); N("+5V","U97515.12"); N("AGND","U97515.5","C757.2","C758.2")
+N("+15V","U97515.13","C757.1"); N("-15V","U97515.4","C758.1"); N("+5V","U97515.12"); N("AGND","U97515.5","C757.2","C758.2"); N("+5V","C766.1"); N("AGND","C766.2")   # DG413 logic supply pin 12 (decision 260)
 N("HP_L_SEL","TP751.1"); N("HP_R_SEL","TP752.1")
 T=os.path.join(os.path.dirname(os.path.abspath(__file__)),'build')+'/'; os.makedirs(T,exist_ok=True)
 json.dump({"nets":[{"name":k,"pins":v} for k,v in nets.items()]},open(T+'headphones.json','w'))

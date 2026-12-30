@@ -10,13 +10,13 @@ Project-level handoff, updated 2026-12-30 (/system mechanical: decision 255, fad
 |---|---|---|---|
 | Channel card | done, ERC 0/0 (HPF, BALANCE, direct output drawn; HPF values **[proposed]** until breadboard test 15) | routed 2026-12-21 on 6 layers, 566 parts, DRC clean; validated 2026-12-28; all findings closed 2026-12-30 | `hardware/channel-card/STATUS.md` |
 | Input module | done as two row boards (decision 246), ERC 0/0, but out of date since the jack change of decision 248: redrawn after the PJ-612G samples, as one upright board **[proposed]** | not started | `hardware/input-module-6p3/STATUS.md` |
-| Master card | done, ten sheets, ERC 0/0 (booth output 245, ESD parts 226, 2×5 power header); open: decoupling at the DG413 logic supply pins, missing order codes on symbols | not started; waits for the rear boards | `hardware/master/STATUS.md` |
+| Master card | done, ten sheets, ERC 0/0 (booth output 245, ESD parts 226, 2×5 power header); DG413 logic supply decoupling 260 | not started; waits for the rear boards | `hardware/master/STATUS.md` |
 | Master rear boards | not started: wait for the PJ-612G samples and the one-board question (decision 248; pinouts today by decision 163); the ground-lift switch on it is the GPBS850L button with a tall captive cap (decision 254) | not started | `hardware/master/STATUS.md` |
 | Master XLR board (decision 244) | done 2026-12-28, ERC 0/0 | done (54 × 31 mm), reviewed; not ordered until decision 248's one-board question is settled | `hardware/master-xlr/STATUS.md` |
 | Power board | done, four sheets, ERC 0/0 | done; rebuilt 2026-12-12 with the 2×5 headers (decision 224), reviewed by the user 2026-12-20; the three SMD capacitors of decision 236, placed after that review, wait for the user's look (its `STATUS.md`, Waiting) | `hardware/power/STATUS.md` |
 | Chain coupler | not needed for the prototype; drawn before the first build of more than 8 cards (decision 175) | not started | (none yet; `docs/MECHANICAL.md`, Chain headers) |
 
-Decisions 1-258; last pushed commit: see `git log -1`.
+Decisions 1-260; last pushed commit: see `git log -1`.
 
 ## Order of work
 
@@ -25,7 +25,7 @@ Done and no longer listed: the decision 97/98 board changes, the channel schemat
 1. **Channel card PCB** (`hardware/channel-card/STATUS.md`): validator findings closed 2026-12-30; the card waits for the order of item 6. The HPF's circuit values and the provisional filter values wait for the breadboard (item 2). The fader's order code and delivery checks are in its `CHECKLISTS.md`.
 2. **SSI2144 breadboard**, in progress (`simulation/filter/BREADBOARD.md`, results in its tables; lessons in `simulation/CLAUDE.md`). Done: tests 1, 3, 12, 13 (pin range, 2026-12-26) and 14; filter values settled by decisions 218 and 219; the V/OCT trimmer stays on the prototype (a fixed value is **[proposed]** for the product). Next: test 10 (fader law, no soldering). Tests 4, 6 and 7 need the audio interface with REW. Test 15 **[proposed plan]** (one side of the channel HPF on its own board) waits for the fourth Electrokit order (placed 2026-12-30) and settles the HPF's values.
 3. **Jack samples (decision 248):** when the 50 PJ-612G arrive, the checks in `hardware/input-module-6p3/CHECKLISTS.md`; then the user decides on one upright board per input module and one for the master's rear (both **[proposed]**), /system rewrites the contracts (below), and the input module is redrawn.
-4. **Master card:** the DG413 logic supply capacitors, the breadboard items in `hardware/master/CHECKLISTS.md` (beat LED on real synth sounds, +22 dB makeup check); the rear boards after item 3; then its panel draft review and the PCB (audio header at the channel card's position, decision 203; heatsink zone, decisions 176, 188).
+4. **Master card:** the schematic items are closed (decisions 258, 260); next the breadboard items in `hardware/master/CHECKLISTS.md` (beat LED on real synth sounds, +22 dB makeup check); the rear boards after item 3; then its panel draft review and the PCB (audio header at the channel card's position, decision 203; heatsink zone, decisions 176, 188).
 5. **Input module PCB** after items 1 and 3; it reports the cable reach and its height to /system.
 6. **One JLCPCB order for all boards** stays the plan. Before it: the RoHS gap (AS3046D declaration), the BOM's `REACH:` entries (decision 213), `/cost` with the rear boards and the wider panels.
 7. **Prototype bring-up:** the heat measurement of decision 167 (probe at the master heatsinks, over the middle channel card and at the fader body above the regulators; one hour with every LED lit), which replaces the estimates in `tools/heat_budget.py` and settles the full-size cooling; measured current and converter efficiency for the full-size brick (decision 231); the ESD-simulator test (decision 210); the noise figures (decision 232); power board EMI on the first boards (`hardware/power/CHECKLISTS.md`, "Bench, first boards").

@@ -63,6 +63,7 @@ for rv,jp in (("RV501","JP501"),("RV502","JP502"),("RV503","JP503"),("RV504","JP
 # ---------------------------------------------------------------- supplies and decoupling
 for ref in ("U95013","U95023","U95033","U95043","U95053"): N("+15V",f"{ref}.8"); N("-15V",f"{ref}.4")
 for ref in ("U95065","U95075","U95085"): N("+15V",f"{ref}.13"); N("-15V",f"{ref}.4"); N("+5V",f"{ref}.12"); N("AGND",f"{ref}.5")
+for c in ("C522","C523","C524"): N("+5V",f"{c}.1"); N("AGND",f"{c}.2")   # logic supply pin 12 of U506, U507, U508 (decision 260)
 for k in range(8):
     N("+15V",f"C{505+2*k}.1"); N("AGND",f"C{505+2*k}.2"); N("-15V",f"C{506+2*k}.1"); N("AGND",f"C{506+2*k}.2")
 T=os.path.join(os.path.dirname(os.path.abspath(__file__)),'build')+'/'; os.makedirs(T,exist_ok=True)

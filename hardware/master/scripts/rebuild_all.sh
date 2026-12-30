@@ -15,6 +15,7 @@ for spec in $SHEETS; do
 done
 python3 fix_paths.py >/dev/null
 python3 root_links.py >/dev/null
+python3 bom_fields.py
 for spec in $SHEETS; do name=${spec%%:*}; printf '%s: ' $name; python3 check_netlist.py $name.json | tr '\n' ' '; echo; done
 "$KICAD_CLI" sch erc -o build/erc.rpt ../master.kicad_sch >/dev/null 2>&1 || true
 grep "ERC messages" build/erc.rpt
