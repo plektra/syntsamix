@@ -22,7 +22,7 @@ The fader's lever (Same Sky PTNS2-6015M-B10, decision 253) ends 9.9 mm above the
 
 ## The cap
 
-8.0 mm across the card, 11.0 mm along the travel, 10.7 mm tall, the two finger faces hollowed above a 2.5 mm band, top 7 mm long with a line across it. Solid, with the slot as its only opening: 8.7 mm of grip on the lever, walls of 3.3 mm or more around the slot. Its top is 11.9 mm above the panel (the Sleek's: 12 mm). The gap to the panel is `GAP`; the slot depth follows from it. At both ends of the travel the cap passes over the fader's two screws, so these are countersunk M2, flush with the panel; the panel slot is 66 mm long, because the lever is 5 mm wide where it passes the panel (decision 255).
+8.0 mm across the card, 11.0 mm along the travel, 10.7 mm tall, the two finger faces hollowed above a 2.5 mm band, top 7 mm long with a line across it. Solid, with the slot as its only opening: 8.7 mm of grip on the lever, walls of 3.3 mm or more around the slot. Its top is 11.9 mm above the panel (the Sleek's: 12 mm). The gap to the panel is `GAP`; the slot depth follows from it. At both ends of the travel the cap passes over the fader's two screws, so these are countersunk M2, flush with the panel; the panel slot is 3.0 × 66 mm: 0.9 mm free per side of the 1.2 mm lever, and long enough for the lever's 5 mm width where it passes the panel (decision 255).
 
 ## Parts
 

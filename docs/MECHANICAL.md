@@ -44,7 +44,7 @@ Positions (decision 205): d = distance from the card's front edge, u = from its 
 | Tape strip | 25 mm of blank panel in front of the fader | |
 | Meter column (CLIP / −30; bezel d 32.5 to 81.5; decision 233, 87 / 45 before) | 78 / 36 | 4.0 |
 | MUTE | 99 | 8.5 |
-| BALANCE (pins in front of the shaft; legend at d 96, clear of the fader's rear screw at d 92.5, **[proposed]**) | 107 | 24.5 |
+| BALANCE (pins in front of the shaft; legend at d 96, clear of the fader's rear screw at d 92.5, decision 255) | 107 | 24.5 |
 | PFL | 110.75 | 8.5 |
 | SC SEND, DUCK, COMP BUS | 127 | 5.0, 16.5, 28.0 |
 | AUX 2 | 151 | 23.0 |
@@ -67,7 +67,7 @@ Button LEDs sit 5.9 mm behind each plunger. Knobs (decision 208): Thonk T18 push
 | PCB top to panel underside | 10.0 mm, set by the Alpha 9 mm pots (10 mm body) |
 | Panel | 1.6 mm FR4; top surface 11.6 mm above the PCB |
 | Pots (RD901F-40, RD902F-40) | hold the panel: M7×0.75 bushing 5 mm, washer 0.4 mm and nut 2 mm (4.0 mm of thread used); shaft 6 mm T18 knurled, L = 15 mm from the body face, about 13.4 mm above the panel, push-on knobs (decision 114; parts by decision 208); bushing thread from Alpha's RD902F drawing, confirmed by Thonk support for the Thonk T18 pots (2026-10-09); check the nut fit on the first delivery |
-| Fader (prototype: Same Sky PTNS2-6015M-B10 on the channels and the master, decisions 253, 255; product: TT Electronics PS60-1 on the same footprint, decision 252, *recheck slot and cap with its lever*) | body 75 × 9 × 6.5 mm, frame top 6.5 mm above the PCB; screwed to the panel with two countersunk M2 screws, heads flush (holes 71 mm apart), through 3.5 mm spacers; 15 mm lever, 9.9 mm above the panel, 5 mm wide along the travel where it passes the panel; slot 4.5 × 66 mm (about 0.4 mm free per end, *check on a delivered fader*); 0.6 mm of FR4 between countersink and slot at the top face (*try on a test piece*); the cap floats 1.2 mm above the panel and passes over the screws at both ends of the travel (decision 255) |
+| Fader (prototype: Same Sky PTNS2-6015M-B10 on the channels and the master, decisions 253, 255; product: TT Electronics PS60-1 on the same footprint, decision 252, *recheck slot and cap with its lever*) | body 75 × 9 × 6.5 mm, frame top 6.5 mm above the PCB; screwed to the panel with two countersunk M2 screws, heads flush (holes 71 mm apart), through 3.5 mm spacers; 15 mm lever, 9.9 mm above the panel, 5 mm wide along the travel where it passes the panel; slot 3.0 × 66 mm (0.9 mm free per side, about 0.4 mm per end at the nominal travel, *measure the travel of the delivered faders before the panels are ordered*); 0.6 mm of FR4 between countersink and slot at the top face (*try on a test piece*); the cap floats 1.2 mm above the panel and passes over the screws at both ends of the travel (decision 255) |
 | Top-side height limit | at most 9.0 mm under the panel (1 mm clearance), except parts that pass through it |
 | Buttons (GPBS850L) | printed caps take up the height (measure a sample) |
 | Channel meter (decisions 119, 233) | 0805 LEDs on the PCB under a 3D-printed bezel (V-0 filament, decision 235) 11.6 mm tall, face flush with the panel top, through one slot about 5 × 49 mm; 8 windows at 6.0 mm pitch (about 4 × 4.5 mm, 1.5 mm walls); located by the slot and two printed pegs in 1.5 mm non-plated PCB holes; column at u 4.0, centred on the fader's travel: CLIP / −30 at d 78 / 36 (decision 233) |

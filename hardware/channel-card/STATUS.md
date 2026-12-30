@@ -89,7 +89,7 @@ Chosen (fields on the symbols, sources and RoHS in `docs/parts.csv`): regulators
 ## For /system
 
 
-- **Fader and cap: settled by decision 255 (2026-12-30).** Printed cap, RV701 the same Same Sky part, panel slot 4.5 × 66 mm, countersunk M2 screws; nothing changes on this board. Still at bring-up: the fader body's temperature above the regulators (`CHECKLISTS.md`).
+- **Fader and cap: settled by decision 255 (2026-12-30).** Printed cap, RV701 the same Same Sky part, panel slot 3.0 × 66 mm, countersunk M2 screws; nothing changes on this board. Still at bring-up: the fader body's temperature above the regulators (`CHECKLISTS.md`).
 
 - **Direct output beside the input pins on J1 (2026-12-28, from the layout):** by the pinout of `docs/INPUT-MODULE.md` pin 1 (DO_L) is the neighbour of pin 3 (IN_L+) and pin 12 (DO_R) of pin 10 (IN_R−), in the header, the ribbon and on both module boards (three-socket cable, decision 246). The direct output carries the channel's own signal at up to +28 dB over the input: a path from output to input. On the card the pads are 0.84 mm apart; the ribbon's neighbouring wires add more over its length. **[estimate, not measured]:** a few pF into a balanced, low-impedance input should leave the loop gain far below 1, and `CHECKLISTS.md` already has the bench check at full trim. Worth a look in the input module's layout and at the bench: whether a ground wire belongs between the two (the pinout is the contract's).
 

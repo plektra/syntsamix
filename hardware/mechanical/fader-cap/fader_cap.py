@@ -33,7 +33,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 # --- FACT: docs/MECHANICAL.md, Panel stack (decisions 107, 255) ---
 PCB_TO_PANEL = 10.0     # board top to panel underside
 PANEL_T = 1.6           # FR4 panel
-SLOT_W, SLOT_L = 4.5, 66.0      # panel slot for the lever
+SLOT_W, SLOT_L = 3.0, 66.0      # panel slot for the lever
 SCREW_Y = 35.5          # M2 fader screws, from the travel's centre
 HEAD_D, HEAD_H, SCREW_D = 3.8, 1.2, 2.4     # countersunk M2, flush: head and clearance hole (standard sizes, check the bought screws)
 
@@ -227,6 +227,7 @@ def main():
             say(f"FAIL: lever within 0.3 mm of the slot's end ({name})")
         say(f"{name:13s}: gaps: " + ", ".join(row) + f"; lever to the slot's end {end_gap:.2f} mm")
     say(f"panel left between slot and countersink, top face: {SCREW_Y - HEAD_D / 2 - SLOT_L / 2:.2f} mm")
+    say(f"lever to the slot's sides: {(SLOT_W - LEVER_T) / 2:.2f} mm")
     cover = CAP_W / 2 - SLOT_W / 2
     say(f"the cap covers the panel slot's width with {cover:.2f} mm to spare per side")
     if cover <= 0:

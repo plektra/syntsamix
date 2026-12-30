@@ -55,7 +55,7 @@ A top panel draft, drawn only: `scripts/panel_draft.py`, shown beside two channe
 
 ## For /system
 
-- **Fader RV701: settled by decision 255 (2026-12-30), to draw in a master schematic session:** the Same Sky PTNS2-6015M-B10 (SX-POT-019) on the prototype in place of SX-POT-001: fields only, same footprint, in `scripts/master_out_wired.py` and its reference; then rerun the netlist check, ERC and `tools/costs.py`. White printed cap (`hardware/mechanical/fader-cap/`), panel slot 4.5 × 66 mm, countersunk M2 screws (`docs/MECHANICAL.md`, Panel stack).
+- **Fader RV701: settled by decision 255 (2026-12-30), to draw in a master schematic session:** the Same Sky PTNS2-6015M-B10 (SX-POT-019) on the prototype in place of SX-POT-001: fields only, same footprint, in `scripts/master_out_wired.py` and its reference; then rerun the netlist check, ERC and `tools/costs.py`. White printed cap (`hardware/mechanical/fader-cap/`), panel slot 3.0 × 66 mm, countersunk M2 screws (`docs/MECHANICAL.md`, Panel stack).
 
 - **From the channel card, 2026-12-29 (decision 249), to check in a master session:** the channel's 10 µF coupling pairs (5 µF) gave −1.9 dB at 20 Hz where they worked into 3k9 and about 3.2k, not the 10k that decision 161 assumed. The master's pairs (decision 172) have not been checked against their real loads; SPEC section 5's ±0.5 dB applies to the whole path. `simulation/response/run.py` is the channel's model.
 

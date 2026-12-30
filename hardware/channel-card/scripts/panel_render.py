@@ -31,7 +31,7 @@ METER_U = 4.0
 METER_TOP = FADER_D + 21.0    # CLIP at d 78, -30 at d 36: centred on the fader's travel (decision 233)
 POWER_HDR_D, AUDIO_HDR_D = 141.88, 180.0   # chain header centres (J503 a 2x5 since decision 224, pin 1 at d 136.8)
 TAPE = (14.0, 39.0)           # tape strip, from the panel's front end: behind the screw head, in front of the fader
-LABEL_DY = {"CUTOFF": 14.7}   # pot legends off master.ROW_DY: the larger knob; BALANCE is back on the 11 mm rule, clear of the fader's rear screw at d 92.5 (decision 255, [proposed])
+LABEL_DY = {"CUTOFF": 14.7}   # pot legends off master.ROW_DY: the larger knob; BALANCE is back on the 11 mm rule, clear of the fader's rear screw at d 92.5 (decision 255)
 # scale marks (fraction of the rotation, text): TRIM decision 26; CUTOFF decision 52, one octave per tick on a linear
 # pot; AUX sends decision 74 (audio taper, so only the ends carry a value); RESONANCE has no unit: 0, 5 and 10 (no room for 1-3 left of the knob)
 SCALES = {"TRIM": [(0.0, "\u221214"), (1.0, "+28")],
@@ -105,9 +105,9 @@ def strip(x0, title):
         y = Y(top - 6 * i)
         o.append(f'<rect x="{mx - 2}" y="{y - 2.25}" width="4" height="4.5" rx="0.4" fill="{LED[col]}" opacity="0.92"/>')
         o.append(f'<text x="{mx + 3.4}" y="{y + 0.75}" class="sm">{lab}</text>')
-    # fader: slot 4.5 x 66 mm (decision 255), cap drawn at 0 dB, marks at its left
+    # fader: slot 3.0 x 66 mm (decision 255), cap drawn at 0 dB, marks at its left
     fx = X(FADER_U)
-    o.append(f'<rect x="{fx - 2.25}" y="{Y(FADER_D) - 33}" width="4.5" height="66" rx="1" class="slotf"/>')
+    o.append(f'<rect x="{fx - 1.5}" y="{Y(FADER_D) - 33}" width="3" height="66" rx="1" class="slotf"/>')
     for lab, pc in FADER:
         y = Y(FADER_D - 30 + 0.6 * pc)
         o.append(f'<path d="M{fx - FADER_RAIL} {y}h{-2.6 if lab == "0" else -1.6}" class="tick"/><text x="{fx - FADER_RAIL - 3.4}" y="{y + 0.75}" class="sm" text-anchor="end">{lab}</text>')
