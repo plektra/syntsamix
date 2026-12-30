@@ -16,6 +16,7 @@ for spec in "input 0" "filter 1" "level 2" "routing 3" "meter 4" "chain 5" "hpf 
 done
 python3 fix_paths.py >/dev/null
 python3 root_links.py >/dev/null
+python3 bom_fields.py
 for t in input filter level routing meter chain hpf; do printf '%s: ' $t; python3 check_netlist.py $t.json | tr '\n' ' '; echo; done
 "$KICAD_CLI" sch erc -o build/erc.rpt ../$(basename "$(cd .. && pwd)").kicad_sch >/dev/null 2>&1 || true
 grep "ERC messages" build/erc.rpt

@@ -1870,6 +1870,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a89861f2-a41b-451a-9032-6bad32b36149")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "672cce72-83a6-440e-bdc0-cb3da028149e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2f15b485-af16-43e0-a7ef-71a6207ffba0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6d297e62-c396-4001-b03a-0e84c00f920a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/7dc6661c-44f8-4834-8026-15f42523c90c/7411d9de-70c0-4a7f-8067-26d2093cf350")
 		(sheetname "Filter")
 		(sheetfile "filter.kicad_sch")
@@ -3487,6 +3535,42 @@
 				)
 			)
 		)
+		(property "MPN" "NE5532DR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ec31007c-c0bf-48e4-95d7-5485b6a64f83")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "937d7e80-38b1-4cb6-9a38-f62342a7c24d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C7426"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "00424999-c42d-4793-bd36-3ab07bee2937")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/7dc6661c-44f8-4834-8026-15f42523c90c/0cbd836f-d82e-4eea-86a5-431b61c3f66e")
 		(sheetname "Filter")
 		(sheetfile "filter.kicad_sch")
@@ -3851,6 +3935,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "f58cad40-40cc-4606-8205-5e2e72f7933f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f2aa07a6-9e6f-40fc-90dc-4c7c07a1441a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "NE5532DR"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3f902007-4e95-4adc-8da7-9eb81fb35d36")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "801f3dcf-4868-4a9f-81ac-8f5db91ba34b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C7426"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f3aa6fcb-16d4-4676-b74e-881fbf172927")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4384,6 +4516,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2812aa46-6e54-46ef-96bc-8dc75598a199")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "62657531-b76b-4a5e-bff6-66bda32d0a31")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fb6eac92-589c-4bf3-aa7f-c90b15a2f4c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "091dbe23-9ab0-4d9a-9756-7aa811b62725")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9c8a50d2-f5c7-45a8-b8ca-9b8f8919144a/e37166e2-7e30-4ad6-ab68-83e0d775da0d")
 		(sheetname "Meter")
 		(sheetfile "meter.kicad_sch")
@@ -4669,6 +4849,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "cc98ef02-cbfc-45e9-a2fd-0b9835a71601")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0321de28-3a54-482a-9a8e-f50986bcceb5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "H24VND3BA"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9fcc6a5d-bafa-4b50-9a52-4eeb8b76122d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "eda8efe2-0192-469b-b5c7-d3762c8b5af1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C20615815"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7d30d87a-ca98-455b-aaad-8fa6ff879976")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5144,6 +5372,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "871524c0-a91f-4139-a378-15a02cc35f1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "DG413DY-T1-E3"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ee11795b-e416-48a2-8831-b08b18e3130c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3a25525a-ce69-452e-8221-3586ab9dc3a6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C141600"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e606aff5-dc65-4b75-b02f-15801c1897f4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6345,6 +6609,42 @@
 				)
 			)
 		)
+		(property "MPN" "LM339DR"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2e94843d-eaa8-4e96-b0c8-74456461a0ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "164fc74c-04c2-4777-9f60-41f85a5773ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C7948"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2545ee0d-f79e-436b-82d7-21734e8c3e01")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9c8a50d2-f5c7-45a8-b8ca-9b8f8919144a/69518fca-6157-4a76-af23-6b152503241f")
 		(sheetname "Meter")
 		(sheetfile "meter.kicad_sch")
@@ -6750,6 +7050,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "d2b7bad5-ba4f-4ea2-ac37-7e8205637c3b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9a7922bc-9f13-46e9-b1db-451ee5a3538e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "BZT52C6V2"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "adb624f2-b610-4632-b7a6-374332a8a219")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "81a93d08-a146-496f-84b6-18e74a449106")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C19077403"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "899c64d7-8c99-4fbd-af2a-ad49b537b040")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7308,6 +7656,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a5e8bf78-15ee-4d28-aa7c-69041d4cb076")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "H24VND3BA"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c8f15e3f-a712-4c16-bbba-1c5820ee6786")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "dbb54ee6-b54c-44fb-a451-239060d54bbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C20615815"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6c79e933-d9eb-488e-a8ae-b52e740c355d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/b4324f0d-c65d-4b78-a405-07e291a1f7ef/03a3f123-cff2-4205-8882-9c3301421999")
 		(sheetname "Input")
 		(sheetfile "input.kicad_sch")
@@ -7805,6 +8201,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "08f85dd8-f346-4b15-9112-17c783019ebc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "479c4f03-d042-4a92-bc31-70eb6d90cd20")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "897af573-e695-40c0-9ac3-5d3d51f160f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a5fa8956-20f7-4d64-afdc-6193ea5c2e4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "04ad505a-9699-4a43-944f-1be8b36fbd31")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9081,6 +9525,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "353ac60c-9d57-45b3-8ed1-9fee332d0dd7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c660626c-01f5-4aa8-9dd5-6a7eb6853dda")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "87a19898-98d8-4661-aa39-1ad74bcbd401")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ddde9720-ff9d-439d-9395-0427eca95ada")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bc9da6b9-9220-41f7-bba7-955c2de9b087")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12683,6 +13175,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "42c4773d-77d8-47c0-8674-af9e2c35eafd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "NE5532DR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "670ed9e2-1b74-4345-91f1-3162eab1e437")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "028d1111-d084-471f-83e6-d1c661176cfe")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C7426"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5201cfa6-092e-4092-96ed-13e12cb2933e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/b4324f0d-c65d-4b78-a405-07e291a1f7ef/9a6692ef-5fa4-42b0-acb1-d5e858e504c3")
 		(sheetname "Input")
 		(sheetfile "input.kicad_sch")
@@ -15250,6 +15790,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d19fce25-7e13-433b-b3ce-ff8483ede8d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3b785932-07af-4f86-9000-91fa23ebcbdb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6f50f404-0b9b-4120-ac1c-83c9afa518f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4d0cf3c1-b708-4da3-b443-8cdb593b3777")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/b55830ac-d391-45bc-b262-1855d228e741/10d4033e-b6a7-4eb0-afb1-08f8c79e27df")
 		(sheetname "HPF")
 		(sheetfile "hpf.kicad_sch")
@@ -15697,6 +16285,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "f80375bc-e3cf-44df-bc31-ee6aeb8b7f95")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ef42bd92-4f62-48de-bbcd-2a309ff181e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "26b5cd1c-c820-4ea9-be81-6b7c297ed08b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b807cb8f-ecab-4ab7-9a57-04daad8d701e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d3242aa6-cefc-4641-b5c5-0f540282019a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16218,6 +16854,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "37451204-2022-4cba-921e-83dc4a921fb2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6b1378a4-31da-4c19-9c89-affaf4f82e64")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2413cd29-fd5b-4bf7-8625-168c0a387b6b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "43104087-4d85-44d9-ab7c-5c2a6328519e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9a0f491f-c212-4f72-9cad-64c7194c58d6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17350,6 +18034,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c4389d5e-6584-4d71-94d8-6c6bee5cde99")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3228010b-5092-49c5-94d7-e2b5916dd9e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9ebb5aaa-b7a3-4b83-9b99-7bec0ed89c00")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6bdeb4e7-3689-4f29-bcb8-b8115ab8f455")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/3c5e1f6e-0496-4ec9-873c-72e1cbae1bc4/57a7afc7-f7c8-41ba-96dd-f84d55b21f73")
 		(sheetname "Chain and power")
 		(sheetfile "chain.kicad_sch")
@@ -17797,6 +18529,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "f99c3ac3-26a2-4bf4-9b02-81bd4c02e516")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "84c08454-a489-4c95-ad59-d3a1770688fa")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8836f689-2dd8-4157-8fb8-6885077a50ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b9f5461d-a3f5-4afb-b482-4590d4cfe54e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "06c13209-f3c2-47cb-8912-f81889cee10e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18278,6 +19058,42 @@
 				)
 			)
 		)
+		(property "MPN" "LM13700MX/NOPB"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "07633c32-ecbe-47df-99f7-1192339ece22")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4633ccba-a25b-4f69-9a36-cc726f2938dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C174050"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cc53c855-2a80-4d18-9029-ace831b44ba7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/7dc6661c-44f8-4834-8026-15f42523c90c/050f4595-1c17-459c-9cd5-c5a4a20c9519")
 		(sheetname "Filter")
 		(sheetfile "filter.kicad_sch")
@@ -18699,6 +19515,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "1807adba-2f03-45d3-a78e-b2b7a204489c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "MDD (Microdiode)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "590be27c-05e9-4b5e-998c-a7df90d72bb0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SS14"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6a2727f7-453a-4f02-b1c9-2481c03b2241")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1072754b-a07a-45fc-91fa-fe85939cf7a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C2480"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "db3a4806-8009-46b8-b926-c3d96f7f000e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20621,6 +21485,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "MDD (Microdiode)"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "60a901a3-5700-4d41-8e58-f96349c76910")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SS14"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b53ea413-90d7-47f8-b548-827b2c5f36ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "db746103-5499-4436-9275-a559e16680e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C2480"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6b1fe0df-1984-40bc-a01c-cc7be916409d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/3c5e1f6e-0496-4ec9-873c-72e1cbae1bc4/a2c5157c-c50b-4bc5-8530-344dd80581f0")
 		(sheetname "Chain and power")
 		(sheetfile "chain.kicad_sch")
@@ -20896,6 +21808,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "44eaffa4-701d-4430-90ba-97e39ab10880")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b8b915a5-99fc-441b-97f9-aafd7c04c48d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "BZT52C6V2"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "994a2da3-f7a2-45d0-beb1-de3c7aebbef5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a5f89e17-15e8-4dc5-b9c2-6a16eacfc093")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C19077403"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "76761e39-8ceb-4049-9b54-ae5d9a9c7931")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21302,6 +22262,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "4d16c0e7-96b8-43cf-a5be-31719414d718")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fc44c5b6-ceaf-4f16-b5ab-c3d0141a1133")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a842ffb7-bbea-40cd-8d59-6c2de57c109f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "efcb60e8-d3a2-45f3-bc1b-cfaf4a5ecf4b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ef0162c1-624c-4c0d-84e9-560b32351b6b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21768,6 +22776,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "b8c69993-298f-4af4-b3f1-5c82c5efbaa9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cca1870b-5d97-40f5-aa1f-cb084b157282")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "BZT52C6V2"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8a5692f0-91af-43fb-85a8-b8cffc55cac4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6cdf1425-8e16-4021-a2cc-9de640370b17")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C19077403"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "18e74a27-e4c7-4236-8d46-cb0e644ba61d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -23013,6 +24069,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5843916a-d145-4fec-8f74-243d0d05bf88")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8f1feb5b-4f06-48e2-8871-508ffa435762")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5d9596dc-1718-46a4-8497-da134c272af5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "daae5533-a268-4a1c-9ebf-82f23d825a6d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/b55830ac-d391-45bc-b262-1855d228e741/b5a00beb-0161-449b-8c15-fed0ce5b85d2")
 		(sheetname "HPF")
 		(sheetfile "hpf.kicad_sch")
@@ -23460,6 +24564,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "413fd989-3db6-4130-8a3f-534aa9af572c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3a8a8382-b052-494f-a631-d45b417acb04")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "H24VND3BA"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "53b09967-9db8-4d1e-8631-fdb62c2c891e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a44130d2-cff2-4746-81df-a5c9f7d1295a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C20615815"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9159fb93-3f99-4864-b416-0a9e85cc7c41")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25643,6 +26795,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "101b277c-a3f6-4174-ae3c-f90d6dbba9e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2ee7d2e5-5dac-4093-8f82-82f8b22672b0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d0d6a3db-181e-4f23-90cf-604ad6f3be03")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b9c6db35-4965-4a04-90a3-50e28c68b139")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Note" "ESD clamp to +15 V at the direct output (decisions 210, 241)"
 			(at 0 0 270)
 			(layer "F.SilkS")
@@ -26392,6 +27592,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "6ea8b4aa-52e8-4d96-9676-f3f1c88111b1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "TL062CDR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cb62cd4d-df6b-4d45-8d8c-429cb0386b1f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "05279d26-f646-4e6a-bae8-ac9bb3456ddf")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C67471"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "02585ca4-32ea-44e7-9313-752f70a8859a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30838,6 +32074,42 @@
 				)
 			)
 		)
+		(property "MPN" "NE5532DR"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "10e4c1b6-3c02-4553-b0fd-64e70b8dbbe7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7784660d-a2b5-422d-a572-ce220a9cf433")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C7426"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "77e9a78d-f1b5-4677-8360-69ffa70ad9fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/7dc6661c-44f8-4834-8026-15f42523c90c/dfd604f4-91a8-47e3-a9ce-8a747e10f02a")
 		(sheetname "Filter")
 		(sheetfile "filter.kicad_sch")
@@ -31226,6 +32498,30 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "270abe97-aec1-428e-ae7c-b453c3aa4fa9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "31cc683f-3b3c-4a72-8428-9c71cfc47f02")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C40904"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "077fd173-e45d-4348-813a-f07ea6ab85ab")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -32088,6 +33384,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "96e92bf3-ac8d-467b-b722-1f1f7edc1475")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f7e1f446-b7ea-489d-b57a-73683569600d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "edb29e03-53ae-49cd-817d-3e7762ea5aab")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a65b204b-1064-4a77-bcf9-e515b7238c5d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "43d10404-d7ad-45b1-9725-fa654371305c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -33201,6 +34545,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "2fa9c7e5-57a0-4bdf-8f96-e2fa4cc58df7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9bf7e60d-5c18-4155-835e-6a9550ccdecf")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "H24VND3BA"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "79b74085-1005-49fe-8923-504c95912306")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ddbc98b5-914c-4c86-b285-aa9db37f02a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C20615815"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6233713f-e732-4d71-9250-56c9d21607f4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35294,6 +36686,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "785afac3-123c-461a-b58a-4661ce06f10d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f8db0615-d6ae-4e95-b2b0-f33d4b805ff1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "930b13c4-2fd8-4dc0-adbb-48af41bb39d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a6076836-c295-4796-a769-165a74211a4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/51ddd9cc-28e5-42cf-9aba-58a8d9b31612/25fe32f3-45d4-48be-b215-f0772bd23624")
 		(sheetname "Level")
 		(sheetfile "level.kicad_sch")
@@ -36800,6 +38240,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c8861779-58af-4ea1-8418-d732f9de6712")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "BZT52C6V2"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9a0b2395-58a7-486d-83c6-c5a277d29a45")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "16967084-1033-4690-ae07-b4c220459ea1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C19077403"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4e65d86f-ec57-43eb-95ce-1ef322fcfc87")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/b4324f0d-c65d-4b78-a405-07e291a1f7ef/ac9733f8-ad83-49a5-993c-ccd5b1722dc3")
 		(sheetname "Input")
 		(sheetfile "input.kicad_sch")
@@ -37638,6 +39126,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9f88a571-7934-4d2c-99f3-b851ec37998a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a60a58c4-0820-473b-b28b-39358fbc9817")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7e90445d-0ef0-4f31-81e4-72e335471f42")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "92dab9f6-4085-4216-8945-c228acb384e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/51ddd9cc-28e5-42cf-9aba-58a8d9b31612/94349f7a-8bad-4858-a97a-27b76f7981b6")
 		(sheetname "Level")
 		(sheetfile "level.kicad_sch")
@@ -38254,6 +39790,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "75564a6f-dd38-4a89-96f8-f8a31e5dc62e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "75f83ec4-a358-48c1-a67c-e76761734df2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "dd2bb387-3ea3-49f7-8bfa-49d776a0530c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "01f17dcf-000f-479f-b736-58d70387de99")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9c8a50d2-f5c7-45a8-b8ca-9b8f8919144a/9c3b44b1-9af3-43ec-b49d-08c5ab484ef0")
 		(sheetname "Meter")
 		(sheetfile "meter.kicad_sch")
@@ -38817,6 +40401,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "6e06abed-a8f6-4e8c-965a-6fd11bb2cae0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "LM339DR"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5a3d6961-549b-4c56-892c-2e1ed10b5b3f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ba0b68c4-18c2-4a0e-8d0b-262a5419a38f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C7948"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0ffc4171-751d-4103-ab46-661cf3283e73")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -39685,6 +41305,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "7318d22f-1aca-4324-9c1d-4724b7f4dea1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "NE5532DR"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "75962dc2-a561-4cf9-921f-d0c955c6a726")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "723c89ef-615d-4eeb-a7cf-f005ee9bad96")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C7426"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "80bcc05b-6c38-4240-8a31-43636ccfdc72")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -41393,6 +43049,30 @@
 				)
 			)
 		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c9217ba7-78b4-4a48-a7e7-28c95f02cec8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81464"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "938221e5-5ad0-438a-beb4-e6c861375c4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2b1094de-0bf8-4eda-b4c5-d1b04c042aa4/3f2642ef-3479-4e3c-9836-63c1a2b5ad67")
 		(sheetname "Routing")
 		(sheetfile "routing.kicad_sch")
@@ -42017,6 +43697,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "0dd4a894-b3d7-4376-ba64-52d6c490885c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "NE5532DR"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bf228e08-f29c-496d-ba3a-62c344abbbd7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ffb14380-a04b-410e-aaa2-cbaf2e27a304")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C7426"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f338be9c-902d-40f4-a74f-3d65b759f049")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -43028,6 +44744,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "81fe9a42-d61f-4680-9744-28af9ff53936")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fc3f665b-6af6-4091-97b4-d60cbc6d4093")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e95432cf-327e-4698-8d2f-c3a15d0cf5f0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8002054c-8ef4-4de2-8d36-2c712efd61ea")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d1fba6a8-e8fc-49cb-aca7-319c94c735b0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -44185,6 +45949,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b38d6608-ec2d-419d-aa02-a40c40ecfd4a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f8a5d993-4b57-4179-9834-5611cb431275")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b88d0da8-7105-4fee-a7e4-162e9b974b21")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "db725a48-364e-41e9-8234-4a9a09279a29")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/51ddd9cc-28e5-42cf-9aba-58a8d9b31612/480c83ba-24f5-4713-816a-98a91e41a4cb")
 		(sheetname "Level")
 		(sheetfile "level.kicad_sch")
@@ -45112,6 +46924,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "0307af34-8f77-4bbf-9ffb-db7a3e44a7ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "16ea62a0-a95f-4a6d-aa3d-030b402c7b0d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "BZT52C6V2"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8ff78317-794a-4b76-b2f9-736eb416b0a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a3f934ed-e8e2-4f7f-a14f-d49edb058484")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C19077403"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "262c76fc-9eeb-4591-80e6-d88c333913a9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -46251,6 +48111,42 @@
 				)
 			)
 		)
+		(property "MPN" "TL062CDR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "802d02e2-b889-47aa-9746-58be0a9207f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f81e7ad3-2397-4f39-afed-468e47ff620b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C67471"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "90024c2d-2e2b-41f8-b77e-eae51706032c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/9c8a50d2-f5c7-45a8-b8ca-9b8f8919144a/3bdc6ad8-5332-4fdb-a6e5-bcc1002c1986")
 		(sheetname "Meter")
 		(sheetfile "meter.kicad_sch")
@@ -46608,6 +48504,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "f8fa9c0d-43ec-4999-8834-ba97c7dabc6f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b30cd47a-a5cc-448c-90ec-944fb2e60176")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f12e0a4e-c98e-485e-9873-58a5ebad1ae8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "544e4f95-8a40-4b64-8073-e8eac1e9094d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "368f5478-ccee-45ac-84c9-b389fac8e1e4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -47374,6 +49318,30 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "f6ffab6b-aacd-4b42-a5bf-6840671e1e82")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "Thonk"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "befe045a-1c3b-4734-9af5-62dc1681e5f5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "POT_ALPHA__T18-Shaft_B100K"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "47dd35fa-58d8-48b1-8703-4d0398046068")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -48264,6 +50232,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "97384d57-b8af-4962-80c3-3b854c711283")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f4a1ca77-202a-4ba2-a4c5-f54344a00bf1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d34ed24f-d2ba-4558-ac42-8534f10bad7d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "145ef487-309f-4041-9bda-f0c9e992a2f1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/3c5e1f6e-0496-4ec9-873c-72e1cbae1bc4/b1dba53c-837a-4451-aeb8-a47cdd52be54")
 		(sheetname "Chain and power")
 		(sheetfile "chain.kicad_sch")
@@ -48731,6 +50747,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "8d12154d-f772-496b-910e-61e4db93670e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "NE5532DR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5c7257d4-f5f8-4116-be72-133124e038ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2d73ef34-f8cf-464a-a345-4efaffe145b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C7426"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "de69b03a-6f77-46bd-9a37-3c71fc3f4b40")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -50852,6 +52904,54 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3cd76dcf-339f-4179-93a9-dce6933ab6ec")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2a0b2b80-0cfb-445e-832a-13957a408c42")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f7289d63-cfea-4950-959a-7a74da2de9a1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "233456f2-eece-402a-a72f-0dce9215aa80")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Note" "ESD clamp to +15 V at the direct output (decisions 210, 241)"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -52230,6 +54330,54 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "b907a6e2-145f-41c0-9af9-8ae31fc5185d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "706afc3c-44bd-4322-bba0-90082022c87f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "61720f01-8b30-498b-ad2b-c21de3177944")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d8056ce2-f38e-462a-b132-e0ff4fb07c3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7b94a73e-0070-41cf-9cc5-8d04e757c5a6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -54077,6 +56225,42 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "221b3165-3698-4715-8c61-d910dc1f8e6c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "DG413DY-T1-E3"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e5872f91-4d1b-441d-8812-cd562de64b91")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3c072e94-5f02-40c9-974e-1aa4e938a690")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SupplierPN" "C141600"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "592897af-710d-43bd-9c6e-59503c82c7a3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -60690,6 +62874,32 @@
 				(justify mirror)
 			)
 		)
+		(property "Supplier" "LCSC"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "c35b4052-1bff-4cbc-b654-35af2f63593b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "C40904"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "dafb9f10-d38e-4942-b055-1679a7ee0ad7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/51ddd9cc-28e5-42cf-9aba-58a8d9b31612/f8fe4586-1f10-4113-b203-386bd550609f")
 		(sheetname "Level")
 		(sheetfile "level.kicad_sch")
@@ -64843,6 +67053,58 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "e211f0c6-e4ba-4813-ac21-79259a86b5d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "43a333e4-989a-430d-8b8d-3fd95583dbc0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "6362ae05-8594-4e54-8c7d-4bcc80543a4a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "4c6e91fa-131c-4993-8bd9-78c7627704a4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property "Note" "ESD clamp to -15 V at the direct output (decisions 210, 241)"
 			(at 0 0 0)
 			(layer "B.SilkS")
@@ -66680,6 +68942,58 @@
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "3b452b9c-37f5-4592-8020-00d4c0bc5f23")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "5c9fc6ab-920b-4ffb-be15-ae53b916fbe1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "61300621121"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "5cd6ad44-96d6-4c83-8e64-bd701a9f543f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "Mouser"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "b4f7a001-1053-41db-90d8-996b7b04261d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "710-61300621121"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "9fbafa98-45a7-4882-9346-72eb9069ebf4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -75070,6 +77384,58 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "1f35d2d2-e81d-411b-8229-becafc595b44")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "61300311121"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "5c82bc43-d931-4bc5-91ac-b0d7c21afe4e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "Mouser"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "d6174709-1cc3-40ba-b6a7-1ca2a129044b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "710-61300311121"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "ae826eee-ca26-4546-975b-79330f1d1ad4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property "Note" "Open = no bass compensation"
 			(at 0 0 270)
 			(layer "B.SilkS")
@@ -82544,6 +84910,58 @@
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "c450432f-9267-4dd8-9316-cfd355c04018")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "61a8acbb-9631-41aa-8531-a7206d5493db")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "61300311121"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "efa836cf-ee46-4e36-afb3-26d46ea9f4b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "Mouser"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "a92f0341-3157-487e-87b6-f976d1767fa5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "710-61300311121"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "c1a1ec4a-7b03-4b5f-8184-96e58161bdc6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -90071,6 +92489,58 @@
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "7f5c470f-ece7-4063-94d4-9ebf74c89ae9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "ST(Semtech)"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "5ef8a0da-734b-4fc0-b081-51e8281dd4ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "d0c2ed55-a1be-402b-9a06-717dd27bf364")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "5feae336-6924-4bc0-bca2-bd07a1fc7128")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "C81598"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "32f8b397-2ee3-44e5-8901-5cbb21400533")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -98731,6 +101201,45 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "NE5532DR"
+			(at 0 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "64e7b061-b594-47d8-9949-a53287431da9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "25aca821-38bd-4c8d-87c2-3f4ceba5d17c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "C7426"
+			(at 0 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "b8e09127-a3a6-40b4-9cfd-c170d41ddee0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/7dc6661c-44f8-4834-8026-15f42523c90c/2d2c12cb-05b4-433b-a310-1fbdcb99f585")
 		(sheetname "Filter")
 		(sheetfile "filter.kicad_sch")
@@ -100317,6 +102826,58 @@
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "7712c236-4e02-440e-9e79-fda4371b8e75")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "3eb897f4-aed3-4f76-bc21-f8b924b51c4e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "61300211121"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "0e2446d3-b9d8-4ed0-8112-22a944ba673d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "Mouser"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "35afe750-8946-4280-a7d0-6273f9bb7614")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "710-61300211121"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "59d71df3-13bd-407f-8435-71fb2c3b1637")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -102298,6 +104859,45 @@
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "60cfbd6b-6d69-497b-932c-edf2ba7ed362")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "DG413DY-T1-E3"
+			(at 0 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "bf7b2995-f208-4799-9655-0842cd09244f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 0 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "01419649-5586-4d6d-8ff1-4c106949c10b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "C141600"
+			(at 0 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "033ccb3e-9777-4fc4-83a5-47e6041476ff")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -107469,6 +110069,58 @@
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "7e4bf8b6-4ea5-4e7e-907f-634edb6d6b6b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "c1861d3b-a94b-4a48-a2fb-a2bcd872576f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "61300421121"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "ece6a27b-59f9-4bf9-8fe1-ecc01c987d20")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "Mouser"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "41bcca9b-6321-486c-9b20-39f136c2f2b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "710-61300421121"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "c8d1fac7-2c6b-407c-a6be-49133d11a9b1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -119553,6 +122205,58 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "7d6bfa60-d46b-4c70-a79d-38a21d82ff5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "61300621121"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "765b82b8-3177-4e01-b966-796f42e2c0dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "Mouser"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "af7e1f16-afaf-4fce-958c-929d8201fe77")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "710-61300621121"
+			(at 0 0 270)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "9296fa80-a073-468c-9b2e-9e9b3c62bcfa")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property "Note" "Default: POST (jumpers on 3-5 and 4-6)"
 			(at 0 0 270)
 			(layer "B.SilkS")
@@ -125264,6 +127968,58 @@
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "0560c358-d943-4483-b862-8c6428c4a684")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "8aeaf1dc-287d-4dec-a4b9-71b500208a0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN" "61300421121"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "1d2d79d2-9b2d-47a4-8b59-7634ee1cf066")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "Mouser"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "fc2318b0-8934-4288-b832-65c26a409128")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SupplierPN" "710-61300421121"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "5d28d4e2-f385-46f4-bfb2-ebcc4f43568a")
 			(effects
 				(font
 					(size 1.27 1.27)
