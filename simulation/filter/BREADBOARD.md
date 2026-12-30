@@ -438,14 +438,14 @@ The HPF exists only as a simulation (`hpf.py`, README "High-pass study"). This t
 
 The kit is E12: 6k2 as 5k6 + 560 Ω, 3k6 as 3k3 + 330 Ω, 620 Ω as 560 + 56 Ω, 2k4 as 2k2 + 220 Ω, 110 Ω as 100 Ω (the network is tolerant), 13 kΩ as 12 kΩ; measure each before fitting. The unused cell of SSI2162 A: input and output to ground, control pin open or to ground (datasheet p4, "Unused Channels").
 
-**Parts.** Two SSI2162 on SSOP-10 adapters and three TL072 in DIP-8 sockets; two 1N4148 (second order); socket strips for the capacitors (third order); the generator's CH2 (DC) for the cutoff control, or a 10 kΩ pot (none good in hand: the spare went into RV2 on 2026-12-17, and the loose one is the old RV2, whose wiper stops at 13.6 V of 15 V; a new one is on the fourth order); a solderless breadboard or a free EKB14. TL072: seven bought on three orders, one used (the user, 2026-12-10). Fourth Electrokit order (`electrokit-order-4.csv`, drafted 2026-12-10, not placed; article numbers and stock read from the product pages that day):
+**Parts.** Two SSI2162 on SSOP-10 adapters and three TL072 in DIP-8 sockets; two 1N4148 (second order); socket strips for the capacitors (third order); the generator's CH2 (DC) for the cutoff control, or a 10 kΩ pot (none good in hand: the spare went into RV2 on 2026-12-17, and the loose one is the old RV2, whose wiper stops at 13.6 V of 15 V; a new one is on the fourth order); a solderless breadboard or a free EKB14. TL072: seven bought on three orders, one used (the user, 2026-12-10). Fourth Electrokit order (`electrokit-order-4.csv`, drafted 2026-12-10, not placed; article numbers and stock read from the product pages that day; two capacitors swapped and all stock rechecked 2026-12-30):
 
 | Qty | Electrokit | Part | Use |
 |---|---|---|---|
 | 2 | 41019302 | SSI2162 SSOP-10 | The HPF's two chips, so the third order's two stay with the master's makeup check (one is then a spare). The Tindie pack has three SSOP-10 adapters: two here, one for the makeup check |
 | 4 | 41015668 | R82 film 15 nF 100 V 10 %, 5 mm | Integrator capacitors, two and two spares (Electrokit has no leaded C0G above 820 pF; measure and pair them) |
-| 3 | 41015974 | Polystyrene 3300 pF 160 V 2.5 %, axial | Integrator capacitors' second value (two) and a spare (was 6; test 14's swap dropped 2026-12-17) |
-| 4 | 41015663 | R82 film 2.2 nF 100 V 10 %, 5 mm | Cell input networks (three) and a spare |
+| 2 | 41015664 | R82 film 3.3 nF 100 V 10 %, 5 mm | Integrator capacitors' second value (two); the first order had two of the same, one of them for the optional C9: measure them all and take the closest pair. Replaces the polystyrene 41015974 (one in stock 2026-12-30) |
+| 4 | 40513322 | Wima FKS2 film 2.2 nF 400 V 10 %, 5 mm | Cell input networks (three) and a spare. Replaces the R82 41015663 (one in stock 2026-12-30) |
 | 4 | 40512210 | FKP2 polypropylene 1000 pF 100 V 2.5 %, 5 mm | Integrator capacitors' third value **[proposed]** (two) and two spares |
 | 2 | 40900263 | Trimmer 3296W 1 kΩ, 25 turns | Damping control VQ, and a spare |
 | 1 | 41037776 | 10 kΩ linear pot, Piher PC16SH, 6 mm shaft | A good spare again (added 2026-12-21, the user): cutoff control here if CH2 is not used, and the ladder board's spare. The same pot as the first order's three; in stock on the product page 2026-12-21 |
