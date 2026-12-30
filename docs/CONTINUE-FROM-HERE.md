@@ -36,6 +36,7 @@ Cross-board budgets, chain lines, invariants and the open system items: `docs/AR
 
 Open for the next /system sessions:
 
+- **AGND to PGND through the +5 V capacitors (2026-12-30, architect review):** the channel card couples the grounds with about 600 nF per card, more than invariant 2 and `CHAIN.md` say; accept and correct the wording, or change the +5 V return (channel `STATUS.md`, For /system).
 - **Fader cap (the user, 2026-12-29):** a printed cap replaces the Sifam Sleek that decision 208 proposes; wanted: the ruling as a decision refining 208, the fader cap text of `MECHANICAL.md`, whether decision 235's V-0 filament rule covers a cap, and the knob figures in `docs/costs/overheads.csv` (channel `STATUS.md`, For /system).
 - **Ground-lift button (decision 254):** `MECHANICAL.md` Rear connectors (an 8.4 mm square hole), the rear legend, and how the star and CHASSIS conductors reach SW901 on the upright board (master `STATUS.md`, For /system); with the rear boards below.
 - **Master fader after decision 253:** whether RV701 takes the Same Sky PTNS2-6015M-B10 on the prototype like the channel's RV201; then the fader row of `MECHANICAL.md` and the tightest-parts row of `ARCHITECTURE.md` (channel and master `STATUS.md`, For /system).

@@ -47,9 +47,9 @@ SX-POT-013,1.90,GBP,estimate (Thonk),2026-10-09,hand,Alpha RD902F dual
 SX-SW-001,6.48,SEK,Electrokit 41012905,2026-10-10,hand,"GPBS-850L latching button; 8.10 SEK incl. 25 % VAT at 25+ (12.50 at 1, 10 at 10+); Mouser 629-GPBS-850L 1.61 USD at 25+, 1.50 at 100+"
 SX-SW-003,0.317,USD,LCSC C309069,2026-10-11,hand,Legion SS11-BBIWG-R20-R rear-panel rocker (decision 157); off-board: counted with the frame in tools/costs.py
 SX-CONN-002,0.60,EUR,Mouser 538-22-27-2101 (10+; 0.514 at 100),2026-10-18,hand,KK 254 1x10 header
-SX-CONN-004,0.10,EUR,estimate,2026-10-09,hand,pin header 2x2
-SX-CONN-005,0.10,EUR,estimate,2026-10-09,hand,pin header 1x3
-SX-CONN-006,0.15,EUR,estimate,2026-10-09,hand,pin header 2x3
+SX-CONN-004,0.426,EUR,Mouser 710-61300421121 (1+),2026-12-30,hand,61300421121 pin header 2x2
+SX-CONN-005,0.115,EUR,Mouser 710-61300311121 (1+),2026-12-30,hand,61300311121 pin header 1x3
+SX-CONN-006,0.506,EUR,Mouser 710-61300621121 (1+),2026-12-30,hand,61300621121 pin header 2x3
 SX-CONN-007,1.35,EUR,Mouser 710-61203421621 (10+),2026-10-13,hand,"Wurth 61203421621 2x17; 1.19 at 50, 1.02 at 100; Mouser lists it as angled, parts.csv says straight (to confirm); candidate Adam Tech BHR-34-VUA (Mouser 737-BHR-34-VUA) 0.415 at 10+, 0.352 at 100 (cost review 2026-10-13, lever C1)",,50:0.881;100:0.756
 SX-CONN-008,0.894,EUR,Mouser 710-61200821621 (10+),2026-10-13,hand,"Wurth 61200821621 2x4; 0.783 at 50, 0.671 at 100; candidate Adam Tech BHR-08-VUA (Mouser 737-BHR-08-VUA) 0.218 at 10+, 0.214 at 100 (cost review 2026-10-13, lever C1)",,50:0.876;100:0.751
 SX-CONN-017,0.94,EUR,Mouser 710-61202621621 (10+),2026-10-12,hand,"Wurth 61202621621 2x13 (decision 163); candidate Adam Tech BHR-26-VUA (Mouser 737-BHR-26-VUA) 0.35 at 10+, 0.294 at 120 (cost review 2026-10-13, lever C1)"
@@ -128,7 +128,7 @@ SX-CONN-028,0.103,EUR,Mouser 306-VHR-4N,2026-10-19,hand,"JST VHR-4N housing (dec
 SX-CONN-029,0.198,EUR,Mouser 306-SVH-21T-P1.1,2026-10-19,hand,"JST SVH-21T-P1.1 contact (decision 182); 0.077 at 10",,
 SX-Q-003,0.0118,USD,LCSC C7420354 (1+),2026-11-24,preferred,MMBT3906 hongjiacheng; 501k in stock,,
 SX-POT-016,1.69,GBP,Thonk,2026-12-19,hand,Alpha RD901F-40-15K-B100K (decisions 197 and 229)
-SX-CONN-030,0.10,EUR,estimate (as SX-CONN-005),2026-11-25,hand,pin header 1x2 (decision 200)
+SX-CONN-030,0.115,EUR,Mouser 710-61300211121 (1+),2026-12-30,hand,61300211121 pin header 1x2 (decision 200)
 SX-D-019,0.0384,USD,LCSC C20615815,2026-12-04,preferred,H24VND3BA (hongjiacheng) bidirectional 24 V TVS SOD-323: channel ESD clamps (decision 210),,
 SX-R-057,0.0028,USD,LCSC C17782,2026-12-10,extended,620R 1% 0805 UNI-ROYAL 0805W8F6200T5E: JLCPCB extended (channel HPF R662)
 SX-R-060,0.0030,USD,LCSC C17514,2026-12-10,basic,1M 1% 0805 UNI-ROYAL 0805W8F1004T5E: JLCPCB basic
