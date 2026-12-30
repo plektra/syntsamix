@@ -1,6 +1,6 @@
 # Channel card status
 
-Updated 2026-12-29 (/system: this file tidied; the dated session log that stood under "Where it stands" and the settled /system notes are in git history, `git log -p -- hardware/channel-card/STATUS.md`, and in the decisions they name). The same day: a printed fader cap in place of the Sifam Sleek proposed in decision 208 (`hardware/mechanical/fader-cap/`, not test-printed; decision 255, 2026-12-30); the prototype's fader RV201 is the Same Sky PTNS2-6015M-B10 (decision 253); validator MAJOR 1 fixed by values (decision 249). Next: validator findings MINOR 3 to 6 (Next 3h).
+Updated 2026-12-30 (/system mechanical: decision 255, printed fader cap, 3.0 × 66 mm panel slot, countersunk fader screws; nothing changes on the board). 2026-12-29 (/system: this file tidied; the dated session log that stood under "Where it stands" and the settled /system notes are in git history, `git log -p -- hardware/channel-card/STATUS.md`, and in the decisions they name). The same day: a printed fader cap in place of the Sifam Sleek proposed in decision 208 (`hardware/mechanical/fader-cap/`, not test-printed; decision 255, 2026-12-30); the prototype's fader RV201 is the Same Sky PTNS2-6015M-B10 (decision 253); validator MAJOR 1 fixed by values (decision 249). Next: validator findings MINOR 3 to 6 (Next 3h).
 
 Reference lists: `CHECKLISTS.md` (checks before layout and on delivery, cost-cut levers, component values; decision 151).
 

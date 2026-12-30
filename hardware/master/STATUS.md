@@ -1,6 +1,6 @@
 # Master card status
 
-Updated 2026-12-29 (/system: this file tidied; earlier session notes and the settled /system notes are in git history and in the decisions they name). RV701's part is settled by decision 255 (2026-12-30) and still to draw (For /system). Before: 2026-12-28 (booth output drawn, decision 245; XLR board, decision 244; rear jacks become the vertical HOOYA PJ-612G, decision 248).
+Updated 2026-12-30 (/system mechanical: decision 255, RV701 becomes the Same Sky fader, to draw; the MASTER legend 3 mm further forward in the panel draft). 2026-12-29 (/system: this file tidied; earlier session notes and the settled /system notes are in git history and in the decisions they name). RV701's part is settled by decision 255 (2026-12-30) and still to draw (For /system). Before: 2026-12-28 (booth output drawn, decision 245; XLR board, decision 244; rear jacks become the vertical HOOYA PJ-612G, decision 248).
 
 Reference lists: `CHECKLISTS.md` (checks before layout and on delivery, cost-cut levers, component values; decision 151).
 
