@@ -1,6 +1,6 @@
 # Channel card status
 
-Updated 2026-12-31 (/board schematic: decision 259 drawn and routed, Next 0a). 2026-12-30 (/board schematic: every finding of the 2026-12-28 validation is closed, Next 3h; OFFSET trim about ±15 mV, decision 256; 100 nF at the DG413 logic supply pins on the routed board, decision 257; BOM fields filled). The same day (/system mechanical): decision 255, printed fader cap, 3.0 × 66 mm panel slot, countersunk fader screws; nothing changes on the board. Next on this board: breadboard test 10, then test 15 for the HPF values (Next 1 and 3d). Earlier session notes: `git log -p -- hardware/channel-card/STATUS.md`.
+Updated 2026-12-31 (/board schematic: decision 259 drawn and routed: the switch chips and four buttons run on `+5V_SW` behind R508). 2026-12-30 (/board schematic: every finding of the 2026-12-28 validation is closed, Next 3h; OFFSET trim about ±15 mV, decision 256; 100 nF at the DG413 logic supply pins on the routed board, decision 257; BOM fields filled). The same day (/system mechanical): decision 255, printed fader cap, 3.0 × 66 mm panel slot, countersunk fader screws; nothing changes on the board. Next on this board: breadboard test 10, then test 15 for the HPF values (Next 1 and 3d). Earlier session notes: `git log -p -- hardware/channel-card/STATUS.md`.
 
 Reference lists: `CHECKLISTS.md` (checks before layout and on delivery, cost-cut levers, component values; decision 151).
 
@@ -13,6 +13,7 @@ Reference lists: `CHECKLISTS.md` (checks before layout and on delivery, cost-cut
 - **Fader (decision 253):** RV201 is the Same Sky PTNS2-6015M-B10 (SX-POT-019, Mouser 179-PTNS2-6015M-B10): 15 mm metal lever (4 × 1.2 mm), −10 to +75 °C, the hole pattern of the footprint as drawn. Marked for a later substitute (10,000 cycles): the TT PS60-1 of decision 252 with a 15 or 17.3 mm lever on the same holes (quote or sample from TT).
 - **Hand-soldered on the prototype:** the SSI2144s and the SSI2162s (decisions 155, 190). SSI2144 package: 16-lead SSOP, JEDEC MO-137-AB, on `Package_SO:QSOP-16_3.9x4.9mm_P0.635mm`, verified against the maker's drawing and a chip (`parts.csv` SX-IC-001).
 - **PCB:** routed on six layers, 567 parts (three added 2026-12-30, decision 257; R508 2026-12-31, decision 259), DRC clean, validated 2026-12-28 with 563 (section PCB and Next 3h).
+- **Switch supply (decision 259):** R508 1 kΩ (top side, d 106.9 / u 1.5) feeds the net `+5V_SW`: U4, U108, U620, U302-U304 with their 100 nF, JP301 pad 3 and the logic poles of SW1, SW181, SW601 and SW302. SW301, SW303, the meter LEDs, C512 and TP505 stay on +5 V. C410 / C411 return to AGND. Checks at bring-up: `CHECKLISTS.md`.
 - The final filter values wait for the breadboard (section below).
 
 ## PCB (decisions 194, 195)
@@ -59,7 +60,6 @@ Chosen (fields on the symbols, sources and RoHS in `docs/parts.csv`): regulators
 
 ## Next
 
-0a. **Decoupling between the grounds (decision 259): drawn and routed 2026-12-31.** R508 1 kΩ (top side, d 106.9 / u 1.5) splits the old +5 V run behind the regulator; everything behind it is the net `+5V_SW`: the six switch chips with their 100 nF, JP301's pad 3, and the logic poles of SW302, SW601, SW181 and SW1 (confirmed by the user 2026-12-31: the ruling first kept the buttons on +5 V, but a second track finds no way through the filter block; reasons in `docs/decisions/record/chain.md`). SW301, SW303, the meter LEDs, C512 and TP505 stay on +5 V. C410 and C411 return to AGND, each with its own via within 2 mm. No existing part moved; new copper only at R508 and the two capacitors. ERC 0/0, netlist checks 0 problems, DRC 0 blocking, unconnected 0, parity 0. Still open: the meter check at bring-up (`CHECKLISTS.md`). The net is drawn with the `VDD` symbol, which `post_wired.py` renames.
 0. ngspice of the L/R link with the compensation path and the open jumper, and the headroom with half compensation at oscillation (decision 200); the CV AMT pot comes from Thonk (SX-POT-016, decision 229).
 0d. Meter 9 mm forward (decision 233): in the layout. Still to follow: the Mixer Top Panels artifact is ahead of `panel_render.py` and `panel_art.py` (HPF, BALANCE and meter rows, underside headers): do not republish it from the scripts before they have these rows. The Syntsamix Simulator artifact still draws the old meter place and legends.
 0c. BALANCE (decisions 227, 228): drawn and in the layout. Still open: the pots are measured before soldering (Alpha allows the electrical centre at 40 to 60 % of the track, `CHECKLISTS.md`); ask Thonk for the Alpha order code and RoHS cover; the pot direction check of 3e.
@@ -84,8 +84,6 @@ Chosen (fields on the symbols, sources and RoHS in `docs/parts.csv`): regulators
 - REACH (decision 213, invariant 11): when this board's BOM is fixed, every part gets `REACH: <source, Candidate List date, SVHC none | substance>` in `docs/parts.csv` next to `RoHS:`. An SVHC does not block a part; it is recorded. First maker survey: `docs/reviews/2026-12-05-reach-audit.md`.
 
 ## For /system
-
-- **AGND to PGND through the decoupling capacitors: settled by decision 259, drawn and routed 2026-12-31 (Next 0a).** To update in `ARCHITECTURE.md`, Open system items: "Decoupling between the grounds" still says the fix is to be drawn.
 
 - **Fader and cap: settled by decision 255 (2026-12-30).** Printed cap, RV701 the same Same Sky part, panel slot 3.0 × 66 mm, countersunk M2 screws; nothing changes on this board. Still at bring-up: the fader body's temperature above the regulators (`CHECKLISTS.md`).
 
