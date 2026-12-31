@@ -54,7 +54,7 @@ FP_LIBS = {"syntsamix": os.path.join(PROJ, "..", "libs", "syntsamix.pretty")}
 SWAP = {"Resistor_SMD:R_0805_2012Metric": "Resistor_SMD:R_0603_1608Metric",
         "Capacitor_SMD:C_0805_2012Metric": "Capacitor_SMD:C_0603_1608Metric"}
 CAN4 = {"Capacitor_SMD:CP_Elec_5x5.4": "Capacitor_SMD:CP_Elec_4x5.4"}
-POWER = {"AGND", "PGND", "+15V", "-15V", "+5V", "VEE", "/Chain and power/+20V_RAW", "/Chain and power/-20V_RAW"}
+POWER = {"AGND", "PGND", "+15V", "-15V", "+5V", "+5V_SW", "VEE", "/Chain and power/+20V_RAW", "/Chain and power/-20V_RAW"}
 GROUNDS = {"AGND", "PGND"}
 
 # ---- panel rows: distance of each control's centre from the card's front edge (MECHANICAL.md row order) --------
@@ -166,6 +166,8 @@ NEAR = collections.OrderedDict([
     ("R321", ("D304", "2")), ("R322", (262.0, 14.0)),   # R322 beside R321, in front of the receiver: R_PRE stops there
     # DG413 logic supply pins 12 (decision 257)
     ("C689", ("U620", "12")), ("C207", ("U108", "12")), ("C23", ("U4", "12")),
+    # the switch chips' supply resistor (decision 259) on the +5 V run behind the regulator, in front of the first chip
+    ("R508", (106.0, 1.5)),
 ])
 # placed by the same rule before anything else: the regulators' capacitors. Those at the pins first (LM317 input,
 # LM337 output), then the two on the tab nets (LM317 output, LM337 input), which sit at the edge of the tab's copper

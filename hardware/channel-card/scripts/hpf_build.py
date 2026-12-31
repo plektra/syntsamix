@@ -74,7 +74,7 @@ OA("U605","HQN","HQP","HVCQ",1)
 OA("U605","HSPARE","AGND","HSPARE",2)   # unused half as a follower on AGND
 # HPF button: logic only (decision 152), 10k into the DG413 inputs (invariant 10)
 S("Switch","SW_Push_DPDT","SW601","HPF (latching)",0,0,"syntsamix:SW_Latching_8.5x8.5mm_CW_GPBS850L","SX-SW-001")
-N("+5V","SW601.2"); N("MODE","SW601.3"); N("PGND","SW601.5"); N("MODE_LEDK","SW601.6")
+N("+5V_SW","SW601.2"); N("MODE","SW601.3"); N("PGND","SW601.5"); N("MODE_LEDK","SW601.6")
 S("Device","LED","D661","HPF LED",0,0,"LED_SMD:LED_0805_2012Metric","SX-D-017"); N("MODE_LEDK","D661.1"); N("MODE_LED","D661.2")
 R("R672","100k","SX-R-007","PGND","MODE"); R("R673","10k","SX-R-002","MODE","MODE_A"); R("R674","12k","SX-R-008","+15V","MODE_LED")
 for k,net in ((601,"HVCF"),(602,"HVCQ"),(603,"L_HP"),(604,"R_HP")):
@@ -83,19 +83,19 @@ for k,net in ((601,"HVCF"),(602,"HVCQ"),(603,"L_HP"),(604,"R_HP")):
 for u in ("U601","U602","U603","U604","U605"):
     S("Amplifier_Operational","TL072",u,"TL072",0,0,SO8,"SX-IC-007",3); N("+15V",u+".8"); N("-15V",u+".4")
 S("Analog_Switch","DG413xY","U620","DG413DY",0,0,SO16,"SX-IC-005",5)
-N("-15V","U620.4"); N("AGND","U620.5"); N("+5V","U620.12"); N("+15V","U620.13")
+N("-15V","U620.4"); N("AGND","U620.5"); N("+5V_SW","U620.12"); N("+15V","U620.13")
 # decoupling: 100n from each rail per IC (9 ICs)
 k=671
 for i in range(9):
     C(f"C{k}","100n","SX-C-002","+15V","AGND"); k+=1
     C(f"C{k}","100n","SX-C-002","-15V","AGND"); k+=1
-C("C689","100n","SX-C-002","+5V","AGND")   # U620's logic supply pin 12 (decision 257)
+C("C689","100n","SX-C-002","+5V_SW","AGND")   # U620's logic supply pin 12 (decisions 257, 259)
 HIER={"L_FAC":"input","R_FAC":"input","L_FILT":"input","R_FILT":"input","FCV":"input","QW":"input","QLIM":"input","L_FSEL":"output","R_FSEL":"output"}
 netl=[]
 for n_,p in nets.items():
     d={"name":n_,"pins":p}
     if n_ in HIER: d.update(scope="hierarchical",shape=HIER[n_])
-    elif n_ not in ("+15V","-15V","+5V","AGND","PGND"): d["scope"]="local"
+    elif n_ not in ("+15V","-15V","+5V","+5V_SW","AGND","PGND"): d["scope"]="local"
     netl.append(d)
 T=os.path.join(os.path.dirname(os.path.abspath(__file__)),'build')+'/'
 os.makedirs(T,exist_ok=True)

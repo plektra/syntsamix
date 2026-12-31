@@ -43,7 +43,7 @@ for ref in ("U94013","U94023","U94033","U94043"): N("+15V",f"{ref}.8"); N("-15V"
 for ref in ("U94055","U94065"): N("+15V",f"{ref}.3"); N("PGND",f"{ref}.12")
 for k in (402,404,406,408): N("+15V",f"C{k}.1"); N("AGND",f"C{k}.2")
 for k in (403,405,407,409): N("-15V",f"C{k}.1"); N("AGND",f"C{k}.2")
-for k in (410,411): N("+15V",f"C{k}.1"); N("PGND",f"C{k}.2")
+for k in (410,411): N("+15V",f"C{k}.1"); N("AGND",f"C{k}.2")   # AGND by decision 259
 T=os.path.join(os.path.dirname(os.path.abspath(__file__)),'build')+'/'; os.makedirs(T,exist_ok=True)
 json.dump({"nets":[{"name":k,"pins":v} for k,v in nets.items()]},open(T+'meter.json','w'))
 print(len(nets),"nets",sum(len(v) for v in nets.values()),"pins")

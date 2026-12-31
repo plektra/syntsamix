@@ -30,7 +30,7 @@ N("-15V","U502.3","D503.1","R503.2","D504.2","C509.2","C510.1","D506.2")
 N("ADJ_N","U502.1","R503.1","R504.2","C508.2","D504.1"); N("AGND","R504.1","C508.1","C509.1","C510.2","D506.1")
 # +5 V: 78L05 (1 OUT, 2 GND, 3 IN)
 # input through R506 + R507, 300 Ω, so the resistors take part of the heat (decision 193)
-N("+15V","R506.1"); N("U503_MID","R506.2","R507.1"); N("U503_IN","R507.2","U503.3","C511.1"); N("PGND","U503.2","C511.2","C512.2"); N("+5V","U503.1","C512.1")
+N("+15V","R506.1"); N("U503_MID","R506.2","R507.1"); N("U503_IN","R507.2","U503.3","C511.1"); N("PGND","U503.2","C511.2","C512.2"); N("+5V","U503.1","C512.1","R508.1"); N("+5V_SW","R508.2")   # R508 1k feeds the six switch chips (decision 259)
 # VEE for the routing CD4052Bs (decision 183): about -6.2 V from -15 V through R505 and the zener D507
 # (cathode pin 1 on AGND); the switches draw only leakage, so VDD - VEE stays near 11 V, under the 20 V limit
 N("-15V","R505.1"); N("VEE","R505.2","D507.2","TP507.1"); N("AGND","D507.1")

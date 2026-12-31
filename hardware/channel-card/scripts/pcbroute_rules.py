@@ -37,10 +37,11 @@ AGND = "AGND"
 RAILS = ("+15V", "-15V")
 TIE_WIDTH = 0.3
 
-# Track widths by net name; every other net is TRACK wide. PGND, +5V and VEE are tracks (decision 215).
+# Track widths by net name; every other net is TRACK wide. PGND, +5V, +5V_SW and VEE are tracks (decisions 215, 259).
 WIDTH = {
     "PGND": 0.4,
     "+5V": 0.3,
+    "+5V_SW": 0.3,
     "VEE": 0.3,
     "/Chain and power/+20V_RAW": 0.5,
     "/Chain and power/-20V_RAW": 0.5,

@@ -141,7 +141,7 @@ N("QW","JP182.1"); N("QLIM","JP182.2")
 R("R194","10k","SX-R-002","L_QSUM","R_QSUM",200,Y+45)
 # bypass button
 S("Switch","SW_Push_DPDT","SW181","FILTER BYPASS (latching)",260,Y+25,"","SX-SW-001")
-N("BYP","SW181.3"); N("+5V","SW181.2"); N("BYP_LEDK","SW181.6"); N("PGND","SW181.5")
+N("BYP","SW181.3"); N("+5V_SW","SW181.2"); N("BYP_LEDK","SW181.6"); N("PGND","SW181.5")
 S("Device","LED","D183","BYPASS LED",290,Y+25,"LED_SMD:LED_0805_2012Metric","SX-D-017"); N("BYP_LEDK","D183.1"); N("BYP_LED","D183.2")
 R("R185","12k","SX-R-008","+15V","BYP_LED",305,Y+25)
 R("R186","100k","SX-R-007","PGND","BYP",245,Y+40)
@@ -164,21 +164,21 @@ S("Amplifier_Operational","LM13700","U91032","LM13700",350,Y+40,"Package_SO:SOIC
 for i,(t,x) in enumerate((("U91043",370),("U91053",382),("U91063",394),("U91073",406))):
     ne(t[:2]+t[3:5] if False else "U10"+t[4],3,x,Y+25,t); N("+15V",t+".8"); N("-15V",t+".4")
 S("Analog_Switch","DG413xY","U91085","DG413DY",425,Y+25,"Package_SO:SOIC-16_3.9x9.9mm_P1.27mm","SX-IC-005",5,{"Manufacturer":"Vishay"})
-N("-15V","U91085.4"); N("AGND","U91085.5"); N("+5V","U91085.12"); N("+15V","U91085.13")
+N("-15V","U91085.4"); N("AGND","U91085.5"); N("+5V_SW","U91085.12"); N("+15V","U91085.13")
 # decoupling: 100n from each rail per IC
 k=191
 for i in range(8):
     x=455+i*13
     C(f"C{k}","100n","SX-C-002","+15V","AGND",x,Y+12); k+=1
     C(f"C{k}","100n","SX-C-002","-15V","AGND",x,Y+38); k+=1
-C("C207","100n","SX-C-002","+5V","AGND",455+8*13,Y+12)   # U108's logic supply pin 12 (decision 257)
+C("C207","100n","SX-C-002","+5V_SW","AGND",455+8*13,Y+12)   # U108's logic supply pin 12 (decisions 257, 259)
 netl=[]
 for n,p in nets.items():
     d={"name":n,"pins":p}
     if n in ("L_PREFILT","R_PREFILT"): d.update(scope="hierarchical",shape="input")
     elif n in ("L_POSTFILT","R_POSTFILT","L_FAC","R_FAC","L_FILT","R_FILT","FCV","QW","QLIM"): d.update(scope="hierarchical",shape="output")
     elif n in ("L_FSEL","R_FSEL"): d.update(scope="hierarchical",shape="input")
-    elif n not in ("+15V","-15V","+5V","AGND","PGND"): d["scope"]="local"
+    elif n not in ("+15V","-15V","+5V","+5V_SW","AGND","PGND"): d["scope"]="local"
     netl.append(d)
 out={"auto_layout":False,"max_paper":"A2","symbols":syms,"nets":netl}
 CARD=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'

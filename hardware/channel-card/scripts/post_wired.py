@@ -4,7 +4,8 @@
 
 Usage: post_wired.py <sheet.kicad_sch> <ref digit prefix, e.g. 2> <extra.json> <title.json>
 Renames temporary unit references, prefixes power references, renames the
-GNDA/GNDPWR symbols' values to the project nets AGND/PGND, adds junctions,
+GNDA/GNDPWR symbols' values to the project nets AGND/PGND and VDD's to +5V_SW
+(the switch chips' own +5 V behind R508, decision 259), adds junctions,
 no-connect markers, the title block and DNP flags.
 """
 import json,re,sys,uuid,os
@@ -17,7 +18,7 @@ s=re.sub(r'"U9(\d{3})[1-9]"',lambda m:f'"U{int(m.group(1))}"',s)
 s=re.sub(r'"#PWR0*([0-9]+)"',lambda m:f'"#PWR{pre}{int(m.group(1)):03d}"',s)
 s=re.sub(r'\(paper "A[0-4]"\)','(paper "A2")',s)
 ls=s.find('\n\t(lib_symbols'); le=s.find('\n\t)\n',ls)+4   # leave the embedded library copies untouched
-body=s[le:].replace('(property "Value" "GNDA"','(property "Value" "AGND"').replace('(property "Value" "GNDPWR"','(property "Value" "PGND"')
+body=s[le:].replace('(property "Value" "GNDA"','(property "Value" "AGND"').replace('(property "Value" "GNDPWR"','(property "Value" "PGND"').replace('(property "Value" "VDD"','(property "Value" "+5V_SW"')
 s=s[:le]+body
 for ref in title.get("dnp",[]):
     i=s.find(f'(property "Reference" "{ref}"'); st=s.rfind('\n\t(symbol\n',0,i)

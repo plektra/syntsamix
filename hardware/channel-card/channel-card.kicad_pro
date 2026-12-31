@@ -606,6 +606,10 @@
       },
       {
         "netclass": "W0.3",
+        "pattern": "+5V_SW"
+      },
+      {
+        "netclass": "W0.3",
         "pattern": "VEE"
       }
     ]

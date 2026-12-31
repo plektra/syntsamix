@@ -129,7 +129,7 @@ def paths(net, src, pieces=False):
     return sorted(((dist.get(name(p), 9999), name(p)) for p in ps), reverse=True)
 
 
-for net, ref in (('PGND', 'J503'), ('/Chain and power/+20V_RAW', 'J503'), ('/Chain and power/-20V_RAW', 'J503'), ('+5V', 'U503'), ('VEE', None)):
+for net, ref in (('PGND', 'J503'), ('/Chain and power/+20V_RAW', 'J503'), ('/Chain and power/-20V_RAW', 'J503'), ('+5V', 'U503'), ('+5V_SW', 'R508'), ('VEE', None)):
     src = [name(p) for p in pads if p.GetNetname() == net and p.GetParentFootprint().GetReference() == ref]
     if not src:   # VEE: made by a zener, its source is the node with the zener's pad
         src = [name(p) for p in pads if p.GetNetname() == net and p.GetParentFootprint().GetReference().startswith('D')][:1]
@@ -149,7 +149,7 @@ for ref in ('D6', 'D7', 'D8', 'D9', 'D187'):
             print('  %s.%s %.1f mm' % (ref, p.GetNumber(), min(MM(int(math.hypot(v.GetPosition().x - p.GetPosition().x, v.GetPosition().y - p.GetPosition().y))) for v in vias if v.GetNetname() == rr.AGND)))
 
 print('## Parallel runs closer than %.2f mm, by net pair (at least %.0f mm in total)' % (PAR_GAP, PAR_MIN))
-SUP = {rr.AGND, 'PGND', '+5V', 'VEE', *rr.RAILS, *rr.WIDTH}
+SUP = {rr.AGND, 'PGND', '+5V', '+5V_SW', 'VEE', *rr.RAILS, *rr.WIDTH}
 seg = collections.defaultdict(list)
 for t in tracks:
     if t.GetNetname() not in SUP:

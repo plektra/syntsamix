@@ -272,7 +272,7 @@ r94=R("R194","10k","SX-R-002",185.42,Y-20.32,Note="L/R resonance link, locks the
 s.wire(r94(1),lt(r94(1),5.08)); s.label("L_QSUM",lt(r94(1),5.08),180); s.wire(r94(2),rt(r94(2),5.08)); s.label("R_QSUM",rt(r94(2),5.08),0)
 # bypass button
 b=s.place("Switch","SW_Push_DPDT","SW181","FILTER BYPASS (latching)",185.42,Y,0,fp="syntsamix:SW_Latching_8.5x8.5mm_CW_GPBS850L",props=P("SX-SW-001",Manufacturer="CW Industries",MPN="GPBS850L",Supplier="Electrokit",SupplierPN="41012905"))
-s.wire(b(2),lt(b(2),5.08)); s.power("+5V",lt(b(2),5.08))
+s.wire(b(2),lt(b(2),5.08)); s.power("VDD",lt(b(2),5.08))   # +5V_SW: 50 uA into its 100k (decision 259)
 s.wire(b(5),lt(b(5),5.08)); pgnd(lt(b(5),5.08))
 nd=(b(3)[0]+10.16,b(3)[1]); s.wire(b(3),nd)
 # series resistor R195 into the DG413 logic inputs (decision 210); on the board it sits at U108
@@ -296,7 +296,7 @@ for t,unit,pin_in,pin_out in (("U91034",4,7,8),("U91032",2,10,9)):
     u=OA("LM13700",t,unit,x,Y2,"SX-IC-006",SO16); s.wire(u(pin_in),lt(u(pin_in),2.54),dn(lt(u(pin_in),2.54),2.54)); gnd(dn(lt(u(pin_in),2.54),2.54)); NOCONNECT.append(u(pin_out)); x+=20.32
 u=s.place("Analog_Switch","DG413xY","U91085","DG413DY",x+5.08,Y2,0,5,SO16,P("SX-IC-005",**VI))
 s.wire(u(13),up(u(13),5.08)); s.power("+15V",up(u(13),5.08))
-s.wire(u(12),up(u(12),2.54),rt(up(u(12),2.54),5.08)); s.power("+5V",rt(up(u(12),2.54),5.08))
+s.wire(u(12),up(u(12),2.54),rt(up(u(12),2.54),5.08)); s.power("VDD",rt(up(u(12),2.54),5.08))   # +5V_SW (decision 259)
 s.wire(u(5),dn(u(5),5.08)); gnd(dn(u(5),5.08))
 s.wire(u(4),dn(u(4),2.54),rt(dn(u(4),2.54),5.08)); s.power("-15V",rt(dn(u(4),2.54),5.08))
 k=191; x=330.2
@@ -304,7 +304,7 @@ for i in range(8):
     cpos=C(f"C{k}","100n","SX-C-002",x,Y2-7.62,0); s.power("+15V",cpos(1)); gnd(cpos(2)); k+=1
     cneg=C(f"C{k}","100n","SX-C-002",x,Y2+20.32,0); s.wire(cneg(1),up(cneg(1),2.54)); s.power("-15V",up(cneg(1),2.54),180); gnd(cneg(2)); k+=1
     x+=12.7
-c5=C("C207","100n","SX-C-002",x,Y2-7.62,0); s.power("+5V",c5(1)); gnd(c5(2))   # U108's logic supply pin 12 (decision 257)
+c5=C("C207","100n","SX-C-002",x,Y2-7.62,0); s.power("VDD",c5(1)); gnd(c5(2))   # U108's logic supply pin 12 (decisions 257, 259)
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

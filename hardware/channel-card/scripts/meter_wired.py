@@ -109,7 +109,7 @@ for k in (402,404,406,408):
     cn=C(f"C{k+1}","100n","SX-C-002",x,Y2+20.32); s.wire(cn(1),up(cn(1),2.54)); s.power("-15V",up(cn(1),2.54),180); gnd(cn(2))
     x+=12.7
 for k in (410,411):
-    cp=C(f"C{k}","100n","SX-C-002",x,Y2-7.62); s.power("+15V",cp(1)); pgnd(cp(2)); x+=12.7
+    cp=C(f"C{k}","100n","SX-C-002",x,Y2-7.62); s.power("+15V",cp(1)); gnd(cp(2)); x+=12.7   # AGND, not the comparators' PGND: decoupling must not join the grounds (decision 259)
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

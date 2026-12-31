@@ -61,9 +61,9 @@ def mux(ref,yc,ctrl_net,nc,bjumper=False,rs=None):
     if bjumper:   # B on a solder jumper, default AGND (decision 192)
         jp=s.place("Jumper","SolderJumper_3_Bridged12","JP301","1-2 BUS, 2-3 FLT",99.06,yc+15.24,90,fp="Jumper:SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm",props=P("none (PCB solder jumper)"))
         s.wire(d(9),(119.38,d(9)[1]),(119.38,jp(2)[1]),jp(2))
-        s.wire(jp(3),up(jp(3),2.54)); s.power("+5V",up(jp(3),2.54)); s.wire(jp(1),dn(jp(1),2.54)); gnd(dn(jp(1),2.54))
+        s.wire(jp(3),up(jp(3),2.54)); s.power("VDD",up(jp(3),2.54)); s.wire(jp(1),dn(jp(1),2.54)); gnd(dn(jp(1),2.54))
     else: s.wire(d(9),b); s.wire(b,i)
-    s.wire(d(16),up(d(16),2.54)); s.power("+5V",up(d(16),2.54))
+    s.wire(d(16),up(d(16),2.54)); s.power("VDD",up(d(16),2.54))   # +5V_SW: the switch chips' own supply behind R508 (decision 259)
     s.wire(d(8),dn(d(8),5.08)); gnd(dn(d(8),5.08))
     v=lt(dn(d(7),5.08),7.62); s.wire(d(7),dn(d(7),5.08),v); s.power("VEE",v,180)
     NOCONNECT.extend(d(n) for n in nc)
@@ -122,7 +122,7 @@ for n,j,rv,rl,rr,YA in ((1,"J301","RV301","R307","R308",50.8),(2,"J302","RV302",
 # ------------------------------------------------------------- buttons
 def button(name,sw,led,rl,rp,x,y,title,ctrl=3,net=None):
     b=s.place("Switch","SW_Push_DPDT",sw,f"{title} (latching)",x,y,0,fp="syntsamix:SW_Latching_8.5x8.5mm_CW_GPBS850L",props=P("SX-SW-001",Manufacturer="CW Industries",MPN="GPBS850L",Supplier="Electrokit",SupplierPN="41012905"))
-    s.wire(b(2),lt(b(2),5.08)); s.power("+5V",lt(b(2),5.08))
+    s.wire(b(2),lt(b(2),5.08)); s.power("VDD" if name=="SC" else "+5V",lt(b(2),5.08))   # SC SEND on +5V_SW, 50 uA (decision 259); PFL (it drives Q301) and COMP on +5 V
     s.wire(b(5),lt(b(5),5.08)); pgnd(lt(b(5),5.08))
     nd=(b(ctrl)[0]+10.16,b(ctrl)[1]); s.wire(b(ctrl),nd,rt(nd,10.16)); lab(rt(nd,10.16),net or f"{name}_CTRL",0)
     r=R(rp,"100k","SX-R-007",nd[0],nd[1]-7.62,0); s.wire(nd,r(2))
@@ -145,7 +145,7 @@ cp=C("C301","100n","SX-C-002",x,Y2-7.62); s.power("+15V",cp(1)); gnd(cp(2))
 cn=C("C302","100n","SX-C-002",x,Y2+20.32); s.wire(cn(1),up(cn(1),2.54)); s.power("-15V",up(cn(1),2.54),180); gnd(cn(2))
 for k in (303,305,307):
     x+=12.7
-    cp=C(f"C{k}","100n","SX-C-002",x,Y2-7.62); s.power("+5V",cp(1)); gnd(cp(2))
+    cp=C(f"C{k}","100n","SX-C-002",x,Y2-7.62); s.power("VDD",cp(1)); gnd(cp(2))
     cn=C(f"C{k+1}","100n","SX-C-002",x,Y2+20.32); s.wire(cn(1),up(cn(1),2.54)); s.power("VEE",up(cn(1),2.54)); gnd(cn(2))
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'

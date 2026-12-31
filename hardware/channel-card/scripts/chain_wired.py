@@ -124,6 +124,11 @@ x=u(1)
 for xx in (175.26,180.34,185.42): s.wire(x,(xx,Y3)); x=(xx,Y3)
 c=CP("C512","10u 35V","SX-C-024",CP10,175.26,Y3+3.81); pgnd(c(2))
 s.tp("TP505","+5V",(180.34,Y3),"up"); s.power("+5V",(185.42,Y3))
+# the switch chips' own +5 V (net +5V_SW, drawn with the VDD symbol that post_wired.py renames): their ground pin and 100 nF are
+# on AGND while +5 V returns to PGND, so R508 keeps the capacitors from joining the grounds (decision 259)
+r=s.place("Device","R","R508","1k",238.76,Y3,90,fp=R0805,props=P("SX-R-035",Note="Feeds the six switch chips' +5 V; keeps their decoupling from joining AGND and PGND (decision 259)"))
+s.power("+5V",(228.6,Y3)); s.wire((228.6,Y3),r(1)); s.wire(r(2),(248.92,Y3)); s.wire((248.92,Y3),(256.54,Y3)); s.power("VDD",(256.54,Y3))
+s.wire((248.92,Y3),(248.92,Y3-5.08)); s.power("PWR_FLAG",(248.92,Y3-5.08))
 pgnd((200.66,Y3+7.62)); s.tp("TP506","PGND",(200.66,Y3+7.62),"up")
 
 # ------------------------------------------------------------- VEE (about -6.2 V) for the routing CD4052Bs (decision 183)

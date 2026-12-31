@@ -175,7 +175,7 @@ s.wire(b(6),lt(b(6)),dn(lt(b(6)),7.62),(b(7)[0]+2.54,b(6)[1]+7.62),rt(b(7)),b(7)
 BX=345.44
 b=s.place("Switch","SW_Push_DPDT","SW601","HPF (latching)",BX,YS,0,fp="syntsamix:SW_Latching_8.5x8.5mm_CW_GPBS850L",
           props=P("SX-SW-001",Manufacturer="CW Industries",MPN="GPBS850L",Supplier="Electrokit",SupplierPN="41012905",Note="LPF / HPF select (decision 217): released LPF, pressed (lit) HPF; panel position for /system"))
-s.wire(b(2),lt(b(2),5.08)); s.power("+5V",lt(b(2),5.08))
+s.wire(b(2),lt(b(2),5.08)); s.power("VDD",lt(b(2),5.08))   # +5V_SW: 50 uA into its 100k (decision 259)
 s.wire(b(5),lt(b(5),5.08)); pgnd(lt(b(5),5.08))
 nd=(b(3)[0]+10.16,b(3)[1]); s.wire(b(3),nd)
 r=R("R673","10k","SX-R-002",nd[0]+10.16,nd[1],Note="Series resistor at the DG413 logic inputs (invariant 10); on the board it sits at U620"); s.wire(nd,r(1)); s.wire(r(2),rt(r(2),3.81)); s.label("MODE_A",rt(r(2),3.81),0)
@@ -191,7 +191,7 @@ for t in ("U96013","U96023","U96033","U96043","U96053"):
     u=OA(t,3,x,Y2); s.wire(u(8),up(u(8),5.08)); s.power("+15V",up(u(8),5.08)); s.wire(u(4),dn(u(4),5.08)); s.power("-15V",dn(u(4),5.08)); x+=17.78
 u=s.place("Analog_Switch","DG413xY","U96205","DG413DY",x+5.08,Y2,0,5,SO16,P("SX-IC-005",**VI))
 s.wire(u(13),up(u(13),5.08)); s.power("+15V",up(u(13),5.08))
-s.wire(u(12),up(u(12),2.54),rt(up(u(12),2.54),5.08)); s.power("+5V",rt(up(u(12),2.54),5.08))
+s.wire(u(12),up(u(12),2.54),rt(up(u(12),2.54),5.08)); s.power("VDD",rt(up(u(12),2.54),5.08))   # +5V_SW (decision 259)
 s.wire(u(5),dn(u(5),5.08)); gnd(dn(u(5),5.08))
 s.wire(u(4),dn(u(4),2.54),rt(dn(u(4),2.54),5.08)); s.power("-15V",rt(dn(u(4),2.54),5.08))
 k=671; x=170.18
@@ -199,7 +199,7 @@ for i in range(9):
     cpos=C(f"C{k}","100n","SX-C-002",x,Y2-7.62,0); s.power("+15V",cpos(1)); gnd(cpos(2)); k+=1
     cneg=C(f"C{k}","100n","SX-C-002",x,Y2+20.32,0); s.wire(cneg(1),up(cneg(1),2.54)); s.power("-15V",up(cneg(1),2.54),180); gnd(cneg(2)); k+=1
     x+=12.7
-c5=C("C689","100n","SX-C-002",x,Y2-7.62,0); s.power("+5V",c5(1)); gnd(c5(2))   # U620's logic supply pin 12 (decision 257)
+c5=C("C689","100n","SX-C-002",x,Y2-7.62,0); s.power("VDD",c5(1)); gnd(c5(2))   # U620's logic supply pin 12 (decisions 257, 259)
 
 HERE=os.path.dirname(os.path.abspath(__file__)); CARD=os.path.dirname(HERE)+'/'
 T=os.path.join(HERE,'build')+'/'; os.makedirs(T,exist_ok=True)

@@ -141,7 +141,7 @@ jp=place("JP1",rv("MP")[0]+15.24,fy,0); s.wire(jp("2"),dn(jp("2"),2.54)); gnd(dn
 
 # ------------------------------------------------------------- low-cut button
 b=place("SW1",127.0,254.0)
-s.wire(b("2"),lt(b("2"),5.08)); s.power("+5V",lt(b("2"),5.08))
+s.wire(b("2"),lt(b("2"),5.08)); s.power("VDD",lt(b("2"),5.08))   # +5V_SW: 50 uA into its 100k (decision 259)
 s.wire(b("5"),lt(b("5"),5.08)); s.power("GNDPWR",lt(b("5"),5.08))
 nd=rt(b("3"),5.08); s.wire(b("3"),nd)
 rpd=place("R17",nd[0]+7.62,nd[1],90); s.wire(nd,rpd(1)); s.wire(rpd(2),rt(rpd(2),2.54)); s.power("GNDPWR",rt(rpd(2),2.54))   # PGND (decision 98)
@@ -157,7 +157,7 @@ for t,ref in (("U1","U90013"),("U2","U90023"),("U3","U90033")):
     p=place(t,x,Y2,0,3,ref); s.wire(p("8"),up(p("8"),5.08)); s.power("+15V",up(p("8"),5.08)); s.wire(p("4"),dn(p("4"),5.08)); s.power("-15V",dn(p("4"),5.08)); x+=12.7
 p=place("U4",x+5.08,Y2,0,5,"U90045")
 s.wire(p("13"),up(p("13"),5.08)); s.power("+15V",up(p("13"),5.08))
-s.wire(p("12"),up(p("12"),2.54),rt(up(p("12"),2.54),5.08)); s.power("+5V",rt(up(p("12"),2.54),5.08))
+s.wire(p("12"),up(p("12"),2.54),rt(up(p("12"),2.54),5.08)); s.power("VDD",rt(up(p("12"),2.54),5.08))   # +5V_SW (decision 259)
 s.wire(p("5"),dn(p("5"),5.08)); gnd(dn(p("5"),5.08))
 s.wire(p("4"),dn(p("4"),2.54),rt(dn(p("4"),2.54),5.08)); s.power("-15V",rt(dn(p("4"),2.54),5.08))
 x=264.16
@@ -165,7 +165,7 @@ for k in range(13,21,2):
     cp=place(f"C{k}",x,Y2-7.62,0); s.power("+15V",cp("1")); gnd(cp("2"))
     cn=place(f"C{k+1}",x,Y2+20.32,0); s.wire(cn("1"),up(cn("1"),2.54)); s.power("-15V",up(cn("1"),2.54),180); gnd(cn("2"))
     x+=12.7
-c5=place("C23",x,Y2-7.62,0); s.power("+5V",c5("1")); gnd(c5("2"))   # U4's logic supply pin 12 (decision 257)
+c5=place("C23",x,Y2-7.62,0); s.power("VDD",c5("1")); gnd(c5("2"))   # U4's logic supply pin 12 (decisions 257, 259)
 # power flags live on the Chain and power sheet, where the rails enter the card
 
 json.dump([["kicad_set_project",{"project_dir":CARD.rstrip('/'),"sch_file":CARD+'input.kicad_sch'}],["sch_build_circuit",s.build_args()]],open(T+'calls_input_wired.json','w'))
