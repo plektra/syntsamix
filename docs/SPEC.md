@@ -33,10 +33,10 @@ Signal flow per channel: input receiver and trim (with soft clip) → low-cut (s
 | Block | Spec | Status |
 |---|---|---|
 | Input | Balanced inputs | confirmed |
-| Mono sources | L/MONO input: with only the L jack plugged in, the signal feeds both sides through the R jack's switch contacts. No panel switch | confirmed |
+| Mono sources | L/MONO input: with only the L jack plugged in, the signal feeds both sides through the R jack's switch contacts; with nothing plugged in, the L jack's contacts ground the input (decision 261). No panel switch | confirmed |
 | Balance | BALANCE knob (decision 227, replacing 22): cut only, the far side fades to off, both sides at fader level at centre; one linear pot offsets the two control pins of the channel VCA, no audio in the pot; acts with the fader (post-fader AUX and the buses follow, PFL, meter and SC send do not) | confirmed, circuit and values too, drawn (2026-12-19) |
 | Input module | Jacks sit on a separate passive input module on a 12-pin IDC header (`INPUT-MODULE.md`, decision 181); the prototype module is 6.3 mm, with 3.5 mm and D-SUB bundle modules later | confirmed |
-| Input connectors | 2x 6.3 mm TRS (L/MONO and R), balanced; an unbalanced TS plug works with ring and sleeve shorted, so Eurorack gear connects with a 3.5 mm TS to 6.3 mm TS cable. The R jack needs switch contacts on tip and ring for L/MONO normalling (part to be chosen from datasheets). All jacks on the mixer are 6.3 mm | confirmed |
+| Input connectors | 2x 6.3 mm TRS (L/MONO and R), balanced; an unbalanced TS plug works with ring and sleeve shorted, so Eurorack gear connects with a 3.5 mm TS to 6.3 mm TS cable. Both jacks need switch contacts on tip and ring: R for the L/MONO normalling, L to ground an empty input (decision 261); part: HOOYA PJ-612G (decision 248). All jacks on the mixer are 6.3 mm | confirmed |
 | Input level range | From -10 dBV consumer line up to Eurorack hot signals of ±12 V peak (24 Vpp), with no clipping at minimum trim | confirmed |
 | Input receiver | Difference amplifier at G = ½ (-6 dB) on one TL072 per card for L and R, 10k 0.1 % resistors (CMRR at least 51.5 dB; decision 143; the AD8273 until 2026-10-10) | confirmed; DC-coupled inputs confirmed |
 | Soft clipping | Soft clipper after the input trim stage, so overloads saturate gradually instead of hard-clipping. Onset about 6 dB below the internal maximum (about +14 dBu); exact circuit set in the schematic | confirmed |
@@ -93,7 +93,7 @@ Notes on input levels:
 Notes on mono/stereo (L/MONO convention everywhere):
 - Channel inputs, AUX send outputs and AUX returns all use L/MONO jacks.
 - Mono handling for AUX lives on the master card, not per channel.
-- Jack part with tip and ring switch contacts is still to be chosen and verified from its datasheet.
+- Jack part with tip and ring switch contacts: HOOYA PJ-612G (decision 248); pin roles to be verified on a sample.
 
 ## 4. Master and compressor
 

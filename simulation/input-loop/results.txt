@@ -1,0 +1,10 @@
+Peak loop gain at full trim (pot +20 %), filter bypassed; coupling at which it oscillates
+
+nothing in this socket             DO_L to L+  2 pF   -16.9 dB  5 pF    -9.0 dB  10 pF    -3.1 dB  oscillates from 15 pF
+nothing in this socket             DO_R to R-  2 pF   -17.0 dB  5 pF    -9.2 dB  10 pF    -3.4 dB  oscillates from over 1000 pF
+3 m cable, far end open            DO_L to L+  2 pF   -23.5 dB  5 pF   -15.6 dB  10 pF    -9.7 dB  oscillates from 32 pF
+3 m cable, far end open            DO_R to R-  2 pF   -24.8 dB  5 pF   -16.9 dB  10 pF   -11.0 dB  oscillates from over 1000 pF
+source of 1 kohm                   DO_L to L+  2 pF   -39.8 dB  5 pF   -31.8 dB  10 pF   -25.8 dB  oscillates from 200 pF
+source of 1 kohm                   DO_R to R-  2 pF   -39.7 dB  5 pF   -31.7 dB  10 pF   -25.7 dB  oscillates from over 1000 pF
+empty, contacts to AGND (0.1 ohm)  DO_L to L+  2 pF  -119.2 dB  5 pF  -111.2 dB  10 pF  -105.2 dB  oscillates from over 1000 pF
+empty, contacts to AGND (0.1 ohm)  DO_R to R-  2 pF  -119.1 dB  5 pF  -111.1 dB  10 pF  -105.1 dB  oscillates from over 1000 pF

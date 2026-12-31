@@ -11,6 +11,7 @@ ngspice models and results. Each folder has a `run.py` (or netlists), a `results
 - `response/`: channel frequency response from the input header to the post-fader node, filter bypassed (decision 249).
 - `bus-response/`: the master's bus summers, 20 kHz loss and stability against the feedback capacitor (decision 258).
 - `ground-coupling/`: what the channel cards' supply decoupling between the grounds puts on the MAIN bus (decision 259; calculated, no ngspice, needs numpy).
+- `input-loop/`: loop from the direct output into the input beside it on J1 (decision 261; calculated, no ngspice).
 - `bus-noise/`: noise of the master's bus summers at 4, 8 and 16 channels (calculated, no ngspice).
 - `noise-budget/`: system noise from line input to main output (calculated, no ngspice).
 - `BENCH.md`: test equipment, leads and clips, how to drive and measure, the bench test plan, soldering and cleaning.
